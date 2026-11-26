@@ -18,6 +18,8 @@ abstract final class PrefsKeys {
   static const String demoEntitlement = 'billing.demo';
   static const String analyticsConsent = 'analytics.consent';
   static const String analyticsDistinctId = 'analytics.distinct_id';
+  static const String remindersEnabled = 'reminders.enabled';
+  static const String remindersMinuteOfDay = 'reminders.minute_of_day';
 
   static const String readingPositionPrefix = 'reading.position.';
   static const String readingCompletedPrefix = 'reading.completed.';

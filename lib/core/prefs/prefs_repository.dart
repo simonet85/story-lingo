@@ -8,6 +8,7 @@ import '../../features/audio/domain/audio_speed.dart';
 import '../../features/onboarding/domain/user_level.dart';
 import '../../features/onboarding/domain/user_prefs.dart';
 import '../../features/reading/domain/reading_mode.dart';
+import '../../features/reminders/domain/reminder_settings.dart';
 import 'prefs_keys.dart';
 
 class PrefsRepository {
@@ -99,6 +100,23 @@ class PrefsRepository {
 
   Future<void> saveAnalyticsConsent(bool shared) async {
     await _prefs.setBool(PrefsKeys.analyticsConsent, shared);
+    await _touchSettings();
+  }
+
+  ReminderSettings loadReminderSettings() {
+    final rawEnabled = _prefs.get(PrefsKeys.remindersEnabled);
+    final rawMinute = _prefs.get(PrefsKeys.remindersMinuteOfDay);
+    return ReminderSettings(
+      enabled: rawEnabled is bool && rawEnabled,
+      minuteOfDay: rawMinute is int
+          ? ReminderSettings.clampMinuteOfDay(rawMinute)
+          : defaultReminderMinuteOfDay,
+    );
+  }
+
+  Future<void> saveReminderSettings(ReminderSettings settings) async {
+    await _prefs.setBool(PrefsKeys.remindersEnabled, settings.enabled);
+    await _prefs.setInt(PrefsKeys.remindersMinuteOfDay, settings.minuteOfDay);
     await _touchSettings();
   }
 

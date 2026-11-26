@@ -15,6 +15,7 @@ import '../../downloads/data/download_platform.dart';
 import '../../downloads/presentation/downloads_section.dart';
 import '../../onboarding/domain/user_level.dart';
 import '../../program/presentation/program_provider.dart';
+import '../../reminders/presentation/reminder_providers.dart';
 import '../../sync/presentation/sync_provider.dart';
 import '../../telemetry/domain/telemetry_export.dart';
 import '../../telemetry/presentation/telemetry_provider.dart';
@@ -117,6 +118,8 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
+              const AppCard(child: _ReminderSection()),
+              const SizedBox(height: AppSpacing.md),
               const AppCard(child: _PrivacySection()),
               const SizedBox(height: AppSpacing.md),
               if (ref.watch(downloadPlatformProvider) !=
@@ -216,6 +219,105 @@ class SettingsScreen extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Télémétrie effacée.')));
+  }
+}
+
+class _ReminderSection extends ConsumerWidget {
+  const _ReminderSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final settings = ref.watch(reminderSettingsProvider);
+    final controller = ref.read(reminderSettingsProvider.notifier);
+    final time = _formatMinute(settings.minuteOfDay);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Rappel quotidien', style: theme.textTheme.titleLarge),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          'Un seul rappel par jour, au moment que vous choisissez. Aucune '
+          'relance, même si vous ne l’ouvrez pas.',
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Recevoir un rappel'),
+          subtitle: Text(
+            settings.enabled
+                ? 'Chaque jour à $time.'
+                : 'Désactivé. Aucune notification.',
+          ),
+          value: settings.enabled,
+          onChanged: (enabled) => _toggle(context, controller, enabled),
+        ),
+        if (settings.enabled) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () =>
+                    _pickTime(context, controller, settings.minuteOfDay),
+                icon: const Icon(Icons.schedule_outlined),
+                label: Text('Heure : $time'),
+              ),
+              TextButton.icon(
+                onPressed: () => controller.sendExample(),
+                icon: const Icon(Icons.notifications_active_outlined),
+                label: const Text('Envoyer un exemple'),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  Future<void> _toggle(
+    BuildContext context,
+    ReminderController controller,
+    bool enabled,
+  ) async {
+    if (!enabled) {
+      await controller.disable();
+      return;
+    }
+    final granted = await controller.enable();
+    if (granted || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Les notifications sont bloquées. Autorisez-les dans les réglages '
+          'du système pour activer le rappel.',
+        ),
+      ),
+    );
+  }
+
+  Future<void> _pickTime(
+    BuildContext context,
+    ReminderController controller,
+    int minuteOfDay,
+  ) async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: minuteOfDay ~/ 60, minute: minuteOfDay % 60),
+      helpText: 'Heure du rappel',
+    );
+    if (picked == null) return;
+    await controller.setMinuteOfDay(picked.hour * 60 + picked.minute);
+  }
+
+  String _formatMinute(int minuteOfDay) {
+    String two(int part) => part.toString().padLeft(2, '0');
+    return '${two(minuteOfDay ~/ 60)}:${two(minuteOfDay % 60)}';
   }
 }
 
