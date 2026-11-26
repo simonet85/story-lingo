@@ -70,6 +70,7 @@ Future<Widget> _buildApp({
   final clock = now ?? DateTime(2026, 11, 22, 10);
   SharedPreferences.setMockInitialValues({
     PrefsKeys.onboardingCompleted: true,
+    PrefsKeys.analyticsConsent: false,
     PrefsKeys.userLevel: 'b1',
     PrefsKeys.userInterests: <String>['mystery', 'gothic'],
     if (sessions.isNotEmpty)

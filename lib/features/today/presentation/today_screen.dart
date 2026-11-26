@@ -9,6 +9,7 @@ import '../../../core/ui/book_cover.dart';
 import '../../../core/ui/progress_bar.dart';
 import '../../../core/ui/section_header.dart';
 import '../../../core/ui/stat_card.dart';
+import '../../analytics/presentation/consent_card.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/book_manifest.dart';
 import '../../program/domain/program_progress.dart';
@@ -71,6 +72,7 @@ class TodayScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  const ConsentCard(),
                   const SectionHeader(
                     title: 'Votre prochaine session',
                     subtitle:

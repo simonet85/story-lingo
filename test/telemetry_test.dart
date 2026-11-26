@@ -91,7 +91,7 @@ void main() {
     expect(event.properties, {'reviewed': 4, 'nameAgain': 'ignored'});
   });
 
-  test('sanitize keeps only primitives and protects reserved keys', () {
+  test('sanitize keeps only primitives and drops personal fields', () {
     final sanitized = sanitizeTelemetryProperties({
       'name': 'spoof',
       'at': 'spoof',
@@ -99,15 +99,14 @@ void main() {
       'ratio': 0.5,
       'ok': false,
       'text': 'hello',
+      'email': 'reader@example.com',
+      'phoneNumber': '+221700000000',
+      'userId': 'account-id',
+      'distinct_id': 'device-id',
       'nested': {'x': 1},
       'list': ['x'],
     });
-    expect(sanitized, {
-      'count': 3,
-      'ratio': 0.5,
-      'ok': false,
-      'text': 'hello',
-    });
+    expect(sanitized, {'count': 3, 'ratio': 0.5, 'ok': false});
   });
 
   test('repository persists, tolerates and caps events', () async {
@@ -155,7 +154,10 @@ void main() {
         .read(telemetryProvider.notifier)
         .record(
           'app_opened',
-          properties: {'level': 'b1', 'nested': <String, Object?>{'x': 1}},
+          properties: {
+            'level': 'b1',
+            'nested': <String, Object?>{'x': 1},
+          },
         );
     final events = container.read(telemetryProvider);
     expect(events, hasLength(1));
@@ -176,16 +178,17 @@ void main() {
 
   test('export includes the pilot data without personal identifiers', () {
     final now = DateTime.utc(2026, 11, 22, 12);
-    final progress = computeProgramProgress(
-      [
-        ProgramSession(date: DateTime(2026, 11, 21), minutes: 8),
-        ProgramSession(date: DateTime(2026, 11, 20), minutes: 6),
-      ],
-      now: now,
-    );
+    final progress = computeProgramProgress([
+      ProgramSession(date: DateTime(2026, 11, 21), minutes: 8),
+      ProgramSession(date: DateTime(2026, 11, 20), minutes: 6),
+    ], now: now);
     final cards = [
       _card('mist', reviews: 2, firstReviewedAt: DateTime.utc(2026, 11, 21, 8)),
-      _card('porch', reviews: 1, firstReviewedAt: DateTime.utc(2026, 11, 22, 12)),
+      _card(
+        'porch',
+        reviews: 1,
+        firstReviewedAt: DateTime.utc(2026, 11, 22, 12),
+      ),
       _card('ghost'),
     ];
 

@@ -8,6 +8,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
 import '../../account/domain/auth_session.dart';
 import '../../account/presentation/auth_provider.dart';
+import '../../analytics/presentation/analytics_providers.dart';
 import '../../billing/presentation/subscription_section.dart';
 import '../../content/data/content_repository.dart';
 import '../../downloads/data/download_platform.dart';
@@ -116,6 +117,8 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
+              const AppCard(child: _PrivacySection()),
+              const SizedBox(height: AppSpacing.md),
               if (ref.watch(downloadPlatformProvider) !=
                   DownloadPlatform.other) ...[
                 const AppCard(child: DownloadsSection()),
@@ -213,6 +216,45 @@ class SettingsScreen extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Télémétrie effacée.')));
+  }
+}
+
+class _PrivacySection extends ConsumerWidget {
+  const _PrivacySection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final consent = ref.watch(analyticsConsentProvider);
+    final controller = ref.read(analyticsConsentProvider.notifier);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Confidentialité', style: theme.textTheme.titleLarge),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          'Les statistiques d’usage restent anonymes : elles servent à '
+          'comprendre les parcours, jamais à lire vos contenus.',
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Partager des statistiques d’usage'),
+          subtitle: Text(
+            consent == true
+                ? 'Partage actif. Le changement est immédiat.'
+                : 'Partage désactivé. Aucune donnée n’est transmise.',
+          ),
+          value: consent == true,
+          onChanged: (enabled) =>
+              enabled ? controller.grantConsent() : controller.declineConsent(),
+        ),
+      ],
+    );
   }
 }
 

@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -88,6 +91,39 @@ class PrefsRepository {
     return raw is int ? raw : null;
   }
 
+  /// Null until the person answers the analytics consent prompt.
+  bool? loadAnalyticsConsent() {
+    final raw = _prefs.get(PrefsKeys.analyticsConsent);
+    return raw is bool ? raw : null;
+  }
+
+  Future<void> saveAnalyticsConsent(bool shared) async {
+    await _prefs.setBool(PrefsKeys.analyticsConsent, shared);
+    await _touchSettings();
+  }
+
+  /// Pseudonymous identity, generated once and never derived from an account.
+  String analyticsDistinctId() {
+    final raw = _prefs.get(PrefsKeys.analyticsDistinctId);
+    if (raw is String && raw.trim().isNotEmpty) return raw;
+    final generated = _uuidV4();
+    unawaited(_prefs.setString(PrefsKeys.analyticsDistinctId, generated));
+    return generated;
+  }
+
+  static String _uuidV4() {
+    final random = Random.secure();
+    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    final hex = [
+      for (final byte in bytes) byte.toRadixString(16).padLeft(2, '0'),
+    ].join();
+    return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-'
+        '${hex.substring(12, 16)}-${hex.substring(16, 20)}-'
+        '${hex.substring(20)}';
+  }
+
   Map<String, Object?> exportProfile() {
     final prefs = load();
     return {
@@ -117,22 +153,18 @@ class PrefsRepository {
         ? rawInterests.whereType<String>().toList(growable: false)
         : const <String>[];
     final onboardingCompleted = rawCompleted is bool ? rawCompleted : false;
-    final themeMode = _themeModeFromId(
-      rawTheme is String ? rawTheme : null,
-    );
+    final themeMode = _themeModeFromId(rawTheme is String ? rawTheme : null);
     final readingMode = ReadingMode.fromId(
       rawReadingMode is String ? rawReadingMode : null,
     );
-    final speed = rawSpeed is num && audioSpeedOptions.contains(rawSpeed.toDouble())
+    final speed =
+        rawSpeed is num && audioSpeedOptions.contains(rawSpeed.toDouble())
         ? rawSpeed.toDouble()
         : 1.0;
 
     await _prefs.setString(PrefsKeys.userLevel, level.id);
     await _prefs.setStringList(PrefsKeys.userInterests, interests);
-    await _prefs.setBool(
-      PrefsKeys.onboardingCompleted,
-      onboardingCompleted,
-    );
+    await _prefs.setBool(PrefsKeys.onboardingCompleted, onboardingCompleted);
     await _prefs.setString(PrefsKeys.themeMode, _themeModeId(themeMode));
     await _prefs.setString(PrefsKeys.readingMode, readingMode.id);
     await _prefs.setDouble(PrefsKeys.audioSpeed, speed);

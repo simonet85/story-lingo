@@ -29,6 +29,12 @@ final mobileMoneyEnabledProvider = Provider<bool>((ref) {
   return raw.trim().toLowerCase() == 'true';
 });
 
+/// Empty when product analytics must not emit any network traffic.
+final mixpanelTokenProvider = Provider<String>((ref) {
+  const raw = String.fromEnvironment('MIXPANEL_TOKEN');
+  return raw.trim();
+});
+
 /// Base of `paiementNotif/{token}`, read by the checkout after the return.
 ///
 /// Display only: the backend webhook remains the source of truth.

@@ -16,6 +16,8 @@ abstract final class PrefsKeys {
   static const String syncLastAt = 'sync.last_at';
   static const String entitlementCache = 'billing.entitlement';
   static const String demoEntitlement = 'billing.demo';
+  static const String analyticsConsent = 'analytics.consent';
+  static const String analyticsDistinctId = 'analytics.distinct_id';
 
   static const String readingPositionPrefix = 'reading.position.';
   static const String readingCompletedPrefix = 'reading.completed.';
