@@ -51,25 +51,25 @@ class AudioTransportBar extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         _AudioProgress(controller: controller),
-                        Row(
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: AppSpacing.sm,
+                          runSpacing: AppSpacing.xs,
                           children: [
-                            const Spacer(),
                             _SeekButton(
                               label: 'Reculer de 15 secondes',
                               text: '−15 s',
                               delta: const Duration(seconds: -15),
                               controller: controller,
                             ),
-                            const SizedBox(width: AppSpacing.sm),
                             _PlayButton(controller: controller),
-                            const SizedBox(width: AppSpacing.sm),
                             _SeekButton(
                               label: 'Avancer de 15 secondes',
                               text: '+15 s',
                               delta: const Duration(seconds: 15),
                               controller: controller,
                             ),
-                            const Spacer(),
                             _SpeedButton(controller: controller),
                           ],
                         ),
@@ -146,8 +146,11 @@ class AudioListenPanel extends StatelessWidget {
                   else ...[
                     _AudioProgress(controller: controller),
                     const SizedBox(height: AppSpacing.lg),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: AppSpacing.lg,
+                      runSpacing: AppSpacing.sm,
                       children: [
                         _SeekButton(
                           label: 'Reculer de 15 secondes',
@@ -155,9 +158,7 @@ class AudioListenPanel extends StatelessWidget {
                           delta: const Duration(seconds: -15),
                           controller: controller,
                         ),
-                        const SizedBox(width: AppSpacing.lg),
                         _PlayButton(controller: controller, large: true),
-                        const SizedBox(width: AppSpacing.lg),
                         _SeekButton(
                           label: 'Avancer de 15 secondes',
                           text: '+15 s',
@@ -216,25 +217,38 @@ class _AudioProgressState extends State<_AudioProgress> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Slider(
-          value: positionMs,
-          max: durationMs,
-          onChanged: controller.isReady
-              ? (value) => setState(() => _dragMilliseconds = value)
-              : null,
-          onChangeEnd: (value) {
-            _dragMilliseconds = null;
-            controller.seekTo(Duration(milliseconds: value.round()));
-          },
+        Semantics(
+          label: 'Position de lecture',
+          child: Slider(
+            value: positionMs,
+            max: durationMs,
+            semanticFormatterCallback: (value) =>
+                '${formatAudioTime(Duration(milliseconds: value.round()))} '
+                'sur ${formatAudioTime(controller.duration)}',
+            onChanged: controller.isReady
+                ? (value) => setState(() => _dragMilliseconds = value)
+                : null,
+            onChangeEnd: (value) {
+              _dragMilliseconds = null;
+              controller.seekTo(Duration(milliseconds: value.round()));
+            },
+          ),
         ),
         Row(
           children: [
-            Text(
-              formatAudioTime(Duration(milliseconds: positionMs.round())),
-              style: labelStyle,
+            ExcludeSemantics(
+              child: Text(
+                formatAudioTime(Duration(milliseconds: positionMs.round())),
+                style: labelStyle,
+              ),
             ),
             const Spacer(),
-            Text(formatAudioTime(controller.duration), style: labelStyle),
+            ExcludeSemantics(
+              child: Text(
+                formatAudioTime(controller.duration),
+                style: labelStyle,
+              ),
+            ),
           ],
         ),
       ],
@@ -304,7 +318,11 @@ class _SeekButton extends StatelessWidget {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 4),
         ),
-        child: Text(text),
+        child: Semantics(
+          label: label,
+          excludeSemantics: true,
+          child: Text(text),
+        ),
       ),
     );
   }
@@ -324,7 +342,11 @@ class _SpeedButton extends StatelessWidget {
         style: TextButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 8),
         ),
-        child: Text(_speedLabel(controller.speed)),
+        child: Semantics(
+          label: 'Vitesse de lecture : ${_speedLabel(controller.speed)}',
+          excludeSemantics: true,
+          child: Text(_speedLabel(controller.speed)),
+        ),
       ),
     );
   }

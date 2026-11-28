@@ -81,7 +81,9 @@ abstract final class AppTheme {
       ),
       iconButtonTheme: IconButtonThemeData(
         style: ButtonStyle(
-          minimumSize: const WidgetStatePropertyAll(Size(44, 44)),
+          minimumSize: const WidgetStatePropertyAll(
+            Size.square(AppSizes.minTouchTarget),
+          ),
           shape: const WidgetStatePropertyAll(CircleBorder()),
           foregroundColor: WidgetStatePropertyAll(scheme.onSurfaceVariant),
         ),

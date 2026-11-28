@@ -311,6 +311,7 @@ class _ProgramCard extends StatelessWidget {
           AppProgressBar(
             value: progress.daysCompleted / programLength,
             height: 8,
+            semanticsLabel: 'Progression du parcours',
           ),
           const SizedBox(height: AppSpacing.sm),
           Row(
@@ -337,7 +338,7 @@ class _ProgramCard extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: onStart,
               icon: Icon(done ? Icons.replay_outlined : Icons.play_arrow),
-              label: Text(action, maxLines: 1, overflow: TextOverflow.ellipsis),
+              label: Text(action, maxLines: 2, overflow: TextOverflow.ellipsis),
             ),
           ),
         ],
@@ -409,19 +410,25 @@ class _DailyWordsCard extends StatelessWidget {
                   style: theme.textTheme.labelLarge,
                 ),
               ),
-              Text(
-                queue.isEmpty
-                    ? 'Tout est à jour.'
-                    : '${queue.dueCount} '
-                          '${queue.dueCount == 1 ? 'carte à réviser' : 'cartes à réviser'}',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: scheme.onSurfaceVariant,
+              Flexible(
+                child: Text(
+                  queue.isEmpty
+                      ? 'Tout est à jour.'
+                      : '${queue.dueCount} '
+                            '${queue.dueCount == 1 ? 'carte à réviser' : 'cartes à réviser'}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                  textAlign: TextAlign.end,
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          AppProgressBar(value: progress),
+          AppProgressBar(
+            value: progress,
+            semanticsLabel: 'Nouveaux mots étudiés',
+          ),
           if (cardCount == 0) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(

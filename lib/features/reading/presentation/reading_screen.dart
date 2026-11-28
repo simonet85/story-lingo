@@ -48,6 +48,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
   final Map<String, GlobalKey> _paragraphKeys = {};
   Timer? _ticker;
   SessionClock? _clock;
+  ValueNotifier<int>? _remainingSeconds;
   Chapter? _chapter;
   ReadingMode _mode = ReadingMode.read;
   AudioSessionController? _audio;
@@ -76,6 +77,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
   @override
   void dispose() {
     _ticker?.cancel();
+    _remainingSeconds?.dispose();
     _audio?.removeListener(_onAudioChanged);
     _audio?.dispose();
     _audio = null;
@@ -172,8 +174,11 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
   void _startTicker() {
     if (_ticker != null) return;
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (!mounted) return;
-      setState(_clock!.tick);
+      final clock = _clock;
+      final remaining = _remainingSeconds;
+      if (!mounted || clock == null) return;
+      clock.tick();
+      remaining?.value = clock.remainingSeconds;
     });
   }
 
@@ -181,6 +186,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
     if (_timerStarted) return;
     _timerStarted = true;
     _clock = SessionClock(totalSeconds: _sessionSeconds(summary));
+    _remainingSeconds = ValueNotifier(_clock!.remainingSeconds);
     _startTicker();
   }
 
@@ -428,11 +434,15 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
         title: const Text('Lecture'),
         actions: [
           const WordListButton(),
-          if (_clock case final clock?)
+          if (_remainingSeconds case final remaining?)
             Padding(
               padding: const EdgeInsets.only(right: AppSpacing.md),
               child: Center(
-                child: _SessionBadge(secondsLeft: clock.remainingSeconds),
+                child: ValueListenableBuilder<int>(
+                  valueListenable: remaining,
+                  builder: (context, secondsLeft, _) =>
+                      _SessionBadge(secondsLeft: secondsLeft),
+                ),
               ),
             ),
         ],
@@ -604,27 +614,24 @@ class _ReadingModeSelector extends StatelessWidget {
         AppSpacing.xs,
       ),
       child: Center(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: SegmentedButton<ReadingMode>(
-            showSelectedIcon: false,
-            style: const ButtonStyle(
-              visualDensity: VisualDensity.compact,
-              padding: WidgetStatePropertyAll(
-                EdgeInsets.symmetric(horizontal: 10),
-              ),
+        child: SegmentedButton<ReadingMode>(
+          showSelectedIcon: false,
+          style: const ButtonStyle(
+            visualDensity: VisualDensity.compact,
+            padding: WidgetStatePropertyAll(
+              EdgeInsets.symmetric(horizontal: 10),
             ),
-            segments: const [
-              ButtonSegment(value: ReadingMode.read, label: Text('Lire')),
-              ButtonSegment(value: ReadingMode.listen, label: Text('Écouter')),
-              ButtonSegment(
-                value: ReadingMode.readListen,
-                label: Text('Lire + Écouter'),
-              ),
-            ],
-            selected: {mode},
-            onSelectionChanged: (selection) => onChanged(selection.first),
           ),
+          segments: const [
+            ButtonSegment(value: ReadingMode.read, label: Text('Lire')),
+            ButtonSegment(value: ReadingMode.listen, label: Text('Écouter')),
+            ButtonSegment(
+              value: ReadingMode.readListen,
+              label: Text('Lire + Écouter'),
+            ),
+          ],
+          selected: {mode},
+          onSelectionChanged: (selection) => onChanged(selection.first),
         ),
       ),
     );
