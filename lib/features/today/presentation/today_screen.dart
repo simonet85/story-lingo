@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/activity_table.dart';
 import '../../../core/ui/app_card.dart';
+import '../../../core/ui/async_state_view.dart';
 import '../../../core/ui/book_cover.dart';
 import '../../../core/ui/progress_bar.dart';
 import '../../../core/ui/section_header.dart';
@@ -12,6 +14,7 @@ import '../../../core/ui/stat_card.dart';
 import '../../analytics/presentation/consent_card.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/book_manifest.dart';
+import '../../library/application/start_book_provider.dart';
 import '../../program/domain/program_progress.dart';
 import '../../program/domain/program_schedule.dart';
 import '../../program/presentation/program_provider.dart';
@@ -29,38 +32,42 @@ class TodayScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(programProgressProvider);
-    final book = ref.watch(pilotBookProvider);
+    final book = ref.watch(todayManifestProvider);
     final queue = ref.watch(reviewQueueProvider);
     final cardCount = ref.watch(srsProvider).length;
     final stats = ref.watch(dashboardStatsProvider);
     final now = ref.watch(nowProvider)();
     ref.watch(readingProgressProvider);
 
-    final manifest = book.value;
-    final chapter = manifest == null
-        ? null
-        : chapterForDay(manifest, progress.currentDay);
-    final readingState = manifest == null || chapter == null
-        ? null
-        : ref
-              .read(readingProgressProvider.notifier)
-              .stateFor(manifest.id, chapter.id);
     final wide = MediaQuery.sizeOf(context).width >= AppSizes.wideBreakpoint;
 
-    final sessionCard = _ProgramCard(
-      progress: progress,
-      book: manifest,
-      chapter: chapter,
-      readingState: readingState,
-      onStart: manifest == null || chapter == null
-          ? null
-          : () => context.push('/read/${manifest.id}/${chapter.id}'),
+    final sessionCard = AsyncStateView<BookManifest>(
+      value: book,
+      loading: const _SessionLoadingCard(),
+      errorTitle: 'Impossible de charger votre session.',
+      onRetry: () {
+        ref.invalidate(todayManifestProvider);
+        ref.invalidate(catalogueProvider);
+      },
+      builder: (manifest) {
+        final chapter = chapterForDay(manifest, progress.currentDay);
+        final readingState = ref
+            .read(readingProgressProvider.notifier)
+            .stateFor(manifest.id, chapter.id);
+        return _ProgramCard(
+          progress: progress,
+          book: manifest,
+          chapter: chapter,
+          readingState: readingState,
+          onStart: () => context.push('/read/${manifest.id}/${chapter.id}'),
+        );
+      },
     );
     final wordsCard = _DailyWordsCard(queue: queue, cardCount: cardCount);
     const footnote = _LibraryFootnote();
 
     return Scaffold(
-      appBar: const StorylingoAppBar(title: 'Aujourd’hui'),
+      appBar: const StorylingoAppBar(title: RouteTitles.today),
       body: ListView(
         padding: EdgeInsets.all(wide ? AppSpacing.xl : AppSpacing.lg),
         children: [
@@ -133,6 +140,35 @@ class TodayScreen extends ConsumerWidget {
   }
 }
 
+class _SessionLoadingCard extends StatelessWidget {
+  const _SessionLoadingCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AppCard(
+      child: Row(
+        children: [
+          const SizedBox(
+            width: 20,
+            height: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Text(
+              'Préparation de votre session…',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _LibraryFootnote extends StatelessWidget {
   const _LibraryFootnote();
 
@@ -140,7 +176,7 @@ class _LibraryFootnote extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Text(
-      'Retrouvez le livre pilote dans l’onglet Bibliothèque.',
+      'Tous les livres sont dans l’onglet Bibliothèque.',
       style: theme.textTheme.bodyMedium?.copyWith(
         color: theme.colorScheme.onSurfaceVariant,
       ),
@@ -218,26 +254,22 @@ class _ProgramCard extends StatelessWidget {
   });
 
   final ProgramProgress progress;
-  final BookManifest? book;
-  final BookChapterSummary? chapter;
+  final BookManifest book;
+  final BookChapterSummary chapter;
   final ChapterReadingState? readingState;
-  final VoidCallback? onStart;
+  final VoidCallback onStart;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final done = progress.doneToday;
-    final minutes = chapter == null
-        ? AppSizes.coreSessionMinutes
-        : chapter!.estimatedMinutes + 3;
+    final minutes = chapter.estimatedMinutes + 3;
 
     final header = progress.programComplete
         ? 'Parcours terminé'
         : 'Jour ${progress.currentDay} sur $programLength';
-    final objective = chapter == null
-        ? 'Chapitre du jour'
-        : 'Chapitre ${chapter!.number} · révision de vos mots';
+    final objective = 'Chapitre ${chapter.number} · révision de vos mots';
     final status = done
         ? 'Objectif du jour terminé'
         : progress.programComplete
@@ -256,8 +288,8 @@ class _ProgramCard extends StatelessWidget {
                 width: 76,
                 height: 100,
                 child: BookCover(
-                  title: book?.title ?? 'Storylingo',
-                  seed: book?.id ?? 'storylingo',
+                  title: book.title,
+                  seed: book.id,
                   compact: true,
                 ),
               ),
@@ -286,15 +318,13 @@ class _ProgramCard extends StatelessWidget {
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
-                    if (chapter != null) ...[
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        chapter!.title,
-                        style: theme.textTheme.titleSmall,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      chapter.title,
+                      style: theme.textTheme.titleSmall,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
                       '≈ $minutes min · lecture + révision',
@@ -347,8 +377,7 @@ class _ProgramCard extends StatelessWidget {
   }
 
   String _actionLabel() {
-    final chapterNumber = chapter?.number;
-    if (chapterNumber == null) return 'Commencer la session';
+    final chapterNumber = chapter.number;
     if (progress.doneToday || progress.programComplete) {
       return 'Relire le chapitre $chapterNumber';
     }

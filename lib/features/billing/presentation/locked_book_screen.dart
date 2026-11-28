@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
 import '../../content/data/content_repository.dart';
+import '../../shell/presentation/storylingo_app_bar.dart';
 
 class LockedBookScreen extends ConsumerWidget {
   const LockedBookScreen({required this.bookId, super.key});
@@ -24,7 +26,7 @@ class LockedBookScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Lecture')),
+      appBar: const StorylingoAppBar(title: RouteTitles.reading),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.lg),
@@ -70,9 +72,8 @@ class LockedBookScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   FilledButton.icon(
-                    onPressed: () => context.push(
-                      '/paywall?bookId=${Uri.encodeComponent(bookId)}',
-                    ),
+                    onPressed: () =>
+                        context.push('/paywall?source=locked_book'),
                     icon: const Icon(Icons.lock_open),
                     label: const Text('Voir les offres'),
                   ),

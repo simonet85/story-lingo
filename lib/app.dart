@@ -10,6 +10,7 @@ import 'core/theme/theme_mode_provider.dart';
 import 'features/account/presentation/auth_provider.dart';
 import 'features/billing/application/entitlement_provider.dart';
 import 'features/program/presentation/program_provider.dart';
+import 'features/reading/presentation/reading_anchor_saver.dart';
 import 'features/reminders/presentation/reminder_providers.dart';
 import 'features/sync/presentation/sync_provider.dart';
 import 'features/telemetry/presentation/telemetry_provider.dart';
@@ -76,8 +77,11 @@ class _StorylingoAppState extends ConsumerState<StorylingoApp>
       return;
     }
     _lastReminderOpenAt = now;
+    ref.read(readingAnchorSaverProvider).saveNow();
     ref.read(routerProvider).go('/today');
-    unawaited(ref.read(telemetryProvider.notifier).record('reminder_opened'));
+    if (ref.read(userPrefsProvider).onboardingCompleted) {
+      unawaited(ref.read(telemetryProvider.notifier).record('reminder_opened'));
+    }
   }
 
   @override

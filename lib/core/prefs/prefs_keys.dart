@@ -1,6 +1,11 @@
 abstract final class PrefsKeys {
   static const String schemaVersion = 'prefs.version';
   static const String onboardingCompleted = 'onboarding.completed';
+  static const String onboardingStep = 'onboarding.step';
+  static const String onboardingQuestion = 'onboarding.question';
+  static const String onboardingAnswers = 'onboarding.answers';
+  static const String onboardingInterests = 'onboarding.interests';
+  static const String onboardingLevel = 'onboarding.level';
   static const String userLevel = 'user.level';
   static const String userInterests = 'user.interests';
   static const String themeMode = 'settings.theme_mode';

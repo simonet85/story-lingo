@@ -22,6 +22,10 @@ import 'package:storylingo/features/billing/data/mobile_money_api.dart';
 import 'package:storylingo/features/billing/domain/mobile_money_product.dart';
 import 'package:storylingo/features/billing/presentation/mobile_money_screen.dart';
 import 'package:storylingo/features/billing/presentation/paywall_screen.dart';
+import 'package:storylingo/features/telemetry/data/telemetry_repository.dart';
+import 'package:storylingo/features/telemetry/presentation/telemetry_provider.dart';
+import 'package:storylingo/features/vocabulary/data/saved_words_repository.dart';
+import 'package:storylingo/features/vocabulary/presentation/saved_words_provider.dart';
 
 const _base = 'http://10.0.2.2:8000';
 final _now = DateTime.utc(2026, 11, 25, 10);
@@ -110,8 +114,7 @@ GoRouter _router() {
     routes: [
       GoRoute(
         path: '/paywall',
-        builder: (context, state) =>
-            PaywallScreen(bookId: state.uri.queryParameters['bookId']),
+        builder: (context, state) => const PaywallScreen(),
       ),
       GoRoute(
         path: '/paywall/mobile-money',
@@ -159,6 +162,12 @@ Future<({Widget app, _Launcher launcher})> _buildApp({
   final app = ProviderScope(
     overrides: [
       prefsRepositoryProvider.overrideWithValue(prefs),
+      telemetryRepositoryProvider.overrideWithValue(
+        TelemetryRepository(preferences),
+      ),
+      savedWordsRepositoryProvider.overrideWithValue(
+        SavedWordsRepository(preferences),
+      ),
       billingGatewayProvider.overrideWithValue(
         DemoBillingGateway(
           preferences: preferences,
@@ -290,7 +299,7 @@ void main() {
     );
     expect(find.text('Abonnement actif. Bonne lecture !'), findsOneWidget);
     expect(find.text('Paiement mobile money'), findsNothing);
-    expect(find.text('Abonnement'), findsOneWidget);
+    expect(find.text('Bibliothèque test'), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
   });
 

@@ -3,10 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_tokens.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({required this.onStart, this.error, super.key});
+  const WelcomeScreen({required this.onStart, super.key});
 
   final VoidCallback onStart;
-  final String? error;
 
   @override
   Widget build(BuildContext context) {
@@ -59,15 +58,6 @@ class WelcomeScreen extends StatelessWidget {
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                    if (error != null) ...[
-                      const SizedBox(height: AppSpacing.md),
-                      Text(
-                        error!,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.error,
-                        ),
-                      ),
-                    ],
                   ],
                 ),
               ),

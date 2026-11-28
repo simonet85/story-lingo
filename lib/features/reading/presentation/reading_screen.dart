@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/prefs/user_prefs_provider.dart';
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
 import '../../../core/ui/book_cover.dart';
@@ -16,10 +17,10 @@ import '../../content/domain/chapter_dictionary.dart';
 import '../../content/domain/content_offline_exception.dart';
 import '../../content/presentation/content_level_badge.dart';
 import '../../program/presentation/program_provider.dart';
+import '../../shell/presentation/storylingo_app_bar.dart';
 import '../../telemetry/presentation/telemetry_provider.dart';
 import '../../vocabulary/presentation/saved_words_provider.dart';
 import '../../vocabulary/presentation/srs_provider.dart';
-import '../../vocabulary/presentation/word_list_button.dart';
 import '../../vocabulary/presentation/word_sheet.dart';
 import '../domain/reading_mode.dart';
 import '../domain/session_clock.dart';
@@ -27,6 +28,7 @@ import 'audio_providers.dart';
 import 'audio_session_controller.dart';
 import 'audio_transport.dart';
 import 'chapter_paragraph_text.dart';
+import 'reading_anchor_saver.dart';
 import 'reading_progress_provider.dart';
 
 class ReadingScreen extends ConsumerStatefulWidget {
@@ -66,16 +68,21 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
   String? _followedParagraphId;
   Duration _lastAudioPosition = Duration.zero;
   String? _lastSavedAnchor;
+  late final VoidCallback _anchorSaverCallback = _saveAnchor;
+  late final ReadingAnchorSaver _anchorSaver;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _mode = ref.read(prefsRepositoryProvider).loadReadingMode();
+    _anchorSaver = ref.read(readingAnchorSaverProvider)
+      ..register(_anchorSaverCallback);
   }
 
   @override
   void dispose() {
+    _anchorSaver.unregister(_anchorSaverCallback);
     _ticker?.cancel();
     _remainingSeconds?.dispose();
     _audio?.removeListener(_onAudioChanged);
@@ -159,6 +166,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
     if (_clock == null || _completed) return;
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
+      _saveAnchor();
       _ticker?.cancel();
       _ticker = null;
     } else if (state == AppLifecycleState.resumed) {
@@ -249,6 +257,14 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
       if (top >= threshold - tolerance) return paragraph.id;
     }
     return last;
+  }
+
+  void _leaveReader() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/library');
+    }
   }
 
   void _saveAnchor() {
@@ -375,7 +391,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
   }
 
   Widget _scaffold(Widget body) => Scaffold(
-    appBar: AppBar(title: const Text('Lecture')),
+    appBar: const StorylingoAppBar(title: RouteTitles.reading),
     body: body,
   );
 
@@ -411,8 +427,8 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
           isPilotBook: isPilotBook,
           elapsedSeconds: _clock?.elapsedSeconds ?? 0,
           introducedCount: _introducedCount,
-          onReturnToPath: () => context.go(isPilotBook ? '/today' : '/library'),
-          onClose: () => context.pop(),
+          onReturnToPath: _leaveReader,
+          onClose: _leaveReader,
         ),
       );
     }
@@ -430,10 +446,9 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
         : _textView(chapter, mode, theme, minutes);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Lecture'),
+      appBar: StorylingoAppBar(
+        title: RouteTitles.reading,
         actions: [
-          const WordListButton(),
           if (_remainingSeconds case final remaining?)
             Padding(
               padding: const EdgeInsets.only(right: AppSpacing.md),

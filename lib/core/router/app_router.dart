@@ -56,8 +56,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/paywall',
-        builder: (context, state) =>
-            PaywallScreen(bookId: state.uri.queryParameters['bookId']),
+        builder: (context, state) => PaywallScreen(
+          source: PaywallSource.fromQuery(state.uri.queryParameters['source']),
+        ),
       ),
       GoRoute(
         path: '/paywall/mobile-money',

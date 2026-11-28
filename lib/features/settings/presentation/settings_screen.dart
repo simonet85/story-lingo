@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/prefs/user_prefs_provider.dart';
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
 import '../../account/domain/auth_session.dart';
@@ -16,6 +17,7 @@ import '../../downloads/presentation/downloads_section.dart';
 import '../../onboarding/domain/user_level.dart';
 import '../../program/presentation/program_provider.dart';
 import '../../reminders/presentation/reminder_providers.dart';
+import '../../shell/presentation/storylingo_app_bar.dart';
 import '../../sync/presentation/sync_provider.dart';
 import '../../telemetry/domain/telemetry_export.dart';
 import '../../telemetry/presentation/telemetry_provider.dart';
@@ -32,7 +34,7 @@ class SettingsScreen extends ConsumerWidget {
     final events = ref.watch(telemetryProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Réglages')),
+      appBar: const StorylingoAppBar(title: RouteTitles.settings),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),

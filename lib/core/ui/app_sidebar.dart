@@ -116,7 +116,7 @@ class AppSidebar extends StatelessWidget {
                     label: 'Abonnement',
                     trailing: subscriptionActive ? 'Actif' : 'Offres',
                     trailingAccent: subscriptionActive,
-                    onTap: () => context.push('/paywall'),
+                    onTap: () => context.push('/paywall?source=settings'),
                   ),
                 ],
               ),

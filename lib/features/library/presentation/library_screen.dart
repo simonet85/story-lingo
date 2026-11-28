@@ -2,11 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/prefs/user_prefs_provider.dart';
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/ui/async_state_view.dart';
 import '../../../core/ui/section_header.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/catalogue.dart';
 import '../../shell/presentation/storylingo_app_bar.dart';
+import '../application/start_book_provider.dart';
 import 'catalogue_book_card.dart';
 import 'pilot_book_card.dart';
 
@@ -16,19 +20,20 @@ class LibraryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final catalogue = ref.watch(catalogueProvider);
+    final startBook = ref.watch(startBookProvider);
+    final prefs = ref.watch(userPrefsProvider);
     final wide = MediaQuery.sizeOf(context).width >= AppSizes.wideBreakpoint;
 
     return Scaffold(
-      appBar: const StorylingoAppBar(title: 'Bibliothèque'),
-      body: switch (catalogue) {
-        AsyncLoading() => const Center(child: CircularProgressIndicator()),
-        AsyncError() => _LibraryError(
-          onRetry: () {
-            ref.invalidate(pilotBookProvider);
-            ref.invalidate(catalogueProvider);
-          },
-        ),
-        AsyncValue(:final value?) => ListView(
+      appBar: const StorylingoAppBar(title: RouteTitles.library),
+      body: AsyncStateView<CatalogueView>(
+        value: catalogue,
+        errorTitle: 'Impossible de charger la bibliothèque.',
+        onRetry: () {
+          ref.invalidate(pilotBookProvider);
+          ref.invalidate(catalogueProvider);
+        },
+        builder: (value) => ListView(
           padding: EdgeInsets.all(wide ? AppSpacing.xl : AppSpacing.lg),
           children: [
             Center(
@@ -48,15 +53,21 @@ class LibraryScreen extends ConsumerWidget {
                       ),
                     ],
                     _BookGrid(
-                      books: value.books
-                          .where((book) => !book.isEmbedded)
-                          .toList(growable: false),
+                      books: booksForYou(
+                        books: value.books
+                            .where((book) => !book.isEmbedded)
+                            .toList(growable: false),
+                        level: prefs.level,
+                        interests: prefs.interests,
+                      ),
+                      startBookId: startBook?.id,
                     ),
                     for (final _ in value.books.where((b) => b.isEmbedded))
                       Padding(
                         padding: const EdgeInsets.only(top: AppSpacing.md),
                         child: PilotBookCard(
                           manifest: value.pilot,
+                          isForYou: startBook?.id == value.pilot.id,
                           onRead: () => context.push(
                             '/read/${value.pilot.id}/'
                             '${value.pilot.chapters.first.id}',
@@ -69,15 +80,16 @@ class LibraryScreen extends ConsumerWidget {
             ),
           ],
         ),
-      },
+      ),
     );
   }
 }
 
 class _BookGrid extends StatelessWidget {
-  const _BookGrid({required this.books});
+  const _BookGrid({required this.books, required this.startBookId});
 
   final List<CatalogueBook> books;
+  final String? startBookId;
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +113,10 @@ class _BookGrid extends StatelessWidget {
               for (final book in books)
                 SizedBox(
                   width: width,
-                  child: CatalogueBookCard(book: book),
+                  child: CatalogueBookCard(
+                    book: book,
+                    isForYou: book.id == startBookId,
+                  ),
                 ),
             ],
           ),
@@ -155,43 +170,6 @@ class _CatalogueNotice extends StatelessWidget {
               onPressed: onRetry,
               tooltip: 'Actualiser le catalogue',
               icon: const Icon(Icons.refresh),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _LibraryError extends StatelessWidget {
-  const _LibraryError({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.error_outline,
-              size: 48,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              'Impossible de charger la bibliothèque.',
-              style: theme.textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            FilledButton.tonal(
-              onPressed: onRetry,
-              child: const Text('Réessayer'),
             ),
           ],
         ),

@@ -126,3 +126,77 @@ Code 0 partout ; aucune modification serveur ; CI toujours différée.
 À remplir en fin de phase : environnement, tableau des commandes, constats
 appareil (splash, premier parcours, reprise, notification, achat, mise à
 jour), écarts assumés et conclusion.
+
+### Environnement
+
+- Machine : Windows 10.0.26200, Flutter 3.50.1 / Dart 3.14.
+- Appareil : Samsung SM-A526B, Android 14 (API 34), build profile puis
+  build release signée avec la clé d'upload.
+- Serveur : `.venv-server` local, code serveur inchangé.
+- Date : 28 novembre 2026.
+
+### Commandes
+
+| Commande | Résultat |
+| --- | --- |
+| `flutter analyze` | 0 issue |
+| `dart format --output=none --set-exit-if-changed <fichiers de la phase>` | 0 (46 fichiers) |
+| `flutter test` | 382 tests verts |
+| `.venv-server/Scripts/python -m pytest server/tests tools/content/tests` | 161 tests verts |
+
+### Constats appareil (SM-A526B, profile) 
+
+- **Splash** : premier lancement après installation — fond vert `#2F5D50`
+  et logo livre, aucune rupture de couleur ni logo manquant, puis
+  bienvenue crème. Relances à froid : aucune réapparition de l'onboarding.
+  Contrôlé aussi sur le build release (62,9 MB, signature « Storylingo
+  Upload » vérifiée avec `apksigner`) : splash de marque identique puis
+  bienvenue.
+- **Premier parcours** : bienvenue non numérotée, puis 1/5 intérêts
+  (2 genres exigés), 2/5 test de niveau (10 questions, « Suivant »
+  inactif sans réponse), 3/5 résultat A2 avec premier livre proposé
+  (Sleepy Hollow, choisi par niveau puis genres), 4/5 consentement
+  obligatoire (aucun choix précoché), 5/5 compte sans formulaire en mode
+  hors API. Arrivée sur « Aujourd'hui », `onboarding_completed` unique
+  couvert par les tests.
+- **Reprise de lecture** : chapitre déroulé jusqu'à « Fin du chapitre »,
+  mise en arrière-plan (pause) → relance à froid : « Aujourd'hui »
+  propose « Reprendre le chapitre 1 », le lecteur s'ouvre à l'ancre
+  enregistrée avec « Reprise là où vous vous êtes arrêté. ».
+- **Achat démo** : « Découvrir l'abonnement » (Réglages) → paywall
+  « Abonnement » → « Choisir cet abonnement » → retour sur Réglages avec
+  « Abonnement actif. Bonne lecture ! » et la carte Storylingo Pro
+  jusqu'au 28/11/2027. Aucun lecteur empilé, aucun `pushReplacement`.
+- **Mise à jour depuis 1.0.0** : l'APK release précédent (1.0.0) portait
+  déjà la clé d'upload (`CN=Storylingo Upload`, même certificat que le
+  build de cette phase) ; le passage profile ↔ release impose une
+  désinstallation (signatures différentes, comportement documenté dans
+  le README). La migration de schéma v1→v2 est couverte par
+  `test/prefs_repository_test.dart`.
+
+### Écarts assumés
+
+- **Tap notification** : non déclenché sur appareil (créer un tap de
+  notification planifiée en validation manuelle demanderait d'attendre
+  l'alarme et de manipuler le tiroir système). Couvert par
+  `test/entry_navigation_test.dart` : ancre sauvegardée avant
+  `go('/today')`, `reminder_opened` émis seulement si l'onboarding est
+  terminé.
+- **Paiement mobile money** : désactivé en release (`MOBILE_MONEY_ENABLED`
+  jamais défini) ; le retour du checkout vers le paywall est couvert par
+  `test/mobile_money_screen_test.dart` et `test/paywall_flow_test.dart`.
+- **Copie du niveau** : la description affichée au 3/5 était au
+  vouvoiement (« Vous comprenez… ») ; corrigée pour le parcours via
+  `UserLevel.tuDescription`, les réglages conservent la formulation
+  historique.
+
+### Conclusion
+
+Les critères de la phase sont tenus : splash de marque, parcours en
+5 étapes reprenable et au « tu », consentement obligatoire, compte
+non bloquant, sélection par niveau/genres, contrat de navigation
+(une AppBar, retour aux origines, paywall sans empilement), ancre de
+lecture persistée à la pause et à la reprise, états unifiés
+chargement/erreur/vide. `flutter analyze`, le formatage des fichiers de
+la phase, `flutter test` et `pytest` sont verts ; aucun fichier serveur
+n'a été modifié ; la CI reste différée.

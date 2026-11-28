@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/content_offline_exception.dart';
+import '../../shell/presentation/storylingo_app_bar.dart';
 import 'reading_screen.dart';
 
 class BookEntryScreen extends ConsumerWidget {
@@ -22,7 +24,7 @@ class BookEntryScreen extends ConsumerWidget {
         chapterId: value.chapters.first.id,
       ),
       AsyncError(:final error) => Scaffold(
-        appBar: AppBar(title: const Text('Lecture')),
+        appBar: const StorylingoAppBar(title: RouteTitles.reading),
         body: _BookError(
           onRetry: () => ref.invalidate(bookManifestProvider(bookId)),
           message: error is ContentOfflineException
@@ -31,7 +33,7 @@ class BookEntryScreen extends ConsumerWidget {
         ),
       ),
       _ => Scaffold(
-        appBar: AppBar(title: const Text('Lecture')),
+        appBar: const StorylingoAppBar(title: RouteTitles.reading),
         body: const Center(child: CircularProgressIndicator()),
       ),
     };

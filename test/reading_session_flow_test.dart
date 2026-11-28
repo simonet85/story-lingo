@@ -143,57 +143,60 @@ void main() {
     expect(find.text('Continuer le chapitre 1'), findsOneWidget);
   });
 
-  testWidgets('finishing the chapter shows a recap and returns to Today', (
-    tester,
-  ) async {
-    await tester.pumpWidget(await _buildApp());
-    await tester.pumpAndSettle();
-    await _openLibrary(tester);
-    await _openChapter(tester);
+  testWidgets(
+    'finishing the chapter shows a recap and returns to the library',
+    (tester) async {
+      await tester.pumpWidget(await _buildApp());
+      await tester.pumpAndSettle();
+      await _openLibrary(tester);
+      await _openChapter(tester);
 
-    await tester.scrollUntilVisible(
-      find.text('Terminer le chapitre'),
-      400,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.ensureVisible(find.text('Terminer le chapitre'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Terminer le chapitre'));
-    await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Terminer le chapitre'),
+        400,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.text('Terminer le chapitre'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Terminer le chapitre'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Chapitre terminé'), findsOneWidget);
-    expect(find.text('A Quiet Valley'), findsOneWidget);
-    expect(find.text('Temps de lecture'), findsOneWidget);
-    expect(find.text('Mots rencontrés'), findsOneWidget);
-    expect(find.text('20'), findsOneWidget);
-    expect(find.text('Retour au parcours'), findsOneWidget);
+      expect(find.text('Chapitre terminé'), findsOneWidget);
+      expect(find.text('A Quiet Valley'), findsOneWidget);
+      expect(find.text('Temps de lecture'), findsOneWidget);
+      expect(find.text('Mots rencontrés'), findsOneWidget);
+      expect(find.text('20'), findsOneWidget);
+      expect(find.text('Retour au parcours'), findsOneWidget);
 
-    final prefs = await SharedPreferences.getInstance();
-    expect(
-      prefs.getBool(PrefsKeys.readingCompleted('sleepy-hollow', 'chapter-01')),
-      isTrue,
-    );
-    expect(
-      prefs.getString(PrefsKeys.readingPosition('sleepy-hollow', 'chapter-01')),
-      isNull,
-    );
+      final prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getBool(
+          PrefsKeys.readingCompleted('sleepy-hollow', 'chapter-01'),
+        ),
+        isTrue,
+      );
+      expect(
+        prefs.getString(
+          PrefsKeys.readingPosition('sleepy-hollow', 'chapter-01'),
+        ),
+        isNull,
+      );
 
-    await tester.scrollUntilVisible(
-      find.text('Retour au parcours'),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.ensureVisible(find.text('Retour au parcours'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Retour au parcours'));
-    await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Retour au parcours'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.text('Retour au parcours'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Retour au parcours'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Votre prochaine session'), findsOneWidget);
-  });
+      expect(find.text('Choisissez une histoire'), findsOneWidget);
+    },
+  );
 
-  testWidgets('a finished chapter restarts from the beginning', (
-    tester,
-  ) async {
+  testWidgets('a finished chapter restarts from the beginning', (tester) async {
     await tester.pumpWidget(
       await _buildApp(
         extraValues: {

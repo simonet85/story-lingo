@@ -5,9 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_fusion/money_fusion.dart';
 
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
 import '../../account/presentation/auth_provider.dart';
+import '../../shell/presentation/storylingo_app_bar.dart';
 import '../application/mobile_money_flow.dart';
 import '../application/mobile_money_providers.dart';
 import '../data/mobile_money_api.dart';
@@ -75,7 +77,7 @@ class _MobileMoneyScreenState extends ConsumerState<MobileMoneyScreen>
     final available = ref.watch(mobileMoneyAvailableProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Paiement mobile money')),
+      appBar: const StorylingoAppBar(title: RouteTitles.mobileMoney),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -431,13 +433,9 @@ class _MobileMoneyScreenState extends ConsumerState<MobileMoneyScreen>
     if (_done || !mounted) return;
     _done = true;
     ref.read(pendingMobileMoneyProvider.notifier).stop();
-    final messenger = ScaffoldMessenger.of(context);
     final route = ModalRoute.of(context);
     if (route == null || route.isCurrent) {
-      Navigator.of(context).pop();
+      Navigator.of(context).pop(true);
     }
-    messenger.showSnackBar(
-      const SnackBar(content: Text('Abonnement actif. Bonne lecture !')),
-    );
   }
 }

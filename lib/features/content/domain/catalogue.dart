@@ -19,6 +19,7 @@ class CatalogueBook {
     required this.newWordCount,
     required this.isFree,
     required this.manifestUrl,
+    this.genres = const [],
     this.isEmbedded = false,
   });
 
@@ -30,6 +31,21 @@ class CatalogueBook {
     final isFree = json['isFree'];
     if (isFree != null && isFree is! bool) {
       throw ContentFormatException('$path.isFree: expected a boolean.');
+    }
+    final genres = <String>[];
+    final rawGenres = json['genres'];
+    if (rawGenres != null) {
+      if (rawGenres is! List<dynamic>) {
+        throw ContentFormatException('$path.genres: expected a JSON array.');
+      }
+      for (final (index, raw) in rawGenres.indexed) {
+        if (raw is! String || raw.trim().isEmpty) {
+          throw ContentFormatException(
+            '$path.genres[$index]: expected a non-empty string.',
+          );
+        }
+        genres.add(raw);
+      }
     }
     return CatalogueBook(
       id: id,
@@ -44,6 +60,7 @@ class CatalogueBook {
       newWordCount: requireIntAtLeast(json, 'newWordCount', path, 0),
       isFree: isFree is bool ? isFree : true,
       manifestUrl: manifestUrl,
+      genres: List.unmodifiable(genres),
     );
   }
 
@@ -80,6 +97,10 @@ class CatalogueBook {
   final int newWordCount;
   final bool isFree;
   final String manifestUrl;
+
+  /// Genre ids matching the onboarding [Interest] ids; empty when the
+  /// catalogue does not advertise any.
+  final List<String> genres;
   final bool isEmbedded;
 }
 

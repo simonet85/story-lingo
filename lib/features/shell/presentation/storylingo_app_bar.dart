@@ -6,9 +6,16 @@ import '../../../core/theme/app_tokens.dart';
 import '../../vocabulary/presentation/word_list_button.dart';
 
 class StorylingoAppBar extends ConsumerWidget implements PreferredSizeWidget {
-  const StorylingoAppBar({required this.title, super.key});
+  const StorylingoAppBar({
+    required this.title,
+    this.actions = const [],
+    super.key,
+  });
 
   final String title;
+
+  /// Actions propres à l'écran, affichées avant les actions communes.
+  final List<Widget> actions;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -20,6 +27,7 @@ class StorylingoAppBar extends ConsumerWidget implements PreferredSizeWidget {
     return AppBar(
       title: Text(title),
       actions: [
+        ...actions,
         const WordListButton(),
         if (showSettings)
           IconButton(

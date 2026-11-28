@@ -1,10 +1,13 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/audio/domain/audio_speed.dart';
+import '../../features/onboarding/domain/onboarding_draft.dart';
+import '../../features/onboarding/domain/onboarding_step.dart';
 import '../../features/onboarding/domain/user_level.dart';
 import '../../features/onboarding/domain/user_prefs.dart';
 import '../../features/reading/domain/reading_mode.dart';
@@ -18,12 +21,82 @@ class PrefsRepository {
 
   SharedPreferences get preferences => _prefs;
 
-  static const int currentSchemaVersion = 1;
+  static const int currentSchemaVersion = 2;
 
   Future<void> ensureSchemaVersion() async {
-    if (_prefs.getInt(PrefsKeys.schemaVersion) != currentSchemaVersion) {
-      await _prefs.setInt(PrefsKeys.schemaVersion, currentSchemaVersion);
+    final stored = _prefs.getInt(PrefsKeys.schemaVersion);
+    if (stored == currentSchemaVersion) return;
+    // v1 -> v2: completed installs never resume a stale onboarding draft.
+    if (_prefs.getBool(PrefsKeys.onboardingCompleted) == true) {
+      await clearOnboardingDraft();
     }
+    await _prefs.setInt(PrefsKeys.schemaVersion, currentSchemaVersion);
+  }
+
+  Future<void> saveOnboardingDraft(OnboardingDraft draft) async {
+    await _prefs.setString(PrefsKeys.onboardingStep, draft.step.id);
+    await _prefs.setInt(PrefsKeys.onboardingQuestion, draft.questionIndex);
+    await _prefs.setString(
+      PrefsKeys.onboardingAnswers,
+      jsonEncode(draft.answers),
+    );
+    await _prefs.setStringList(PrefsKeys.onboardingInterests, draft.interests);
+    final level = draft.level;
+    if (level == null) {
+      await _prefs.remove(PrefsKeys.onboardingLevel);
+    } else {
+      await _prefs.setString(PrefsKeys.onboardingLevel, level.id);
+    }
+  }
+
+  OnboardingDraft? loadOnboardingDraft() {
+    final step = OnboardingStep.fromId(
+      _prefs.getString(PrefsKeys.onboardingStep),
+    );
+    if (step == null || step == OnboardingStep.welcome) return null;
+    final answers = _readDraftAnswers();
+    final rawQuestion = _prefs.getInt(PrefsKeys.onboardingQuestion);
+    final questionIndex = rawQuestion is int && rawQuestion >= 0
+        ? min(rawQuestion, answers.length)
+        : answers.length;
+    return OnboardingDraft(
+      step: step,
+      questionIndex: questionIndex,
+      answers: answers,
+      interests:
+          _prefs.getStringList(PrefsKeys.onboardingInterests) ?? const [],
+      level: _readDraftLevel(),
+    );
+  }
+
+  Future<void> clearOnboardingDraft() async {
+    await _prefs.remove(PrefsKeys.onboardingStep);
+    await _prefs.remove(PrefsKeys.onboardingQuestion);
+    await _prefs.remove(PrefsKeys.onboardingAnswers);
+    await _prefs.remove(PrefsKeys.onboardingInterests);
+    await _prefs.remove(PrefsKeys.onboardingLevel);
+  }
+
+  List<int> _readDraftAnswers() {
+    final raw = _prefs.getString(PrefsKeys.onboardingAnswers);
+    if (raw == null) return const [];
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is List) {
+        return decoded.whereType<int>().toList(growable: false);
+      }
+    } on FormatException {
+      // A corrupted draft restarts the test rather than blocking the entry.
+    }
+    return const [];
+  }
+
+  UserLevel? _readDraftLevel() {
+    final raw = _prefs.getString(PrefsKeys.onboardingLevel);
+    for (final level in UserLevel.values) {
+      if (level.id == raw) return level;
+    }
+    return null;
   }
 
   UserPrefs load() {

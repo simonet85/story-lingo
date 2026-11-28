@@ -224,6 +224,12 @@ Future<void> _pumpBilling(
     ProviderScope(
       overrides: [
         prefsRepositoryProvider.overrideWithValue(prefs),
+        telemetryRepositoryProvider.overrideWithValue(
+          TelemetryRepository(preferences),
+        ),
+        savedWordsRepositoryProvider.overrideWithValue(
+          SavedWordsRepository(preferences),
+        ),
         billingGatewayProvider.overrideWithValue(
           DemoBillingGateway(
             preferences: preferences,

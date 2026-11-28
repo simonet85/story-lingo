@@ -189,10 +189,7 @@ void main() {
 
     expect(find.text('Belle session !'), findsOneWidget);
     expect(find.text('1 mot revu'), findsOneWidget);
-    expect(
-      find.text('Vos mots sont à jour pour aujourd’hui.'),
-      findsOneWidget,
-    );
+    expect(find.text('Vos mots sont à jour pour aujourd’hui.'), findsOneWidget);
 
     final prefs = await SharedPreferences.getInstance();
     final stored = prefs.getStringList(PrefsKeys.srsCards)!;
@@ -323,7 +320,7 @@ void main() {
     await tester.tap(find.text('Retour'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Votre prochaine session'), findsOneWidget);
+    expect(find.text('Votre liste est vide'), findsOneWidget);
   });
 
   testWidgets('the review fits a 360px-wide screen', (tester) async {

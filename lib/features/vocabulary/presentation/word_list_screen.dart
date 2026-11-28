@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
+import '../../shell/presentation/storylingo_app_bar.dart';
 import '../domain/word_entry.dart';
 import 'saved_words_provider.dart';
 import 'word_sheet.dart';
@@ -17,7 +19,7 @@ class WordListScreen extends ConsumerWidget {
       ..sort((a, b) => b.savedAt.compareTo(a.savedAt));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Ma liste de mots')),
+      appBar: const StorylingoAppBar(title: RouteTitles.words),
       body: saved.isEmpty
           ? const _EmptyWordList()
           : ListView(

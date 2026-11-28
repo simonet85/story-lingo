@@ -64,7 +64,7 @@ class SubscriptionSection extends ConsumerWidget {
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
-              onPressed: () => context.push('/paywall'),
+              onPressed: () => context.push('/paywall?source=settings'),
               icon: const Icon(Icons.auto_stories_outlined),
               label: const Text('Découvrir l’abonnement'),
             ),

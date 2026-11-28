@@ -14,11 +14,13 @@ class PilotBookCard extends ConsumerWidget {
   const PilotBookCard({
     required this.manifest,
     required this.onRead,
+    this.isForYou = false,
     super.key,
   });
 
   final BookManifest manifest;
   final VoidCallback onRead;
+  final bool isForYou;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,6 +50,10 @@ class PilotBookCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (isForYou) ...[
+            const _ForYouChip(),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -117,6 +123,28 @@ class PilotBookCard extends ConsumerWidget {
             availableVersion: availableVersion,
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ForYouChip extends StatelessWidget {
+  const _ForYouChip();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primaryContainer,
+        borderRadius: AppRadii.pillBorder,
+      ),
+      child: Text(
+        'Pour toi',
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: theme.colorScheme.onPrimaryContainer,
+        ),
       ),
     );
   }

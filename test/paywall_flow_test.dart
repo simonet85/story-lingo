@@ -16,6 +16,10 @@ import 'package:storylingo/features/content/data/content_repository.dart';
 import 'package:storylingo/features/content/domain/book_manifest.dart';
 import 'package:storylingo/features/content/domain/catalogue.dart';
 import 'package:storylingo/features/onboarding/domain/user_level.dart';
+import 'package:storylingo/features/telemetry/data/telemetry_repository.dart';
+import 'package:storylingo/features/telemetry/presentation/telemetry_provider.dart';
+import 'package:storylingo/features/vocabulary/data/saved_words_repository.dart';
+import 'package:storylingo/features/vocabulary/presentation/saved_words_provider.dart';
 
 import 'support/in_memory_token_store.dart';
 
@@ -71,14 +75,13 @@ GoRouter _router({
       GoRoute(
         path: '/paywall',
         builder: (context, state) => PaywallScreen(
-          bookId: state.uri.queryParameters['bookId'],
+          source: PaywallSource.fromQuery(state.uri.queryParameters['source']),
         ),
       ),
       GoRoute(
         path: '/read/:bookId/:chapterId',
-        builder: (context, state) => Scaffold(
-          body: Text('Lecture ${state.pathParameters['bookId']}'),
-        ),
+        builder: (context, state) =>
+            Scaffold(body: Text('Lecture ${state.pathParameters['bookId']}')),
       ),
       GoRoute(
         path: '/read/:bookId',
@@ -113,6 +116,12 @@ Future<({Widget app, SharedPreferences preferences})> _buildApp({
     overrides: [
       prefsRepositoryProvider.overrideWithValue(prefs),
       tokenStoreProvider.overrideWithValue(InMemoryTokenStore()),
+      telemetryRepositoryProvider.overrideWithValue(
+        TelemetryRepository(sharedPreferences),
+      ),
+      savedWordsRepositoryProvider.overrideWithValue(
+        SavedWordsRepository(sharedPreferences),
+      ),
       billingGatewayProvider.overrideWithValue(gateway),
       billingNowProvider.overrideWithValue(() => _now),
       if (catalogue != null)
@@ -120,10 +129,12 @@ Future<({Widget app, SharedPreferences preferences})> _buildApp({
       if (overrideEntitlement)
         isEntitledProvider.overrideWithValue(entitledForTest),
     ],
-    child: MaterialApp.router(routerConfig: _router(
-      initialLocation: initialLocation,
-      gateReading: gateReading,
-    )),
+    child: MaterialApp.router(
+      routerConfig: _router(
+        initialLocation: initialLocation,
+        gateReading: gateReading,
+      ),
+    ),
   );
   return (app: app, preferences: sharedPreferences);
 }
@@ -138,8 +149,10 @@ Future<void> _scrollTo(WidgetTester tester, String text) async {
 }
 
 void main() {
-  testWidgets('a demo purchase unlocks the book and opens it', (tester) async {
-    final harness = await _buildApp(initialLocation: '/paywall?bookId=paid-book');
+  testWidgets('a demo purchase unlocks the book and returns to the library', (
+    tester,
+  ) async {
+    final harness = await _buildApp(initialLocation: '/paywall?source=library');
     await tester.pumpWidget(harness.app);
     await tester.pumpAndSettle();
 
@@ -156,11 +169,9 @@ void main() {
     await tester.tap(find.text('Choisir cet abonnement'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Lecture paid-book'), findsOneWidget);
-    expect(
-      harness.preferences.getString(PrefsKeys.demoEntitlement),
-      isNotNull,
-    );
+    expect(find.text('Bibliothèque test'), findsOneWidget);
+    expect(find.text('Abonnement actif. Bonne lecture !'), findsOneWidget);
+    expect(harness.preferences.getString(PrefsKeys.demoEntitlement), isNotNull);
   });
 
   testWidgets('“Plus tard” leaves the paywall without a purchase', (
@@ -187,10 +198,7 @@ void main() {
     await tester.tap(find.text('Restaurer mes achats'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Aucun achat à restaurer sur ce compte.'),
-      findsOneWidget,
-    );
+    expect(find.text('Aucun achat à restaurer sur ce compte.'), findsOneWidget);
   });
 
   testWidgets('a locked deep link shows the subscription screen', (
@@ -206,10 +214,7 @@ void main() {
     await tester.pumpWidget(harness.app);
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Ce livre fait partie de l’abonnement'),
-      findsOneWidget,
-    );
+    expect(find.text('Ce livre fait partie de l’abonnement'), findsOneWidget);
     expect(find.text('Voir les offres'), findsOneWidget);
 
     await tester.tap(find.text('Voir les offres'));

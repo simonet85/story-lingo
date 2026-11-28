@@ -13,9 +13,14 @@ import '../../downloads/presentation/book_download_control.dart';
 import '../../reading/presentation/reading_progress_provider.dart';
 
 class CatalogueBookCard extends ConsumerWidget {
-  const CatalogueBookCard({required this.book, super.key});
+  const CatalogueBookCard({
+    required this.book,
+    this.isForYou = false,
+    super.key,
+  });
 
   final CatalogueBook book;
+  final bool isForYou;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,6 +56,10 @@ class CatalogueBookCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (isForYou) ...[
+            const _ForYouChip(),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -132,7 +141,7 @@ class CatalogueBookCard extends ConsumerWidget {
             child: FilledButton.icon(
               onPressed: () {
                 if (locked) {
-                  context.push('/paywall?bookId=${book.id}');
+                  context.push('/paywall?source=library');
                   return;
                 }
                 context.push(
@@ -155,6 +164,28 @@ class CatalogueBookCard extends ConsumerWidget {
               availableVersion: book.packVersion,
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _ForYouChip extends StatelessWidget {
+  const _ForYouChip();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primaryContainer,
+        borderRadius: AppRadii.pillBorder,
+      ),
+      child: Text(
+        'Pour toi',
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: theme.colorScheme.onPrimaryContainer,
+        ),
       ),
     );
   }

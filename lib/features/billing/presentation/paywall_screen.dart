@@ -4,8 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
+import '../../shell/presentation/storylingo_app_bar.dart';
+import '../../telemetry/presentation/telemetry_provider.dart';
 import '../application/billing_providers.dart';
 import '../application/entitlement_provider.dart';
 import '../application/mobile_money_providers.dart';
@@ -13,10 +16,32 @@ import '../domain/billing_entitlement.dart';
 import '../domain/billing_offer.dart';
 import '../domain/mobile_money_product.dart';
 
-class PaywallScreen extends ConsumerStatefulWidget {
-  const PaywallScreen({this.bookId, super.key});
+/// Point d'entrée du paywall, aligné sur le contrat `paywall_viewed`.
+enum PaywallSource {
+  settings('settings'),
+  lockedBook('locked_book'),
+  library('library'),
+  readerGate('reader_gate');
 
-  final String? bookId;
+  const PaywallSource(this.value);
+
+  final String value;
+
+  String get telemetryValue =>
+      this == PaywallSource.readerGate ? PaywallSource.lockedBook.value : value;
+
+  static PaywallSource fromQuery(String? raw) {
+    for (final source in values) {
+      if (source.value == raw) return source;
+    }
+    return PaywallSource.settings;
+  }
+}
+
+class PaywallScreen extends ConsumerStatefulWidget {
+  const PaywallScreen({this.source = PaywallSource.settings, super.key});
+
+  final PaywallSource source;
 
   @override
   ConsumerState<PaywallScreen> createState() => _PaywallScreenState();
@@ -33,11 +58,21 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   void initState() {
     super.initState();
     _offers = ref.read(billingGatewayProvider).loadOffers();
-    Future<void>.microtask(
-      () => ref
+    Future<void>.microtask(() async {
+      await ref
           .read(entitlementControllerProvider.notifier)
-          .refresh(silent: true),
-    );
+          .refresh(silent: true);
+      if (!mounted) return;
+      await ref
+          .read(telemetryProvider.notifier)
+          .record(
+            'paywall_viewed',
+            properties: {
+              'source': widget.source.telemetryValue,
+              'entitlementActive': ref.read(isEntitledProvider),
+            },
+          );
+    });
   }
 
   @override
@@ -48,7 +83,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final error = _error ?? state.error;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Abonnement')),
+      appBar: const StorylingoAppBar(title: RouteTitles.paywall),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -230,12 +265,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
-                      onPressed: _busy
-                          ? null
-                          : () => context.push(
-                              '/paywall/mobile-money?productId='
-                              '${_mobileMoneyProductId(_selectedKind)}',
-                            ),
+                      onPressed: _busy ? null : _openMobileMoney,
                       icon: const Icon(Icons.phone_android_outlined),
                       label: const Text('Payer par mobile money'),
                     ),
@@ -300,6 +330,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         : MobileMoneyProduct.monthlyProductId;
   }
 
+  Future<void> _openMobileMoney() async {
+    final activated = await context.push<bool>(
+      '/paywall/mobile-money?productId=${_mobileMoneyProductId(_selectedKind)}',
+    );
+    if (!mounted || activated != true) return;
+    await _finish('Abonnement actif. Bonne lecture !');
+  }
+
   void _reloadOffers() {
     setState(() {
       _error = null;
@@ -328,7 +366,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         });
         return;
       }
-      _finish('Abonnement actif. Bonne lecture !');
+      await _finish('Abonnement actif. Bonne lecture !');
     } on BillingException catch (failure) {
       if (!mounted) return;
       setState(() {
@@ -357,7 +395,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       if (!mounted) return;
       final now = ref.read(billingNowProvider)();
       if (entitlement.isActiveAt(now)) {
-        _finish('Achats restaurés. Bonne lecture !');
+        await _finish('Achats restaurés. Bonne lecture !');
         return;
       }
       setState(() {
@@ -379,13 +417,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     }
   }
 
-  void _finish(String message) {
+  Future<void> _finish(String message) async {
     final messenger = ScaffoldMessenger.of(context);
-    final bookId = widget.bookId;
-    if (bookId != null) {
-      context.pushReplacement('/read/$bookId');
-    } else if (Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+    await ref
+        .read(entitlementControllerProvider.notifier)
+        .refresh(silent: true);
+    if (!mounted) return;
+    if (context.canPop()) {
+      context.pop();
     } else {
       context.go('/library');
     }

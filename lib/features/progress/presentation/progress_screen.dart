@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
 import '../../../core/ui/progress_bar.dart';
@@ -30,7 +31,7 @@ class ProgressScreen extends ConsumerWidget {
     final wide = MediaQuery.sizeOf(context).width >= AppSizes.wideBreakpoint;
 
     return Scaffold(
-      appBar: const StorylingoAppBar(title: 'Progrès'),
+      appBar: const StorylingoAppBar(title: RouteTitles.progress),
       body: ListView(
         padding: EdgeInsets.all(wide ? AppSpacing.xl : AppSpacing.lg),
         children: [

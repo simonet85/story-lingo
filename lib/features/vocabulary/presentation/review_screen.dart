@@ -5,18 +5,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
 import '../../program/domain/program_progress.dart';
 import '../../program/presentation/program_provider.dart';
 import '../../program/presentation/program_streak_chip.dart';
+import '../../shell/presentation/storylingo_app_bar.dart';
 import '../../telemetry/presentation/telemetry_provider.dart';
 import '../domain/srs_card.dart';
 import '../domain/word_entry.dart';
 import '../domain/word_pronouncer.dart';
 import 'pronunciation_providers.dart';
 import 'srs_provider.dart';
-import 'word_list_button.dart';
 
 class ReviewScreen extends ConsumerStatefulWidget {
   const ReviewScreen({super.key});
@@ -136,7 +137,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     if (context.canPop()) {
       context.pop();
     } else {
-      context.go('/today');
+      context.go('/words');
     }
   }
 
@@ -145,10 +146,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final theme = Theme.of(context);
     final progress = ref.watch(programProgressProvider);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Révision'),
-        actions: const [WordListButton()],
-      ),
+      appBar: const StorylingoAppBar(title: RouteTitles.review),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
