@@ -18,6 +18,7 @@ K = S / 1024
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "android/app/src/main/res"
 IOS = ROOT / "ios/Runner/Assets.xcassets/AppIcon.appiconset"
+IOS_LAUNCH = ROOT / "ios/Runner/Assets.xcassets/LaunchImage.imageset"
 WEB = ROOT / "web"
 
 
@@ -109,7 +110,16 @@ def main():
     save(maskable, WEB / "icons/Icon-maskable-192.png", 192, opaque=True)
     save(maskable, WEB / "icons/Icon-maskable-512.png", 512, opaque=True)
 
-    print("icons written")
+    # Splash logo: the bare book mark on a transparent canvas. It sits on the
+    # brand green native launch screen, so no background is baked in.
+    splash = master(with_bg=False, corner=0, art_scale=1.35)
+    (RES / "drawable-nodpi").mkdir(parents=True, exist_ok=True)
+    save(splash, RES / "drawable-nodpi/splash_logo.png", 512)
+    save(splash, IOS_LAUNCH / "LaunchImage.png", 128)
+    save(splash, IOS_LAUNCH / "LaunchImage@2x.png", 256)
+    save(splash, IOS_LAUNCH / "LaunchImage@3x.png", 384)
+
+    print("icons and splash logo written")
 
 
 if __name__ == "__main__":

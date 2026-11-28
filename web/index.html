@@ -18,7 +18,8 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Améliore ton anglais en 28 jours avec des livres adaptés.">
+  <meta name="theme-color" content="#2F5D50">
 
   <!--
     Uncomment the tag below to lay the app out underneath the parts of the
@@ -35,16 +36,48 @@
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="storylingo">
+  <meta name="apple-mobile-web-app-title" content="Storylingo">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>storylingo</title>
+  <title>Storylingo</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F7F1E6;
+      z-index: 9999;
+      transition: opacity 200ms ease;
+    }
+    #splash img {
+      width: 128px;
+      height: 128px;
+    }
+    #splash.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      #splash { background: #101614; }
+    }
+  </style>
 </head>
 <body>
+  <div id="splash"><img src="icons/Icon-192.png" alt="Storylingo"></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (!splash) return;
+      splash.classList.add('hidden');
+      setTimeout(function () { splash.remove(); }, 250);
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

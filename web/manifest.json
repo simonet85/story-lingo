@@ -1,11 +1,11 @@
 {
-    "name": "storylingo",
-    "short_name": "storylingo",
+    "name": "Storylingo",
+    "short_name": "Storylingo",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F7F1E6",
+    "theme_color": "#2F5D50",
+    "description": "Améliore ton anglais en 28 jours avec des livres adaptés.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
