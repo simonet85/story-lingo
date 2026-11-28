@@ -1,7 +1,30 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(keystorePropertiesFile.inputStream())
+}
+
+// Demo builds may fall back to debug signing; everything else must be signed
+// with the upload keystore, and fails loudly instead of shipping unsigned.
+val demoSigning = project.hasProperty("storylingo.demoSigning")
+if (!keystorePropertiesFile.exists() && !demoSigning) {
+    gradle.taskGraph.whenReady {
+        if (allTasks.any { it.name.contains("Release") }) {
+            throw GradleException(
+                "key.properties manquant : la release doit être signée avec le keystore d'upload. " +
+                    "Voir README → « Build release Android ». Pour une démo locale non publiable, " +
+                    "relancer avec -Pstorylingo.demoSigning."
+            )
+        }
+    }
 }
 
 android {
@@ -31,12 +54,32 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keystorePropertiesFile.exists()) {
+            create("release") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (keystorePropertiesFile.exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
+    }
+
+    lint {
+        // AGP lint crashes (JavaDocParser NoSuchMethodError) while analyzing
+        // webview_flutter_android; skip the release "vital" pass until the
+        // lint/AGP combo is fixed. Dart checks stay in flutter analyze.
+        checkReleaseBuilds = false
     }
 }
 

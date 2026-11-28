@@ -59,6 +59,50 @@ onglets passent en tableau de bord (Aujourd'hui : indicateurs, session,
 mots du jour et activité récente ; Bibliothèque en grille ; lecteur à deux
 volets). `DESIGN.md` décrit le système.
 
+## Analytics & confidentialité
+
+Les statistiques d'usage sont **désactivées par défaut**. Une carte de
+consentement s'affiche sur « Aujourd'hui » après l'onboarding ; le choix est
+mémorisé et modifiable à tout moment dans Réglages > Confidentialité (effet
+immédiat).
+
+- Sans `MIXPANEL_TOKEN` (`--dart-define`), aucun client analytics n'est
+  initialisé : aucune requête réseau, même avec consentement.
+- Identité pseudonyme : UUID v4 généré localement, Mixpanel en résidence UE
+  (`api-eu.mixpanel.com`), géolocalisation par IP et événements automatiques
+  désactivés.
+- Événements émis : `app_opened`, `onboarding_completed`, `chapter_started`,
+  `chapter_completed`, `review_started`, `review_completed`, `paywall_viewed`,
+  `purchase_started`, `purchase_completed`, `purchase_failed`,
+  `reminder_enabled`, `reminder_opened`, `analytics_consent_granted`.
+- Propriétés primitives uniquement ; jamais de nom, e-mail, téléphone, texte
+  lu, définition ni identifiant en propriété. Toute erreur analytics est
+  avalée et ne bloque jamais le produit.
+- La télémétrie locale (Réglages > Données de test) reste sur l'appareil,
+  indépendamment du consentement.
+
+```bash
+flutter build appbundle --release --dart-define=MIXPANEL_TOKEN=<jeton>
+```
+
+Le jeton n'est jamais versionné : il est fourni au build.
+
+## Rappel quotidien
+
+Réglages > « Rappel quotidien » : interrupteur, heure (défaut 18:00) et
+bouton « Envoyer un exemple ».
+
+- La permission est demandée à l'activation (Android 13+ `POST_NOTIFICATIONS`,
+  iOS `requestAuthorization`). Refus → aucun rappel planifié, message explicite.
+- Une seule occurrence planifiée (minuterie inexacte *allow while idle*),
+  reprogrammée au démarrage, au changement d'heure et après la complétion du
+  jour ; objectif atteint → prochaine occurrence le lendemain.
+- Trois messages doux en rotation quotidienne ; le tap ouvre l'onglet
+  « Aujourd'hui » (`reminder_opened`).
+- Rendu dépendant du système : sur One UI (Android 14), une notification
+  d'importance 3 peut ne pas apparaître comme carte dans le volet, tout en
+  restant postée.
+
 ## Paiement mobile money (démo Android)
 
 Le paiement mobile money est désactivé par défaut (`MOBILE_MONEY_ENABLED`). Il
@@ -94,6 +138,77 @@ factice propose « Payer » et « Annuler ». L’activation vient du webhook se
 serveur n’appelle jamais MoneyFusion et ne journalise ni téléphone ni nom.
 
 iOS, le web et les builds release restent hors périmètre de cette démo.
+
+## Build release Android
+
+Version de travail : `version: 1.0.0+1` dans `pubspec.yaml` (nom `1.0.0`,
+`versionCode` `1` à incrémenter à chaque envoi).
+
+1. **Keystore d'upload** (une fois, hors du dépôt) :
+
+   ```bash
+   keytool -genkeypair -v \
+     -keystore "$HOME/.storylingo-signing/upload-keystore.jks" \
+     -storetype PKCS12 -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   ```
+
+   Conserver le fichier et les mots de passe hors du dépôt, avec une
+   sauvegarde externe (perte = impossibilité de mettre à jour l'app publiée
+   sans réinitialisation chez Google).
+
+2. **`android/key.properties`** (git-ignoré), avec un chemin absolu :
+
+   ```properties
+   storePassword=<mot de passe du keystore>
+   keyPassword=<mot de passe du keystore>  # PKCS12 : identique au storePassword
+   keyAlias=upload
+   storeFile=C:/Users/<vous>/.storylingo-signing/upload-keystore.jks
+   ```
+
+3. **Builds** :
+
+   ```bash
+   flutter build appbundle --release   # AAB pour Play Console
+   flutter build apk --release         # APK pour test sur appareil (adb)
+   ```
+
+   Sans `key.properties`, les builds Release échouent explicitement ; pour
+   une démo locale non publiable, ajouter `-Pstorylingo.demoSigning` (retour
+   à la signature debug). Vérifier la signature d'un APK avec
+   `apksigner verify --print-certs`.
+
+4. **Défines** : sans `API_BASE_URL`, la build release fonctionne en mode
+   hors-ligne complet (pack embarqué) ; avec
+   `--dart-define=API_BASE_URL=…`, elle vise l'API de démonstration.
+   `MOBILE_MONEY_ENABLED` n'est jamais défini en release.
+
+5. **Installation directe** : une build release étant signée avec la clé
+   d'upload, elle ne peut pas remplacer une build debug/profile signée
+   (signature différente) ; désinstaller l'ancienne version avant
+   `adb install -r app-release.apk`.
+
+## Play Console — piste interne
+
+1. Créer l'application (nom « Storylingo », langue française, gratuite).
+2. Renseigner « Contenu de l'application » : classification du contenu,
+   sécurité des données (identité pseudonyme + analytics si Mixpanel activé,
+   sinon aucune collecte), politique de confidentialité.
+3. Production > Tests > **Test interne** : créer la piste, envoyer l'AAB,
+   ajouter la liste de testeurs (adresses e-mail) et partager le lien
+   d'opt-in.
+4. Mise à jour : incrémenter `+N` dans `pubspec.yaml`, reconstruire l'AAB et
+   l'envoyer sur la piste.
+
+Prérequis restants avant une soumission publique : compte développeur,
+URL de politique de confidentialité publiée, au moins deux captures
+d'écran téléphone, bannière de fiche 1024 × 500 (icône 512 × 512 :
+`web/icons/Icon-512.png`), descriptions courte et longue.
+
+## iOS (préparation seulement)
+
+Bundle id `com.storylingo.storylingo`, icônes `AppIcon` à jour. La signature
+Apple (compte, certificats, provisioning) et une build TestFlight nécessitent
+un Mac : non exécutées ici.
 
 ## Développement
 

@@ -121,6 +121,104 @@ Code 0 partout ; aucune modification serveur ; CI toujours différé.
 
 ## Résultat de validation
 
-À compléter après implémentation : environnement, tableau des vérifications
-automatisées, mesures de performance, constats d'accessibilité (avec
-corrections), scénarios émulateur, et conclusion.
+Validé le 2026-11-28. Environnement : Flutter 3.50.1 / Dart 3.14.0 sous
+Windows 11 ; appareil réel Samsung SM-A526B (Android 14 / SDK 34,
+1080×2400, densité 420) en builds profile puis release
+signée installée par `adb`. Serveur FastAPI testé hors ligne (pytest).
+
+### Vérifications automatisées
+
+| Commande | Résultat |
+| --- | --- |
+| `flutter analyze` | 0 issue |
+| `dart format --output=none --set-exit-if-changed` (fichiers de la phase) | 8 fichiers, 0 modifié |
+| `flutter test` | 356 tests, tous verts |
+| `pytest` (serveur, `.venv-server`) | 149 tests, tous verts (aucun changement serveur) |
+| `flutter build appbundle --release` | `app-release.aab` 63,2 Mo, signé `CN=Storylingo Upload` |
+| `flutter build apk --release` | `app-release.apk` 62,8 Mo, `apksigner` : `CN=Storylingo Upload` |
+
+### Distribution (DoD 8 et 9)
+
+- `version: 1.0.0+1` dans `pubspec.yaml`.
+- Signature release par `android/key.properties` (git-ignoré) ; keystore
+  PKCS12 hors dépôt (`~/.storylingo-signing/`), identifiants dans un fichier
+  privé hors dépôt. **PKCS12 impose `keyPassword = storePassword`.**
+- Sans `key.properties`, tout build Release échoue avec un message explicite ;
+  la démo locale non publiable reste possible via `-Pstorylingo.demoSigning`
+  (signature debug).
+- `.gitignore` complété (`key.properties`, `*.jks`, `*.keystore`) ; contrôle
+  `git check-ignore` et `git status` : aucun secret suivi.
+- AppBundle sans `API_BASE_URL` → mode hors-ligne complet vérifié sur
+  appareil (bibliothèque embarquée lisible, audio/karaoké fonctionnels en mode
+  avion) ; `MOBILE_MONEY_ENABLED` absent des builds release.
+- Écart assumé : `lint { checkReleaseBuilds = false }` — le lint 32.3.1
+  embarqué par AGP 9.3.1 plante (`JavaDocParser NoSuchMethodError`) sur
+  `webview_flutter_android` ; aucune version de lint plus récente n'existe
+  (substitution `android.experimental.lint.version` impossible), la
+  vérification Dart reste dans `flutter analyze`.
+- Icône d'application remplacée (livre ouvert crème + signet ambre) :
+  mipmaps legacy + adaptative (`mipmap-anydpi-v26`), 15 tailles iOS, favicon
+  et icônes web — rendu vérifié sur le lanceur One UI.
+- README : sections « Analytics & confidentialité », « Rappel quotidien »,
+  « Build release Android », « Play Console — piste interne », « iOS
+  (préparation seulement) ».
+
+### Analytics (DoD 1 à 3)
+
+- Sans `MIXPANEL_TOKEN` compilé, `analyticsSinkProvider` retourne un sink
+  no-op : consentement activé → aucune requête (vérifié par tests et absence
+  de trafic dans `logcat`).
+- Consentement non renseigné = carte affichée, rien n'est transmis ;
+  interrupteur des réglages à effet immédiat ; aucun événement rétroactif.
+- Identité pseudonyme (UUID v4 local), Mixpanel UE, événements automatiques
+  et géolocalisation IP désactivés, erreurs avalées.
+- `logcat` de session (127 lignes) : aucune occurrence de téléphone, e-mail,
+  nom, jeton ni texte de lecture ; télémétrie locale pseudonyme (niveau,
+  chapitre, minute de rappel).
+
+### Rappel quotidien et navigation (DoD 4 et 5)
+
+- Permission Android 13+ demandée à l'activation ; refus → aucun rappel,
+  message explicite, interrupteur désactivé (comportement couvert par tests).
+- Occurence unique planifiée par `AlarmManager` (`inexactAllowWhileIdle`,
+  fenêtre +1 h) : `dumpsys alarm` montre 2026-11-29 18:00 ; désactivation →
+  `Reason=alarm_cancelled`.
+- « Envoyer un exemple » : notification postée (id 1801, canal
+  `daily_reminder`, catégorie reminder) y compris en build release (R8).
+- Tap : intent `SELECT_NOTIFICATION` avec `notificationId` rejoué sur le
+  lanceur → ouverture sur « Aujourd'hui » (`reminder_opened`) ; démarrage à
+  froid couvert par `getNotificationAppLaunchDetails`. Constats : les intents
+  injectés par `adb` sont ignorés en release (vérification Android) ; seuls
+  les PendingIntents créés par l'app passent.
+- Constat One UI (Android 14) : les notifications d'importance 3/DEFAULT ne
+  s'affichent pas comme cartes dans le volet (reproduit avec une notification
+  témoin shell) ; la notification reste postée. Piste : importance `high` si
+  une carte visible est requise.
+
+### Accessibilité (DoD 6)
+
+- TalkBack (Samsung) : libellés français lus sur les réglages ; cibles
+  principales atteignables.
+- `textScaler` 2,0 : « Aujourd'hui » et lecteur sans découpe visible ;
+  tests widget 1,3 / 1,6 / 2,0 dans `test/accessibility_test.dart`.
+- Contrastes : `test/theme_contrast_test.dart` vert (AA).
+
+### Performances (DoD 7)
+
+- Démarrage à froid ≈ 1,2 s (seuil 4 s) ; ouverture de chapitre ≈ 70–300 ms
+  (seuil 1 s) sur l'appareil réel.
+- Dérive karaoké corrigée en tranche 4 (le chapitre n'est plus reconstruit à
+  chaque tick du timer) ; sonde `PERF_PROBE` retirée.
+- Relevé mémoire effectué en tranche 4 (profile) : pas de dérive notable sur
+  la session de 20 min.
+- Incident isolé et non reproduit : un SIGSEGV du raster Impeller en
+  réanimant l'activité depuis l'intent de notification alors que le keyguard
+  était affiché ; relance normale ensuite.
+
+### Conclusion
+
+Les dix points du Definition of Done sont couverts ; les écarts (lint AGP
+release, rendu des notifications importance 3 sur One UI) sont documentés et
+sans impact fonctionnel bloquant. Distribution interne prête : AAB signé,
+piste Play et prérequis stores documentés, iOS préparé (TestFlight hors
+périmètre, pas de Mac).
