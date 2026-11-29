@@ -27,6 +27,7 @@ import 'package:storylingo/features/vocabulary/presentation/saved_words_provider
 import 'package:storylingo/features/vocabulary/presentation/srs_provider.dart';
 
 import 'support/fake_word_pronouncer.dart';
+import 'support/library_finders.dart';
 
 WordEntry _entry(
   String word, {
@@ -352,8 +353,7 @@ void main() {
 
     await tester.tap(find.text('Bibliothèque'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Lire le chapitre 1'));
-    await tester.pumpAndSettle();
+    await tapPilotChapterCta(tester, 'Lire le chapitre 1');
 
     await tester.scrollUntilVisible(
       find.text('Terminer le chapitre'),

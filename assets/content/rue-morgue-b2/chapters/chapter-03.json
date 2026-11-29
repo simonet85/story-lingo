@@ -1,0 +1,1590 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-03",
+  "bookId": "rue-morgue-b2",
+  "number": 3,
+  "title": "The Orangutan",
+  "level": "b2",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "Dupin wrote an "
+        },
+        {
+          "text": "advertisement",
+          "vocabId": "advertisement"
+        },
+        {
+          "text": " in the newspaper. It offered a "
+        },
+        {
+          "text": "reward",
+          "vocabId": "reward"
+        },
+        {
+          "text": " to anyone who had lost an orangutan in Paris. That afternoon, a "
+        },
+        {
+          "text": "sailor",
+          "vocabId": "sailor"
+        },
+        {
+          "text": " came to our door. He was strong, sunburned, and clearly afraid. “I have read your advertisement,” he said. “I did not lose the animal, but I know where it came from.”"
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "The sailor had brought the orangutan from Borneo. He planned to sell it, but the animal "
+        },
+        {
+          "text": "escaped",
+          "vocabId": "escaped"
+        },
+        {
+          "text": " one night. The sailor followed it through the streets with a "
+        },
+        {
+          "text": "whip",
+          "vocabId": "whip"
+        },
+        {
+          "text": " in his hand. The orangutan climbed the wall and entered the room through the window."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "In the room, the orangutan found a "
+        },
+        {
+          "text": "razor",
+          "vocabId": "razor"
+        },
+        {
+          "text": " and tried to "
+        },
+        {
+          "text": "imitate",
+          "vocabId": "imitate"
+        },
+        {
+          "text": " the sailor shaving. It held the old woman by the hair and moved the razor across her throat. When the daughter screamed, the animal turned on her with terrible "
+        },
+        {
+          "text": "rage",
+          "vocabId": "rage"
+        },
+        {
+          "text": ". It threw her body up the chimney and escaped through the window."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "The sailor was terrified, but not "
+        },
+        {
+          "text": "guilty",
+          "vocabId": "guilty"
+        },
+        {
+          "text": ". When we entered the house, he tried to catch the animal, but it jumped from the window and ran away. That is why the neighbours heard two voices, one French and one strange. The shrill voice was the "
+        },
+        {
+          "text": "cry",
+          "vocabId": "cry"
+        },
+        {
+          "text": " of the orangutan, not the voice of a human killer."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "The police released the sailor, but the orangutan was never found. Dupin had solved the crime by careful "
+        },
+        {
+          "text": "observation",
+          "vocabId": "observation"
+        },
+        {
+          "text": ". The prefect said that Dupin had been lucky. “People often call it luck,” said Dupin, “when they cannot see the "
+        },
+        {
+          "text": "method",
+          "vocabId": "method"
+        },
+        {
+          "text": " behind an answer. The truth was "
+        },
+        {
+          "text": "obvious",
+          "vocabId": "obvious"
+        },
+        {
+          "text": " to anyone who looked closely enough.”"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "advertisement",
+      "word": "advertisement",
+      "partOfSpeech": "noun",
+      "phonetic": "/ədˈvɜːtɪsmənt/",
+      "definitionEn": "a notice that offers something",
+      "translationFr": "une annonce",
+      "example": "Dupin wrote an advertisement in the newspaper.",
+      "cefr": "b1"
+    },
+    {
+      "id": "reward",
+      "word": "reward",
+      "partOfSpeech": "noun",
+      "phonetic": "/rɪˈwɔːd/",
+      "definitionEn": "something given for helping",
+      "translationFr": "une récompense",
+      "example": "It offered a reward to the owner.",
+      "cefr": "b1"
+    },
+    {
+      "id": "sailor",
+      "word": "sailor",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈseɪlə/",
+      "definitionEn": "a person who works on a ship",
+      "translationFr": "un marin",
+      "example": "A sailor came to our door.",
+      "cefr": "a2"
+    },
+    {
+      "id": "escaped",
+      "word": "escaped",
+      "partOfSpeech": "verb",
+      "phonetic": "/ɪˈskeɪpt/",
+      "definitionEn": "got free from a place",
+      "translationFr": "s’échappa",
+      "example": "The animal escaped one night.",
+      "cefr": "b1"
+    },
+    {
+      "id": "whip",
+      "word": "whip",
+      "partOfSpeech": "noun",
+      "phonetic": "/wɪp/",
+      "definitionEn": "a long rope or leather tool used to hit",
+      "translationFr": "un fouet",
+      "example": "The sailor carried a whip in his hand.",
+      "cefr": "b1"
+    },
+    {
+      "id": "razor",
+      "word": "razor",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈreɪzə/",
+      "definitionEn": "a sharp tool used for shaving",
+      "translationFr": "un rasoir",
+      "example": "The orangutan found a razor.",
+      "cefr": "b2"
+    },
+    {
+      "id": "imitate",
+      "word": "imitate",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈɪmɪteɪt/",
+      "definitionEn": "to copy the actions of someone",
+      "translationFr": "imiter",
+      "example": "It tried to imitate the sailor shaving.",
+      "cefr": "b1"
+    },
+    {
+      "id": "rage",
+      "word": "rage",
+      "partOfSpeech": "noun",
+      "phonetic": "/reɪdʒ/",
+      "definitionEn": "violent anger",
+      "translationFr": "la rage",
+      "example": "It turned on the daughter with terrible rage.",
+      "cefr": "b2"
+    },
+    {
+      "id": "cry",
+      "word": "cry",
+      "partOfSpeech": "noun",
+      "phonetic": "/kraɪ/",
+      "definitionEn": "a loud sound made by an animal or person",
+      "translationFr": "un cri",
+      "example": "The shrill voice was the cry of the orangutan.",
+      "cefr": "a2"
+    },
+    {
+      "id": "guilty",
+      "word": "guilty",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈɡɪlti/",
+      "definitionEn": "having done something wrong",
+      "translationFr": "coupable",
+      "example": "The sailor was terrified, but not guilty.",
+      "cefr": "b1"
+    },
+    {
+      "id": "observation",
+      "word": "observation",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˌɒbzəˈveɪʃn/",
+      "definitionEn": "the act of watching something carefully",
+      "translationFr": "l’observation",
+      "example": "He solved the crime by careful observation.",
+      "cefr": "b1"
+    },
+    {
+      "id": "method",
+      "word": "method",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈmeθəd/",
+      "definitionEn": "a careful way of doing something",
+      "translationFr": "une méthode",
+      "example": "They cannot see the method behind the answer.",
+      "cefr": "b1"
+    },
+    {
+      "id": "obvious",
+      "word": "obvious",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈɒbviəs/",
+      "definitionEn": "clear and easy to see",
+      "translationFr": "évident",
+      "example": "The truth was obvious.",
+      "cefr": "b1"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/rue-morgue-b2/audio/chapter-03.mp3",
+    "durationMs": 96625,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "Dupin",
+        "startMs": 100,
+        "endMs": 600
+      },
+      {
+        "text": "wrote",
+        "startMs": 612,
+        "endMs": 800
+      },
+      {
+        "text": "an",
+        "startMs": 812,
+        "endMs": 962
+      },
+      {
+        "text": "advertisement",
+        "startMs": 975,
+        "endMs": 1788
+      },
+      {
+        "text": "in",
+        "startMs": 1800,
+        "endMs": 1862
+      },
+      {
+        "text": "the",
+        "startMs": 1875,
+        "endMs": 1938
+      },
+      {
+        "text": "newspaper",
+        "startMs": 1950,
+        "endMs": 2650
+      },
+      {
+        "text": "It",
+        "startMs": 3525,
+        "endMs": 3700
+      },
+      {
+        "text": "offered",
+        "startMs": 3712,
+        "endMs": 4050
+      },
+      {
+        "text": "a",
+        "startMs": 4062,
+        "endMs": 4112
+      },
+      {
+        "text": "reward",
+        "startMs": 4125,
+        "endMs": 4638
+      },
+      {
+        "text": "to",
+        "startMs": 4650,
+        "endMs": 4775
+      },
+      {
+        "text": "anyone",
+        "startMs": 4788,
+        "endMs": 5262
+      },
+      {
+        "text": "who",
+        "startMs": 5275,
+        "endMs": 5400
+      },
+      {
+        "text": "had",
+        "startMs": 5412,
+        "endMs": 5538
+      },
+      {
+        "text": "lost",
+        "startMs": 5550,
+        "endMs": 5862
+      },
+      {
+        "text": "an",
+        "startMs": 5875,
+        "endMs": 5950
+      },
+      {
+        "text": "orangutan",
+        "startMs": 5962,
+        "endMs": 6600
+      },
+      {
+        "text": "in",
+        "startMs": 6612,
+        "endMs": 6725
+      },
+      {
+        "text": "Paris",
+        "startMs": 6738,
+        "endMs": 7325
+      },
+      {
+        "text": "That",
+        "startMs": 8200,
+        "endMs": 8462
+      },
+      {
+        "text": "afternoon",
+        "startMs": 8475,
+        "endMs": 9100
+      },
+      {
+        "text": "a",
+        "startMs": 9288,
+        "endMs": 9338
+      },
+      {
+        "text": "sailor",
+        "startMs": 9350,
+        "endMs": 9750
+      },
+      {
+        "text": "came",
+        "startMs": 9762,
+        "endMs": 10000
+      },
+      {
+        "text": "to",
+        "startMs": 10012,
+        "endMs": 10125
+      },
+      {
+        "text": "our",
+        "startMs": 10138,
+        "endMs": 10275
+      },
+      {
+        "text": "door",
+        "startMs": 10288,
+        "endMs": 10725
+      },
+      {
+        "text": "He",
+        "startMs": 11600,
+        "endMs": 11762
+      },
+      {
+        "text": "was",
+        "startMs": 11775,
+        "endMs": 11938
+      },
+      {
+        "text": "strong",
+        "startMs": 11950,
+        "endMs": 12400
+      },
+      {
+        "text": "sunburned",
+        "startMs": 12575,
+        "endMs": 13138
+      },
+      {
+        "text": "and",
+        "startMs": 13300,
+        "endMs": 13475
+      },
+      {
+        "text": "clearly",
+        "startMs": 13488,
+        "endMs": 13888
+      },
+      {
+        "text": "afraid",
+        "startMs": 13900,
+        "endMs": 14462
+      },
+      {
+        "text": "I",
+        "startMs": 15325,
+        "endMs": 15462
+      },
+      {
+        "text": "have",
+        "startMs": 15475,
+        "endMs": 15638
+      },
+      {
+        "text": "read",
+        "startMs": 15650,
+        "endMs": 15875
+      },
+      {
+        "text": "your",
+        "startMs": 15888,
+        "endMs": 16012
+      },
+      {
+        "text": "advertisement",
+        "startMs": 16025,
+        "endMs": 16762
+      },
+      {
+        "text": "he",
+        "startMs": 16925,
+        "endMs": 17062
+      },
+      {
+        "text": "said",
+        "startMs": 17075,
+        "endMs": 17475
+      },
+      {
+        "text": "I",
+        "startMs": 18350,
+        "endMs": 18475
+      },
+      {
+        "text": "did",
+        "startMs": 18488,
+        "endMs": 18650
+      },
+      {
+        "text": "not",
+        "startMs": 18662,
+        "endMs": 18888
+      },
+      {
+        "text": "lose",
+        "startMs": 18900,
+        "endMs": 19162
+      },
+      {
+        "text": "the",
+        "startMs": 19175,
+        "endMs": 19288
+      },
+      {
+        "text": "animal",
+        "startMs": 19300,
+        "endMs": 19775
+      },
+      {
+        "text": "but",
+        "startMs": 19925,
+        "endMs": 20062
+      },
+      {
+        "text": "I",
+        "startMs": 20075,
+        "endMs": 20112
+      },
+      {
+        "text": "know",
+        "startMs": 20125,
+        "endMs": 20375
+      },
+      {
+        "text": "where",
+        "startMs": 20388,
+        "endMs": 20538
+      },
+      {
+        "text": "it",
+        "startMs": 20550,
+        "endMs": 20638
+      },
+      {
+        "text": "came",
+        "startMs": 20650,
+        "endMs": 20900
+      },
+      {
+        "text": "from",
+        "startMs": 20912,
+        "endMs": 21312
+      },
+      {
+        "text": "The",
+        "startMs": 22175,
+        "endMs": 22362
+      },
+      {
+        "text": "sailor",
+        "startMs": 22375,
+        "endMs": 22775
+      },
+      {
+        "text": "had",
+        "startMs": 22788,
+        "endMs": 22950
+      },
+      {
+        "text": "brought",
+        "startMs": 22962,
+        "endMs": 23200
+      },
+      {
+        "text": "the",
+        "startMs": 23212,
+        "endMs": 23300
+      },
+      {
+        "text": "orangutan",
+        "startMs": 23312,
+        "endMs": 23975
+      },
+      {
+        "text": "from",
+        "startMs": 23988,
+        "endMs": 24138
+      },
+      {
+        "text": "Borneo",
+        "startMs": 24150,
+        "endMs": 24750
+      },
+      {
+        "text": "He",
+        "startMs": 25625,
+        "endMs": 25788
+      },
+      {
+        "text": "planned",
+        "startMs": 25800,
+        "endMs": 26112
+      },
+      {
+        "text": "to",
+        "startMs": 26125,
+        "endMs": 26200
+      },
+      {
+        "text": "sell",
+        "startMs": 26212,
+        "endMs": 26475
+      },
+      {
+        "text": "it",
+        "startMs": 26488,
+        "endMs": 26612
+      },
+      {
+        "text": "but",
+        "startMs": 26800,
+        "endMs": 26925
+      },
+      {
+        "text": "the",
+        "startMs": 26938,
+        "endMs": 27050
+      },
+      {
+        "text": "animal",
+        "startMs": 27062,
+        "endMs": 27475
+      },
+      {
+        "text": "escaped",
+        "startMs": 27488,
+        "endMs": 27938
+      },
+      {
+        "text": "one",
+        "startMs": 27950,
+        "endMs": 28138
+      },
+      {
+        "text": "night",
+        "startMs": 28150,
+        "endMs": 28588
+      },
+      {
+        "text": "The",
+        "startMs": 29450,
+        "endMs": 29625
+      },
+      {
+        "text": "sailor",
+        "startMs": 29638,
+        "endMs": 30050
+      },
+      {
+        "text": "followed",
+        "startMs": 30062,
+        "endMs": 30412
+      },
+      {
+        "text": "it",
+        "startMs": 30425,
+        "endMs": 30538
+      },
+      {
+        "text": "through",
+        "startMs": 30550,
+        "endMs": 30688
+      },
+      {
+        "text": "the",
+        "startMs": 30700,
+        "endMs": 30800
+      },
+      {
+        "text": "streets",
+        "startMs": 30812,
+        "endMs": 31225
+      },
+      {
+        "text": "with",
+        "startMs": 31238,
+        "endMs": 31362
+      },
+      {
+        "text": "a",
+        "startMs": 31375,
+        "endMs": 31450
+      },
+      {
+        "text": "whip",
+        "startMs": 31462,
+        "endMs": 31688
+      },
+      {
+        "text": "in",
+        "startMs": 31700,
+        "endMs": 31788
+      },
+      {
+        "text": "his",
+        "startMs": 31800,
+        "endMs": 31950
+      },
+      {
+        "text": "hand",
+        "startMs": 31962,
+        "endMs": 32450
+      },
+      {
+        "text": "The",
+        "startMs": 33312,
+        "endMs": 33488
+      },
+      {
+        "text": "orangutan",
+        "startMs": 33500,
+        "endMs": 34175
+      },
+      {
+        "text": "climbed",
+        "startMs": 34188,
+        "endMs": 34562
+      },
+      {
+        "text": "the",
+        "startMs": 34575,
+        "endMs": 34662
+      },
+      {
+        "text": "wall",
+        "startMs": 34675,
+        "endMs": 35088
+      },
+      {
+        "text": "and",
+        "startMs": 35100,
+        "endMs": 35262
+      },
+      {
+        "text": "entered",
+        "startMs": 35275,
+        "endMs": 35562
+      },
+      {
+        "text": "the",
+        "startMs": 35575,
+        "endMs": 35675
+      },
+      {
+        "text": "room",
+        "startMs": 35688,
+        "endMs": 35988
+      },
+      {
+        "text": "through",
+        "startMs": 36000,
+        "endMs": 36150
+      },
+      {
+        "text": "the",
+        "startMs": 36162,
+        "endMs": 36275
+      },
+      {
+        "text": "window",
+        "startMs": 36288,
+        "endMs": 36788
+      },
+      {
+        "text": "In",
+        "startMs": 37650,
+        "endMs": 37825
+      },
+      {
+        "text": "the",
+        "startMs": 37838,
+        "endMs": 37950
+      },
+      {
+        "text": "room",
+        "startMs": 37962,
+        "endMs": 38325
+      },
+      {
+        "text": "the",
+        "startMs": 38550,
+        "endMs": 38638
+      },
+      {
+        "text": "orangutan",
+        "startMs": 38650,
+        "endMs": 39312
+      },
+      {
+        "text": "found",
+        "startMs": 39325,
+        "endMs": 39588
+      },
+      {
+        "text": "a",
+        "startMs": 39600,
+        "endMs": 39650
+      },
+      {
+        "text": "razor",
+        "startMs": 39662,
+        "endMs": 40162
+      },
+      {
+        "text": "and",
+        "startMs": 40175,
+        "endMs": 40275
+      },
+      {
+        "text": "tried",
+        "startMs": 40288,
+        "endMs": 40600
+      },
+      {
+        "text": "to",
+        "startMs": 40612,
+        "endMs": 40700
+      },
+      {
+        "text": "imitate",
+        "startMs": 40712,
+        "endMs": 41200
+      },
+      {
+        "text": "the",
+        "startMs": 41212,
+        "endMs": 41300
+      },
+      {
+        "text": "sailor",
+        "startMs": 41312,
+        "endMs": 41688
+      },
+      {
+        "text": "shaving",
+        "startMs": 41700,
+        "endMs": 42212
+      },
+      {
+        "text": "It",
+        "startMs": 43075,
+        "endMs": 43225
+      },
+      {
+        "text": "held",
+        "startMs": 43238,
+        "endMs": 43475
+      },
+      {
+        "text": "the",
+        "startMs": 43488,
+        "endMs": 43575
+      },
+      {
+        "text": "old",
+        "startMs": 43588,
+        "endMs": 43825
+      },
+      {
+        "text": "woman",
+        "startMs": 43838,
+        "endMs": 44138
+      },
+      {
+        "text": "by",
+        "startMs": 44150,
+        "endMs": 44300
+      },
+      {
+        "text": "the",
+        "startMs": 44312,
+        "endMs": 44400
+      },
+      {
+        "text": "hair",
+        "startMs": 44412,
+        "endMs": 44838
+      },
+      {
+        "text": "and",
+        "startMs": 44850,
+        "endMs": 44975
+      },
+      {
+        "text": "moved",
+        "startMs": 44988,
+        "endMs": 45275
+      },
+      {
+        "text": "the",
+        "startMs": 45288,
+        "endMs": 45375
+      },
+      {
+        "text": "razor",
+        "startMs": 45388,
+        "endMs": 45788
+      },
+      {
+        "text": "across",
+        "startMs": 45800,
+        "endMs": 46175
+      },
+      {
+        "text": "her",
+        "startMs": 46188,
+        "endMs": 46300
+      },
+      {
+        "text": "throat",
+        "startMs": 46312,
+        "endMs": 46788
+      },
+      {
+        "text": "When",
+        "startMs": 47650,
+        "endMs": 47838
+      },
+      {
+        "text": "the",
+        "startMs": 47850,
+        "endMs": 47938
+      },
+      {
+        "text": "daughter",
+        "startMs": 47950,
+        "endMs": 48288
+      },
+      {
+        "text": "screamed",
+        "startMs": 48300,
+        "endMs": 48762
+      },
+      {
+        "text": "the",
+        "startMs": 49075,
+        "endMs": 49212
+      },
+      {
+        "text": "animal",
+        "startMs": 49225,
+        "endMs": 49638
+      },
+      {
+        "text": "turned",
+        "startMs": 49650,
+        "endMs": 49950
+      },
+      {
+        "text": "on",
+        "startMs": 49962,
+        "endMs": 50112
+      },
+      {
+        "text": "her",
+        "startMs": 50125,
+        "endMs": 50275
+      },
+      {
+        "text": "with",
+        "startMs": 50288,
+        "endMs": 50462
+      },
+      {
+        "text": "terrible",
+        "startMs": 50475,
+        "endMs": 50950
+      },
+      {
+        "text": "rage",
+        "startMs": 50962,
+        "endMs": 51488
+      },
+      {
+        "text": "It",
+        "startMs": 52350,
+        "endMs": 52538
+      },
+      {
+        "text": "threw",
+        "startMs": 52550,
+        "endMs": 52762
+      },
+      {
+        "text": "her",
+        "startMs": 52775,
+        "endMs": 52925
+      },
+      {
+        "text": "body",
+        "startMs": 52938,
+        "endMs": 53275
+      },
+      {
+        "text": "up",
+        "startMs": 53288,
+        "endMs": 53425
+      },
+      {
+        "text": "the",
+        "startMs": 53438,
+        "endMs": 53525
+      },
+      {
+        "text": "chimney",
+        "startMs": 53538,
+        "endMs": 54000
+      },
+      {
+        "text": "and",
+        "startMs": 54012,
+        "endMs": 54150
+      },
+      {
+        "text": "escaped",
+        "startMs": 54162,
+        "endMs": 54588
+      },
+      {
+        "text": "through",
+        "startMs": 54600,
+        "endMs": 54750
+      },
+      {
+        "text": "the",
+        "startMs": 54762,
+        "endMs": 54875
+      },
+      {
+        "text": "window",
+        "startMs": 54888,
+        "endMs": 55388
+      },
+      {
+        "text": "The",
+        "startMs": 56250,
+        "endMs": 56438
+      },
+      {
+        "text": "sailor",
+        "startMs": 56450,
+        "endMs": 56825
+      },
+      {
+        "text": "was",
+        "startMs": 56838,
+        "endMs": 56988
+      },
+      {
+        "text": "terrified",
+        "startMs": 57000,
+        "endMs": 57650
+      },
+      {
+        "text": "but",
+        "startMs": 57812,
+        "endMs": 57950
+      },
+      {
+        "text": "not",
+        "startMs": 57962,
+        "endMs": 58200
+      },
+      {
+        "text": "guilty",
+        "startMs": 58212,
+        "endMs": 58725
+      },
+      {
+        "text": "When",
+        "startMs": 59600,
+        "endMs": 59800
+      },
+      {
+        "text": "we",
+        "startMs": 59812,
+        "endMs": 59925
+      },
+      {
+        "text": "entered",
+        "startMs": 59938,
+        "endMs": 60288
+      },
+      {
+        "text": "the",
+        "startMs": 60300,
+        "endMs": 60362
+      },
+      {
+        "text": "house",
+        "startMs": 60375,
+        "endMs": 60788
+      },
+      {
+        "text": "he",
+        "startMs": 61000,
+        "endMs": 61088
+      },
+      {
+        "text": "tried",
+        "startMs": 61100,
+        "endMs": 61400
+      },
+      {
+        "text": "to",
+        "startMs": 61412,
+        "endMs": 61488
+      },
+      {
+        "text": "catch",
+        "startMs": 61500,
+        "endMs": 61812
+      },
+      {
+        "text": "the",
+        "startMs": 61825,
+        "endMs": 61938
+      },
+      {
+        "text": "animal",
+        "startMs": 61950,
+        "endMs": 62388
+      },
+      {
+        "text": "but",
+        "startMs": 62562,
+        "endMs": 62700
+      },
+      {
+        "text": "it",
+        "startMs": 62712,
+        "endMs": 62812
+      },
+      {
+        "text": "jumped",
+        "startMs": 62825,
+        "endMs": 63125
+      },
+      {
+        "text": "from",
+        "startMs": 63138,
+        "endMs": 63288
+      },
+      {
+        "text": "the",
+        "startMs": 63300,
+        "endMs": 63388
+      },
+      {
+        "text": "window",
+        "startMs": 63400,
+        "endMs": 63850
+      },
+      {
+        "text": "and",
+        "startMs": 63862,
+        "endMs": 64012
+      },
+      {
+        "text": "ran",
+        "startMs": 64025,
+        "endMs": 64250
+      },
+      {
+        "text": "away",
+        "startMs": 64262,
+        "endMs": 64750
+      },
+      {
+        "text": "That",
+        "startMs": 65625,
+        "endMs": 65912
+      },
+      {
+        "text": "is",
+        "startMs": 65925,
+        "endMs": 66038
+      },
+      {
+        "text": "why",
+        "startMs": 66050,
+        "endMs": 66225
+      },
+      {
+        "text": "the",
+        "startMs": 66238,
+        "endMs": 66338
+      },
+      {
+        "text": "neighbours",
+        "startMs": 66350,
+        "endMs": 66738
+      },
+      {
+        "text": "heard",
+        "startMs": 66750,
+        "endMs": 66975
+      },
+      {
+        "text": "two",
+        "startMs": 66988,
+        "endMs": 67188
+      },
+      {
+        "text": "voices",
+        "startMs": 67200,
+        "endMs": 67762
+      },
+      {
+        "text": "one",
+        "startMs": 68050,
+        "endMs": 68312
+      },
+      {
+        "text": "French",
+        "startMs": 68325,
+        "endMs": 68750
+      },
+      {
+        "text": "and",
+        "startMs": 68850,
+        "endMs": 68988
+      },
+      {
+        "text": "one",
+        "startMs": 69000,
+        "endMs": 69238
+      },
+      {
+        "text": "strange",
+        "startMs": 69250,
+        "endMs": 69875
+      },
+      {
+        "text": "The",
+        "startMs": 70750,
+        "endMs": 70925
+      },
+      {
+        "text": "shrill",
+        "startMs": 70938,
+        "endMs": 71225
+      },
+      {
+        "text": "voice",
+        "startMs": 71238,
+        "endMs": 71612
+      },
+      {
+        "text": "was",
+        "startMs": 71625,
+        "endMs": 71762
+      },
+      {
+        "text": "the",
+        "startMs": 71775,
+        "endMs": 71875
+      },
+      {
+        "text": "cry",
+        "startMs": 71888,
+        "endMs": 72225
+      },
+      {
+        "text": "of",
+        "startMs": 72238,
+        "endMs": 72300
+      },
+      {
+        "text": "the",
+        "startMs": 72312,
+        "endMs": 72412
+      },
+      {
+        "text": "orangutan",
+        "startMs": 72425,
+        "endMs": 73138
+      },
+      {
+        "text": "not",
+        "startMs": 73475,
+        "endMs": 73688
+      },
+      {
+        "text": "the",
+        "startMs": 73700,
+        "endMs": 73788
+      },
+      {
+        "text": "voice",
+        "startMs": 73800,
+        "endMs": 74125
+      },
+      {
+        "text": "of",
+        "startMs": 74138,
+        "endMs": 74188
+      },
+      {
+        "text": "a",
+        "startMs": 74200,
+        "endMs": 74238
+      },
+      {
+        "text": "human",
+        "startMs": 74250,
+        "endMs": 74600
+      },
+      {
+        "text": "killer",
+        "startMs": 74612,
+        "endMs": 75050
+      },
+      {
+        "text": "The",
+        "startMs": 75912,
+        "endMs": 76088
+      },
+      {
+        "text": "police",
+        "startMs": 76100,
+        "endMs": 76475
+      },
+      {
+        "text": "released",
+        "startMs": 76488,
+        "endMs": 76900
+      },
+      {
+        "text": "the",
+        "startMs": 76912,
+        "endMs": 77012
+      },
+      {
+        "text": "sailor",
+        "startMs": 77025,
+        "endMs": 77450
+      },
+      {
+        "text": "but",
+        "startMs": 77750,
+        "endMs": 77875
+      },
+      {
+        "text": "the",
+        "startMs": 77888,
+        "endMs": 77975
+      },
+      {
+        "text": "orangutan",
+        "startMs": 77988,
+        "endMs": 78625
+      },
+      {
+        "text": "was",
+        "startMs": 78638,
+        "endMs": 78788
+      },
+      {
+        "text": "never",
+        "startMs": 78800,
+        "endMs": 79100
+      },
+      {
+        "text": "found",
+        "startMs": 79112,
+        "endMs": 79625
+      },
+      {
+        "text": "Dupin",
+        "startMs": 80488,
+        "endMs": 80950
+      },
+      {
+        "text": "had",
+        "startMs": 80962,
+        "endMs": 81125
+      },
+      {
+        "text": "solved",
+        "startMs": 81138,
+        "endMs": 81462
+      },
+      {
+        "text": "the",
+        "startMs": 81475,
+        "endMs": 81550
+      },
+      {
+        "text": "crime",
+        "startMs": 81562,
+        "endMs": 81938
+      },
+      {
+        "text": "by",
+        "startMs": 81950,
+        "endMs": 82100
+      },
+      {
+        "text": "careful",
+        "startMs": 82112,
+        "endMs": 82588
+      },
+      {
+        "text": "observation",
+        "startMs": 82600,
+        "endMs": 83388
+      },
+      {
+        "text": "The",
+        "startMs": 84262,
+        "endMs": 84425
+      },
+      {
+        "text": "prefect",
+        "startMs": 84438,
+        "endMs": 84988
+      },
+      {
+        "text": "said",
+        "startMs": 85000,
+        "endMs": 85250
+      },
+      {
+        "text": "that",
+        "startMs": 85262,
+        "endMs": 85375
+      },
+      {
+        "text": "Dupin",
+        "startMs": 85388,
+        "endMs": 85812
+      },
+      {
+        "text": "had",
+        "startMs": 85825,
+        "endMs": 85975
+      },
+      {
+        "text": "been",
+        "startMs": 85988,
+        "endMs": 86138
+      },
+      {
+        "text": "lucky",
+        "startMs": 86150,
+        "endMs": 86612
+      },
+      {
+        "text": "People",
+        "startMs": 87488,
+        "endMs": 87900
+      },
+      {
+        "text": "often",
+        "startMs": 87912,
+        "endMs": 88250
+      },
+      {
+        "text": "call",
+        "startMs": 88262,
+        "endMs": 88512
+      },
+      {
+        "text": "it",
+        "startMs": 88525,
+        "endMs": 88638
+      },
+      {
+        "text": "luck",
+        "startMs": 88650,
+        "endMs": 88938
+      },
+      {
+        "text": "said",
+        "startMs": 89088,
+        "endMs": 89275
+      },
+      {
+        "text": "Dupin",
+        "startMs": 89288,
+        "endMs": 89725
+      },
+      {
+        "text": "when",
+        "startMs": 90012,
+        "endMs": 90138
+      },
+      {
+        "text": "they",
+        "startMs": 90150,
+        "endMs": 90238
+      },
+      {
+        "text": "cannot",
+        "startMs": 90250,
+        "endMs": 90625
+      },
+      {
+        "text": "see",
+        "startMs": 90638,
+        "endMs": 90800
+      },
+      {
+        "text": "the",
+        "startMs": 90812,
+        "endMs": 90912
+      },
+      {
+        "text": "method",
+        "startMs": 90925,
+        "endMs": 91262
+      },
+      {
+        "text": "behind",
+        "startMs": 91275,
+        "endMs": 91638
+      },
+      {
+        "text": "an",
+        "startMs": 91650,
+        "endMs": 91750
+      },
+      {
+        "text": "answer",
+        "startMs": 91762,
+        "endMs": 92238
+      },
+      {
+        "text": "The",
+        "startMs": 93100,
+        "endMs": 93275
+      },
+      {
+        "text": "truth",
+        "startMs": 93288,
+        "endMs": 93638
+      },
+      {
+        "text": "was",
+        "startMs": 93650,
+        "endMs": 93788
+      },
+      {
+        "text": "obvious",
+        "startMs": 93800,
+        "endMs": 94262
+      },
+      {
+        "text": "to",
+        "startMs": 94275,
+        "endMs": 94400
+      },
+      {
+        "text": "anyone",
+        "startMs": 94412,
+        "endMs": 94888
+      },
+      {
+        "text": "who",
+        "startMs": 94900,
+        "endMs": 95038
+      },
+      {
+        "text": "looked",
+        "startMs": 95050,
+        "endMs": 95300
+      },
+      {
+        "text": "closely",
+        "startMs": 95312,
+        "endMs": 95738
+      },
+      {
+        "text": "enough",
+        "startMs": 95750,
+        "endMs": 96225
+      }
+    ]
+  }
+}

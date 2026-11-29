@@ -23,6 +23,7 @@ class Book(Base):
     new_word_count: Mapped[int] = mapped_column(Integer)
     folder: Mapped[str] = mapped_column(String(120))
     is_free: Mapped[bool] = mapped_column(Boolean, default=True)
+    genres: Mapped[str] = mapped_column(Text, default="[]", server_default="[]")
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 

@@ -28,41 +28,29 @@ class ProgramProgress {
   bool get programComplete => daysCompleted >= programLength;
 }
 
+/// Day progression of [bookId] (the whole programme when null); streak and
+/// minutes stay global so reading another book keeps the habit alive.
 ProgramProgress computeProgramProgress(
   List<ProgramSession> sessions, {
   required DateTime now,
+  String? bookId,
 }) {
+  final bookSessions = bookId == null
+      ? sessions
+      : sessions.where((session) => session.bookId == bookId).toList();
   final today = startOfLocalDay(now);
   final days = <DateTime>{
+    for (final session in bookSessions) startOfLocalDay(session.date),
+  }.toList()..sort();
+
+  final allDays = <DateTime>{
     for (final session in sessions) startOfLocalDay(session.date),
   }.toList()..sort();
 
   final doneToday = days.any((day) => isSameLocalDay(day, today));
   final daysCompleted = math.min(days.length, programLength);
-  final bestStreak = _bestStreak(days);
-
-  var streak = 0;
-  var shieldAvailable = true;
-  if (days.isNotEmpty) {
-    final gap = daysBetweenLocalDays(days.last, today);
-    final alive = gap <= 1;
-    final shielded = gap == 2;
-    if (alive || shielded) {
-      streak = 1;
-      shieldAvailable = !shielded;
-      for (var i = days.length - 1; i > 0; i--) {
-        final diff = daysBetweenLocalDays(days[i - 1], days[i]);
-        if (diff == 1) {
-          streak++;
-        } else if (diff == 2 && shieldAvailable) {
-          shieldAvailable = false;
-          streak++;
-        } else {
-          break;
-        }
-      }
-    }
-  }
+  final bestStreak = _bestStreak(allDays);
+  final streak = _currentStreak(allDays, today);
 
   final programComplete = daysCompleted >= programLength;
   final currentDay = programComplete
@@ -75,12 +63,41 @@ ProgramProgress computeProgramProgress(
     daysCompleted: daysCompleted,
     currentDay: currentDay,
     doneToday: doneToday,
-    streak: streak,
-    shieldAvailable: shieldAvailable,
+    streak: streak.streak,
+    shieldAvailable: streak.shieldAvailable,
     bestStreak: bestStreak,
     totalMinutes: sessions.fold(0, (sum, session) => sum + session.minutes),
     totalSessions: sessions.length,
   );
+}
+
+({int streak, bool shieldAvailable}) _currentStreak(
+  List<DateTime> days,
+  DateTime today,
+) {
+  var streak = 0;
+  var shieldAvailable = true;
+  if (days.isEmpty) return (streak: streak, shieldAvailable: shieldAvailable);
+  final gap = daysBetweenLocalDays(days.last, today);
+  final alive = gap <= 1;
+  final shielded = gap == 2;
+  if (!alive && !shielded) {
+    return (streak: streak, shieldAvailable: shieldAvailable);
+  }
+  streak = 1;
+  shieldAvailable = !shielded;
+  for (var i = days.length - 1; i > 0; i--) {
+    final diff = daysBetweenLocalDays(days[i - 1], days[i]);
+    if (diff == 1) {
+      streak++;
+    } else if (diff == 2 && shieldAvailable) {
+      shieldAvailable = false;
+      streak++;
+    } else {
+      break;
+    }
+  }
+  return (streak: streak, shieldAvailable: shieldAvailable);
 }
 
 int _bestStreak(List<DateTime> days) {

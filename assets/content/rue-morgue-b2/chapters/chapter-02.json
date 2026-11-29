@@ -1,0 +1,1744 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-02",
+  "bookId": "rue-morgue-b2",
+  "number": 2,
+  "title": "The Locked Room",
+  "level": "b2",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "The house in the Rue Morgue was tall and old. Dupin examined the front door and the "
+        },
+        {
+          "text": "staircase",
+          "vocabId": "staircase"
+        },
+        {
+          "text": " before going up. The room of the murder was on the fourth floor. It contained two beds, a table, and a few chairs. The "
+        },
+        {
+          "text": "shutters",
+          "vocabId": "shutters"
+        },
+        {
+          "text": " were closed, and the room was dark. A smell of blood filled the air."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "The police had already studied the windows. Each window had a strong "
+        },
+        {
+          "text": "nail",
+          "vocabId": "nail"
+        },
+        {
+          "text": " that held the shutter. One nail was broken, but the police said that nobody could climb through. “They are wrong,” said Dupin. “The broken nail is the "
+        },
+        {
+          "text": "clue",
+          "vocabId": "clue"
+        },
+        {
+          "text": ". A heavy shutter can hide a small opening, and an "
+        },
+        {
+          "text": "athletic",
+          "vocabId": "athletic"
+        },
+        {
+          "text": " body can pass through it.”"
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "Dupin found a "
+        },
+        {
+          "text": "spring",
+          "vocabId": "spring"
+        },
+        {
+          "text": " inside the window "
+        },
+        {
+          "text": "frame",
+          "vocabId": "frame"
+        },
+        {
+          "text": ". With this spring, the shutter could be opened and closed from inside. The killer had climbed the "
+        },
+        {
+          "text": "drainpipe",
+          "vocabId": "drainpipe"
+        },
+        {
+          "text": " and jumped into the room. But how had the killer escaped? Dupin looked at the window and smiled. “The killer did not escape through the door. The window closed itself when he jumped.”"
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "On the floor, near the body, Dupin picked up a "
+        },
+        {
+          "text": "blade",
+          "vocabId": "blade"
+        },
+        {
+          "text": " and a small "
+        },
+        {
+          "text": "tuft",
+          "vocabId": "tuft"
+        },
+        {
+          "text": " of hair. The hair was grey and "
+        },
+        {
+          "text": "coarse",
+          "vocabId": "coarse"
+        },
+        {
+          "text": ", and it did not belong to any human head. On the "
+        },
+        {
+          "text": "throat",
+          "vocabId": "throat"
+        },
+        {
+          "text": " of the daughter were deep marks, made by strong fingers. The marks were the shape of a hand, but the hand was not human."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "The police prefect visited us that evening. He was "
+        },
+        {
+          "text": "baffled",
+          "vocabId": "baffled"
+        },
+        {
+          "text": " and asked Dupin for help. “You look for an ordinary criminal,” said Dupin, “but you should look for an extraordinary animal. The evidence points to a creature of great strength and "
+        },
+        {
+          "text": "agility",
+          "vocabId": "agility"
+        },
+        {
+          "text": ", with a "
+        },
+        {
+          "text": "savage",
+          "vocabId": "savage"
+        },
+        {
+          "text": " temper.” The prefect laughed, but his face was pale."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "staircase",
+      "word": "staircase",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈsteəkeɪs/",
+      "definitionEn": "stairs inside a building",
+      "translationFr": "un escalier",
+      "example": "Dupin examined the staircase.",
+      "cefr": "b1"
+    },
+    {
+      "id": "shutters",
+      "word": "shutters",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈʃʌtəz/",
+      "definitionEn": "wooden covers for a window",
+      "translationFr": "des volets",
+      "example": "The shutters were closed.",
+      "cefr": "b2"
+    },
+    {
+      "id": "nail",
+      "word": "nail",
+      "partOfSpeech": "noun",
+      "phonetic": "/neɪl/",
+      "definitionEn": "a small metal pin used to fix things",
+      "translationFr": "un clou",
+      "example": "Each window had a strong nail.",
+      "cefr": "a2"
+    },
+    {
+      "id": "clue",
+      "word": "clue",
+      "partOfSpeech": "noun",
+      "phonetic": "/kluː/",
+      "definitionEn": "a fact that helps solve a mystery",
+      "translationFr": "un indice",
+      "example": "The broken nail is the clue.",
+      "cefr": "b1"
+    },
+    {
+      "id": "athletic",
+      "word": "athletic",
+      "partOfSpeech": "adjective",
+      "phonetic": "/æθˈletɪk/",
+      "definitionEn": "strong and good at moving the body",
+      "translationFr": "athlétique",
+      "example": "An athletic body can pass through it.",
+      "cefr": "b1"
+    },
+    {
+      "id": "spring",
+      "word": "spring",
+      "partOfSpeech": "noun",
+      "phonetic": "/sprɪŋ/",
+      "definitionEn": "a small metal part that can be pressed",
+      "translationFr": "un ressort",
+      "example": "Dupin found a spring inside the frame.",
+      "cefr": "b1"
+    },
+    {
+      "id": "frame",
+      "word": "frame",
+      "partOfSpeech": "noun",
+      "phonetic": "/freɪm/",
+      "definitionEn": "the structure around a window or door",
+      "translationFr": "un cadre",
+      "example": "The spring was inside the window frame.",
+      "cefr": "b1"
+    },
+    {
+      "id": "drainpipe",
+      "word": "drainpipe",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈdreɪnpaɪp/",
+      "definitionEn": "a pipe that carries water down from a roof",
+      "translationFr": "un tuyau d’évacuation",
+      "example": "The killer had climbed the drainpipe.",
+      "cefr": "b2"
+    },
+    {
+      "id": "blade",
+      "word": "blade",
+      "partOfSpeech": "noun",
+      "phonetic": "/bleɪd/",
+      "definitionEn": "the sharp flat part of a knife or razor",
+      "translationFr": "une lame",
+      "example": "Dupin picked up a blade near the body.",
+      "cefr": "b1"
+    },
+    {
+      "id": "tuft",
+      "word": "tuft",
+      "partOfSpeech": "noun",
+      "phonetic": "/tʌft/",
+      "definitionEn": "a small bunch of hair or grass",
+      "translationFr": "une touffe",
+      "example": "He found a small tuft of hair.",
+      "cefr": "b2"
+    },
+    {
+      "id": "coarse",
+      "word": "coarse",
+      "partOfSpeech": "adjective",
+      "phonetic": "/kɔːs/",
+      "definitionEn": "rough, not soft",
+      "translationFr": "rude",
+      "example": "The hair was grey and coarse.",
+      "cefr": "b2"
+    },
+    {
+      "id": "throat",
+      "word": "throat",
+      "partOfSpeech": "noun",
+      "phonetic": "/θrəʊt/",
+      "definitionEn": "the front of the neck",
+      "translationFr": "la gorge",
+      "example": "There were deep marks on her throat.",
+      "cefr": "b1"
+    },
+    {
+      "id": "baffled",
+      "word": "baffled",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈbæfld/",
+      "definitionEn": "completely unable to understand",
+      "translationFr": "déconcerté",
+      "example": "The prefect was baffled by the case.",
+      "cefr": "b2"
+    },
+    {
+      "id": "agility",
+      "word": "agility",
+      "partOfSpeech": "noun",
+      "phonetic": "/əˈdʒɪləti/",
+      "definitionEn": "the ability to move quickly and easily",
+      "translationFr": "l’agilité",
+      "example": "The creature moved with great agility.",
+      "cefr": "b2"
+    },
+    {
+      "id": "savage",
+      "word": "savage",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈsævɪdʒ/",
+      "definitionEn": "fierce and violent",
+      "translationFr": "sauvage",
+      "example": "It had a savage temper.",
+      "cefr": "b2"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/rue-morgue-b2/audio/chapter-02.mp3",
+    "durationMs": 104338,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "The",
+        "startMs": 100,
+        "endMs": 250
+      },
+      {
+        "text": "house",
+        "startMs": 262,
+        "endMs": 562
+      },
+      {
+        "text": "in",
+        "startMs": 575,
+        "endMs": 638
+      },
+      {
+        "text": "the",
+        "startMs": 650,
+        "endMs": 738
+      },
+      {
+        "text": "Rue",
+        "startMs": 750,
+        "endMs": 900
+      },
+      {
+        "text": "Morgue",
+        "startMs": 912,
+        "endMs": 1262
+      },
+      {
+        "text": "was",
+        "startMs": 1275,
+        "endMs": 1438
+      },
+      {
+        "text": "tall",
+        "startMs": 1450,
+        "endMs": 1738
+      },
+      {
+        "text": "and",
+        "startMs": 1750,
+        "endMs": 1850
+      },
+      {
+        "text": "old",
+        "startMs": 1862,
+        "endMs": 2250
+      },
+      {
+        "text": "Dupin",
+        "startMs": 3112,
+        "endMs": 3575
+      },
+      {
+        "text": "examined",
+        "startMs": 3588,
+        "endMs": 4125
+      },
+      {
+        "text": "the",
+        "startMs": 4138,
+        "endMs": 4225
+      },
+      {
+        "text": "front",
+        "startMs": 4238,
+        "endMs": 4512
+      },
+      {
+        "text": "door",
+        "startMs": 4525,
+        "endMs": 4788
+      },
+      {
+        "text": "and",
+        "startMs": 4800,
+        "endMs": 4888
+      },
+      {
+        "text": "the",
+        "startMs": 4900,
+        "endMs": 4988
+      },
+      {
+        "text": "staircase",
+        "startMs": 5000,
+        "endMs": 5625
+      },
+      {
+        "text": "before",
+        "startMs": 5638,
+        "endMs": 5988
+      },
+      {
+        "text": "going",
+        "startMs": 6000,
+        "endMs": 6288
+      },
+      {
+        "text": "up",
+        "startMs": 6300,
+        "endMs": 6638
+      },
+      {
+        "text": "The",
+        "startMs": 7500,
+        "endMs": 7675
+      },
+      {
+        "text": "room",
+        "startMs": 7688,
+        "endMs": 7912
+      },
+      {
+        "text": "of",
+        "startMs": 7925,
+        "endMs": 8012
+      },
+      {
+        "text": "the",
+        "startMs": 8025,
+        "endMs": 8112
+      },
+      {
+        "text": "murder",
+        "startMs": 8125,
+        "endMs": 8475
+      },
+      {
+        "text": "was",
+        "startMs": 8488,
+        "endMs": 8625
+      },
+      {
+        "text": "on",
+        "startMs": 8638,
+        "endMs": 8788
+      },
+      {
+        "text": "the",
+        "startMs": 8800,
+        "endMs": 8862
+      },
+      {
+        "text": "fourth",
+        "startMs": 8875,
+        "endMs": 9175
+      },
+      {
+        "text": "floor",
+        "startMs": 9188,
+        "endMs": 9688
+      },
+      {
+        "text": "It",
+        "startMs": 10562,
+        "endMs": 10738
+      },
+      {
+        "text": "contained",
+        "startMs": 10750,
+        "endMs": 11200
+      },
+      {
+        "text": "two",
+        "startMs": 11212,
+        "endMs": 11412
+      },
+      {
+        "text": "beds",
+        "startMs": 11425,
+        "endMs": 11850
+      },
+      {
+        "text": "a",
+        "startMs": 11988,
+        "endMs": 12062
+      },
+      {
+        "text": "table",
+        "startMs": 12075,
+        "endMs": 12512
+      },
+      {
+        "text": "and",
+        "startMs": 12662,
+        "endMs": 12775
+      },
+      {
+        "text": "a",
+        "startMs": 12788,
+        "endMs": 12838
+      },
+      {
+        "text": "few",
+        "startMs": 12850,
+        "endMs": 13038
+      },
+      {
+        "text": "chairs",
+        "startMs": 13050,
+        "endMs": 13650
+      },
+      {
+        "text": "The",
+        "startMs": 14512,
+        "endMs": 14675
+      },
+      {
+        "text": "shutters",
+        "startMs": 14688,
+        "endMs": 15100
+      },
+      {
+        "text": "were",
+        "startMs": 15112,
+        "endMs": 15238
+      },
+      {
+        "text": "closed",
+        "startMs": 15250,
+        "endMs": 15750
+      },
+      {
+        "text": "and",
+        "startMs": 15900,
+        "endMs": 16025
+      },
+      {
+        "text": "the",
+        "startMs": 16038,
+        "endMs": 16150
+      },
+      {
+        "text": "room",
+        "startMs": 16162,
+        "endMs": 16412
+      },
+      {
+        "text": "was",
+        "startMs": 16425,
+        "endMs": 16562
+      },
+      {
+        "text": "dark",
+        "startMs": 16575,
+        "endMs": 17025
+      },
+      {
+        "text": "A",
+        "startMs": 17888,
+        "endMs": 18025
+      },
+      {
+        "text": "smell",
+        "startMs": 18038,
+        "endMs": 18350
+      },
+      {
+        "text": "of",
+        "startMs": 18362,
+        "endMs": 18462
+      },
+      {
+        "text": "blood",
+        "startMs": 18475,
+        "endMs": 18800
+      },
+      {
+        "text": "filled",
+        "startMs": 18812,
+        "endMs": 19100
+      },
+      {
+        "text": "the",
+        "startMs": 19112,
+        "endMs": 19200
+      },
+      {
+        "text": "air",
+        "startMs": 19212,
+        "endMs": 19625
+      },
+      {
+        "text": "The",
+        "startMs": 20500,
+        "endMs": 20662
+      },
+      {
+        "text": "police",
+        "startMs": 20675,
+        "endMs": 21075
+      },
+      {
+        "text": "had",
+        "startMs": 21088,
+        "endMs": 21225
+      },
+      {
+        "text": "already",
+        "startMs": 21238,
+        "endMs": 21612
+      },
+      {
+        "text": "studied",
+        "startMs": 21625,
+        "endMs": 22025
+      },
+      {
+        "text": "the",
+        "startMs": 22038,
+        "endMs": 22112
+      },
+      {
+        "text": "windows",
+        "startMs": 22125,
+        "endMs": 22775
+      },
+      {
+        "text": "Each",
+        "startMs": 23650,
+        "endMs": 23938
+      },
+      {
+        "text": "window",
+        "startMs": 23950,
+        "endMs": 24338
+      },
+      {
+        "text": "had",
+        "startMs": 24350,
+        "endMs": 24550
+      },
+      {
+        "text": "a",
+        "startMs": 24562,
+        "endMs": 24612
+      },
+      {
+        "text": "strong",
+        "startMs": 24625,
+        "endMs": 25025
+      },
+      {
+        "text": "nail",
+        "startMs": 25038,
+        "endMs": 25338
+      },
+      {
+        "text": "that",
+        "startMs": 25350,
+        "endMs": 25475
+      },
+      {
+        "text": "held",
+        "startMs": 25488,
+        "endMs": 25738
+      },
+      {
+        "text": "the",
+        "startMs": 25750,
+        "endMs": 25825
+      },
+      {
+        "text": "shutter",
+        "startMs": 25838,
+        "endMs": 26300
+      },
+      {
+        "text": "One",
+        "startMs": 27162,
+        "endMs": 27450
+      },
+      {
+        "text": "nail",
+        "startMs": 27462,
+        "endMs": 27725
+      },
+      {
+        "text": "was",
+        "startMs": 27738,
+        "endMs": 27875
+      },
+      {
+        "text": "broken",
+        "startMs": 27888,
+        "endMs": 28350
+      },
+      {
+        "text": "but",
+        "startMs": 28512,
+        "endMs": 28650
+      },
+      {
+        "text": "the",
+        "startMs": 28662,
+        "endMs": 28750
+      },
+      {
+        "text": "police",
+        "startMs": 28762,
+        "endMs": 29112
+      },
+      {
+        "text": "said",
+        "startMs": 29125,
+        "endMs": 29350
+      },
+      {
+        "text": "that",
+        "startMs": 29362,
+        "endMs": 29475
+      },
+      {
+        "text": "nobody",
+        "startMs": 29488,
+        "endMs": 29862
+      },
+      {
+        "text": "could",
+        "startMs": 29875,
+        "endMs": 30038
+      },
+      {
+        "text": "climb",
+        "startMs": 30050,
+        "endMs": 30375
+      },
+      {
+        "text": "through",
+        "startMs": 30388,
+        "endMs": 30825
+      },
+      {
+        "text": "They",
+        "startMs": 31688,
+        "endMs": 31925
+      },
+      {
+        "text": "are",
+        "startMs": 31938,
+        "endMs": 32088
+      },
+      {
+        "text": "wrong",
+        "startMs": 32100,
+        "endMs": 32462
+      },
+      {
+        "text": "said",
+        "startMs": 32625,
+        "endMs": 32825
+      },
+      {
+        "text": "Dupin",
+        "startMs": 32838,
+        "endMs": 33325
+      },
+      {
+        "text": "The",
+        "startMs": 34188,
+        "endMs": 34350
+      },
+      {
+        "text": "broken",
+        "startMs": 34362,
+        "endMs": 34750
+      },
+      {
+        "text": "nail",
+        "startMs": 34762,
+        "endMs": 35038
+      },
+      {
+        "text": "is",
+        "startMs": 35050,
+        "endMs": 35150
+      },
+      {
+        "text": "the",
+        "startMs": 35162,
+        "endMs": 35262
+      },
+      {
+        "text": "clue",
+        "startMs": 35275,
+        "endMs": 35712
+      },
+      {
+        "text": "A",
+        "startMs": 36588,
+        "endMs": 36712
+      },
+      {
+        "text": "heavy",
+        "startMs": 36725,
+        "endMs": 37025
+      },
+      {
+        "text": "shutter",
+        "startMs": 37038,
+        "endMs": 37438
+      },
+      {
+        "text": "can",
+        "startMs": 37450,
+        "endMs": 37600
+      },
+      {
+        "text": "hide",
+        "startMs": 37612,
+        "endMs": 37888
+      },
+      {
+        "text": "a",
+        "startMs": 37900,
+        "endMs": 37950
+      },
+      {
+        "text": "small",
+        "startMs": 37962,
+        "endMs": 38325
+      },
+      {
+        "text": "opening",
+        "startMs": 38338,
+        "endMs": 38750
+      },
+      {
+        "text": "and",
+        "startMs": 39000,
+        "endMs": 39112
+      },
+      {
+        "text": "an",
+        "startMs": 39125,
+        "endMs": 39225
+      },
+      {
+        "text": "athletic",
+        "startMs": 39238,
+        "endMs": 39762
+      },
+      {
+        "text": "body",
+        "startMs": 39775,
+        "endMs": 40112
+      },
+      {
+        "text": "can",
+        "startMs": 40125,
+        "endMs": 40275
+      },
+      {
+        "text": "pass",
+        "startMs": 40288,
+        "endMs": 40600
+      },
+      {
+        "text": "through",
+        "startMs": 40612,
+        "endMs": 40800
+      },
+      {
+        "text": "it",
+        "startMs": 40812,
+        "endMs": 41125
+      },
+      {
+        "text": "Dupin",
+        "startMs": 42000,
+        "endMs": 42488
+      },
+      {
+        "text": "found",
+        "startMs": 42500,
+        "endMs": 42775
+      },
+      {
+        "text": "a",
+        "startMs": 42788,
+        "endMs": 42838
+      },
+      {
+        "text": "spring",
+        "startMs": 42850,
+        "endMs": 43225
+      },
+      {
+        "text": "inside",
+        "startMs": 43238,
+        "endMs": 43650
+      },
+      {
+        "text": "the",
+        "startMs": 43662,
+        "endMs": 43750
+      },
+      {
+        "text": "window",
+        "startMs": 43762,
+        "endMs": 44075
+      },
+      {
+        "text": "frame",
+        "startMs": 44088,
+        "endMs": 44525
+      },
+      {
+        "text": "With",
+        "startMs": 45388,
+        "endMs": 45625
+      },
+      {
+        "text": "this",
+        "startMs": 45638,
+        "endMs": 45825
+      },
+      {
+        "text": "spring",
+        "startMs": 45838,
+        "endMs": 46225
+      },
+      {
+        "text": "the",
+        "startMs": 46450,
+        "endMs": 46538
+      },
+      {
+        "text": "shutter",
+        "startMs": 46550,
+        "endMs": 46925
+      },
+      {
+        "text": "could",
+        "startMs": 46938,
+        "endMs": 47075
+      },
+      {
+        "text": "be",
+        "startMs": 47088,
+        "endMs": 47225
+      },
+      {
+        "text": "opened",
+        "startMs": 47238,
+        "endMs": 47600
+      },
+      {
+        "text": "and",
+        "startMs": 47612,
+        "endMs": 47712
+      },
+      {
+        "text": "closed",
+        "startMs": 47725,
+        "endMs": 48150
+      },
+      {
+        "text": "from",
+        "startMs": 48162,
+        "endMs": 48312
+      },
+      {
+        "text": "inside",
+        "startMs": 48325,
+        "endMs": 48938
+      },
+      {
+        "text": "The",
+        "startMs": 49800,
+        "endMs": 49975
+      },
+      {
+        "text": "killer",
+        "startMs": 49988,
+        "endMs": 50325
+      },
+      {
+        "text": "had",
+        "startMs": 50338,
+        "endMs": 50512
+      },
+      {
+        "text": "climbed",
+        "startMs": 50525,
+        "endMs": 50900
+      },
+      {
+        "text": "the",
+        "startMs": 50912,
+        "endMs": 51000
+      },
+      {
+        "text": "drainpipe",
+        "startMs": 51012,
+        "endMs": 51575
+      },
+      {
+        "text": "and",
+        "startMs": 51588,
+        "endMs": 51700
+      },
+      {
+        "text": "jumped",
+        "startMs": 51712,
+        "endMs": 52000
+      },
+      {
+        "text": "into",
+        "startMs": 52012,
+        "endMs": 52200
+      },
+      {
+        "text": "the",
+        "startMs": 52212,
+        "endMs": 52325
+      },
+      {
+        "text": "room",
+        "startMs": 52338,
+        "endMs": 52738
+      },
+      {
+        "text": "But",
+        "startMs": 53600,
+        "endMs": 53762
+      },
+      {
+        "text": "how",
+        "startMs": 53775,
+        "endMs": 53962
+      },
+      {
+        "text": "had",
+        "startMs": 53975,
+        "endMs": 54200
+      },
+      {
+        "text": "the",
+        "startMs": 54212,
+        "endMs": 54288
+      },
+      {
+        "text": "killer",
+        "startMs": 54300,
+        "endMs": 54638
+      },
+      {
+        "text": "escaped",
+        "startMs": 54650,
+        "endMs": 55275
+      },
+      {
+        "text": "Dupin",
+        "startMs": 56138,
+        "endMs": 56638
+      },
+      {
+        "text": "looked",
+        "startMs": 56650,
+        "endMs": 56850
+      },
+      {
+        "text": "at",
+        "startMs": 56862,
+        "endMs": 56912
+      },
+      {
+        "text": "the",
+        "startMs": 56925,
+        "endMs": 57025
+      },
+      {
+        "text": "window",
+        "startMs": 57038,
+        "endMs": 57362
+      },
+      {
+        "text": "and",
+        "startMs": 57375,
+        "endMs": 57488
+      },
+      {
+        "text": "smiled",
+        "startMs": 57500,
+        "endMs": 58075
+      },
+      {
+        "text": "The",
+        "startMs": 58938,
+        "endMs": 59100
+      },
+      {
+        "text": "killer",
+        "startMs": 59112,
+        "endMs": 59462
+      },
+      {
+        "text": "did",
+        "startMs": 59475,
+        "endMs": 59612
+      },
+      {
+        "text": "not",
+        "startMs": 59625,
+        "endMs": 59825
+      },
+      {
+        "text": "escape",
+        "startMs": 59838,
+        "endMs": 60238
+      },
+      {
+        "text": "through",
+        "startMs": 60250,
+        "endMs": 60388
+      },
+      {
+        "text": "the",
+        "startMs": 60400,
+        "endMs": 60500
+      },
+      {
+        "text": "door",
+        "startMs": 60512,
+        "endMs": 60912
+      },
+      {
+        "text": "The",
+        "startMs": 61788,
+        "endMs": 61962
+      },
+      {
+        "text": "window",
+        "startMs": 61975,
+        "endMs": 62338
+      },
+      {
+        "text": "closed",
+        "startMs": 62350,
+        "endMs": 62725
+      },
+      {
+        "text": "itself",
+        "startMs": 62738,
+        "endMs": 63162
+      },
+      {
+        "text": "when",
+        "startMs": 63175,
+        "endMs": 63312
+      },
+      {
+        "text": "he",
+        "startMs": 63325,
+        "endMs": 63450
+      },
+      {
+        "text": "jumped",
+        "startMs": 63462,
+        "endMs": 63962
+      },
+      {
+        "text": "On",
+        "startMs": 64825,
+        "endMs": 65025
+      },
+      {
+        "text": "the",
+        "startMs": 65038,
+        "endMs": 65112
+      },
+      {
+        "text": "floor",
+        "startMs": 65125,
+        "endMs": 65500
+      },
+      {
+        "text": "near",
+        "startMs": 65662,
+        "endMs": 65825
+      },
+      {
+        "text": "the",
+        "startMs": 65838,
+        "endMs": 65938
+      },
+      {
+        "text": "body",
+        "startMs": 65950,
+        "endMs": 66338
+      },
+      {
+        "text": "Dupin",
+        "startMs": 66512,
+        "endMs": 66950
+      },
+      {
+        "text": "picked",
+        "startMs": 66962,
+        "endMs": 67200
+      },
+      {
+        "text": "up",
+        "startMs": 67212,
+        "endMs": 67350
+      },
+      {
+        "text": "a",
+        "startMs": 67362,
+        "endMs": 67438
+      },
+      {
+        "text": "blade",
+        "startMs": 67450,
+        "endMs": 67825
+      },
+      {
+        "text": "and",
+        "startMs": 67838,
+        "endMs": 67975
+      },
+      {
+        "text": "a",
+        "startMs": 67988,
+        "endMs": 68038
+      },
+      {
+        "text": "small",
+        "startMs": 68050,
+        "endMs": 68388
+      },
+      {
+        "text": "tuft",
+        "startMs": 68400,
+        "endMs": 68688
+      },
+      {
+        "text": "of",
+        "startMs": 68700,
+        "endMs": 68762
+      },
+      {
+        "text": "hair",
+        "startMs": 68775,
+        "endMs": 69175
+      },
+      {
+        "text": "The",
+        "startMs": 70038,
+        "endMs": 70188
+      },
+      {
+        "text": "hair",
+        "startMs": 70200,
+        "endMs": 70500
+      },
+      {
+        "text": "was",
+        "startMs": 70512,
+        "endMs": 70662
+      },
+      {
+        "text": "grey",
+        "startMs": 70675,
+        "endMs": 70925
+      },
+      {
+        "text": "and",
+        "startMs": 70938,
+        "endMs": 71050
+      },
+      {
+        "text": "coarse",
+        "startMs": 71062,
+        "endMs": 71500
+      },
+      {
+        "text": "and",
+        "startMs": 71712,
+        "endMs": 71838
+      },
+      {
+        "text": "it",
+        "startMs": 71850,
+        "endMs": 71938
+      },
+      {
+        "text": "did",
+        "startMs": 71950,
+        "endMs": 72088
+      },
+      {
+        "text": "not",
+        "startMs": 72100,
+        "endMs": 72338
+      },
+      {
+        "text": "belong",
+        "startMs": 72350,
+        "endMs": 72688
+      },
+      {
+        "text": "to",
+        "startMs": 72700,
+        "endMs": 72812
+      },
+      {
+        "text": "any",
+        "startMs": 72825,
+        "endMs": 73088
+      },
+      {
+        "text": "human",
+        "startMs": 73100,
+        "endMs": 73412
+      },
+      {
+        "text": "head",
+        "startMs": 73425,
+        "endMs": 73838
+      },
+      {
+        "text": "On",
+        "startMs": 74712,
+        "endMs": 74900
+      },
+      {
+        "text": "the",
+        "startMs": 74912,
+        "endMs": 75000
+      },
+      {
+        "text": "throat",
+        "startMs": 75012,
+        "endMs": 75325
+      },
+      {
+        "text": "of",
+        "startMs": 75338,
+        "endMs": 75412
+      },
+      {
+        "text": "the",
+        "startMs": 75425,
+        "endMs": 75512
+      },
+      {
+        "text": "daughter",
+        "startMs": 75525,
+        "endMs": 75862
+      },
+      {
+        "text": "were",
+        "startMs": 75875,
+        "endMs": 76000
+      },
+      {
+        "text": "deep",
+        "startMs": 76012,
+        "endMs": 76238
+      },
+      {
+        "text": "marks",
+        "startMs": 76250,
+        "endMs": 76700
+      },
+      {
+        "text": "made",
+        "startMs": 76888,
+        "endMs": 77150
+      },
+      {
+        "text": "by",
+        "startMs": 77162,
+        "endMs": 77300
+      },
+      {
+        "text": "strong",
+        "startMs": 77312,
+        "endMs": 77738
+      },
+      {
+        "text": "fingers",
+        "startMs": 77750,
+        "endMs": 78362
+      },
+      {
+        "text": "The",
+        "startMs": 79238,
+        "endMs": 79400
+      },
+      {
+        "text": "marks",
+        "startMs": 79412,
+        "endMs": 79762
+      },
+      {
+        "text": "were",
+        "startMs": 79775,
+        "endMs": 79888
+      },
+      {
+        "text": "the",
+        "startMs": 79900,
+        "endMs": 79988
+      },
+      {
+        "text": "shape",
+        "startMs": 80000,
+        "endMs": 80300
+      },
+      {
+        "text": "of",
+        "startMs": 80312,
+        "endMs": 80388
+      },
+      {
+        "text": "a",
+        "startMs": 80400,
+        "endMs": 80450
+      },
+      {
+        "text": "hand",
+        "startMs": 80462,
+        "endMs": 80900
+      },
+      {
+        "text": "but",
+        "startMs": 81175,
+        "endMs": 81312
+      },
+      {
+        "text": "the",
+        "startMs": 81325,
+        "endMs": 81400
+      },
+      {
+        "text": "hand",
+        "startMs": 81412,
+        "endMs": 81750
+      },
+      {
+        "text": "was",
+        "startMs": 81762,
+        "endMs": 81912
+      },
+      {
+        "text": "not",
+        "startMs": 81925,
+        "endMs": 82150
+      },
+      {
+        "text": "human",
+        "startMs": 82162,
+        "endMs": 82650
+      },
+      {
+        "text": "The",
+        "startMs": 83512,
+        "endMs": 83688
+      },
+      {
+        "text": "police",
+        "startMs": 83700,
+        "endMs": 84075
+      },
+      {
+        "text": "prefect",
+        "startMs": 84088,
+        "endMs": 84625
+      },
+      {
+        "text": "visited",
+        "startMs": 84638,
+        "endMs": 85025
+      },
+      {
+        "text": "us",
+        "startMs": 85038,
+        "endMs": 85188
+      },
+      {
+        "text": "that",
+        "startMs": 85200,
+        "endMs": 85425
+      },
+      {
+        "text": "evening",
+        "startMs": 85438,
+        "endMs": 85900
+      },
+      {
+        "text": "He",
+        "startMs": 86762,
+        "endMs": 86925
+      },
+      {
+        "text": "was",
+        "startMs": 86938,
+        "endMs": 87088
+      },
+      {
+        "text": "baffled",
+        "startMs": 87100,
+        "endMs": 87588
+      },
+      {
+        "text": "and",
+        "startMs": 87600,
+        "endMs": 87788
+      },
+      {
+        "text": "asked",
+        "startMs": 87800,
+        "endMs": 88112
+      },
+      {
+        "text": "Dupin",
+        "startMs": 88125,
+        "endMs": 88488
+      },
+      {
+        "text": "for",
+        "startMs": 88500,
+        "endMs": 88638
+      },
+      {
+        "text": "help",
+        "startMs": 88650,
+        "endMs": 89075
+      },
+      {
+        "text": "You",
+        "startMs": 89938,
+        "endMs": 90138
+      },
+      {
+        "text": "look",
+        "startMs": 90150,
+        "endMs": 90362
+      },
+      {
+        "text": "for",
+        "startMs": 90375,
+        "endMs": 90550
+      },
+      {
+        "text": "an",
+        "startMs": 90562,
+        "endMs": 90688
+      },
+      {
+        "text": "ordinary",
+        "startMs": 90700,
+        "endMs": 91212
+      },
+      {
+        "text": "criminal",
+        "startMs": 91225,
+        "endMs": 91712
+      },
+      {
+        "text": "said",
+        "startMs": 91862,
+        "endMs": 92062
+      },
+      {
+        "text": "Dupin",
+        "startMs": 92075,
+        "endMs": 92525
+      },
+      {
+        "text": "but",
+        "startMs": 92788,
+        "endMs": 92938
+      },
+      {
+        "text": "you",
+        "startMs": 92950,
+        "endMs": 93062
+      },
+      {
+        "text": "should",
+        "startMs": 93075,
+        "endMs": 93262
+      },
+      {
+        "text": "look",
+        "startMs": 93275,
+        "endMs": 93500
+      },
+      {
+        "text": "for",
+        "startMs": 93512,
+        "endMs": 93650
+      },
+      {
+        "text": "an",
+        "startMs": 93662,
+        "endMs": 93738
+      },
+      {
+        "text": "extraordinary",
+        "startMs": 93750,
+        "endMs": 94488
+      },
+      {
+        "text": "animal",
+        "startMs": 94500,
+        "endMs": 94962
+      },
+      {
+        "text": "The",
+        "startMs": 95825,
+        "endMs": 96000
+      },
+      {
+        "text": "evidence",
+        "startMs": 96012,
+        "endMs": 96525
+      },
+      {
+        "text": "points",
+        "startMs": 96538,
+        "endMs": 96900
+      },
+      {
+        "text": "to",
+        "startMs": 96912,
+        "endMs": 97012
+      },
+      {
+        "text": "a",
+        "startMs": 97025,
+        "endMs": 97100
+      },
+      {
+        "text": "creature",
+        "startMs": 97112,
+        "endMs": 97575
+      },
+      {
+        "text": "of",
+        "startMs": 97588,
+        "endMs": 97688
+      },
+      {
+        "text": "great",
+        "startMs": 97700,
+        "endMs": 98000
+      },
+      {
+        "text": "strength",
+        "startMs": 98012,
+        "endMs": 98412
+      },
+      {
+        "text": "and",
+        "startMs": 98425,
+        "endMs": 98512
+      },
+      {
+        "text": "agility",
+        "startMs": 98525,
+        "endMs": 99012
+      },
+      {
+        "text": "with",
+        "startMs": 99288,
+        "endMs": 99438
+      },
+      {
+        "text": "a",
+        "startMs": 99450,
+        "endMs": 99512
+      },
+      {
+        "text": "savage",
+        "startMs": 99525,
+        "endMs": 100000
+      },
+      {
+        "text": "temper",
+        "startMs": 100012,
+        "endMs": 100488
+      },
+      {
+        "text": "The",
+        "startMs": 101350,
+        "endMs": 101525
+      },
+      {
+        "text": "prefect",
+        "startMs": 101538,
+        "endMs": 102075
+      },
+      {
+        "text": "laughed",
+        "startMs": 102088,
+        "endMs": 102512
+      },
+      {
+        "text": "but",
+        "startMs": 102675,
+        "endMs": 102800
+      },
+      {
+        "text": "his",
+        "startMs": 102812,
+        "endMs": 102988
+      },
+      {
+        "text": "face",
+        "startMs": 103000,
+        "endMs": 103288
+      },
+      {
+        "text": "was",
+        "startMs": 103300,
+        "endMs": 103462
+      },
+      {
+        "text": "pale",
+        "startMs": 103475,
+        "endMs": 103938
+      }
+    ]
+  }
+}

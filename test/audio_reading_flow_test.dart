@@ -19,6 +19,7 @@ import 'package:storylingo/features/vocabulary/presentation/saved_words_provider
 import 'package:storylingo/features/vocabulary/presentation/srs_provider.dart';
 
 import 'support/fake_audio_engine.dart';
+import 'support/library_finders.dart';
 
 class _AudioHarness {
   final List<FakeAudioEngine> engines = [];
@@ -74,8 +75,7 @@ Future<void> _openLibrary(WidgetTester tester) async {
 }
 
 Future<void> _openChapter(WidgetTester tester) async {
-  await tester.tap(find.text('Lire le chapitre 1'));
-  await tester.pumpAndSettle();
+  await tapPilotChapterCta(tester, 'Lire le chapitre 1');
 }
 
 Future<void> _disposeTree(WidgetTester tester) async {

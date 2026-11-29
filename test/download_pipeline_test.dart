@@ -88,6 +88,63 @@ void main() {
     expect(await store.listNames(PackPaths.trash), isEmpty);
   });
 
+  test('sends the bearer token on the descriptor and every file', () async {
+    final fixture = PackFixture();
+    final descriptor = fixture.descriptorJson();
+    final authorizations = <String, String?>{};
+    final client = MockClient((request) async {
+      authorizations[request.url.path] = request.headers['Authorization'];
+      if (request.url.path == '/v1/books/${fixture.bookId}/download') {
+        return http.Response.bytes(utf8.encode(jsonEncode(descriptor)), 200);
+      }
+      final bytes = fixture.servedFiles[request.url.path];
+      if (bytes == null) return http.Response('not found', 404);
+      return http.Response.bytes(bytes, 200);
+    });
+    final downloader = PackDownloader(
+      store: store,
+      baseUrl: _baseUrl,
+      client: client,
+      now: () => DateTime.utc(2026, 11, 22),
+      accessToken: () => 'token-1',
+    );
+
+    await downloader.download(bookId: fixture.bookId);
+
+    expect(authorizations, hasLength(fixture.servedFiles.length + 1));
+    expect(authorizations.values, everyElement('Bearer token-1'));
+  });
+
+  test('maps 401 and 403 to the forbidden download error', () async {
+    for (final status in [401, 403]) {
+      final client = MockClient(
+        (request) async => http.Response('{"detail":"forbidden"}', status),
+      );
+
+      await expectLater(
+        downloaderFor(client).download(bookId: 'quiet-road'),
+        throwsA(isA<DownloadForbiddenException>()),
+      );
+    }
+  });
+
+  test('a forbidden file request stops the download as forbidden', () async {
+    final fixture = PackFixture();
+    final descriptor = fixture.descriptorJson();
+    final client = MockClient((request) async {
+      if (request.url.path == '/v1/books/${fixture.bookId}/download') {
+        return http.Response.bytes(utf8.encode(jsonEncode(descriptor)), 200);
+      }
+      return http.Response('{"detail":"forbidden"}', 403);
+    });
+
+    await expectLater(
+      downloaderFor(client).download(bookId: fixture.bookId),
+      throwsA(isA<DownloadForbiddenException>()),
+    );
+    expect(await store.listNames(PackPaths.staging), isEmpty);
+  });
+
   test('install writes a pack.json usable by the repository', () async {
     final fixture = PackFixture();
     final installed = await downloaderFor(_clientFor(fixture))

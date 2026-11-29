@@ -90,7 +90,9 @@ class CatalogueRepository {
         );
       }
       if (response.statusCode != 200) {
-        throw CatalogueException('HTTP ${response.statusCode} on /v1/catalogue.');
+        throw CatalogueException(
+          'HTTP ${response.statusCode} on /v1/catalogue.',
+        );
       }
       final payload = _decodeObject(response);
       final catalogue = Catalogue.fromJson(payload);
@@ -167,10 +169,7 @@ class CatalogueRepository {
     return Uri.parse('$_baseUrl$path');
   }
 
-  Future<http.Response> _request(
-    String path, {
-    Map<String, String>? headers,
-  }) {
+  Future<http.Response> _request(String path, {Map<String, String>? headers}) {
     return _client
         .get(Uri.parse('$_baseUrl$path'), headers: headers)
         .timeout(timeout);
@@ -244,8 +243,7 @@ class CatalogueRepository {
     return chapter;
   }
 
-  bool _isFresh(DateTime fetchedAt) =>
-      _now().difference(fetchedAt) < cacheTtl;
+  bool _isFresh(DateTime fetchedAt) => _now().difference(fetchedAt) < cacheTtl;
 
   _CachedCatalogue? _readCachedCatalogue() {
     final entry = _readCache(_catalogueKey);

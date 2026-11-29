@@ -17,11 +17,14 @@ import 'package:storylingo/features/vocabulary/data/srs_repository.dart';
 import 'package:storylingo/features/vocabulary/presentation/saved_words_provider.dart';
 import 'package:storylingo/features/vocabulary/presentation/srs_provider.dart';
 
+import 'support/library_finders.dart';
+
 Future<Widget> _buildApp({Map<String, Object> extraValues = const {}}) async {
   SharedPreferences.setMockInitialValues({
     PrefsKeys.onboardingCompleted: true,
     PrefsKeys.userLevel: 'b1',
     PrefsKeys.userInterests: <String>['mystery', 'gothic'],
+    PrefsKeys.programActiveBook: 'sleepy-hollow-a2',
     ...extraValues,
   });
   final sharedPreferences = await SharedPreferences.getInstance();
@@ -55,7 +58,18 @@ Future<void> _openLibrary(WidgetTester tester) async {
 }
 
 Future<void> _openChapter(WidgetTester tester) async {
-  await tester.tap(find.textContaining('le chapitre 1'));
+  final cta = find.descendant(
+    of: pilotBookCard(),
+    matching: find.textContaining('le chapitre 1'),
+  );
+  await tester.scrollUntilVisible(
+    cta,
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.ensureVisible(cta);
+  await tester.pumpAndSettle();
+  await tester.tap(cta);
   await tester.pumpAndSettle();
 }
 
@@ -96,7 +110,7 @@ void main() {
     await tester.pumpWidget(
       await _buildApp(
         extraValues: {
-          PrefsKeys.readingPosition('sleepy-hollow', 'chapter-01'): 'p-04',
+          PrefsKeys.readingPosition('sleepy-hollow-a2', 'chapter-01'): 'p-04',
         },
       ),
     );
@@ -136,7 +150,7 @@ void main() {
 
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getString(
-      PrefsKeys.readingPosition('sleepy-hollow', 'chapter-01'),
+      PrefsKeys.readingPosition('sleepy-hollow-a2', 'chapter-01'),
     );
     expect(saved, isNotNull);
     expect(saved, isNot('p-01'));
@@ -171,13 +185,13 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       expect(
         prefs.getBool(
-          PrefsKeys.readingCompleted('sleepy-hollow', 'chapter-01'),
+          PrefsKeys.readingCompleted('sleepy-hollow-a2', 'chapter-01'),
         ),
         isTrue,
       );
       expect(
         prefs.getString(
-          PrefsKeys.readingPosition('sleepy-hollow', 'chapter-01'),
+          PrefsKeys.readingPosition('sleepy-hollow-a2', 'chapter-01'),
         ),
         isNull,
       );
@@ -200,8 +214,8 @@ void main() {
     await tester.pumpWidget(
       await _buildApp(
         extraValues: {
-          PrefsKeys.readingCompleted('sleepy-hollow', 'chapter-01'): true,
-          PrefsKeys.readingPosition('sleepy-hollow', 'chapter-01'): 'p-04',
+          PrefsKeys.readingCompleted('sleepy-hollow-a2', 'chapter-01'): true,
+          PrefsKeys.readingPosition('sleepy-hollow-a2', 'chapter-01'): 'p-04',
         },
       ),
     );
@@ -224,7 +238,7 @@ void main() {
     await tester.pumpWidget(
       await _buildApp(
         extraValues: {
-          PrefsKeys.readingPosition('sleepy-hollow', 'chapter-01'): 'p-03',
+          PrefsKeys.readingPosition('sleepy-hollow-a2', 'chapter-01'): 'p-03',
         },
       ),
     );
@@ -232,14 +246,14 @@ void main() {
     await _openLibrary(tester);
 
     expect(find.text('Continuer le chapitre 1'), findsOneWidget);
-    expect(find.text('Lire le chapitre 1'), findsNothing);
+    expect(pilotChapterCta('Lire le chapitre 1'), findsNothing);
   });
 
   testWidgets('library offers to reread a finished chapter', (tester) async {
     await tester.pumpWidget(
       await _buildApp(
         extraValues: {
-          PrefsKeys.readingCompleted('sleepy-hollow', 'chapter-01'): true,
+          PrefsKeys.readingCompleted('sleepy-hollow-a2', 'chapter-01'): true,
         },
       ),
     );

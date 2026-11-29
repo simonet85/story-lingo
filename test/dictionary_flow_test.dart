@@ -26,6 +26,7 @@ import 'package:storylingo/features/vocabulary/presentation/word_sheet.dart';
 
 import 'support/fake_audio_engine.dart';
 import 'support/fake_word_pronouncer.dart';
+import 'support/library_finders.dart';
 
 class _Harness {
   final List<FakeAudioEngine> engines = [];
@@ -83,8 +84,7 @@ Future<void> _openLibrary(WidgetTester tester) async {
 }
 
 Future<void> _openChapter(WidgetTester tester) async {
-  await tester.tap(find.text('Lire le chapitre 1'));
-  await tester.pumpAndSettle();
+  await tapPilotChapterCta(tester, 'Lire le chapitre 1');
 }
 
 Future<void> _disposeTree(WidgetTester tester) async {
@@ -133,14 +133,14 @@ Future<void> _closeSheet(WidgetTester tester) async {
 
 Map<String, Object?> _savedMistJson() {
   const entry = WordEntry(
-    id: 'sleepy-hollow/mist',
+    id: 'sleepy-hollow-a2/mist',
     word: 'mist',
     partOfSpeech: 'noun',
     phonetic: '/mɪst/',
     definitionEn: 'thin fog close to the ground',
     translationFr: 'la brume',
     example: 'A cold mist covered the fields at dawn.',
-    bookId: 'sleepy-hollow',
+    bookId: 'sleepy-hollow-a2',
     chapterId: 'chapter-01',
   );
   return SavedWord(
@@ -251,7 +251,7 @@ void main() {
     var prefs = await SharedPreferences.getInstance();
     var stored = prefs.getStringList(PrefsKeys.savedWords);
     expect(stored, hasLength(1));
-    expect(stored!.single, contains('"id":"sleepy-hollow/mist"'));
+    expect(stored!.single, contains('"id":"sleepy-hollow-a2/mist"'));
 
     await tester.tap(find.text('Dans ma liste de mots'));
     await tester.pumpAndSettle();

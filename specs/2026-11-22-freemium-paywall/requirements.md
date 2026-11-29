@@ -4,6 +4,11 @@
 
 - **FR-13.1** — Sleepy Hollow et The Night Train restent gratuits ; tout autre
   livre publié sans drapeau est payant.
+  - *Amendement phase 20* — Trois starters gratuits, un par niveau :
+    `sleepy-hollow-a2`, `speckled-band-b1`, `frankenstein-b2` ; les trois
+    autres livres serveur restent payants. La politique « 1 à 2 livres
+    gratuits » est remplacée par « 3 livres offerts, un par niveau ;
+    l'abonnement débloque les 3 autres ».
 - **FR-13.2** — La publication accepte `--free` ou `--paid` ; republier sans
   drapeau conserve le statut existant.
 - **FR-13.3** — Le manifeste servi (`/v1/books/{id}`) et le descripteur de
@@ -48,6 +53,8 @@
 - **FR-13.17** — Le paywall présente les bénéfices, les offres mensuelle et
   annuelle, l'achat, la restauration et « Plus tard » ; après achat, l'utilisateur
   revient au livre demandé.
+  - *Amendement phase 20* — La copie annonce « 3 livres offerts, un par
+    niveau » et « l'abonnement débloque les 3 autres livres ».
 - **FR-13.18** — Réglages expose l'état de l'abonnement, l'échéance, l'accès aux
   offres et la restauration.
 - **FR-13.19** — Les copies françaises sont chaleureuses, sans culpabilisation
@@ -61,7 +68,10 @@
   `--dart-define`, secret webhook via variable d'environnement.
 - **SEC-13.2** — Le webhook compare le secret en temps constant et refuse les
   requêtes non authentifiées.
-- **SEC-13.3** — Les endpoints de contenu restent publics : le verrouillage est
-  une règle client, documentée comme limite anti-piratage.
+- **SEC-13.3** — Les endpoints de métadonnées (`/v1/catalogue`,
+  `/v1/books/{id}`) restent publics. Depuis la phase 20, les téléchargements
+  d'un livre payant (`/download`, `/files/...`, `/audio/...`) exigent un jeton
+  et un entitlement actif, et répondent 401/403 sinon : le verrouillage n'est
+  plus une règle client seule.
 - **SEC-13.4** — Aucun jeton ni courriel n'est journalisé par les nouvelles
   routes.

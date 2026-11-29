@@ -1,0 +1,1700 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-01",
+  "bookId": "rue-morgue-b2",
+  "number": 1,
+  "title": "The Two Voices",
+  "level": "b2",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "In Paris, one summer, I lived with my friend Dupin. He was a poor young gentleman with a strange and "
+        },
+        {
+          "text": "analytical",
+          "vocabId": "analytical"
+        },
+        {
+          "text": " mind. He loved books, silence, and the night. When other people were sleeping, Dupin walked through the streets and studied the shadows. He could see order where others saw only "
+        },
+        {
+          "text": "chaos",
+          "vocabId": "chaos"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "One morning, we read in the newspaper about a terrible "
+        },
+        {
+          "text": "murder",
+          "vocabId": "murder"
+        },
+        {
+          "text": ". An old woman, Madame Duval, lived with her daughter Camille in the Rue Morgue. "
+        },
+        {
+          "text": "Neighbours",
+          "vocabId": "neighbours"
+        },
+        {
+          "text": " heard a "
+        },
+        {
+          "text": "scream",
+          "vocabId": "scream"
+        },
+        {
+          "text": " in the night and called the police. When the door was opened, the police found the old woman dead in the "
+        },
+        {
+          "text": "courtyard",
+          "vocabId": "courtyard"
+        },
+        {
+          "text": " and her daughter dead in the bedroom."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "The daughter had been "
+        },
+        {
+          "text": "strangled",
+          "vocabId": "strangled"
+        },
+        {
+          "text": " and pushed up the "
+        },
+        {
+          "text": "chimney",
+          "vocabId": "chimney"
+        },
+        {
+          "text": ". The room was locked from the inside, and the windows were closed. A large sum of gold lay on the floor, "
+        },
+        {
+          "text": "untouched",
+          "vocabId": "untouched"
+        },
+        {
+          "text": ". The police could not understand how the killer had entered or left. The neighbours gave the most "
+        },
+        {
+          "text": "confusing",
+          "vocabId": "confusing"
+        },
+        {
+          "text": " evidence."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "Several people heard two voices at the same moment. One voice was low and French; the other was high and "
+        },
+        {
+          "text": "shrill",
+          "vocabId": "shrill"
+        },
+        {
+          "text": ". Nobody could agree about the language of the second voice. A Frenchman thought it was Spanish; a Spaniard thought it was English; an Englishman thought it was German. The voice was strange to everyone, and nobody understood a single word."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "Dupin read the report twice and smiled. “The police are looking for a "
+        },
+        {
+          "text": "reason",
+          "vocabId": "reason"
+        },
+        {
+          "text": ",” he said, “but they have not looked at the "
+        },
+        {
+          "text": "evidence",
+          "vocabId": "evidence"
+        },
+        {
+          "text": ".” He put on his coat and asked me to follow him. “Let us visit the house,” he said. “I want to see the room with my own eyes. The answer is almost certainly stranger than the crime itself.”"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "analytical",
+      "word": "analytical",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˌænəˈlɪtɪkl/",
+      "definitionEn": "using careful thinking and logic",
+      "translationFr": "analytique",
+      "example": "He had a strange and analytical mind.",
+      "cefr": "b2"
+    },
+    {
+      "id": "chaos",
+      "word": "chaos",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈkeɪɒs/",
+      "definitionEn": "a state of complete disorder",
+      "translationFr": "le chaos",
+      "example": "He could see order where others saw chaos.",
+      "cefr": "b2"
+    },
+    {
+      "id": "murder",
+      "word": "murder",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈmɜːdə/",
+      "definitionEn": "the crime of killing someone",
+      "translationFr": "un meurtre",
+      "example": "We read about a terrible murder.",
+      "cefr": "b1"
+    },
+    {
+      "id": "neighbours",
+      "word": "neighbours",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈneɪbəz/",
+      "definitionEn": "people who live near you",
+      "translationFr": "des voisins",
+      "example": "The neighbours called the police.",
+      "cefr": "b1"
+    },
+    {
+      "id": "scream",
+      "word": "scream",
+      "partOfSpeech": "noun",
+      "phonetic": "/skriːm/",
+      "definitionEn": "a loud, high cry of fear",
+      "translationFr": "un cri",
+      "example": "They heard a scream in the night.",
+      "cefr": "a2"
+    },
+    {
+      "id": "courtyard",
+      "word": "courtyard",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈkɔːtjɑːd/",
+      "definitionEn": "an open area surrounded by buildings",
+      "translationFr": "une cour",
+      "example": "The old woman was found in the courtyard.",
+      "cefr": "b1"
+    },
+    {
+      "id": "strangled",
+      "word": "strangled",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈstræŋɡld/",
+      "definitionEn": "killed by pressing on the throat",
+      "translationFr": "étrangla",
+      "example": "The daughter had been strangled.",
+      "cefr": "b2"
+    },
+    {
+      "id": "chimney",
+      "word": "chimney",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈtʃɪmni/",
+      "definitionEn": "a pipe that carries smoke out of a house",
+      "translationFr": "une cheminée",
+      "example": "Her body was pushed up the chimney.",
+      "cefr": "b1"
+    },
+    {
+      "id": "untouched",
+      "word": "untouched",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ʌnˈtʌtʃt/",
+      "definitionEn": "not changed or moved",
+      "translationFr": "intact",
+      "example": "The gold lay untouched on the floor.",
+      "cefr": "b1"
+    },
+    {
+      "id": "confusing",
+      "word": "confusing",
+      "partOfSpeech": "adjective",
+      "phonetic": "/kənˈfjuːzɪŋ/",
+      "definitionEn": "difficult to understand",
+      "translationFr": "déroutant",
+      "example": "The neighbours gave confusing evidence.",
+      "cefr": "b1"
+    },
+    {
+      "id": "shrill",
+      "word": "shrill",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ʃrɪl/",
+      "definitionEn": "very high and sharp in sound",
+      "translationFr": "strident",
+      "example": "The second voice was high and shrill.",
+      "cefr": "b2"
+    },
+    {
+      "id": "reason",
+      "word": "reason",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈriːzn/",
+      "definitionEn": "a cause or explanation",
+      "translationFr": "une raison",
+      "example": "The police are looking for a reason.",
+      "cefr": "b1"
+    },
+    {
+      "id": "evidence",
+      "word": "evidence",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈevɪdəns/",
+      "definitionEn": "facts that help prove something",
+      "translationFr": "des preuves",
+      "example": "They have not looked at the evidence.",
+      "cefr": "b1"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/rue-morgue-b2/audio/chapter-01.mp3",
+    "durationMs": 102850,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "In",
+        "startMs": 100,
+        "endMs": 300
+      },
+      {
+        "text": "Paris",
+        "startMs": 312,
+        "endMs": 812
+      },
+      {
+        "text": "one",
+        "startMs": 912,
+        "endMs": 1212
+      },
+      {
+        "text": "summer",
+        "startMs": 1225,
+        "endMs": 1600
+      },
+      {
+        "text": "I",
+        "startMs": 1775,
+        "endMs": 1825
+      },
+      {
+        "text": "lived",
+        "startMs": 1838,
+        "endMs": 2150
+      },
+      {
+        "text": "with",
+        "startMs": 2162,
+        "endMs": 2300
+      },
+      {
+        "text": "my",
+        "startMs": 2312,
+        "endMs": 2462
+      },
+      {
+        "text": "friend",
+        "startMs": 2475,
+        "endMs": 2762
+      },
+      {
+        "text": "Dupin",
+        "startMs": 2775,
+        "endMs": 3312
+      },
+      {
+        "text": "He",
+        "startMs": 4175,
+        "endMs": 4325
+      },
+      {
+        "text": "was",
+        "startMs": 4338,
+        "endMs": 4475
+      },
+      {
+        "text": "a",
+        "startMs": 4488,
+        "endMs": 4562
+      },
+      {
+        "text": "poor",
+        "startMs": 4575,
+        "endMs": 4862
+      },
+      {
+        "text": "young",
+        "startMs": 4875,
+        "endMs": 5112
+      },
+      {
+        "text": "gentleman",
+        "startMs": 5125,
+        "endMs": 5638
+      },
+      {
+        "text": "with",
+        "startMs": 5650,
+        "endMs": 5775
+      },
+      {
+        "text": "a",
+        "startMs": 5788,
+        "endMs": 5850
+      },
+      {
+        "text": "strange",
+        "startMs": 5862,
+        "endMs": 6338
+      },
+      {
+        "text": "and",
+        "startMs": 6350,
+        "endMs": 6525
+      },
+      {
+        "text": "analytical",
+        "startMs": 6538,
+        "endMs": 7100
+      },
+      {
+        "text": "mind",
+        "startMs": 7112,
+        "endMs": 7612
+      },
+      {
+        "text": "He",
+        "startMs": 8475,
+        "endMs": 8638
+      },
+      {
+        "text": "loved",
+        "startMs": 8650,
+        "endMs": 9012
+      },
+      {
+        "text": "books",
+        "startMs": 9025,
+        "endMs": 9400
+      },
+      {
+        "text": "silence",
+        "startMs": 9550,
+        "endMs": 10125
+      },
+      {
+        "text": "and",
+        "startMs": 10275,
+        "endMs": 10425
+      },
+      {
+        "text": "the",
+        "startMs": 10438,
+        "endMs": 10512
+      },
+      {
+        "text": "night",
+        "startMs": 10525,
+        "endMs": 10988
+      },
+      {
+        "text": "When",
+        "startMs": 11850,
+        "endMs": 12062
+      },
+      {
+        "text": "other",
+        "startMs": 12075,
+        "endMs": 12300
+      },
+      {
+        "text": "people",
+        "startMs": 12312,
+        "endMs": 12600
+      },
+      {
+        "text": "were",
+        "startMs": 12612,
+        "endMs": 12738
+      },
+      {
+        "text": "sleeping",
+        "startMs": 12750,
+        "endMs": 13238
+      },
+      {
+        "text": "Dupin",
+        "startMs": 13488,
+        "endMs": 13912
+      },
+      {
+        "text": "walked",
+        "startMs": 13925,
+        "endMs": 14200
+      },
+      {
+        "text": "through",
+        "startMs": 14212,
+        "endMs": 14375
+      },
+      {
+        "text": "the",
+        "startMs": 14388,
+        "endMs": 14500
+      },
+      {
+        "text": "streets",
+        "startMs": 14512,
+        "endMs": 14925
+      },
+      {
+        "text": "and",
+        "startMs": 14938,
+        "endMs": 15100
+      },
+      {
+        "text": "studied",
+        "startMs": 15112,
+        "endMs": 15475
+      },
+      {
+        "text": "the",
+        "startMs": 15488,
+        "endMs": 15550
+      },
+      {
+        "text": "shadows",
+        "startMs": 15562,
+        "endMs": 16262
+      },
+      {
+        "text": "He",
+        "startMs": 17138,
+        "endMs": 17288
+      },
+      {
+        "text": "could",
+        "startMs": 17300,
+        "endMs": 17462
+      },
+      {
+        "text": "see",
+        "startMs": 17475,
+        "endMs": 17688
+      },
+      {
+        "text": "order",
+        "startMs": 17700,
+        "endMs": 18038
+      },
+      {
+        "text": "where",
+        "startMs": 18050,
+        "endMs": 18275
+      },
+      {
+        "text": "others",
+        "startMs": 18288,
+        "endMs": 18612
+      },
+      {
+        "text": "saw",
+        "startMs": 18625,
+        "endMs": 18850
+      },
+      {
+        "text": "only",
+        "startMs": 18862,
+        "endMs": 19138
+      },
+      {
+        "text": "chaos",
+        "startMs": 19150,
+        "endMs": 19788
+      },
+      {
+        "text": "One",
+        "startMs": 20650,
+        "endMs": 20912
+      },
+      {
+        "text": "morning",
+        "startMs": 20925,
+        "endMs": 21300
+      },
+      {
+        "text": "we",
+        "startMs": 21575,
+        "endMs": 21712
+      },
+      {
+        "text": "read",
+        "startMs": 21725,
+        "endMs": 21950
+      },
+      {
+        "text": "in",
+        "startMs": 21962,
+        "endMs": 22025
+      },
+      {
+        "text": "the",
+        "startMs": 22038,
+        "endMs": 22112
+      },
+      {
+        "text": "newspaper",
+        "startMs": 22125,
+        "endMs": 22762
+      },
+      {
+        "text": "about",
+        "startMs": 22775,
+        "endMs": 23012
+      },
+      {
+        "text": "a",
+        "startMs": 23025,
+        "endMs": 23088
+      },
+      {
+        "text": "terrible",
+        "startMs": 23100,
+        "endMs": 23538
+      },
+      {
+        "text": "murder",
+        "startMs": 23550,
+        "endMs": 23988
+      },
+      {
+        "text": "An",
+        "startMs": 24850,
+        "endMs": 25075
+      },
+      {
+        "text": "old",
+        "startMs": 25088,
+        "endMs": 25325
+      },
+      {
+        "text": "woman",
+        "startMs": 25338,
+        "endMs": 25662
+      },
+      {
+        "text": "Madame",
+        "startMs": 25888,
+        "endMs": 26200
+      },
+      {
+        "text": "Duval",
+        "startMs": 26212,
+        "endMs": 26675
+      },
+      {
+        "text": "lived",
+        "startMs": 26938,
+        "endMs": 27200
+      },
+      {
+        "text": "with",
+        "startMs": 27212,
+        "endMs": 27325
+      },
+      {
+        "text": "her",
+        "startMs": 27338,
+        "endMs": 27450
+      },
+      {
+        "text": "daughter",
+        "startMs": 27462,
+        "endMs": 27788
+      },
+      {
+        "text": "Camille",
+        "startMs": 27800,
+        "endMs": 28225
+      },
+      {
+        "text": "in",
+        "startMs": 28238,
+        "endMs": 28350
+      },
+      {
+        "text": "the",
+        "startMs": 28362,
+        "endMs": 28450
+      },
+      {
+        "text": "Rue",
+        "startMs": 28462,
+        "endMs": 28612
+      },
+      {
+        "text": "Morgue",
+        "startMs": 28625,
+        "endMs": 29112
+      },
+      {
+        "text": "Neighbours",
+        "startMs": 29975,
+        "endMs": 30475
+      },
+      {
+        "text": "heard",
+        "startMs": 30488,
+        "endMs": 30675
+      },
+      {
+        "text": "a",
+        "startMs": 30688,
+        "endMs": 30738
+      },
+      {
+        "text": "scream",
+        "startMs": 30750,
+        "endMs": 31125
+      },
+      {
+        "text": "in",
+        "startMs": 31138,
+        "endMs": 31212
+      },
+      {
+        "text": "the",
+        "startMs": 31225,
+        "endMs": 31288
+      },
+      {
+        "text": "night",
+        "startMs": 31300,
+        "endMs": 31675
+      },
+      {
+        "text": "and",
+        "startMs": 31688,
+        "endMs": 31825
+      },
+      {
+        "text": "called",
+        "startMs": 31838,
+        "endMs": 32112
+      },
+      {
+        "text": "the",
+        "startMs": 32125,
+        "endMs": 32188
+      },
+      {
+        "text": "police",
+        "startMs": 32200,
+        "endMs": 32788
+      },
+      {
+        "text": "When",
+        "startMs": 33650,
+        "endMs": 33838
+      },
+      {
+        "text": "the",
+        "startMs": 33850,
+        "endMs": 33950
+      },
+      {
+        "text": "door",
+        "startMs": 33962,
+        "endMs": 34188
+      },
+      {
+        "text": "was",
+        "startMs": 34200,
+        "endMs": 34375
+      },
+      {
+        "text": "opened",
+        "startMs": 34388,
+        "endMs": 34738
+      },
+      {
+        "text": "the",
+        "startMs": 35050,
+        "endMs": 35150
+      },
+      {
+        "text": "police",
+        "startMs": 35162,
+        "endMs": 35562
+      },
+      {
+        "text": "found",
+        "startMs": 35575,
+        "endMs": 35862
+      },
+      {
+        "text": "the",
+        "startMs": 35875,
+        "endMs": 35950
+      },
+      {
+        "text": "old",
+        "startMs": 35962,
+        "endMs": 36238
+      },
+      {
+        "text": "woman",
+        "startMs": 36250,
+        "endMs": 36575
+      },
+      {
+        "text": "dead",
+        "startMs": 36588,
+        "endMs": 36812
+      },
+      {
+        "text": "in",
+        "startMs": 36825,
+        "endMs": 36888
+      },
+      {
+        "text": "the",
+        "startMs": 36900,
+        "endMs": 36988
+      },
+      {
+        "text": "courtyard",
+        "startMs": 37000,
+        "endMs": 37550
+      },
+      {
+        "text": "and",
+        "startMs": 37562,
+        "endMs": 37700
+      },
+      {
+        "text": "her",
+        "startMs": 37712,
+        "endMs": 37838
+      },
+      {
+        "text": "daughter",
+        "startMs": 37850,
+        "endMs": 38188
+      },
+      {
+        "text": "dead",
+        "startMs": 38200,
+        "endMs": 38425
+      },
+      {
+        "text": "in",
+        "startMs": 38438,
+        "endMs": 38512
+      },
+      {
+        "text": "the",
+        "startMs": 38525,
+        "endMs": 38600
+      },
+      {
+        "text": "bedroom",
+        "startMs": 38612,
+        "endMs": 39150
+      },
+      {
+        "text": "The",
+        "startMs": 40012,
+        "endMs": 40188
+      },
+      {
+        "text": "daughter",
+        "startMs": 40200,
+        "endMs": 40562
+      },
+      {
+        "text": "had",
+        "startMs": 40575,
+        "endMs": 40738
+      },
+      {
+        "text": "been",
+        "startMs": 40750,
+        "endMs": 40938
+      },
+      {
+        "text": "strangled",
+        "startMs": 40950,
+        "endMs": 41500
+      },
+      {
+        "text": "and",
+        "startMs": 41512,
+        "endMs": 41688
+      },
+      {
+        "text": "pushed",
+        "startMs": 41700,
+        "endMs": 42038
+      },
+      {
+        "text": "up",
+        "startMs": 42050,
+        "endMs": 42188
+      },
+      {
+        "text": "the",
+        "startMs": 42200,
+        "endMs": 42288
+      },
+      {
+        "text": "chimney",
+        "startMs": 42300,
+        "endMs": 42825
+      },
+      {
+        "text": "The",
+        "startMs": 43688,
+        "endMs": 43888
+      },
+      {
+        "text": "room",
+        "startMs": 43900,
+        "endMs": 44150
+      },
+      {
+        "text": "was",
+        "startMs": 44162,
+        "endMs": 44312
+      },
+      {
+        "text": "locked",
+        "startMs": 44325,
+        "endMs": 44625
+      },
+      {
+        "text": "from",
+        "startMs": 44638,
+        "endMs": 44775
+      },
+      {
+        "text": "the",
+        "startMs": 44788,
+        "endMs": 44838
+      },
+      {
+        "text": "inside",
+        "startMs": 44850,
+        "endMs": 45450
+      },
+      {
+        "text": "and",
+        "startMs": 45638,
+        "endMs": 45762
+      },
+      {
+        "text": "the",
+        "startMs": 45775,
+        "endMs": 45862
+      },
+      {
+        "text": "windows",
+        "startMs": 45875,
+        "endMs": 46325
+      },
+      {
+        "text": "were",
+        "startMs": 46338,
+        "endMs": 46462
+      },
+      {
+        "text": "closed",
+        "startMs": 46475,
+        "endMs": 47088
+      },
+      {
+        "text": "A",
+        "startMs": 47950,
+        "endMs": 48075
+      },
+      {
+        "text": "large",
+        "startMs": 48088,
+        "endMs": 48450
+      },
+      {
+        "text": "sum",
+        "startMs": 48462,
+        "endMs": 48638
+      },
+      {
+        "text": "of",
+        "startMs": 48650,
+        "endMs": 48750
+      },
+      {
+        "text": "gold",
+        "startMs": 48762,
+        "endMs": 49075
+      },
+      {
+        "text": "lay",
+        "startMs": 49088,
+        "endMs": 49288
+      },
+      {
+        "text": "on",
+        "startMs": 49300,
+        "endMs": 49400
+      },
+      {
+        "text": "the",
+        "startMs": 49412,
+        "endMs": 49475
+      },
+      {
+        "text": "floor",
+        "startMs": 49488,
+        "endMs": 49862
+      },
+      {
+        "text": "untouched",
+        "startMs": 50050,
+        "endMs": 50725
+      },
+      {
+        "text": "The",
+        "startMs": 51588,
+        "endMs": 51750
+      },
+      {
+        "text": "police",
+        "startMs": 51762,
+        "endMs": 52188
+      },
+      {
+        "text": "could",
+        "startMs": 52200,
+        "endMs": 52350
+      },
+      {
+        "text": "not",
+        "startMs": 52362,
+        "endMs": 52600
+      },
+      {
+        "text": "understand",
+        "startMs": 52612,
+        "endMs": 53238
+      },
+      {
+        "text": "how",
+        "startMs": 53250,
+        "endMs": 53400
+      },
+      {
+        "text": "the",
+        "startMs": 53412,
+        "endMs": 53525
+      },
+      {
+        "text": "killer",
+        "startMs": 53538,
+        "endMs": 53862
+      },
+      {
+        "text": "had",
+        "startMs": 53875,
+        "endMs": 54050
+      },
+      {
+        "text": "entered",
+        "startMs": 54062,
+        "endMs": 54425
+      },
+      {
+        "text": "or",
+        "startMs": 54438,
+        "endMs": 54575
+      },
+      {
+        "text": "left",
+        "startMs": 54588,
+        "endMs": 55088
+      },
+      {
+        "text": "The",
+        "startMs": 55950,
+        "endMs": 56125
+      },
+      {
+        "text": "neighbours",
+        "startMs": 56138,
+        "endMs": 56575
+      },
+      {
+        "text": "gave",
+        "startMs": 56588,
+        "endMs": 56825
+      },
+      {
+        "text": "the",
+        "startMs": 56838,
+        "endMs": 56912
+      },
+      {
+        "text": "most",
+        "startMs": 56925,
+        "endMs": 57225
+      },
+      {
+        "text": "confusing",
+        "startMs": 57238,
+        "endMs": 57812
+      },
+      {
+        "text": "evidence",
+        "startMs": 57825,
+        "endMs": 58450
+      },
+      {
+        "text": "Several",
+        "startMs": 59325,
+        "endMs": 59762
+      },
+      {
+        "text": "people",
+        "startMs": 59775,
+        "endMs": 60125
+      },
+      {
+        "text": "heard",
+        "startMs": 60138,
+        "endMs": 60350
+      },
+      {
+        "text": "two",
+        "startMs": 60362,
+        "endMs": 60562
+      },
+      {
+        "text": "voices",
+        "startMs": 60575,
+        "endMs": 61038
+      },
+      {
+        "text": "at",
+        "startMs": 61050,
+        "endMs": 61125
+      },
+      {
+        "text": "the",
+        "startMs": 61138,
+        "endMs": 61225
+      },
+      {
+        "text": "same",
+        "startMs": 61238,
+        "endMs": 61488
+      },
+      {
+        "text": "moment",
+        "startMs": 61500,
+        "endMs": 62000
+      },
+      {
+        "text": "One",
+        "startMs": 62875,
+        "endMs": 63188
+      },
+      {
+        "text": "voice",
+        "startMs": 63200,
+        "endMs": 63538
+      },
+      {
+        "text": "was",
+        "startMs": 63550,
+        "endMs": 63712
+      },
+      {
+        "text": "low",
+        "startMs": 63725,
+        "endMs": 63938
+      },
+      {
+        "text": "and",
+        "startMs": 63950,
+        "endMs": 64050
+      },
+      {
+        "text": "French",
+        "startMs": 64062,
+        "endMs": 64512
+      },
+      {
+        "text": "the",
+        "startMs": 64738,
+        "endMs": 64838
+      },
+      {
+        "text": "other",
+        "startMs": 64850,
+        "endMs": 65138
+      },
+      {
+        "text": "was",
+        "startMs": 65150,
+        "endMs": 65288
+      },
+      {
+        "text": "high",
+        "startMs": 65300,
+        "endMs": 65550
+      },
+      {
+        "text": "and",
+        "startMs": 65562,
+        "endMs": 65662
+      },
+      {
+        "text": "shrill",
+        "startMs": 65675,
+        "endMs": 66125
+      },
+      {
+        "text": "Nobody",
+        "startMs": 66988,
+        "endMs": 67462
+      },
+      {
+        "text": "could",
+        "startMs": 67475,
+        "endMs": 67638
+      },
+      {
+        "text": "agree",
+        "startMs": 67650,
+        "endMs": 67950
+      },
+      {
+        "text": "about",
+        "startMs": 67962,
+        "endMs": 68200
+      },
+      {
+        "text": "the",
+        "startMs": 68212,
+        "endMs": 68312
+      },
+      {
+        "text": "language",
+        "startMs": 68325,
+        "endMs": 68775
+      },
+      {
+        "text": "of",
+        "startMs": 68788,
+        "endMs": 68862
+      },
+      {
+        "text": "the",
+        "startMs": 68875,
+        "endMs": 68962
+      },
+      {
+        "text": "second",
+        "startMs": 68975,
+        "endMs": 69288
+      },
+      {
+        "text": "voice",
+        "startMs": 69300,
+        "endMs": 69838
+      },
+      {
+        "text": "A",
+        "startMs": 70700,
+        "endMs": 70850
+      },
+      {
+        "text": "Frenchman",
+        "startMs": 70862,
+        "endMs": 71400
+      },
+      {
+        "text": "thought",
+        "startMs": 71412,
+        "endMs": 71638
+      },
+      {
+        "text": "it",
+        "startMs": 71650,
+        "endMs": 71712
+      },
+      {
+        "text": "was",
+        "startMs": 71725,
+        "endMs": 71862
+      },
+      {
+        "text": "Spanish",
+        "startMs": 71875,
+        "endMs": 72412
+      },
+      {
+        "text": "a",
+        "startMs": 72612,
+        "endMs": 72662
+      },
+      {
+        "text": "Spaniard",
+        "startMs": 72675,
+        "endMs": 73188
+      },
+      {
+        "text": "thought",
+        "startMs": 73200,
+        "endMs": 73400
+      },
+      {
+        "text": "it",
+        "startMs": 73412,
+        "endMs": 73488
+      },
+      {
+        "text": "was",
+        "startMs": 73500,
+        "endMs": 73638
+      },
+      {
+        "text": "English",
+        "startMs": 73650,
+        "endMs": 74125
+      },
+      {
+        "text": "an",
+        "startMs": 74350,
+        "endMs": 74475
+      },
+      {
+        "text": "Englishman",
+        "startMs": 74488,
+        "endMs": 75000
+      },
+      {
+        "text": "thought",
+        "startMs": 75012,
+        "endMs": 75225
+      },
+      {
+        "text": "it",
+        "startMs": 75238,
+        "endMs": 75312
+      },
+      {
+        "text": "was",
+        "startMs": 75325,
+        "endMs": 75475
+      },
+      {
+        "text": "German",
+        "startMs": 75488,
+        "endMs": 75975
+      },
+      {
+        "text": "The",
+        "startMs": 76850,
+        "endMs": 77025
+      },
+      {
+        "text": "voice",
+        "startMs": 77038,
+        "endMs": 77388
+      },
+      {
+        "text": "was",
+        "startMs": 77400,
+        "endMs": 77562
+      },
+      {
+        "text": "strange",
+        "startMs": 77575,
+        "endMs": 77988
+      },
+      {
+        "text": "to",
+        "startMs": 78000,
+        "endMs": 78100
+      },
+      {
+        "text": "everyone",
+        "startMs": 78112,
+        "endMs": 78712
+      },
+      {
+        "text": "and",
+        "startMs": 78975,
+        "endMs": 79125
+      },
+      {
+        "text": "nobody",
+        "startMs": 79138,
+        "endMs": 79538
+      },
+      {
+        "text": "understood",
+        "startMs": 79550,
+        "endMs": 80062
+      },
+      {
+        "text": "a",
+        "startMs": 80075,
+        "endMs": 80125
+      },
+      {
+        "text": "single",
+        "startMs": 80138,
+        "endMs": 80475
+      },
+      {
+        "text": "word",
+        "startMs": 80488,
+        "endMs": 80938
+      },
+      {
+        "text": "Dupin",
+        "startMs": 81800,
+        "endMs": 82300
+      },
+      {
+        "text": "read",
+        "startMs": 82312,
+        "endMs": 82512
+      },
+      {
+        "text": "the",
+        "startMs": 82525,
+        "endMs": 82612
+      },
+      {
+        "text": "report",
+        "startMs": 82625,
+        "endMs": 83038
+      },
+      {
+        "text": "twice",
+        "startMs": 83050,
+        "endMs": 83400
+      },
+      {
+        "text": "and",
+        "startMs": 83412,
+        "endMs": 83525
+      },
+      {
+        "text": "smiled",
+        "startMs": 83538,
+        "endMs": 84125
+      },
+      {
+        "text": "The",
+        "startMs": 84988,
+        "endMs": 85162
+      },
+      {
+        "text": "police",
+        "startMs": 85175,
+        "endMs": 85550
+      },
+      {
+        "text": "are",
+        "startMs": 85562,
+        "endMs": 85662
+      },
+      {
+        "text": "looking",
+        "startMs": 85675,
+        "endMs": 86012
+      },
+      {
+        "text": "for",
+        "startMs": 86025,
+        "endMs": 86225
+      },
+      {
+        "text": "a",
+        "startMs": 86238,
+        "endMs": 86312
+      },
+      {
+        "text": "reason",
+        "startMs": 86325,
+        "endMs": 86750
+      },
+      {
+        "text": "he",
+        "startMs": 86925,
+        "endMs": 87038
+      },
+      {
+        "text": "said",
+        "startMs": 87050,
+        "endMs": 87375
+      },
+      {
+        "text": "but",
+        "startMs": 87625,
+        "endMs": 87750
+      },
+      {
+        "text": "they",
+        "startMs": 87762,
+        "endMs": 87862
+      },
+      {
+        "text": "have",
+        "startMs": 87875,
+        "endMs": 88012
+      },
+      {
+        "text": "not",
+        "startMs": 88025,
+        "endMs": 88275
+      },
+      {
+        "text": "looked",
+        "startMs": 88288,
+        "endMs": 88525
+      },
+      {
+        "text": "at",
+        "startMs": 88538,
+        "endMs": 88588
+      },
+      {
+        "text": "the",
+        "startMs": 88600,
+        "endMs": 88675
+      },
+      {
+        "text": "evidence",
+        "startMs": 88688,
+        "endMs": 89375
+      },
+      {
+        "text": "He",
+        "startMs": 90250,
+        "endMs": 90412
+      },
+      {
+        "text": "put",
+        "startMs": 90425,
+        "endMs": 90638
+      },
+      {
+        "text": "on",
+        "startMs": 90650,
+        "endMs": 90788
+      },
+      {
+        "text": "his",
+        "startMs": 90800,
+        "endMs": 90950
+      },
+      {
+        "text": "coat",
+        "startMs": 90962,
+        "endMs": 91288
+      },
+      {
+        "text": "and",
+        "startMs": 91300,
+        "endMs": 91450
+      },
+      {
+        "text": "asked",
+        "startMs": 91462,
+        "endMs": 91775
+      },
+      {
+        "text": "me",
+        "startMs": 91788,
+        "endMs": 91900
+      },
+      {
+        "text": "to",
+        "startMs": 91912,
+        "endMs": 92000
+      },
+      {
+        "text": "follow",
+        "startMs": 92012,
+        "endMs": 92350
+      },
+      {
+        "text": "him",
+        "startMs": 92362,
+        "endMs": 92700
+      },
+      {
+        "text": "Let",
+        "startMs": 93575,
+        "endMs": 93838
+      },
+      {
+        "text": "us",
+        "startMs": 93850,
+        "endMs": 93988
+      },
+      {
+        "text": "visit",
+        "startMs": 94000,
+        "endMs": 94275
+      },
+      {
+        "text": "the",
+        "startMs": 94288,
+        "endMs": 94362
+      },
+      {
+        "text": "house",
+        "startMs": 94375,
+        "endMs": 94775
+      },
+      {
+        "text": "he",
+        "startMs": 94888,
+        "endMs": 94988
+      },
+      {
+        "text": "said",
+        "startMs": 95000,
+        "endMs": 95388
+      },
+      {
+        "text": "I",
+        "startMs": 96250,
+        "endMs": 96375
+      },
+      {
+        "text": "want",
+        "startMs": 96388,
+        "endMs": 96612
+      },
+      {
+        "text": "to",
+        "startMs": 96625,
+        "endMs": 96688
+      },
+      {
+        "text": "see",
+        "startMs": 96700,
+        "endMs": 96888
+      },
+      {
+        "text": "the",
+        "startMs": 96900,
+        "endMs": 97025
+      },
+      {
+        "text": "room",
+        "startMs": 97038,
+        "endMs": 97250
+      },
+      {
+        "text": "with",
+        "startMs": 97262,
+        "endMs": 97400
+      },
+      {
+        "text": "my",
+        "startMs": 97412,
+        "endMs": 97612
+      },
+      {
+        "text": "own",
+        "startMs": 97625,
+        "endMs": 97838
+      },
+      {
+        "text": "eyes",
+        "startMs": 97850,
+        "endMs": 98312
+      },
+      {
+        "text": "The",
+        "startMs": 99175,
+        "endMs": 99362
+      },
+      {
+        "text": "answer",
+        "startMs": 99375,
+        "endMs": 99800
+      },
+      {
+        "text": "is",
+        "startMs": 99812,
+        "endMs": 99938
+      },
+      {
+        "text": "almost",
+        "startMs": 99950,
+        "endMs": 100325
+      },
+      {
+        "text": "certainly",
+        "startMs": 100338,
+        "endMs": 100800
+      },
+      {
+        "text": "stranger",
+        "startMs": 100812,
+        "endMs": 101338
+      },
+      {
+        "text": "than",
+        "startMs": 101350,
+        "endMs": 101462
+      },
+      {
+        "text": "the",
+        "startMs": 101475,
+        "endMs": 101550
+      },
+      {
+        "text": "crime",
+        "startMs": 101562,
+        "endMs": 101850
+      },
+      {
+        "text": "itself",
+        "startMs": 101862,
+        "endMs": 102450
+      }
+    ]
+  }
+}

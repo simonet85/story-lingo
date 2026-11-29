@@ -11,8 +11,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import packs
+from .access import is_subscription_active
+from .auth import require_user
 from .config import Settings
-from .models import Book
+from .models import Book, Subscription
 
 router = APIRouter()
 
@@ -37,6 +39,21 @@ def _book_or_404(session: Session, book_id: str) -> Book:
     if book is None:
         raise HTTPException(status_code=404, detail=f'Unknown book "{book_id}".')
     return book
+
+
+def _require_download_access(
+    request: Request, session: Session, book: Book
+) -> None:
+    if book.is_free:
+        return
+    context = require_user(request, request.app.state.auth_verifier)
+    if not is_subscription_active(session.get(Subscription, context.user_id)):
+        raise HTTPException(status_code=403, detail="Abonnement requis")
+
+
+def _cache_control(book: Book, max_age: int) -> str:
+    scope = "public" if book.is_free else "private"
+    return f"{scope}, max-age={max_age}"
 
 
 def _etag_matches(header: str, etag: str) -> bool:
@@ -96,6 +113,7 @@ def download_descriptor(
     session: Session = Depends(get_session),
 ) -> Response:
     book = _book_or_404(session, book_id)
+    _require_download_access(request, session, book)
     try:
         descriptor = packs.download_descriptor(book, settings)
     except packs.PackError as error:
@@ -118,12 +136,13 @@ def download_file(
     session: Session = Depends(get_session),
 ) -> Response:
     book = _book_or_404(session, book_id)
+    _require_download_access(request, session, book)
     try:
         data = packs.download_file_bytes(book, settings, relative_path)
     except packs.PackError as error:
         raise HTTPException(status_code=404, detail=str(error)) from error
     etag = '"' + hashlib.sha256(data).hexdigest() + '"'
-    headers = {"ETag": etag, "Cache-Control": "public, max-age=3600"}
+    headers = {"ETag": etag, "Cache-Control": _cache_control(book, 3600)}
     incoming = request.headers.get("if-none-match")
     if incoming and _etag_matches(incoming, etag):
         return Response(status_code=304, headers=headers)
@@ -173,6 +192,7 @@ def audio(
     session: Session = Depends(get_session),
 ) -> Response:
     book = _book_or_404(session, book_id)
+    _require_download_access(request, session, book)
     try:
         path = packs.audio_file(book, settings, filename)
     except packs.PackError as error:
@@ -182,7 +202,7 @@ def audio(
     size = len(data)
     headers = {
         "Accept-Ranges": "bytes",
-        "Cache-Control": "public, max-age=86400",
+        "Cache-Control": _cache_control(book, 86400),
         "ETag": '"' + hashlib.sha256(data).hexdigest() + '"',
     }
     range_header = request.headers.get("range")

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "1.0.0",
+  "id": "frankenstein-b2",
+  "title": "Frankenstein",
+  "titleFr": "Frankenstein",
+  "author": "Mary Shelley",
+  "level": "b2",
+  "descriptionFr": "À Ingolstadt, Victor Frankenstein donne la vie à une créature faite de chair morte. Rejetée par son créateur, la créature apprend à parler, à haïr et à poursuivre son auteur jusqu’aux glaces du Nord.",
+  "genres": [
+    "gothic"
+  ],
+  "isFree": true,
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "number": 1,
+      "title": "The Creation",
+      "asset": "assets/content/frankenstein-b2/chapters/chapter-01.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 15
+    },
+    {
+      "id": "chapter-02",
+      "number": 2,
+      "title": "The Creature",
+      "asset": "assets/content/frankenstein-b2/chapters/chapter-02.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 14
+    },
+    {
+      "id": "chapter-03",
+      "number": 3,
+      "title": "The Chase",
+      "asset": "assets/content/frankenstein-b2/chapters/chapter-03.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 14
+    }
+  ]
+}

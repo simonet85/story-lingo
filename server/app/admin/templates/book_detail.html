@@ -66,6 +66,10 @@
       </div>
       <div><dt>Mise à jour</dt><dd>{{ book.updated_at }}</dd></div>
       <div class="full"><dt>Description</dt><dd>{{ book.description_fr }}</dd></div>
+      <div class="full">
+        <dt>Genres</dt>
+        <dd>{{ book.genres|join(', ') if book.genres else '—' }}</dd>
+      </div>
     </dl>
   </section>
 

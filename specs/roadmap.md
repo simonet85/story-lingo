@@ -67,7 +67,9 @@ Les phases sont volontairement petites : chacune est une tranche livrable, testa
 - Lecture et révision garanties sans réseau
 
 ## Phase 13 — Freemium & paywall
-- 1 à 2 livres gratuits, verrouillage du reste du catalogue
+- 1 à 2 livres gratuits, verrouillage du reste du catalogue (amendé
+  phase 20 : 3 starters gratuits, un par niveau ; téléchargements payants
+  protégés côté serveur)
 - Abonnements mensuel/annuel via RevenueCat, restauration d'achats, gestion d'état
 - Écrans de conversion alignés avec les principes produit (pas de culpabilisation)
 

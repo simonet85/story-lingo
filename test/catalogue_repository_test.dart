@@ -215,10 +215,7 @@ void main() {
     expect(result.fromCache, isTrue);
     expect(result.stale, isFalse);
     expect(server.requestsTo('/v1/catalogue'), 2);
-    expect(
-      server.requests.last.headers['If-None-Match'],
-      _FakeServer.etag,
-    );
+    expect(server.requests.last.headers['If-None-Match'], _FakeServer.etag);
   });
 
   test('falls back to the stale cache when the network fails', () async {
@@ -253,10 +250,7 @@ void main() {
 
   test('times out a slow catalogue request', () async {
     final server = _FakeServer()..hang = true;
-    final harness = _Harness(
-      server,
-      timeout: const Duration(milliseconds: 20),
-    );
+    final harness = _Harness(server, timeout: const Duration(milliseconds: 20));
 
     await expectLater(
       harness.repository.loadCatalogue(),

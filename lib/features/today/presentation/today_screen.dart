@@ -6,7 +6,6 @@ import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/activity_table.dart';
 import '../../../core/ui/app_card.dart';
-import '../../../core/ui/async_state_view.dart';
 import '../../../core/ui/book_cover.dart';
 import '../../../core/ui/progress_bar.dart';
 import '../../../core/ui/section_header.dart';
@@ -14,6 +13,8 @@ import '../../../core/ui/stat_card.dart';
 import '../../analytics/presentation/consent_card.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/book_manifest.dart';
+import '../../content/domain/catalogue.dart';
+import '../../downloads/presentation/book_download_control.dart';
 import '../../library/application/start_book_provider.dart';
 import '../../program/domain/program_progress.dart';
 import '../../program/domain/program_schedule.dart';
@@ -32,7 +33,10 @@ class TodayScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(programProgressProvider);
-    final book = ref.watch(todayManifestProvider);
+    final today = ref.watch(todayBookProvider);
+    final catalogueAsync = ref.watch(catalogueProvider);
+    final catalogue = catalogueAsync.value;
+    ref.watch(programLegacyMigrationProvider);
     final queue = ref.watch(reviewQueueProvider);
     final cardCount = ref.watch(srsProvider).length;
     final stats = ref.watch(dashboardStatsProvider);
@@ -41,28 +45,31 @@ class TodayScreen extends ConsumerWidget {
 
     final wide = MediaQuery.sizeOf(context).width >= AppSizes.wideBreakpoint;
 
-    final sessionCard = AsyncStateView<BookManifest>(
-      value: book,
-      loading: const _SessionLoadingCard(),
-      errorTitle: 'Impossible de charger votre session.',
-      onRetry: () {
-        ref.invalidate(todayManifestProvider);
-        ref.invalidate(catalogueProvider);
-      },
-      builder: (manifest) {
-        final chapter = chapterForDay(manifest, progress.currentDay);
-        final readingState = ref
-            .read(readingProgressProvider.notifier)
-            .stateFor(manifest.id, chapter.id);
-        return _ProgramCard(
-          progress: progress,
-          book: manifest,
-          chapter: chapter,
-          readingState: readingState,
-          onStart: () => context.push('/read/${manifest.id}/${chapter.id}'),
-        );
-      },
-    );
+    final sessionCard = switch (today) {
+      AsyncValue(hasError: true) => _SessionErrorCard(
+        onRetry: () {
+          ref.invalidate(todayBookProvider);
+          ref.invalidate(todayManifestProvider);
+          ref.invalidate(catalogueProvider);
+        },
+      ),
+      AsyncValue(:final value?) when value.status == TodayBookStatus.ready =>
+        _readyCard(context, ref, value.manifest!, progress),
+      AsyncValue(:final value?) when value.status == TodayBookStatus.locked =>
+        _LockedSessionCard(book: value.book),
+      AsyncValue(:final value?) => _NotInstalledSessionCard(
+        book: value.book,
+        offline: catalogue?.isOffline ?? false,
+      ),
+      _ when catalogueAsync.hasError => _SessionErrorCard(
+        onRetry: () {
+          ref.invalidate(todayBookProvider);
+          ref.invalidate(todayManifestProvider);
+          ref.invalidate(catalogueProvider);
+        },
+      ),
+      _ => const _SessionLoadingCard(),
+    };
     final wordsCard = _DailyWordsCard(queue: queue, cardCount: cardCount);
     const footnote = _LibraryFootnote();
 
@@ -138,6 +145,25 @@ class TodayScreen extends ConsumerWidget {
       ),
     );
   }
+
+  Widget _readyCard(
+    BuildContext context,
+    WidgetRef ref,
+    BookManifest manifest,
+    ProgramProgress progress,
+  ) {
+    final chapter = chapterForDay(manifest, progress.currentDay);
+    final readingState = ref
+        .read(readingProgressProvider.notifier)
+        .stateFor(manifest.id, chapter.id);
+    return _ProgramCard(
+      progress: progress,
+      book: manifest,
+      chapter: chapter,
+      readingState: readingState,
+      onStart: () => context.push('/read/${manifest.id}/${chapter.id}'),
+    );
+  }
 }
 
 class _SessionLoadingCard extends StatelessWidget {
@@ -165,6 +191,178 @@ class _SessionLoadingCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _SessionErrorCard extends StatelessWidget {
+  const _SessionErrorCard({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Impossible de charger votre session.',
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          FilledButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh),
+            label: const Text('Réessayer'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LockedSessionCard extends StatelessWidget {
+  const _LockedSessionCard({required this.book});
+
+  final CatalogueBook book;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _SessionBookHeader(book: book),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.lock_outline,
+                size: 18,
+                color: scheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: Text(
+                  'Ce livre fait partie de l’abonnement. Les trois livres '
+                  'offerts restent accessibles sans abonnement.',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: () => context.push('/paywall?source=locked_book'),
+              icon: const Icon(Icons.lock_open),
+              label: const Text('Débloquer avec l’abonnement'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NotInstalledSessionCard extends StatelessWidget {
+  const _NotInstalledSessionCard({required this.book, required this.offline});
+
+  final CatalogueBook book;
+  final bool offline;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _SessionBookHeader(book: book),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                offline ? Icons.cloud_off_outlined : Icons.download_outlined,
+                size: 18,
+                color: scheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: Text(
+                  offline
+                      ? 'Hors ligne : ce livre n’est pas installé sur cet '
+                            'appareil. Reconnectez-vous pour le télécharger.'
+                      : 'Téléchargez ce livre pour commencer votre parcours '
+                            'hors ligne.',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          BookDownloadControl(
+            bookId: book.id,
+            availableVersion: book.packVersion,
+            downloadLabel: 'Télécharger (≈ 2,5 Mo)',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SessionBookHeader extends StatelessWidget {
+  const _SessionBookHeader({required this.book});
+
+  final CatalogueBook book;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 76,
+          height: 100,
+          child: BookCover(title: book.title, seed: book.id, compact: true),
+        ),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(book.title, style: theme.textTheme.titleLarge),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                book.titleFr,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                '${book.level.shortLabel} · ${book.author}',
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

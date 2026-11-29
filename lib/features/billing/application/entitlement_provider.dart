@@ -32,8 +32,7 @@ class EntitlementState {
   final bool loaded;
 
   bool isActiveAt(DateTime now) =>
-      (gateway?.isActiveAt(now) ?? false) ||
-      (server?.isActiveAt(now) ?? false);
+      (gateway?.isActiveAt(now) ?? false) || (server?.isActiveAt(now) ?? false);
 
   DateTime? get expiresAt {
     final gatewayExpiry = gateway?.expiresAt;

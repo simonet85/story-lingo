@@ -25,6 +25,21 @@ void main() {
     };
   });
 
+  test('the bundle ships the three starters without duplicates', () async {
+    final manifests = await ContentRepository().loadEmbeddedManifests();
+
+    expect(manifests.map((manifest) => manifest.id), [
+      'sleepy-hollow-a2',
+      'speckled-band-b1',
+      'frankenstein-b2',
+    ]);
+    expect(manifests.map((manifest) => manifest.level.shortLabel), [
+      'A2',
+      'B1',
+      'B2',
+    ]);
+  });
+
   test('manifest describes the complete B1 book', () {
     expect(manifest.schemaVersion, 1);
     expect(manifest.packVersion, '1.0.0');

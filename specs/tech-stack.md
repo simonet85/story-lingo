@@ -51,6 +51,17 @@ Deux modes, un seul actif à la fois côté app :
 Le mode `STORYLINGO_DEV_AUTH=1` (jeton email seul) est réservé aux
 diagnostics et aux vérifications curl ; l'app ne l'utilise pas.
 
+### Une API, deux clients
+
+L'API publique `/v1` est le contrat unique de l'app mobile et de la build web
+de consultation : mêmes routes catalogue, auth, sync et entitlements. L'admin
+est isolé sous `/admin`, hors `/v1`, monté uniquement quand
+`STORYLINGO_ADMIN_TOKEN` est défini et protégé par sa propre session. Le
+client mobile utilise un jeton Bearer ; le déploiement web devra autoriser
+explicitement son origine (la configuration CORS de développement ne couvre
+que `localhost` et `127.0.0.1`). Aucun endpoint propre à un client n'est
+ajouté à `/v1` sans nécessité produit.
+
 ## Format de contenu
 
 - Packs **versionnés et signés** : manifest, chapitres JSON (texte tokenisé, mots annotés, timings), audio, médias.

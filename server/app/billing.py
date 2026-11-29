@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hmac
-import time
 from datetime import datetime, timezone
 from typing import Annotated, Any
 
@@ -9,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
+from .access import is_subscription_active, now_ms
 from .auth import AuthContext, UserDep, VerifierDep, require_user
 from .config import Settings
 from .models import Subscription
@@ -17,7 +17,6 @@ from .routes import get_session, get_settings
 router = APIRouter(tags=["billing"])
 
 DAY_MS = 24 * 60 * 60 * 1000
-ACTIVE_STATUSES = frozenset({"active", "grace", "cancelled"})
 STATUS_BY_EVENT = {
     "INITIAL_PURCHASE": "active",
     "RENEWAL": "active",
@@ -30,7 +29,7 @@ STATUS_BY_EVENT = {
 
 
 def _now_ms() -> int:
-    return int(time.time() * 1000)
+    return now_ms()
 
 
 def _now() -> datetime:
@@ -45,16 +44,10 @@ def _iso_utc(ms: int) -> str:
     )
 
 
-def _is_active(row: Subscription | None, now_ms: int) -> bool:
-    if row is None or row.status not in ACTIVE_STATUSES:
-        return False
-    return row.expires_at_ms is None or row.expires_at_ms > now_ms
-
-
 def entitlement_payload(row: Subscription | None) -> dict[str, Any]:
-    now_ms = _now_ms()
+    checked_at = _now_ms()
     return {
-        "active": _is_active(row, now_ms),
+        "active": is_subscription_active(row, checked_at),
         "status": row.status if row is not None else "none",
         "source": row.source if row is not None else None,
         "productId": row.product_id if row is not None else None,
@@ -63,7 +56,7 @@ def entitlement_payload(row: Subscription | None) -> dict[str, Any]:
             if row is not None and row.expires_at_ms is not None
             else None
         ),
-        "checkedAt": _iso_utc(now_ms),
+        "checkedAt": _iso_utc(checked_at),
     }
 
 

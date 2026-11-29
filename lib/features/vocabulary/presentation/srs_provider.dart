@@ -71,11 +71,9 @@ class SrsController extends Notifier<List<SrsCard>> {
 
     final current = state[index];
     final now = ref.read(nowProvider)().toUtc();
-    final result = ref.read(srsSchedulerProvider).reviewCard(
-      current.card,
-      rating,
-      reviewDateTime: now,
-    );
+    final result = ref
+        .read(srsSchedulerProvider)
+        .reviewCard(current.card, rating, reviewDateTime: now);
     final updated = SrsCard(
       entry: current.entry,
       card: result.card,

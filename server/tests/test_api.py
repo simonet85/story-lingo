@@ -30,6 +30,7 @@ def test_catalogue(client: TestClient) -> None:
     assert book["totalMinutes"] == 2
     assert book["newWordCount"] == 1
     assert book["isFree"] is True
+    assert book["genres"] == []
     assert book["manifestUrl"] == "/v1/books/demo-book"
     assert response.headers["etag"].startswith('"')
 

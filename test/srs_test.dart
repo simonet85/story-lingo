@@ -86,9 +86,18 @@ SrsCard _card(
 void main() {
   group('srsCardIdFor', () {
     test('is stable and 32-bit', () {
-      expect(srsCardIdFor('sleepy-hollow/mist'), srsCardIdFor('sleepy-hollow/mist'));
-      expect(srsCardIdFor('sleepy-hollow/mist'), isNot(srsCardIdFor('sleepy-hollow/porch')));
-      expect(srsCardIdFor('sleepy-hollow/mist'), inInclusiveRange(0, 0xFFFFFFFF));
+      expect(
+        srsCardIdFor('sleepy-hollow/mist'),
+        srsCardIdFor('sleepy-hollow/mist'),
+      );
+      expect(
+        srsCardIdFor('sleepy-hollow/mist'),
+        isNot(srsCardIdFor('sleepy-hollow/porch')),
+      );
+      expect(
+        srsCardIdFor('sleepy-hollow/mist'),
+        inInclusiveRange(0, 0xFFFFFFFF),
+      );
     });
   });
 
@@ -103,8 +112,9 @@ void main() {
       _vocabulary('omen'),
     ]);
 
-    List<String> ids(List<WordEntry> entries) =>
-        [for (final entry in entries) entry.id];
+    List<String> ids(List<WordEntry> entries) => [
+      for (final entry in entries) entry.id,
+    ];
 
     test('keeps words at or above the user level and never proper nouns', () {
       final detected = detectNewWords(
@@ -114,12 +124,12 @@ void main() {
       );
 
       expect(detected, hasLength(5));
-      expect(ids(detected), containsAll(['sleepy-hollow/reputation', 'sleepy-hollow/omen']));
-      expect(ids(detected), isNot(contains('sleepy-hollow/sleepy-hollow')));
       expect(
-        ids(detected).where((id) => id == 'sleepy-hollow/porch'),
-        isEmpty,
+        ids(detected),
+        containsAll(['sleepy-hollow/reputation', 'sleepy-hollow/omen']),
       );
+      expect(ids(detected), isNot(contains('sleepy-hollow/sleepy-hollow')));
+      expect(ids(detected).where((id) => id == 'sleepy-hollow/porch'), isEmpty);
     });
 
     test('fills the session with the hardest remaining words', () {
@@ -184,7 +194,9 @@ void main() {
               due: now,
               lastReview: DateTime(2026, 11, 22, 9),
             ),
-            firstReviewedAt: i < 3 ? DateTime(2026, 11, 22, 9) : DateTime(2026, 11, 21, 9),
+            firstReviewedAt: i < 3
+                ? DateTime(2026, 11, 22, 9)
+                : DateTime(2026, 11, 21, 9),
             reviews: 1,
           ),
       ];
@@ -269,10 +281,9 @@ void main() {
 
       expect(queue.remainingNewAllowance, 0);
       expect(queue.cards, hasLength(5));
-      expect(
-        [for (final card in queue.cards) card.entry.word],
-        everyElement(startsWith('due-')),
-      );
+      expect([
+        for (final card in queue.cards) card.entry.word,
+      ], everyElement(startsWith('due-')));
     });
   });
 
@@ -392,7 +403,10 @@ void main() {
         level: UserLevel.b1,
       );
 
-      final updated = await controller.rate('sleepy-hollow/whisper', Rating.good);
+      final updated = await controller.rate(
+        'sleepy-hollow/whisper',
+        Rating.good,
+      );
 
       expect(updated, isNotNull);
       expect(updated!.reviews, 1);

@@ -1,0 +1,1752 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-02",
+  "bookId": "frankenstein-b2",
+  "number": 2,
+  "title": "The Creature",
+  "level": "b2",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "For months, the creature lived alone in the woods. He learned to find food and to hide from people. One day, he found a small "
+        },
+        {
+          "text": "cottage",
+          "vocabId": "cottage"
+        },
+        {
+          "text": " near a forest. An old man lived there with his two children. The old man was "
+        },
+        {
+          "text": "blind",
+          "vocabId": "blind"
+        },
+        {
+          "text": ", and he played soft music in the evening. The creature watched them through a hole in the wall."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "The creature listened and learned their "
+        },
+        {
+          "text": "language",
+          "vocabId": "language"
+        },
+        {
+          "text": ". He saw that the family was poor but kind. They shared their bread and helped each other. The creature wanted to be part of them. He also wanted to understand himself. He read a book about a man who was created and then "
+        },
+        {
+          "text": "abandoned",
+          "vocabId": "abandoned"
+        },
+        {
+          "text": " by his father."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "One day, the family left the cottage, and the creature entered. He spoke to the blind old man and told him his sad story. “I am alone,” he said. “People run away when they see my face. I only want a friend.” The old man showed great "
+        },
+        {
+          "text": "kindness",
+          "vocabId": "kindness"
+        },
+        {
+          "text": " and listened with "
+        },
+        {
+          "text": "patience",
+          "vocabId": "patience"
+        },
+        {
+          "text": ". For a moment, the creature felt hope."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "But when the children returned, they screamed and ran. The old man could not protect his guest. The creature left the cottage and "
+        },
+        {
+          "text": "wandered",
+          "vocabId": "wandered"
+        },
+        {
+          "text": " through the mountains. His heart was full of "
+        },
+        {
+          "text": "misery",
+          "vocabId": "misery"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "revenge",
+          "vocabId": "revenge"
+        },
+        {
+          "text": ". Why had his creator made him, only to "
+        },
+        {
+          "text": "reject",
+          "vocabId": "reject"
+        },
+        {
+          "text": " him? He decided to find Victor Frankenstein."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "The creature met Victor on a glacier. He moved quickly and easily over the ice, and Victor could not escape. “You made me,” he said. “Now you must listen. I have a "
+        },
+        {
+          "text": "request",
+          "vocabId": "request"
+        },
+        {
+          "text": ". Make a woman like me, and we will live far away from people. If you refuse, I will "
+        },
+        {
+          "text": "destroy",
+          "vocabId": "destroy"
+        },
+        {
+          "text": " everything you love.” It was a terrible "
+        },
+        {
+          "text": "threat",
+          "vocabId": "threat"
+        },
+        {
+          "text": ", and Victor felt a deep "
+        },
+        {
+          "text": "guilt",
+          "vocabId": "guilt"
+        },
+        {
+          "text": "."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "cottage",
+      "word": "cottage",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈkɒtɪdʒ/",
+      "definitionEn": "a small house in the country",
+      "translationFr": "une chaumière",
+      "example": "He found a small cottage near a forest.",
+      "cefr": "b1"
+    },
+    {
+      "id": "blind",
+      "word": "blind",
+      "partOfSpeech": "adjective",
+      "phonetic": "/blaɪnd/",
+      "definitionEn": "not able to see",
+      "translationFr": "aveugle",
+      "example": "The old man was blind.",
+      "cefr": "a2"
+    },
+    {
+      "id": "language",
+      "word": "language",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈlæŋɡwɪdʒ/",
+      "definitionEn": "the words people use to communicate",
+      "translationFr": "la langue",
+      "example": "He slowly learned their language.",
+      "cefr": "a2"
+    },
+    {
+      "id": "abandoned",
+      "word": "abandoned",
+      "partOfSpeech": "verb",
+      "phonetic": "/əˈbændənd/",
+      "definitionEn": "left alone and not cared for",
+      "translationFr": "abandonné",
+      "example": "The man was abandoned by his father.",
+      "cefr": "b2"
+    },
+    {
+      "id": "kindness",
+      "word": "kindness",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈkaɪndnəs/",
+      "definitionEn": "the quality of being friendly and caring",
+      "translationFr": "la bonté",
+      "example": "The old man showed great kindness.",
+      "cefr": "b1"
+    },
+    {
+      "id": "patience",
+      "word": "patience",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈpeɪʃns/",
+      "definitionEn": "the ability to wait without becoming angry",
+      "translationFr": "la patience",
+      "example": "He listened with patience.",
+      "cefr": "b1"
+    },
+    {
+      "id": "wandered",
+      "word": "wandered",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈwɒndəd/",
+      "definitionEn": "walked slowly without a clear direction",
+      "translationFr": "erra",
+      "example": "He wandered through the mountains.",
+      "cefr": "b1"
+    },
+    {
+      "id": "misery",
+      "word": "misery",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈmɪzəri/",
+      "definitionEn": "great unhappiness",
+      "translationFr": "la misère",
+      "example": "His heart was full of misery.",
+      "cefr": "b2"
+    },
+    {
+      "id": "revenge",
+      "word": "revenge",
+      "partOfSpeech": "noun",
+      "phonetic": "/rɪˈvendʒ/",
+      "definitionEn": "harm done to someone who hurt you",
+      "translationFr": "la vengeance",
+      "example": "He wanted revenge on his creator.",
+      "cefr": "b2"
+    },
+    {
+      "id": "reject",
+      "word": "reject",
+      "partOfSpeech": "verb",
+      "phonetic": "/rɪˈdʒekt/",
+      "definitionEn": "to refuse to accept someone or something",
+      "translationFr": "rejeter",
+      "example": "Why did you make me only to reject me?",
+      "cefr": "b2"
+    },
+    {
+      "id": "request",
+      "word": "request",
+      "partOfSpeech": "noun",
+      "phonetic": "/rɪˈkwest/",
+      "definitionEn": "a polite question asking for something",
+      "translationFr": "une requête",
+      "example": "I have a simple request.",
+      "cefr": "b1"
+    },
+    {
+      "id": "destroy",
+      "word": "destroy",
+      "partOfSpeech": "verb",
+      "phonetic": "/dɪˈstrɔɪ/",
+      "definitionEn": "to damage something completely",
+      "translationFr": "détruire",
+      "example": "I will destroy everything you love.",
+      "cefr": "b1"
+    },
+    {
+      "id": "threat",
+      "word": "threat",
+      "partOfSpeech": "noun",
+      "phonetic": "/θret/",
+      "definitionEn": "a warning that you will hurt someone",
+      "translationFr": "une menace",
+      "example": "It was a terrible threat.",
+      "cefr": "b1"
+    },
+    {
+      "id": "guilt",
+      "word": "guilt",
+      "partOfSpeech": "noun",
+      "phonetic": "/ɡɪlt/",
+      "definitionEn": "the feeling that you have done something wrong",
+      "translationFr": "la culpabilité",
+      "example": "Victor felt a deep guilt.",
+      "cefr": "b2"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/frankenstein-b2/audio/chapter-02.mp3",
+    "durationMs": 110138,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "For",
+        "startMs": 100,
+        "endMs": 338
+      },
+      {
+        "text": "months",
+        "startMs": 350,
+        "endMs": 775
+      },
+      {
+        "text": "the",
+        "startMs": 988,
+        "endMs": 1100
+      },
+      {
+        "text": "creature",
+        "startMs": 1112,
+        "endMs": 1512
+      },
+      {
+        "text": "lived",
+        "startMs": 1525,
+        "endMs": 1762
+      },
+      {
+        "text": "alone",
+        "startMs": 1775,
+        "endMs": 2088
+      },
+      {
+        "text": "in",
+        "startMs": 2100,
+        "endMs": 2162
+      },
+      {
+        "text": "the",
+        "startMs": 2175,
+        "endMs": 2250
+      },
+      {
+        "text": "woods",
+        "startMs": 2262,
+        "endMs": 2788
+      },
+      {
+        "text": "He",
+        "startMs": 3650,
+        "endMs": 3812
+      },
+      {
+        "text": "learned",
+        "startMs": 3825,
+        "endMs": 4112
+      },
+      {
+        "text": "to",
+        "startMs": 4125,
+        "endMs": 4200
+      },
+      {
+        "text": "find",
+        "startMs": 4212,
+        "endMs": 4538
+      },
+      {
+        "text": "food",
+        "startMs": 4550,
+        "endMs": 4888
+      },
+      {
+        "text": "and",
+        "startMs": 4900,
+        "endMs": 4988
+      },
+      {
+        "text": "to",
+        "startMs": 5000,
+        "endMs": 5088
+      },
+      {
+        "text": "hide",
+        "startMs": 5100,
+        "endMs": 5412
+      },
+      {
+        "text": "from",
+        "startMs": 5425,
+        "endMs": 5575
+      },
+      {
+        "text": "people",
+        "startMs": 5588,
+        "endMs": 6075
+      },
+      {
+        "text": "One",
+        "startMs": 6950,
+        "endMs": 7250
+      },
+      {
+        "text": "day",
+        "startMs": 7262,
+        "endMs": 7550
+      },
+      {
+        "text": "he",
+        "startMs": 7762,
+        "endMs": 7862
+      },
+      {
+        "text": "found",
+        "startMs": 7875,
+        "endMs": 8138
+      },
+      {
+        "text": "a",
+        "startMs": 8150,
+        "endMs": 8200
+      },
+      {
+        "text": "small",
+        "startMs": 8212,
+        "endMs": 8550
+      },
+      {
+        "text": "cottage",
+        "startMs": 8562,
+        "endMs": 9025
+      },
+      {
+        "text": "near",
+        "startMs": 9038,
+        "endMs": 9275
+      },
+      {
+        "text": "a",
+        "startMs": 9288,
+        "endMs": 9350
+      },
+      {
+        "text": "forest",
+        "startMs": 9362,
+        "endMs": 10000
+      },
+      {
+        "text": "An",
+        "startMs": 10862,
+        "endMs": 11075
+      },
+      {
+        "text": "old",
+        "startMs": 11088,
+        "endMs": 11325
+      },
+      {
+        "text": "man",
+        "startMs": 11338,
+        "endMs": 11612
+      },
+      {
+        "text": "lived",
+        "startMs": 11625,
+        "endMs": 11888
+      },
+      {
+        "text": "there",
+        "startMs": 11900,
+        "endMs": 12088
+      },
+      {
+        "text": "with",
+        "startMs": 12100,
+        "endMs": 12212
+      },
+      {
+        "text": "his",
+        "startMs": 12225,
+        "endMs": 12388
+      },
+      {
+        "text": "two",
+        "startMs": 12400,
+        "endMs": 12588
+      },
+      {
+        "text": "children",
+        "startMs": 12600,
+        "endMs": 13162
+      },
+      {
+        "text": "The",
+        "startMs": 14038,
+        "endMs": 14225
+      },
+      {
+        "text": "old",
+        "startMs": 14238,
+        "endMs": 14488
+      },
+      {
+        "text": "man",
+        "startMs": 14500,
+        "endMs": 14738
+      },
+      {
+        "text": "was",
+        "startMs": 14750,
+        "endMs": 14900
+      },
+      {
+        "text": "blind",
+        "startMs": 14912,
+        "endMs": 15388
+      },
+      {
+        "text": "and",
+        "startMs": 15600,
+        "endMs": 15725
+      },
+      {
+        "text": "he",
+        "startMs": 15738,
+        "endMs": 15850
+      },
+      {
+        "text": "played",
+        "startMs": 15862,
+        "endMs": 16200
+      },
+      {
+        "text": "soft",
+        "startMs": 16212,
+        "endMs": 16562
+      },
+      {
+        "text": "music",
+        "startMs": 16575,
+        "endMs": 16950
+      },
+      {
+        "text": "in",
+        "startMs": 16962,
+        "endMs": 17050
+      },
+      {
+        "text": "the",
+        "startMs": 17062,
+        "endMs": 17138
+      },
+      {
+        "text": "evening",
+        "startMs": 17150,
+        "endMs": 17662
+      },
+      {
+        "text": "The",
+        "startMs": 18538,
+        "endMs": 18700
+      },
+      {
+        "text": "creature",
+        "startMs": 18712,
+        "endMs": 19162
+      },
+      {
+        "text": "watched",
+        "startMs": 19175,
+        "endMs": 19500
+      },
+      {
+        "text": "them",
+        "startMs": 19512,
+        "endMs": 19688
+      },
+      {
+        "text": "through",
+        "startMs": 19700,
+        "endMs": 19900
+      },
+      {
+        "text": "a",
+        "startMs": 19912,
+        "endMs": 19962
+      },
+      {
+        "text": "hole",
+        "startMs": 19975,
+        "endMs": 20238
+      },
+      {
+        "text": "in",
+        "startMs": 20250,
+        "endMs": 20325
+      },
+      {
+        "text": "the",
+        "startMs": 20338,
+        "endMs": 20425
+      },
+      {
+        "text": "wall",
+        "startMs": 20438,
+        "endMs": 20838
+      },
+      {
+        "text": "The",
+        "startMs": 21712,
+        "endMs": 21862
+      },
+      {
+        "text": "creature",
+        "startMs": 21875,
+        "endMs": 22275
+      },
+      {
+        "text": "listened",
+        "startMs": 22288,
+        "endMs": 22688
+      },
+      {
+        "text": "and",
+        "startMs": 22700,
+        "endMs": 22862
+      },
+      {
+        "text": "learned",
+        "startMs": 22875,
+        "endMs": 23162
+      },
+      {
+        "text": "their",
+        "startMs": 23175,
+        "endMs": 23325
+      },
+      {
+        "text": "language",
+        "startMs": 23338,
+        "endMs": 23988
+      },
+      {
+        "text": "He",
+        "startMs": 24850,
+        "endMs": 25012
+      },
+      {
+        "text": "saw",
+        "startMs": 25025,
+        "endMs": 25262
+      },
+      {
+        "text": "that",
+        "startMs": 25275,
+        "endMs": 25400
+      },
+      {
+        "text": "the",
+        "startMs": 25412,
+        "endMs": 25500
+      },
+      {
+        "text": "family",
+        "startMs": 25512,
+        "endMs": 25912
+      },
+      {
+        "text": "was",
+        "startMs": 25925,
+        "endMs": 26075
+      },
+      {
+        "text": "poor",
+        "startMs": 26088,
+        "endMs": 26425
+      },
+      {
+        "text": "but",
+        "startMs": 26438,
+        "endMs": 26588
+      },
+      {
+        "text": "kind",
+        "startMs": 26600,
+        "endMs": 27100
+      },
+      {
+        "text": "They",
+        "startMs": 27962,
+        "endMs": 28162
+      },
+      {
+        "text": "shared",
+        "startMs": 28175,
+        "endMs": 28512
+      },
+      {
+        "text": "their",
+        "startMs": 28525,
+        "endMs": 28675
+      },
+      {
+        "text": "bread",
+        "startMs": 28688,
+        "endMs": 29025
+      },
+      {
+        "text": "and",
+        "startMs": 29038,
+        "endMs": 29150
+      },
+      {
+        "text": "helped",
+        "startMs": 29162,
+        "endMs": 29438
+      },
+      {
+        "text": "each",
+        "startMs": 29450,
+        "endMs": 29600
+      },
+      {
+        "text": "other",
+        "startMs": 29612,
+        "endMs": 29975
+      },
+      {
+        "text": "The",
+        "startMs": 30838,
+        "endMs": 31000
+      },
+      {
+        "text": "creature",
+        "startMs": 31012,
+        "endMs": 31450
+      },
+      {
+        "text": "wanted",
+        "startMs": 31462,
+        "endMs": 31775
+      },
+      {
+        "text": "to",
+        "startMs": 31788,
+        "endMs": 31862
+      },
+      {
+        "text": "be",
+        "startMs": 31875,
+        "endMs": 32000
+      },
+      {
+        "text": "part",
+        "startMs": 32012,
+        "endMs": 32262
+      },
+      {
+        "text": "of",
+        "startMs": 32275,
+        "endMs": 32350
+      },
+      {
+        "text": "them",
+        "startMs": 32362,
+        "endMs": 32662
+      },
+      {
+        "text": "He",
+        "startMs": 33538,
+        "endMs": 33725
+      },
+      {
+        "text": "also",
+        "startMs": 33738,
+        "endMs": 34062
+      },
+      {
+        "text": "wanted",
+        "startMs": 34075,
+        "endMs": 34400
+      },
+      {
+        "text": "to",
+        "startMs": 34412,
+        "endMs": 34525
+      },
+      {
+        "text": "understand",
+        "startMs": 34538,
+        "endMs": 35112
+      },
+      {
+        "text": "himself",
+        "startMs": 35125,
+        "endMs": 35738
+      },
+      {
+        "text": "He",
+        "startMs": 36612,
+        "endMs": 36788
+      },
+      {
+        "text": "read",
+        "startMs": 36800,
+        "endMs": 36988
+      },
+      {
+        "text": "a",
+        "startMs": 37000,
+        "endMs": 37062
+      },
+      {
+        "text": "book",
+        "startMs": 37075,
+        "endMs": 37300
+      },
+      {
+        "text": "about",
+        "startMs": 37312,
+        "endMs": 37575
+      },
+      {
+        "text": "a",
+        "startMs": 37588,
+        "endMs": 37625
+      },
+      {
+        "text": "man",
+        "startMs": 37638,
+        "endMs": 37950
+      },
+      {
+        "text": "who",
+        "startMs": 37962,
+        "endMs": 38088
+      },
+      {
+        "text": "was",
+        "startMs": 38100,
+        "endMs": 38238
+      },
+      {
+        "text": "created",
+        "startMs": 38250,
+        "endMs": 38788
+      },
+      {
+        "text": "and",
+        "startMs": 38800,
+        "endMs": 38962
+      },
+      {
+        "text": "then",
+        "startMs": 38975,
+        "endMs": 39138
+      },
+      {
+        "text": "abandoned",
+        "startMs": 39150,
+        "endMs": 39650
+      },
+      {
+        "text": "by",
+        "startMs": 39662,
+        "endMs": 39800
+      },
+      {
+        "text": "his",
+        "startMs": 39812,
+        "endMs": 39988
+      },
+      {
+        "text": "father",
+        "startMs": 40000,
+        "endMs": 40500
+      },
+      {
+        "text": "One",
+        "startMs": 41362,
+        "endMs": 41675
+      },
+      {
+        "text": "day",
+        "startMs": 41688,
+        "endMs": 41975
+      },
+      {
+        "text": "the",
+        "startMs": 42125,
+        "endMs": 42225
+      },
+      {
+        "text": "family",
+        "startMs": 42238,
+        "endMs": 42638
+      },
+      {
+        "text": "left",
+        "startMs": 42650,
+        "endMs": 42938
+      },
+      {
+        "text": "the",
+        "startMs": 42950,
+        "endMs": 43025
+      },
+      {
+        "text": "cottage",
+        "startMs": 43038,
+        "endMs": 43525
+      },
+      {
+        "text": "and",
+        "startMs": 43688,
+        "endMs": 43775
+      },
+      {
+        "text": "the",
+        "startMs": 43788,
+        "endMs": 43875
+      },
+      {
+        "text": "creature",
+        "startMs": 43888,
+        "endMs": 44325
+      },
+      {
+        "text": "entered",
+        "startMs": 44338,
+        "endMs": 44838
+      },
+      {
+        "text": "He",
+        "startMs": 45700,
+        "endMs": 45862
+      },
+      {
+        "text": "spoke",
+        "startMs": 45875,
+        "endMs": 46188
+      },
+      {
+        "text": "to",
+        "startMs": 46200,
+        "endMs": 46275
+      },
+      {
+        "text": "the",
+        "startMs": 46288,
+        "endMs": 46388
+      },
+      {
+        "text": "blind",
+        "startMs": 46400,
+        "endMs": 46725
+      },
+      {
+        "text": "old",
+        "startMs": 46738,
+        "endMs": 46912
+      },
+      {
+        "text": "man",
+        "startMs": 46925,
+        "endMs": 47288
+      },
+      {
+        "text": "and",
+        "startMs": 47300,
+        "endMs": 47412
+      },
+      {
+        "text": "told",
+        "startMs": 47425,
+        "endMs": 47662
+      },
+      {
+        "text": "him",
+        "startMs": 47675,
+        "endMs": 47788
+      },
+      {
+        "text": "his",
+        "startMs": 47800,
+        "endMs": 47950
+      },
+      {
+        "text": "sad",
+        "startMs": 47962,
+        "endMs": 48275
+      },
+      {
+        "text": "story",
+        "startMs": 48288,
+        "endMs": 48788
+      },
+      {
+        "text": "I",
+        "startMs": 49650,
+        "endMs": 49825
+      },
+      {
+        "text": "am",
+        "startMs": 49838,
+        "endMs": 49938
+      },
+      {
+        "text": "alone",
+        "startMs": 49950,
+        "endMs": 50412
+      },
+      {
+        "text": "he",
+        "startMs": 50575,
+        "endMs": 50712
+      },
+      {
+        "text": "said",
+        "startMs": 50725,
+        "endMs": 51138
+      },
+      {
+        "text": "People",
+        "startMs": 52000,
+        "endMs": 52362
+      },
+      {
+        "text": "run",
+        "startMs": 52375,
+        "endMs": 52538
+      },
+      {
+        "text": "away",
+        "startMs": 52550,
+        "endMs": 52850
+      },
+      {
+        "text": "when",
+        "startMs": 52862,
+        "endMs": 52988
+      },
+      {
+        "text": "they",
+        "startMs": 53000,
+        "endMs": 53100
+      },
+      {
+        "text": "see",
+        "startMs": 53112,
+        "endMs": 53288
+      },
+      {
+        "text": "my",
+        "startMs": 53300,
+        "endMs": 53488
+      },
+      {
+        "text": "face",
+        "startMs": 53500,
+        "endMs": 54062
+      },
+      {
+        "text": "I",
+        "startMs": 54925,
+        "endMs": 55100
+      },
+      {
+        "text": "only",
+        "startMs": 55112,
+        "endMs": 55412
+      },
+      {
+        "text": "want",
+        "startMs": 55425,
+        "endMs": 55662
+      },
+      {
+        "text": "a",
+        "startMs": 55675,
+        "endMs": 55738
+      },
+      {
+        "text": "friend",
+        "startMs": 55750,
+        "endMs": 56250
+      },
+      {
+        "text": "The",
+        "startMs": 57112,
+        "endMs": 57300
+      },
+      {
+        "text": "old",
+        "startMs": 57312,
+        "endMs": 57562
+      },
+      {
+        "text": "man",
+        "startMs": 57575,
+        "endMs": 57850
+      },
+      {
+        "text": "showed",
+        "startMs": 57862,
+        "endMs": 58138
+      },
+      {
+        "text": "great",
+        "startMs": 58150,
+        "endMs": 58438
+      },
+      {
+        "text": "kindness",
+        "startMs": 58450,
+        "endMs": 58962
+      },
+      {
+        "text": "and",
+        "startMs": 58975,
+        "endMs": 59188
+      },
+      {
+        "text": "listened",
+        "startMs": 59200,
+        "endMs": 59525
+      },
+      {
+        "text": "with",
+        "startMs": 59538,
+        "endMs": 59675
+      },
+      {
+        "text": "patience",
+        "startMs": 59688,
+        "endMs": 60362
+      },
+      {
+        "text": "For",
+        "startMs": 61238,
+        "endMs": 61488
+      },
+      {
+        "text": "a",
+        "startMs": 61500,
+        "endMs": 61538
+      },
+      {
+        "text": "moment",
+        "startMs": 61550,
+        "endMs": 61950
+      },
+      {
+        "text": "the",
+        "startMs": 62150,
+        "endMs": 62250
+      },
+      {
+        "text": "creature",
+        "startMs": 62262,
+        "endMs": 62675
+      },
+      {
+        "text": "felt",
+        "startMs": 62688,
+        "endMs": 62950
+      },
+      {
+        "text": "hope",
+        "startMs": 62962,
+        "endMs": 63388
+      },
+      {
+        "text": "But",
+        "startMs": 64250,
+        "endMs": 64438
+      },
+      {
+        "text": "when",
+        "startMs": 64450,
+        "endMs": 64625
+      },
+      {
+        "text": "the",
+        "startMs": 64638,
+        "endMs": 64712
+      },
+      {
+        "text": "children",
+        "startMs": 64725,
+        "endMs": 65138
+      },
+      {
+        "text": "returned",
+        "startMs": 65150,
+        "endMs": 65650
+      },
+      {
+        "text": "they",
+        "startMs": 65838,
+        "endMs": 65988
+      },
+      {
+        "text": "screamed",
+        "startMs": 66000,
+        "endMs": 66475
+      },
+      {
+        "text": "and",
+        "startMs": 66562,
+        "endMs": 66688
+      },
+      {
+        "text": "ran",
+        "startMs": 66700,
+        "endMs": 67175
+      },
+      {
+        "text": "The",
+        "startMs": 68038,
+        "endMs": 68212
+      },
+      {
+        "text": "old",
+        "startMs": 68225,
+        "endMs": 68475
+      },
+      {
+        "text": "man",
+        "startMs": 68488,
+        "endMs": 68775
+      },
+      {
+        "text": "could",
+        "startMs": 68788,
+        "endMs": 68938
+      },
+      {
+        "text": "not",
+        "startMs": 68950,
+        "endMs": 69175
+      },
+      {
+        "text": "protect",
+        "startMs": 69188,
+        "endMs": 69562
+      },
+      {
+        "text": "his",
+        "startMs": 69575,
+        "endMs": 69725
+      },
+      {
+        "text": "guest",
+        "startMs": 69738,
+        "endMs": 70238
+      },
+      {
+        "text": "The",
+        "startMs": 71112,
+        "endMs": 71262
+      },
+      {
+        "text": "creature",
+        "startMs": 71275,
+        "endMs": 71688
+      },
+      {
+        "text": "left",
+        "startMs": 71700,
+        "endMs": 71975
+      },
+      {
+        "text": "the",
+        "startMs": 71988,
+        "endMs": 72075
+      },
+      {
+        "text": "cottage",
+        "startMs": 72088,
+        "endMs": 72525
+      },
+      {
+        "text": "and",
+        "startMs": 72538,
+        "endMs": 72688
+      },
+      {
+        "text": "wandered",
+        "startMs": 72700,
+        "endMs": 73075
+      },
+      {
+        "text": "through",
+        "startMs": 73088,
+        "endMs": 73250
+      },
+      {
+        "text": "the",
+        "startMs": 73262,
+        "endMs": 73350
+      },
+      {
+        "text": "mountains",
+        "startMs": 73362,
+        "endMs": 74025
+      },
+      {
+        "text": "His",
+        "startMs": 74900,
+        "endMs": 75100
+      },
+      {
+        "text": "heart",
+        "startMs": 75112,
+        "endMs": 75388
+      },
+      {
+        "text": "was",
+        "startMs": 75400,
+        "endMs": 75575
+      },
+      {
+        "text": "full",
+        "startMs": 75588,
+        "endMs": 75788
+      },
+      {
+        "text": "of",
+        "startMs": 75800,
+        "endMs": 75900
+      },
+      {
+        "text": "misery",
+        "startMs": 75912,
+        "endMs": 76350
+      },
+      {
+        "text": "and",
+        "startMs": 76362,
+        "endMs": 76500
+      },
+      {
+        "text": "revenge",
+        "startMs": 76512,
+        "endMs": 77138
+      },
+      {
+        "text": "Why",
+        "startMs": 78000,
+        "endMs": 78288
+      },
+      {
+        "text": "had",
+        "startMs": 78300,
+        "endMs": 78475
+      },
+      {
+        "text": "his",
+        "startMs": 78488,
+        "endMs": 78650
+      },
+      {
+        "text": "creator",
+        "startMs": 78662,
+        "endMs": 79125
+      },
+      {
+        "text": "made",
+        "startMs": 79138,
+        "endMs": 79325
+      },
+      {
+        "text": "him",
+        "startMs": 79338,
+        "endMs": 79512
+      },
+      {
+        "text": "only",
+        "startMs": 79712,
+        "endMs": 79950
+      },
+      {
+        "text": "to",
+        "startMs": 79962,
+        "endMs": 80075
+      },
+      {
+        "text": "reject",
+        "startMs": 80088,
+        "endMs": 80500
+      },
+      {
+        "text": "him",
+        "startMs": 80512,
+        "endMs": 80775
+      },
+      {
+        "text": "He",
+        "startMs": 81650,
+        "endMs": 81800
+      },
+      {
+        "text": "decided",
+        "startMs": 81812,
+        "endMs": 82300
+      },
+      {
+        "text": "to",
+        "startMs": 82312,
+        "endMs": 82400
+      },
+      {
+        "text": "find",
+        "startMs": 82412,
+        "endMs": 82725
+      },
+      {
+        "text": "Victor",
+        "startMs": 82738,
+        "endMs": 83075
+      },
+      {
+        "text": "Frankenstein",
+        "startMs": 83088,
+        "endMs": 83938
+      },
+      {
+        "text": "The",
+        "startMs": 84800,
+        "endMs": 84962
+      },
+      {
+        "text": "creature",
+        "startMs": 84975,
+        "endMs": 85375
+      },
+      {
+        "text": "met",
+        "startMs": 85388,
+        "endMs": 85600
+      },
+      {
+        "text": "Victor",
+        "startMs": 85612,
+        "endMs": 86012
+      },
+      {
+        "text": "on",
+        "startMs": 86025,
+        "endMs": 86125
+      },
+      {
+        "text": "a",
+        "startMs": 86138,
+        "endMs": 86188
+      },
+      {
+        "text": "glacier",
+        "startMs": 86200,
+        "endMs": 86750
+      },
+      {
+        "text": "He",
+        "startMs": 87612,
+        "endMs": 87775
+      },
+      {
+        "text": "moved",
+        "startMs": 87788,
+        "endMs": 88112
+      },
+      {
+        "text": "quickly",
+        "startMs": 88125,
+        "endMs": 88550
+      },
+      {
+        "text": "and",
+        "startMs": 88562,
+        "endMs": 88700
+      },
+      {
+        "text": "easily",
+        "startMs": 88712,
+        "endMs": 89150
+      },
+      {
+        "text": "over",
+        "startMs": 89162,
+        "endMs": 89362
+      },
+      {
+        "text": "the",
+        "startMs": 89375,
+        "endMs": 89488
+      },
+      {
+        "text": "ice",
+        "startMs": 89500,
+        "endMs": 89875
+      },
+      {
+        "text": "and",
+        "startMs": 90075,
+        "endMs": 90238
+      },
+      {
+        "text": "Victor",
+        "startMs": 90250,
+        "endMs": 90612
+      },
+      {
+        "text": "could",
+        "startMs": 90625,
+        "endMs": 90788
+      },
+      {
+        "text": "not",
+        "startMs": 90800,
+        "endMs": 91000
+      },
+      {
+        "text": "escape",
+        "startMs": 91012,
+        "endMs": 91575
+      },
+      {
+        "text": "You",
+        "startMs": 92438,
+        "endMs": 92638
+      },
+      {
+        "text": "made",
+        "startMs": 92650,
+        "endMs": 92912
+      },
+      {
+        "text": "me",
+        "startMs": 92925,
+        "endMs": 93162
+      },
+      {
+        "text": "he",
+        "startMs": 93300,
+        "endMs": 93412
+      },
+      {
+        "text": "said",
+        "startMs": 93425,
+        "endMs": 93850
+      },
+      {
+        "text": "Now",
+        "startMs": 94712,
+        "endMs": 94975
+      },
+      {
+        "text": "you",
+        "startMs": 94988,
+        "endMs": 95150
+      },
+      {
+        "text": "must",
+        "startMs": 95162,
+        "endMs": 95462
+      },
+      {
+        "text": "listen",
+        "startMs": 95475,
+        "endMs": 95938
+      },
+      {
+        "text": "I",
+        "startMs": 96812,
+        "endMs": 96962
+      },
+      {
+        "text": "have",
+        "startMs": 96975,
+        "endMs": 97188
+      },
+      {
+        "text": "a",
+        "startMs": 97200,
+        "endMs": 97250
+      },
+      {
+        "text": "request",
+        "startMs": 97262,
+        "endMs": 97988
+      },
+      {
+        "text": "Make",
+        "startMs": 98850,
+        "endMs": 99138
+      },
+      {
+        "text": "a",
+        "startMs": 99150,
+        "endMs": 99212
+      },
+      {
+        "text": "woman",
+        "startMs": 99225,
+        "endMs": 99512
+      },
+      {
+        "text": "like",
+        "startMs": 99525,
+        "endMs": 99750
+      },
+      {
+        "text": "me",
+        "startMs": 99762,
+        "endMs": 100050
+      },
+      {
+        "text": "and",
+        "startMs": 100212,
+        "endMs": 100362
+      },
+      {
+        "text": "we",
+        "startMs": 100375,
+        "endMs": 100475
+      },
+      {
+        "text": "will",
+        "startMs": 100488,
+        "endMs": 100638
+      },
+      {
+        "text": "live",
+        "startMs": 100650,
+        "endMs": 100862
+      },
+      {
+        "text": "far",
+        "startMs": 100875,
+        "endMs": 101112
+      },
+      {
+        "text": "away",
+        "startMs": 101125,
+        "endMs": 101375
+      },
+      {
+        "text": "from",
+        "startMs": 101388,
+        "endMs": 101550
+      },
+      {
+        "text": "people",
+        "startMs": 101562,
+        "endMs": 102012
+      },
+      {
+        "text": "If",
+        "startMs": 102875,
+        "endMs": 103062
+      },
+      {
+        "text": "you",
+        "startMs": 103075,
+        "endMs": 103238
+      },
+      {
+        "text": "refuse",
+        "startMs": 103250,
+        "endMs": 103825
+      },
+      {
+        "text": "I",
+        "startMs": 104088,
+        "endMs": 104162
+      },
+      {
+        "text": "will",
+        "startMs": 104175,
+        "endMs": 104312
+      },
+      {
+        "text": "destroy",
+        "startMs": 104325,
+        "endMs": 104750
+      },
+      {
+        "text": "everything",
+        "startMs": 104762,
+        "endMs": 105188
+      },
+      {
+        "text": "you",
+        "startMs": 105200,
+        "endMs": 105325
+      },
+      {
+        "text": "love",
+        "startMs": 105338,
+        "endMs": 105762
+      },
+      {
+        "text": "It",
+        "startMs": 106625,
+        "endMs": 106800
+      },
+      {
+        "text": "was",
+        "startMs": 106812,
+        "endMs": 106962
+      },
+      {
+        "text": "a",
+        "startMs": 106975,
+        "endMs": 107050
+      },
+      {
+        "text": "terrible",
+        "startMs": 107062,
+        "endMs": 107500
+      },
+      {
+        "text": "threat",
+        "startMs": 107512,
+        "endMs": 107900
+      },
+      {
+        "text": "and",
+        "startMs": 108125,
+        "endMs": 108250
+      },
+      {
+        "text": "Victor",
+        "startMs": 108262,
+        "endMs": 108662
+      },
+      {
+        "text": "felt",
+        "startMs": 108675,
+        "endMs": 108950
+      },
+      {
+        "text": "a",
+        "startMs": 108962,
+        "endMs": 109038
+      },
+      {
+        "text": "deep",
+        "startMs": 109050,
+        "endMs": 109288
+      },
+      {
+        "text": "guilt",
+        "startMs": 109300,
+        "endMs": 109738
+      }
+    ]
+  }
+}

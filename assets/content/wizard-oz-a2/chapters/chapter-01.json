@@ -1,0 +1,1594 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-01",
+  "bookId": "wizard-oz-a2",
+  "number": 1,
+  "title": "The Cyclone",
+  "level": "a2",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "Dorothy lived in the middle of the great grey "
+        },
+        {
+          "text": "prairie",
+          "vocabId": "prairie"
+        },
+        {
+          "text": " of Kansas. Her house was small and "
+        },
+        {
+          "text": "wooden",
+          "vocabId": "wooden"
+        },
+        {
+          "text": ", and the wind never stopped. Uncle Henry was a quiet farmer with a tired face. Aunt Em worked all day and smiled very little. There was no tree, no river, and no colour except the grey grass and the grey "
+        },
+        {
+          "text": "horizon",
+          "vocabId": "horizon"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "One afternoon, the sky turned dark. A strange "
+        },
+        {
+          "text": "rumble",
+          "vocabId": "rumble"
+        },
+        {
+          "text": " came from the west, and the grass began to move. Uncle Henry looked up and ran to the animals. “It is a "
+        },
+        {
+          "text": "cyclone",
+          "vocabId": "cyclone"
+        },
+        {
+          "text": "!” he shouted. “Go to the "
+        },
+        {
+          "text": "cellar",
+          "vocabId": "cellar"
+        },
+        {
+          "text": "!” Aunt Em ran to the door, but Dorothy was looking for Toto, her little black dog."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "Toto hid under the bed, and Dorothy ran after him. Before she could reach the door, the house began to "
+        },
+        {
+          "text": "spin",
+          "vocabId": "spin"
+        },
+        {
+          "text": ". The wind "
+        },
+        {
+          "text": "lifted",
+          "vocabId": "lifted"
+        },
+        {
+          "text": " it into the air like a leaf. Dorothy fell on the bed with Toto in her arms, and she held him with all her "
+        },
+        {
+          "text": "strength",
+          "vocabId": "strength"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "Up and up went the house. The wind "
+        },
+        {
+          "text": "tossed",
+          "vocabId": "tossed"
+        },
+        {
+          "text": " it from side to side, and the sky was black. Dorothy was "
+        },
+        {
+          "text": "terrified",
+          "vocabId": "terrified"
+        },
+        {
+          "text": ", but after a long time the noise became soft and the house stopped moving. She opened the door and looked outside."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "She was not in Kansas any more. The grass was green, the flowers were bright, and a river ran between the hills. A group of small people in blue clothes came near. An old woman with a white dress smiled and said, “Welcome to the land of the "
+        },
+        {
+          "text": "Munchkins",
+          "vocabId": "munchkins"
+        },
+        {
+          "text": ". You have killed the "
+        },
+        {
+          "text": "wicked ",
+          "vocabId": "wicked"
+        },
+        {
+          "text": "witch",
+          "vocabId": "witch"
+        },
+        {
+          "text": "!”"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "prairie",
+      "word": "prairie",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈpreəri/",
+      "definitionEn": "a large area of flat grass with few trees",
+      "translationFr": "la prairie",
+      "example": "The prairie was grey and empty.",
+      "cefr": "a2"
+    },
+    {
+      "id": "wooden",
+      "word": "wooden",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈwʊdn/",
+      "definitionEn": "made of wood",
+      "translationFr": "en bois",
+      "example": "Their house was small and wooden.",
+      "cefr": "a2"
+    },
+    {
+      "id": "horizon",
+      "word": "horizon",
+      "partOfSpeech": "noun",
+      "phonetic": "/həˈraɪzn/",
+      "definitionEn": "the line where the sky seems to meet the land",
+      "translationFr": "l’horizon",
+      "example": "The sun sank below the horizon.",
+      "cefr": "b1"
+    },
+    {
+      "id": "rumble",
+      "word": "rumble",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈrʌmbl/",
+      "definitionEn": "a long, low sound like distant thunder",
+      "translationFr": "un grondement",
+      "example": "A deep rumble came from the sky.",
+      "cefr": "b1"
+    },
+    {
+      "id": "cyclone",
+      "word": "cyclone",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈsaɪkləʊn/",
+      "definitionEn": "a violent storm with winds that turn in a circle",
+      "translationFr": "un cyclone",
+      "example": "The cyclone lifted the house into the air.",
+      "cefr": "b1"
+    },
+    {
+      "id": "cellar",
+      "word": "cellar",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈselə/",
+      "definitionEn": "a room under a house",
+      "translationFr": "la cave",
+      "example": "They hid in the cellar during the storm.",
+      "cefr": "b1"
+    },
+    {
+      "id": "spin",
+      "word": "spin",
+      "partOfSpeech": "verb",
+      "phonetic": "/spɪn/",
+      "definitionEn": "to turn round and round quickly",
+      "translationFr": "tourner",
+      "example": "The house began to spin above the fields.",
+      "cefr": "a2"
+    },
+    {
+      "id": "lifted",
+      "word": "lifted",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈlɪftɪd/",
+      "definitionEn": "raised something into the air",
+      "translationFr": "souleva",
+      "example": "The wind lifted the little house.",
+      "cefr": "b1"
+    },
+    {
+      "id": "strength",
+      "word": "strength",
+      "partOfSpeech": "noun",
+      "phonetic": "/streŋθ/",
+      "definitionEn": "the physical power of a person or animal",
+      "translationFr": "la force",
+      "example": "She held the dog with all her strength.",
+      "cefr": "b1"
+    },
+    {
+      "id": "tossed",
+      "word": "tossed",
+      "partOfSpeech": "verb",
+      "phonetic": "/tɒst/",
+      "definitionEn": "threw something from side to side",
+      "translationFr": "secoua",
+      "example": "The wind tossed the house like a toy.",
+      "cefr": "b1"
+    },
+    {
+      "id": "terrified",
+      "word": "terrified",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈterɪfaɪd/",
+      "definitionEn": "extremely afraid",
+      "translationFr": "terrifié",
+      "example": "Dorothy was terrified by the noise.",
+      "cefr": "b1"
+    },
+    {
+      "id": "munchkins",
+      "word": "Munchkins",
+      "partOfSpeech": "proper noun",
+      "phonetic": "/ˈmʌntʃkɪnz/",
+      "definitionEn": "the small people who live in the land of Oz",
+      "translationFr": "les Munchkins",
+      "example": "The Munchkins welcomed Dorothy.",
+      "cefr": "b1"
+    },
+    {
+      "id": "wicked",
+      "word": "wicked",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈwɪkɪd/",
+      "definitionEn": "evil and morally bad",
+      "translationFr": "méchant",
+      "example": "The wicked witch was afraid of water.",
+      "cefr": "b1"
+    },
+    {
+      "id": "witch",
+      "word": "witch",
+      "partOfSpeech": "noun",
+      "phonetic": "/wɪtʃ/",
+      "definitionEn": "a woman with magic powers",
+      "translationFr": "une sorcière",
+      "example": "The witch lived in a dark castle.",
+      "cefr": "a2"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/wizard-oz-a2/audio/chapter-01.mp3",
+    "durationMs": 93162,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "Dorothy",
+        "startMs": 100,
+        "endMs": 550
+      },
+      {
+        "text": "lived",
+        "startMs": 562,
+        "endMs": 862
+      },
+      {
+        "text": "in",
+        "startMs": 875,
+        "endMs": 938
+      },
+      {
+        "text": "the",
+        "startMs": 950,
+        "endMs": 1038
+      },
+      {
+        "text": "middle",
+        "startMs": 1050,
+        "endMs": 1350
+      },
+      {
+        "text": "of",
+        "startMs": 1362,
+        "endMs": 1450
+      },
+      {
+        "text": "the",
+        "startMs": 1462,
+        "endMs": 1550
+      },
+      {
+        "text": "great",
+        "startMs": 1562,
+        "endMs": 1850
+      },
+      {
+        "text": "grey",
+        "startMs": 1862,
+        "endMs": 2100
+      },
+      {
+        "text": "prairie",
+        "startMs": 2112,
+        "endMs": 2488
+      },
+      {
+        "text": "of",
+        "startMs": 2500,
+        "endMs": 2588
+      },
+      {
+        "text": "Kansas",
+        "startMs": 2600,
+        "endMs": 3288
+      },
+      {
+        "text": "Her",
+        "startMs": 4150,
+        "endMs": 4338
+      },
+      {
+        "text": "house",
+        "startMs": 4350,
+        "endMs": 4650
+      },
+      {
+        "text": "was",
+        "startMs": 4662,
+        "endMs": 4812
+      },
+      {
+        "text": "small",
+        "startMs": 4825,
+        "endMs": 5138
+      },
+      {
+        "text": "and",
+        "startMs": 5150,
+        "endMs": 5262
+      },
+      {
+        "text": "wooden",
+        "startMs": 5275,
+        "endMs": 5612
+      },
+      {
+        "text": "and",
+        "startMs": 5800,
+        "endMs": 5900
+      },
+      {
+        "text": "the",
+        "startMs": 5912,
+        "endMs": 6012
+      },
+      {
+        "text": "wind",
+        "startMs": 6025,
+        "endMs": 6375
+      },
+      {
+        "text": "never",
+        "startMs": 6388,
+        "endMs": 6675
+      },
+      {
+        "text": "stopped",
+        "startMs": 6688,
+        "endMs": 7212
+      },
+      {
+        "text": "Uncle",
+        "startMs": 8075,
+        "endMs": 8425
+      },
+      {
+        "text": "Henry",
+        "startMs": 8438,
+        "endMs": 8800
+      },
+      {
+        "text": "was",
+        "startMs": 8812,
+        "endMs": 8950
+      },
+      {
+        "text": "a",
+        "startMs": 8962,
+        "endMs": 9025
+      },
+      {
+        "text": "quiet",
+        "startMs": 9038,
+        "endMs": 9450
+      },
+      {
+        "text": "farmer",
+        "startMs": 9462,
+        "endMs": 9838
+      },
+      {
+        "text": "with",
+        "startMs": 9850,
+        "endMs": 10000
+      },
+      {
+        "text": "a",
+        "startMs": 10012,
+        "endMs": 10075
+      },
+      {
+        "text": "tired",
+        "startMs": 10088,
+        "endMs": 10450
+      },
+      {
+        "text": "face",
+        "startMs": 10462,
+        "endMs": 10975
+      },
+      {
+        "text": "Aunt",
+        "startMs": 11850,
+        "endMs": 12138
+      },
+      {
+        "text": "Em",
+        "startMs": 12150,
+        "endMs": 12338
+      },
+      {
+        "text": "worked",
+        "startMs": 12350,
+        "endMs": 12600
+      },
+      {
+        "text": "all",
+        "startMs": 12612,
+        "endMs": 12825
+      },
+      {
+        "text": "day",
+        "startMs": 12838,
+        "endMs": 13088
+      },
+      {
+        "text": "and",
+        "startMs": 13100,
+        "endMs": 13250
+      },
+      {
+        "text": "smiled",
+        "startMs": 13262,
+        "endMs": 13688
+      },
+      {
+        "text": "very",
+        "startMs": 13700,
+        "endMs": 13950
+      },
+      {
+        "text": "little",
+        "startMs": 13962,
+        "endMs": 14362
+      },
+      {
+        "text": "There",
+        "startMs": 15225,
+        "endMs": 15438
+      },
+      {
+        "text": "was",
+        "startMs": 15450,
+        "endMs": 15600
+      },
+      {
+        "text": "no",
+        "startMs": 15612,
+        "endMs": 15825
+      },
+      {
+        "text": "tree",
+        "startMs": 15838,
+        "endMs": 16188
+      },
+      {
+        "text": "no",
+        "startMs": 16362,
+        "endMs": 16575
+      },
+      {
+        "text": "river",
+        "startMs": 16588,
+        "endMs": 16938
+      },
+      {
+        "text": "and",
+        "startMs": 17150,
+        "endMs": 17288
+      },
+      {
+        "text": "no",
+        "startMs": 17300,
+        "endMs": 17475
+      },
+      {
+        "text": "colour",
+        "startMs": 17488,
+        "endMs": 17838
+      },
+      {
+        "text": "except",
+        "startMs": 17850,
+        "endMs": 18262
+      },
+      {
+        "text": "the",
+        "startMs": 18275,
+        "endMs": 18362
+      },
+      {
+        "text": "grey",
+        "startMs": 18375,
+        "endMs": 18612
+      },
+      {
+        "text": "grass",
+        "startMs": 18625,
+        "endMs": 19038
+      },
+      {
+        "text": "and",
+        "startMs": 19050,
+        "endMs": 19238
+      },
+      {
+        "text": "the",
+        "startMs": 19250,
+        "endMs": 19325
+      },
+      {
+        "text": "grey",
+        "startMs": 19338,
+        "endMs": 19550
+      },
+      {
+        "text": "horizon",
+        "startMs": 19562,
+        "endMs": 20200
+      },
+      {
+        "text": "One",
+        "startMs": 21062,
+        "endMs": 21338
+      },
+      {
+        "text": "afternoon",
+        "startMs": 21350,
+        "endMs": 21962
+      },
+      {
+        "text": "the",
+        "startMs": 22200,
+        "endMs": 22300
+      },
+      {
+        "text": "sky",
+        "startMs": 22312,
+        "endMs": 22638
+      },
+      {
+        "text": "turned",
+        "startMs": 22650,
+        "endMs": 22975
+      },
+      {
+        "text": "dark",
+        "startMs": 22988,
+        "endMs": 23438
+      },
+      {
+        "text": "A",
+        "startMs": 24300,
+        "endMs": 24425
+      },
+      {
+        "text": "strange",
+        "startMs": 24438,
+        "endMs": 24875
+      },
+      {
+        "text": "rumble",
+        "startMs": 24888,
+        "endMs": 25250
+      },
+      {
+        "text": "came",
+        "startMs": 25262,
+        "endMs": 25525
+      },
+      {
+        "text": "from",
+        "startMs": 25538,
+        "endMs": 25688
+      },
+      {
+        "text": "the",
+        "startMs": 25700,
+        "endMs": 25788
+      },
+      {
+        "text": "west",
+        "startMs": 25800,
+        "endMs": 26238
+      },
+      {
+        "text": "and",
+        "startMs": 26512,
+        "endMs": 26600
+      },
+      {
+        "text": "the",
+        "startMs": 26612,
+        "endMs": 26700
+      },
+      {
+        "text": "grass",
+        "startMs": 26712,
+        "endMs": 27050
+      },
+      {
+        "text": "began",
+        "startMs": 27062,
+        "endMs": 27400
+      },
+      {
+        "text": "to",
+        "startMs": 27412,
+        "endMs": 27500
+      },
+      {
+        "text": "move",
+        "startMs": 27512,
+        "endMs": 27988
+      },
+      {
+        "text": "Uncle",
+        "startMs": 28850,
+        "endMs": 29212
+      },
+      {
+        "text": "Henry",
+        "startMs": 29225,
+        "endMs": 29575
+      },
+      {
+        "text": "looked",
+        "startMs": 29588,
+        "endMs": 29850
+      },
+      {
+        "text": "up",
+        "startMs": 29862,
+        "endMs": 30062
+      },
+      {
+        "text": "and",
+        "startMs": 30075,
+        "endMs": 30200
+      },
+      {
+        "text": "ran",
+        "startMs": 30212,
+        "endMs": 30450
+      },
+      {
+        "text": "to",
+        "startMs": 30462,
+        "endMs": 30538
+      },
+      {
+        "text": "the",
+        "startMs": 30550,
+        "endMs": 30675
+      },
+      {
+        "text": "animals",
+        "startMs": 30688,
+        "endMs": 31325
+      },
+      {
+        "text": "It",
+        "startMs": 32188,
+        "endMs": 32362
+      },
+      {
+        "text": "is",
+        "startMs": 32375,
+        "endMs": 32512
+      },
+      {
+        "text": "a",
+        "startMs": 32525,
+        "endMs": 32600
+      },
+      {
+        "text": "cyclone",
+        "startMs": 32612,
+        "endMs": 33188
+      },
+      {
+        "text": "he",
+        "startMs": 33375,
+        "endMs": 33500
+      },
+      {
+        "text": "shouted",
+        "startMs": 33512,
+        "endMs": 34062
+      },
+      {
+        "text": "Go",
+        "startMs": 34925,
+        "endMs": 35150
+      },
+      {
+        "text": "to",
+        "startMs": 35162,
+        "endMs": 35262
+      },
+      {
+        "text": "the",
+        "startMs": 35275,
+        "endMs": 35388
+      },
+      {
+        "text": "cellar",
+        "startMs": 35400,
+        "endMs": 35888
+      },
+      {
+        "text": "Aunt",
+        "startMs": 36750,
+        "endMs": 37038
+      },
+      {
+        "text": "Em",
+        "startMs": 37050,
+        "endMs": 37250
+      },
+      {
+        "text": "ran",
+        "startMs": 37262,
+        "endMs": 37462
+      },
+      {
+        "text": "to",
+        "startMs": 37475,
+        "endMs": 37550
+      },
+      {
+        "text": "the",
+        "startMs": 37562,
+        "endMs": 37675
+      },
+      {
+        "text": "door",
+        "startMs": 37688,
+        "endMs": 38012
+      },
+      {
+        "text": "but",
+        "startMs": 38275,
+        "endMs": 38438
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 38450,
+        "endMs": 38825
+      },
+      {
+        "text": "was",
+        "startMs": 38838,
+        "endMs": 39000
+      },
+      {
+        "text": "looking",
+        "startMs": 39012,
+        "endMs": 39300
+      },
+      {
+        "text": "for",
+        "startMs": 39312,
+        "endMs": 39438
+      },
+      {
+        "text": "Toto",
+        "startMs": 39450,
+        "endMs": 39888
+      },
+      {
+        "text": "her",
+        "startMs": 40100,
+        "endMs": 40225
+      },
+      {
+        "text": "little",
+        "startMs": 40238,
+        "endMs": 40475
+      },
+      {
+        "text": "black",
+        "startMs": 40488,
+        "endMs": 40788
+      },
+      {
+        "text": "dog",
+        "startMs": 40800,
+        "endMs": 41238
+      },
+      {
+        "text": "Toto",
+        "startMs": 42100,
+        "endMs": 42475
+      },
+      {
+        "text": "hid",
+        "startMs": 42488,
+        "endMs": 42738
+      },
+      {
+        "text": "under",
+        "startMs": 42750,
+        "endMs": 42975
+      },
+      {
+        "text": "the",
+        "startMs": 42988,
+        "endMs": 43088
+      },
+      {
+        "text": "bed",
+        "startMs": 43100,
+        "endMs": 43412
+      },
+      {
+        "text": "and",
+        "startMs": 43650,
+        "endMs": 43812
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 43825,
+        "endMs": 44225
+      },
+      {
+        "text": "ran",
+        "startMs": 44238,
+        "endMs": 44488
+      },
+      {
+        "text": "after",
+        "startMs": 44500,
+        "endMs": 44838
+      },
+      {
+        "text": "him",
+        "startMs": 44850,
+        "endMs": 45200
+      },
+      {
+        "text": "Before",
+        "startMs": 46075,
+        "endMs": 46475
+      },
+      {
+        "text": "she",
+        "startMs": 46488,
+        "endMs": 46638
+      },
+      {
+        "text": "could",
+        "startMs": 46650,
+        "endMs": 46775
+      },
+      {
+        "text": "reach",
+        "startMs": 46788,
+        "endMs": 47062
+      },
+      {
+        "text": "the",
+        "startMs": 47075,
+        "endMs": 47175
+      },
+      {
+        "text": "door",
+        "startMs": 47188,
+        "endMs": 47550
+      },
+      {
+        "text": "the",
+        "startMs": 47750,
+        "endMs": 47838
+      },
+      {
+        "text": "house",
+        "startMs": 47850,
+        "endMs": 48138
+      },
+      {
+        "text": "began",
+        "startMs": 48150,
+        "endMs": 48475
+      },
+      {
+        "text": "to",
+        "startMs": 48488,
+        "endMs": 48562
+      },
+      {
+        "text": "spin",
+        "startMs": 48575,
+        "endMs": 49038
+      },
+      {
+        "text": "The",
+        "startMs": 49900,
+        "endMs": 50075
+      },
+      {
+        "text": "wind",
+        "startMs": 50088,
+        "endMs": 50438
+      },
+      {
+        "text": "lifted",
+        "startMs": 50450,
+        "endMs": 50800
+      },
+      {
+        "text": "it",
+        "startMs": 50812,
+        "endMs": 50912
+      },
+      {
+        "text": "into",
+        "startMs": 50925,
+        "endMs": 51150
+      },
+      {
+        "text": "the",
+        "startMs": 51162,
+        "endMs": 51275
+      },
+      {
+        "text": "air",
+        "startMs": 51288,
+        "endMs": 51550
+      },
+      {
+        "text": "like",
+        "startMs": 51562,
+        "endMs": 51762
+      },
+      {
+        "text": "a",
+        "startMs": 51775,
+        "endMs": 51825
+      },
+      {
+        "text": "leaf",
+        "startMs": 51838,
+        "endMs": 52288
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 53150,
+        "endMs": 53588
+      },
+      {
+        "text": "fell",
+        "startMs": 53600,
+        "endMs": 53838
+      },
+      {
+        "text": "on",
+        "startMs": 53850,
+        "endMs": 53975
+      },
+      {
+        "text": "the",
+        "startMs": 53988,
+        "endMs": 54062
+      },
+      {
+        "text": "bed",
+        "startMs": 54075,
+        "endMs": 54325
+      },
+      {
+        "text": "with",
+        "startMs": 54338,
+        "endMs": 54488
+      },
+      {
+        "text": "Toto",
+        "startMs": 54500,
+        "endMs": 54888
+      },
+      {
+        "text": "in",
+        "startMs": 54900,
+        "endMs": 54975
+      },
+      {
+        "text": "her",
+        "startMs": 54988,
+        "endMs": 55150
+      },
+      {
+        "text": "arms",
+        "startMs": 55162,
+        "endMs": 55612
+      },
+      {
+        "text": "and",
+        "startMs": 55888,
+        "endMs": 56025
+      },
+      {
+        "text": "she",
+        "startMs": 56038,
+        "endMs": 56175
+      },
+      {
+        "text": "held",
+        "startMs": 56188,
+        "endMs": 56425
+      },
+      {
+        "text": "him",
+        "startMs": 56438,
+        "endMs": 56575
+      },
+      {
+        "text": "with",
+        "startMs": 56588,
+        "endMs": 56712
+      },
+      {
+        "text": "all",
+        "startMs": 56725,
+        "endMs": 56912
+      },
+      {
+        "text": "her",
+        "startMs": 56925,
+        "endMs": 57050
+      },
+      {
+        "text": "strength",
+        "startMs": 57062,
+        "endMs": 57600
+      },
+      {
+        "text": "Up",
+        "startMs": 58475,
+        "endMs": 58700
+      },
+      {
+        "text": "and",
+        "startMs": 58712,
+        "endMs": 58825
+      },
+      {
+        "text": "up",
+        "startMs": 58838,
+        "endMs": 59000
+      },
+      {
+        "text": "went",
+        "startMs": 59012,
+        "endMs": 59225
+      },
+      {
+        "text": "the",
+        "startMs": 59238,
+        "endMs": 59325
+      },
+      {
+        "text": "house",
+        "startMs": 59338,
+        "endMs": 59875
+      },
+      {
+        "text": "The",
+        "startMs": 60750,
+        "endMs": 60925
+      },
+      {
+        "text": "wind",
+        "startMs": 60938,
+        "endMs": 61225
+      },
+      {
+        "text": "tossed",
+        "startMs": 61238,
+        "endMs": 61575
+      },
+      {
+        "text": "it",
+        "startMs": 61588,
+        "endMs": 61688
+      },
+      {
+        "text": "from",
+        "startMs": 61700,
+        "endMs": 61862
+      },
+      {
+        "text": "side",
+        "startMs": 61875,
+        "endMs": 62212
+      },
+      {
+        "text": "to",
+        "startMs": 62225,
+        "endMs": 62300
+      },
+      {
+        "text": "side",
+        "startMs": 62312,
+        "endMs": 62750
+      },
+      {
+        "text": "and",
+        "startMs": 62925,
+        "endMs": 63050
+      },
+      {
+        "text": "the",
+        "startMs": 63062,
+        "endMs": 63150
+      },
+      {
+        "text": "sky",
+        "startMs": 63162,
+        "endMs": 63450
+      },
+      {
+        "text": "was",
+        "startMs": 63462,
+        "endMs": 63638
+      },
+      {
+        "text": "black",
+        "startMs": 63650,
+        "endMs": 64175
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 65038,
+        "endMs": 65475
+      },
+      {
+        "text": "was",
+        "startMs": 65488,
+        "endMs": 65650
+      },
+      {
+        "text": "terrified",
+        "startMs": 65662,
+        "endMs": 66338
+      },
+      {
+        "text": "but",
+        "startMs": 66688,
+        "endMs": 66812
+      },
+      {
+        "text": "after",
+        "startMs": 66825,
+        "endMs": 67125
+      },
+      {
+        "text": "a",
+        "startMs": 67138,
+        "endMs": 67200
+      },
+      {
+        "text": "long",
+        "startMs": 67212,
+        "endMs": 67488
+      },
+      {
+        "text": "time",
+        "startMs": 67500,
+        "endMs": 67850
+      },
+      {
+        "text": "the",
+        "startMs": 67862,
+        "endMs": 67950
+      },
+      {
+        "text": "noise",
+        "startMs": 67962,
+        "endMs": 68300
+      },
+      {
+        "text": "became",
+        "startMs": 68312,
+        "endMs": 68662
+      },
+      {
+        "text": "soft",
+        "startMs": 68675,
+        "endMs": 69125
+      },
+      {
+        "text": "and",
+        "startMs": 69138,
+        "endMs": 69212
+      },
+      {
+        "text": "the",
+        "startMs": 69225,
+        "endMs": 69288
+      },
+      {
+        "text": "house",
+        "startMs": 69300,
+        "endMs": 69612
+      },
+      {
+        "text": "stopped",
+        "startMs": 69625,
+        "endMs": 70000
+      },
+      {
+        "text": "moving",
+        "startMs": 70012,
+        "endMs": 70488
+      },
+      {
+        "text": "She",
+        "startMs": 71362,
+        "endMs": 71612
+      },
+      {
+        "text": "opened",
+        "startMs": 71625,
+        "endMs": 71962
+      },
+      {
+        "text": "the",
+        "startMs": 71975,
+        "endMs": 72062
+      },
+      {
+        "text": "door",
+        "startMs": 72075,
+        "endMs": 72400
+      },
+      {
+        "text": "and",
+        "startMs": 72412,
+        "endMs": 72538
+      },
+      {
+        "text": "looked",
+        "startMs": 72550,
+        "endMs": 72775
+      },
+      {
+        "text": "outside",
+        "startMs": 72788,
+        "endMs": 73450
+      },
+      {
+        "text": "She",
+        "startMs": 74312,
+        "endMs": 74538
+      },
+      {
+        "text": "was",
+        "startMs": 74550,
+        "endMs": 74700
+      },
+      {
+        "text": "not",
+        "startMs": 74712,
+        "endMs": 74950
+      },
+      {
+        "text": "in",
+        "startMs": 74962,
+        "endMs": 75062
+      },
+      {
+        "text": "Kansas",
+        "startMs": 75075,
+        "endMs": 75525
+      },
+      {
+        "text": "any",
+        "startMs": 75538,
+        "endMs": 75738
+      },
+      {
+        "text": "more",
+        "startMs": 75750,
+        "endMs": 76175
+      },
+      {
+        "text": "The",
+        "startMs": 77050,
+        "endMs": 77212
+      },
+      {
+        "text": "grass",
+        "startMs": 77225,
+        "endMs": 77562
+      },
+      {
+        "text": "was",
+        "startMs": 77575,
+        "endMs": 77725
+      },
+      {
+        "text": "green",
+        "startMs": 77738,
+        "endMs": 78125
+      },
+      {
+        "text": "the",
+        "startMs": 78350,
+        "endMs": 78450
+      },
+      {
+        "text": "flowers",
+        "startMs": 78462,
+        "endMs": 78912
+      },
+      {
+        "text": "were",
+        "startMs": 78925,
+        "endMs": 79050
+      },
+      {
+        "text": "bright",
+        "startMs": 79062,
+        "endMs": 79438
+      },
+      {
+        "text": "and",
+        "startMs": 79650,
+        "endMs": 79762
+      },
+      {
+        "text": "a",
+        "startMs": 79775,
+        "endMs": 79825
+      },
+      {
+        "text": "river",
+        "startMs": 79838,
+        "endMs": 80188
+      },
+      {
+        "text": "ran",
+        "startMs": 80200,
+        "endMs": 80438
+      },
+      {
+        "text": "between",
+        "startMs": 80450,
+        "endMs": 80775
+      },
+      {
+        "text": "the",
+        "startMs": 80788,
+        "endMs": 80850
+      },
+      {
+        "text": "hills",
+        "startMs": 80862,
+        "endMs": 81388
+      },
+      {
+        "text": "A",
+        "startMs": 82250,
+        "endMs": 82388
+      },
+      {
+        "text": "group",
+        "startMs": 82400,
+        "endMs": 82662
+      },
+      {
+        "text": "of",
+        "startMs": 82675,
+        "endMs": 82788
+      },
+      {
+        "text": "small",
+        "startMs": 82800,
+        "endMs": 83125
+      },
+      {
+        "text": "people",
+        "startMs": 83138,
+        "endMs": 83475
+      },
+      {
+        "text": "in",
+        "startMs": 83488,
+        "endMs": 83600
+      },
+      {
+        "text": "blue",
+        "startMs": 83612,
+        "endMs": 83825
+      },
+      {
+        "text": "clothes",
+        "startMs": 83838,
+        "endMs": 84250
+      },
+      {
+        "text": "came",
+        "startMs": 84262,
+        "endMs": 84525
+      },
+      {
+        "text": "near",
+        "startMs": 84538,
+        "endMs": 84912
+      },
+      {
+        "text": "An",
+        "startMs": 85775,
+        "endMs": 86000
+      },
+      {
+        "text": "old",
+        "startMs": 86012,
+        "endMs": 86262
+      },
+      {
+        "text": "woman",
+        "startMs": 86275,
+        "endMs": 86550
+      },
+      {
+        "text": "with",
+        "startMs": 86562,
+        "endMs": 86688
+      },
+      {
+        "text": "a",
+        "startMs": 86700,
+        "endMs": 86775
+      },
+      {
+        "text": "white",
+        "startMs": 86788,
+        "endMs": 87038
+      },
+      {
+        "text": "dress",
+        "startMs": 87050,
+        "endMs": 87325
+      },
+      {
+        "text": "smiled",
+        "startMs": 87338,
+        "endMs": 87775
+      },
+      {
+        "text": "and",
+        "startMs": 87788,
+        "endMs": 87900
+      },
+      {
+        "text": "said",
+        "startMs": 87912,
+        "endMs": 88225
+      },
+      {
+        "text": "Welcome",
+        "startMs": 88512,
+        "endMs": 88900
+      },
+      {
+        "text": "to",
+        "startMs": 88912,
+        "endMs": 88988
+      },
+      {
+        "text": "the",
+        "startMs": 89000,
+        "endMs": 89125
+      },
+      {
+        "text": "land",
+        "startMs": 89138,
+        "endMs": 89438
+      },
+      {
+        "text": "of",
+        "startMs": 89450,
+        "endMs": 89512
+      },
+      {
+        "text": "the",
+        "startMs": 89525,
+        "endMs": 89600
+      },
+      {
+        "text": "Munchkins",
+        "startMs": 89612,
+        "endMs": 90325
+      },
+      {
+        "text": "You",
+        "startMs": 91188,
+        "endMs": 91362
+      },
+      {
+        "text": "have",
+        "startMs": 91375,
+        "endMs": 91538
+      },
+      {
+        "text": "killed",
+        "startMs": 91550,
+        "endMs": 91850
+      },
+      {
+        "text": "the",
+        "startMs": 91862,
+        "endMs": 91950
+      },
+      {
+        "text": "wicked",
+        "startMs": 91962,
+        "endMs": 92275
+      },
+      {
+        "text": "witch",
+        "startMs": 92288,
+        "endMs": 92762
+      }
+    ]
+  }
+}

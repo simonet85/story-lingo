@@ -32,6 +32,7 @@ from ..packs import (
     LEVELS,
     PackError,
     archive_pack,
+    book_genres,
     pack_folder,
     publish_pack,
     read_manifest,
@@ -285,6 +286,7 @@ def _book_view(book: Book) -> dict:
         "total_minutes": book.total_minutes,
         "new_word_count": book.new_word_count,
         "is_free": book.is_free,
+        "genres": book_genres(book),
         "updated_at": _format_updated(book.updated_at),
     }
 

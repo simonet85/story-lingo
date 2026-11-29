@@ -84,7 +84,10 @@ void main() {
       catalogue: view(isFree: false),
     );
     addTearDown(container.dispose);
-    expect(container.read(bookAccessProvider('paid-book')), BookAccess.installed);
+    expect(
+      container.read(bookAccessProvider('paid-book')),
+      BookAccess.installed,
+    );
   });
 
   test('an installed paid pack stays readable without a subscription', () {
@@ -94,7 +97,10 @@ void main() {
       catalogue: view(isFree: false),
     );
     addTearDown(container.dispose);
-    expect(container.read(bookAccessProvider('paid-book')), BookAccess.installed);
+    expect(
+      container.read(bookAccessProvider('paid-book')),
+      BookAccess.installed,
+    );
   });
 
   test('a subscription unlocks a paid catalogue book', () {

@@ -6,12 +6,68 @@ import pytest
 from fastapi.testclient import TestClient
 
 from server.app.config import Settings
-from server.app.packs import PackError, publish_pack
+from server.app.packs import PackError, book_genres, publish_pack
+from server.app.models import Book
 
 
 def _publish(app, settings: Settings, source: Path):
     with app.state.session_factory() as session:
         return publish_pack(source, settings.content_dir, session)
+
+
+def test_publish_stores_and_exposes_genres(
+    client: TestClient, app, settings, make_pack
+) -> None:
+    source = make_pack(
+        "genres", manifest_overrides={"genres": ["mystery", "gothic"]}
+    )
+    book = _publish(app, settings, source)
+    assert book_genres(book) == ["mystery", "gothic"]
+
+    entry = client.get("/v1/catalogue").json()["books"][0]
+    assert entry["genres"] == ["mystery", "gothic"]
+
+    manifest = client.get("/v1/books/demo-book").json()
+    assert manifest["genres"] == ["mystery", "gothic"]
+
+
+def test_republish_without_genres_keeps_stored_genres(
+    client: TestClient, app, settings, make_pack
+) -> None:
+    first = make_pack(
+        "genres-first", manifest_overrides={"genres": ["fantasy"]}
+    )
+    _publish(app, settings, first)
+
+    second = make_pack("genres-second")
+    book = _publish(app, settings, second)
+    assert book_genres(book) == ["fantasy"]
+
+    with app.state.session_factory() as session:
+        stored = session.get(Book, "demo-book")
+        assert stored is not None
+        assert book_genres(stored) == ["fantasy"]
+
+
+@pytest.mark.parametrize(
+    "genres",
+    [
+        ["mystery", "western"],
+        [],
+        "mystery",
+        [""],
+        [" mystery"],
+        [1],
+    ],
+)
+def test_publish_rejects_invalid_genres(
+    app, settings, make_pack, genres
+) -> None:
+    source = make_pack(
+        "bad-genres", manifest_overrides={"genres": genres}
+    )
+    with pytest.raises(PackError):
+        _publish(app, settings, source)
 
 
 def test_publish_is_idempotent(client: TestClient, app, settings, make_pack) -> None:

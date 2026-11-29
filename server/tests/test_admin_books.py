@@ -27,6 +27,25 @@ def test_book_detail_shows_metadata_and_chapters(admin_client, admin_csrf):
     assert 'name="confirm"' in response.text
 
 
+def test_book_detail_shows_genres(
+    admin_client, admin_csrf, admin_app, admin_settings, tmp_path: Path
+):
+    source = build_pack(
+        tmp_path / "genres-source",
+        book_id="genres-book",
+        manifest_overrides={"genres": ["mystery", "gothic"]},
+    )
+    with admin_app.state.session_factory() as session:
+        publish_pack(
+            source, admin_settings.content_dir, session, is_free=True
+        )
+
+    response = admin_client.get("/admin/books/genres-book")
+    assert response.status_code == 200
+    assert "Genres" in response.text
+    assert "mystery, gothic" in response.text
+
+
 def test_book_detail_returns_404_for_an_unknown_book(admin_client, admin_csrf):
     assert admin_client.get("/admin/books/missing-book").status_code == 404
 

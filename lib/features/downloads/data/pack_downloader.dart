@@ -17,6 +17,7 @@ class PackDownloader {
     required String baseUrl,
     http.Client? client,
     DateTime Function()? now,
+    this.accessToken,
     this.timeout = const Duration(seconds: 30),
   }) : _baseUrl = baseUrl.trim().replaceFirst(RegExp(r'/+$'), ''),
        _client = client ?? http.Client(),
@@ -28,7 +29,14 @@ class PackDownloader {
   final http.Client _client;
   final bool _ownsClient;
   final DateTime Function() _now;
+  final String? Function()? accessToken;
   final Duration timeout;
+
+  Map<String, String> _headers(Map<String, String> base) {
+    final token = accessToken?.call();
+    if (token == null || token.isEmpty) return base;
+    return {...base, 'Authorization': 'Bearer $token'};
+  }
 
   bool _active = false;
   int _tokenCounter = 0;
@@ -71,7 +79,7 @@ class PackDownloader {
     final http.Response response;
     try {
       response = await _client
-          .get(uri, headers: const {'Accept': 'application/json'})
+          .get(uri, headers: _headers(const {'Accept': 'application/json'}))
           .timeout(timeout);
     } catch (_) {
       throw const DownloadNetworkException(
@@ -79,6 +87,11 @@ class PackDownloader {
       );
     }
     cancelToken?.throwIfCancelled();
+    if (response.statusCode == 401 || response.statusCode == 403) {
+      throw const DownloadForbiddenException(
+        'Abonnement requis pour télécharger ce livre.',
+      );
+    }
     if (response.statusCode == 404) {
       throw const DownloadHttpException(
         'Ce livre n’est pas disponible au téléchargement.',
@@ -190,13 +203,20 @@ class PackDownloader {
   }) async {
     cancelToken?.throwIfCancelled();
     final request = http.Request('GET', _resolve(file.downloadUrl))
-      ..headers.addAll(const {'Accept': '*/*', 'Accept-Encoding': 'identity'});
+      ..headers.addAll(
+        _headers(const {'Accept': '*/*', 'Accept-Encoding': 'identity'}),
+      );
     final http.StreamedResponse response;
     try {
       response = await _client.send(request).timeout(timeout);
     } catch (_) {
       throw const DownloadNetworkException(
         'Connexion interrompue pendant le téléchargement.',
+      );
+    }
+    if (response.statusCode == 401 || response.statusCode == 403) {
+      throw const DownloadForbiddenException(
+        'Abonnement requis pour télécharger ce livre.',
       );
     }
     if (response.statusCode != 200) {

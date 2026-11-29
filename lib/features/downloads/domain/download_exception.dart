@@ -23,6 +23,10 @@ class DownloadHttpException extends DownloadException {
   const DownloadHttpException(super.message);
 }
 
+class DownloadForbiddenException extends DownloadException {
+  const DownloadForbiddenException(super.message);
+}
+
 class DownloadIntegrityException extends DownloadException {
   const DownloadIntegrityException(super.message);
 }

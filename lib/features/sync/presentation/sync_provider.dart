@@ -30,11 +30,7 @@ final syncLocalStoreProvider = Provider<SyncLocalStore>((ref) {
 enum SyncStatus { idle, syncing, success, failure }
 
 class SyncState {
-  const SyncState({
-    required this.status,
-    this.lastSyncedAt,
-    this.error,
-  });
+  const SyncState({required this.status, this.lastSyncedAt, this.error});
 
   final SyncStatus status;
   final DateTime? lastSyncedAt;

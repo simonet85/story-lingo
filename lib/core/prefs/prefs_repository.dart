@@ -262,6 +262,18 @@ class PrefsRepository {
     await _prefs.setInt(PrefsKeys.settingsUpdated, updatedAtMs);
   }
 
+  String? loadActiveBookId() {
+    final raw = _prefs.getString(PrefsKeys.programActiveBook);
+    return raw == null || raw.trim().isEmpty ? null : raw;
+  }
+
+  Future<void> saveActiveBookId(String? bookId) {
+    if (bookId == null || bookId.trim().isEmpty) {
+      return _prefs.remove(PrefsKeys.programActiveBook);
+    }
+    return _prefs.setString(PrefsKeys.programActiveBook, bookId);
+  }
+
   int loadSyncCursor() {
     final raw = _prefs.get(PrefsKeys.syncCursor);
     return raw is int && raw >= 0 ? raw : 0;

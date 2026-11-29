@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "1.0.0",
+  "id": "wizard-oz-a2",
+  "title": "The Wonderful Wizard of Oz",
+  "titleFr": "Le Magicien d’Oz",
+  "author": "L. Frank Baum",
+  "level": "a2",
+  "descriptionFr": "Une tornade emporte Dorothy, sa maison et son chien Toto au pays d’Oz. Sur la route de briques jaunes, elle cherche le magicien qui pourra la ramener au Kansas.",
+  "genres": [
+    "fantasy",
+    "adventure"
+  ],
+  "isFree": false,
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "number": 1,
+      "title": "The Cyclone",
+      "asset": "assets/content/wizard-oz-a2/chapters/chapter-01.json",
+      "estimatedMinutes": 5,
+      "newWordCount": 14
+    },
+    {
+      "id": "chapter-02",
+      "number": 2,
+      "title": "The Land of the Munchkins",
+      "asset": "assets/content/wizard-oz-a2/chapters/chapter-02.json",
+      "estimatedMinutes": 5,
+      "newWordCount": 12
+    },
+    {
+      "id": "chapter-03",
+      "number": 3,
+      "title": "The Yellow Brick Road",
+      "asset": "assets/content/wizard-oz-a2/chapters/chapter-03.json",
+      "estimatedMinutes": 5,
+      "newWordCount": 12
+    }
+  ]
+}

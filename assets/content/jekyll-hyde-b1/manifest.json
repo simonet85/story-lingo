@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "1.0.0",
+  "id": "jekyll-hyde-b1",
+  "title": "Dr Jekyll and Mr Hyde",
+  "titleFr": "Docteur Jekyll et Mister Hyde",
+  "author": "Robert Louis Stevenson",
+  "level": "b1",
+  "descriptionFr": "À Londres, un avocat découvre qu’un homme brutal, Edward Hyde, est lié à son ami le docteur Jekyll. Derrière une porte de ruelle se cache une expérience qui sépare le bien du mal.",
+  "genres": [
+    "gothic"
+  ],
+  "isFree": false,
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "number": 1,
+      "title": "The Door in the Street",
+      "asset": "assets/content/jekyll-hyde-b1/chapters/chapter-01.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 12
+    },
+    {
+      "id": "chapter-02",
+      "number": 2,
+      "title": "The Will",
+      "asset": "assets/content/jekyll-hyde-b1/chapters/chapter-02.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 11
+    },
+    {
+      "id": "chapter-03",
+      "number": 3,
+      "title": "The Transformation",
+      "asset": "assets/content/jekyll-hyde-b1/chapters/chapter-03.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 12
+    }
+  ]
+}

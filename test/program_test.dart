@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:storylingo/core/prefs/prefs_keys.dart';
 import 'package:storylingo/features/content/domain/book_manifest.dart';
+import 'package:storylingo/features/content/domain/catalogue.dart';
+import 'package:storylingo/features/library/application/start_book_provider.dart';
 import 'package:storylingo/features/onboarding/domain/user_level.dart';
 import 'package:storylingo/features/program/data/program_repository.dart';
 import 'package:storylingo/features/program/domain/program_badges.dart';
@@ -17,6 +19,21 @@ import 'package:storylingo/features/vocabulary/presentation/srs_provider.dart';
 
 ProgramSession _session(int day, [int minutes = 10]) =>
     ProgramSession(date: DateTime(2026, 11, day), minutes: minutes);
+
+CatalogueBook _book(String id) => CatalogueBook(
+  id: id,
+  title: id,
+  titleFr: id,
+  author: 'Storylingo',
+  level: UserLevel.a2,
+  descriptionFr: 'Description.',
+  packVersion: '1.0.0',
+  chapterCount: 1,
+  totalMinutes: 1,
+  newWordCount: 0,
+  isFree: true,
+  manifestUrl: '/v1/books/$id',
+);
 
 ProgramProgress _progress({
   int daysCompleted = 0,
@@ -268,6 +285,35 @@ void main() {
       expect(progress.totalSessions, 30);
       expect(progress.totalMinutes, 300);
     });
+    test('keeps one program per book while the streak spans books', () {
+      final a = _session(20, 10).copyWith(bookId: 'book-a');
+      final b = _session(21, 10).copyWith(bookId: 'book-a');
+      final c = _session(22, 10).copyWith(bookId: 'book-b');
+      final now = DateTime(2026, 11, 22, 21);
+
+      final progressA = computeProgramProgress(
+        [a, b, c],
+        now: now,
+        bookId: 'book-a',
+      );
+      final progressB = computeProgramProgress(
+        [a, b, c],
+        now: now,
+        bookId: 'book-b',
+      );
+
+      expect(progressA.daysCompleted, 2);
+      expect(progressA.currentDay, 3);
+      expect(progressA.doneToday, isFalse);
+      expect(progressA.streak, 3);
+      expect(progressA.totalMinutes, 30);
+
+      expect(progressB.daysCompleted, 1);
+      expect(progressB.currentDay, 1);
+      expect(progressB.doneToday, isTrue);
+      expect(progressB.streak, 3);
+      expect(progressB.totalMinutes, 30);
+    });
   });
 
   group('ProgramController', () {
@@ -295,14 +341,17 @@ void main() {
         await controller.recordSession(
           at: DateTime(2026, 11, 22, 23),
           elapsedSeconds: 61,
+          bookId: 'sleepy-hollow',
         );
         await controller.recordSession(
           at: DateTime(2026, 11, 22, 8),
           elapsedSeconds: 0,
+          bookId: 'sleepy-hollow',
         );
         await controller.recordSession(
           at: DateTime(2026, 11, 21, 8),
           elapsedSeconds: 5 * 60,
+          bookId: 'sleepy-hollow',
         );
 
         final sessions = container.read(programProvider);
@@ -317,7 +366,7 @@ void main() {
     test('persists sessions for the next app start', () async {
       await container
           .read(programProvider.notifier)
-          .recordSession(at: now, elapsedSeconds: 120);
+          .recordSession(at: now, elapsedSeconds: 120, bookId: 'sleepy-hollow');
 
       final second = ProviderContainer(
         overrides: [
@@ -332,6 +381,80 @@ void main() {
       expect(progress.doneToday, isTrue);
       expect(progress.totalMinutes, 2);
     });
+
+    test('records one session per book on the same day', () async {
+      final controller = container.read(programProvider.notifier);
+
+      await controller.recordSession(
+        at: now,
+        elapsedSeconds: 60,
+        bookId: 'book-a',
+      );
+      await controller.recordSession(
+        at: now,
+        elapsedSeconds: 180,
+        bookId: 'book-b',
+      );
+
+      final sessions = container.read(programProvider);
+      expect(sessions, hasLength(2));
+      expect(sessions.map((session) => (session.bookId, session.minutes)), [
+        ('book-a', 1),
+        ('book-b', 3),
+      ]);
+    });
+
+    test('adopts legacy sessions for the active book exactly once', () async {
+      SharedPreferences.setMockInitialValues({
+        PrefsKeys.programSessions: [
+          jsonEncode(_session(21).toJson()),
+          jsonEncode(_session(22).toJson()),
+        ],
+      });
+      final legacyPrefs = await SharedPreferences.getInstance();
+      final legacy = ProviderContainer(
+        overrides: [
+          programRepositoryProvider.overrideWithValue(
+            ProgramRepository(legacyPrefs),
+          ),
+          nowProvider.overrideWithValue(() => now),
+        ],
+      );
+      addTearDown(legacy.dispose);
+      final controller = legacy.read(programProvider.notifier);
+
+      await controller.adoptLegacySessions('book-a');
+      await controller.adoptLegacySessions('book-b');
+
+      final stored = ProgramRepository(legacyPrefs).load();
+      expect(stored.map((session) => session.bookId), ['book-a', 'book-a']);
+      expect(legacy.read(programProvider).length, 2);
+    });
+
+    test(
+      'the app migration provider adopts sessions for the active book',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          PrefsKeys.programSessions: [jsonEncode(_session(21).toJson())],
+        });
+        final legacyPrefs = await SharedPreferences.getInstance();
+        final legacy = ProviderContainer(
+          overrides: [
+            programRepositoryProvider.overrideWithValue(
+              ProgramRepository(legacyPrefs),
+            ),
+            startBookProvider.overrideWithValue(_book('book-a')),
+            nowProvider.overrideWithValue(() => now),
+          ],
+        );
+        addTearDown(legacy.dispose);
+
+        await legacy.read(programLegacyMigrationProvider.future);
+
+        expect(legacy.read(programProvider).single.bookId, 'book-a');
+        expect(ProgramRepository(legacyPrefs).load().single.bookId, 'book-a');
+      },
+    );
   });
 
   group('chapterForDay', () {

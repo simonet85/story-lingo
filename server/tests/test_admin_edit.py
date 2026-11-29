@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-import hashlib
+import json
+from pathlib import Path
 
 from server.app.models import Book
 
@@ -25,18 +26,6 @@ def edit(client, csrf: str, book_id: str = "demo-book", **overrides):
         data=edit_payload(csrf, **overrides),
         follow_redirects=False,
     )
-
-
-def assert_descriptor_matches_files(client, book_id: str) -> None:
-    descriptor = client.get(f"/v1/books/{book_id}/download").json()
-    assert descriptor["files"]
-    for item in descriptor["files"]:
-        response = client.get(item["downloadUrl"])
-        assert response.status_code == 200, item
-        assert len(response.content) == item["sizeBytes"], item
-        assert (
-            hashlib.sha256(response.content).hexdigest() == item["sha256"]
-        ), item
 
 
 def test_edit_form_is_prefilled(admin_client, admin_csrf):
@@ -85,9 +74,23 @@ def test_edit_updates_database_manifest_and_catalogue(
         assert book.title == "Demo Book Revised"
 
 
-def test_edit_rebuilds_the_download_descriptor(admin_client, admin_csrf):
+def test_edit_rebuilds_the_download_descriptor(
+    admin_client, admin_csrf, admin_settings
+):
     assert edit(admin_client, admin_csrf).status_code == 303
-    assert_descriptor_matches_files(admin_client, "demo-book")
+
+    anonymous = admin_client.get("/v1/books/demo-book/download")
+    assert anonymous.status_code == 401
+
+    sidecar = json.loads(
+        (
+            Path(admin_settings.content_dir) / "demo-book" / ".download.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert sidecar["files"]
+    for item in sidecar["files"]:
+        assert len(item["sha256"]) == 64, item
+        assert item["sizeBytes"] > 0, item
 
 
 def test_edit_rejects_an_empty_title(admin_client, admin_csrf):

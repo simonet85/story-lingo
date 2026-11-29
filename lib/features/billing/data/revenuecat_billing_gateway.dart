@@ -100,7 +100,11 @@ class RevenueCatBillingGateway implements BillingGateway {
       );
     }
     offers.sort(
-      (a, b) => a.kind == BillingOfferKind.monthly ? -1 : b.isYearly ? -1 : 1,
+      (a, b) => a.kind == BillingOfferKind.monthly
+          ? -1
+          : b.isYearly
+          ? -1
+          : 1,
     );
     return offers;
   }
@@ -125,9 +129,7 @@ class RevenueCatBillingGateway implements BillingGateway {
       );
     }
     try {
-      final result = await Purchases.purchase(
-        PurchaseParams.package(package),
-      );
+      final result = await Purchases.purchase(PurchaseParams.package(package));
       return _fromCustomerInfo(result.customerInfo);
     } on PlatformException catch (error) {
       throw _mapError(error);
@@ -181,10 +183,9 @@ class RevenueCatBillingGateway implements BillingGateway {
       PurchasesErrorCode.purchaseNotAllowedError => const BillingException(
         'Les achats sont désactivés sur cet appareil.',
       ),
-      PurchasesErrorCode.productAlreadyPurchasedError =>
-        const BillingException(
-          'Cet abonnement est déjà actif. Essayez « Restaurer mes achats ».',
-        ),
+      PurchasesErrorCode.productAlreadyPurchasedError => const BillingException(
+        'Cet abonnement est déjà actif. Essayez « Restaurer mes achats ».',
+      ),
       _ => const BillingException(
         'Achat impossible pour le moment. Réessayez plus tard.',
       ),

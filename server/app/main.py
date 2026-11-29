@@ -11,7 +11,7 @@ from . import auth, billing, payments
 from .admin.auth import AdminAuth
 from .admin.routes import router as admin_router
 from .config import Settings
-from .db import Base, make_engine, make_session_factory
+from .db import Base, ensure_schema, make_engine, make_session_factory
 from .routes import router
 from .sync import router as sync_router
 
@@ -22,6 +22,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     engine = make_engine(settings.database_url)
     Base.metadata.create_all(engine)
+    ensure_schema(engine)
 
     app = FastAPI(title="Storylingo Content API", version="1.0.0")
     app.state.settings = settings
@@ -35,9 +36,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "STORYLINGO_AUTH_SECRET is unset; native sessions will end when "
             "the API restarts."
         )
-    app.state.auth_verifier = auth.JwtVerifier(
-        settings, dev_secret, native_secret
-    )
+    app.state.auth_verifier = auth.JwtVerifier(settings, dev_secret, native_secret)
     app.state.admin_auth = None
     if settings.admin_token:
         if not settings.admin_session_secret:

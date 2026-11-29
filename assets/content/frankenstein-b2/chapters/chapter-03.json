@@ -1,0 +1,1732 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-03",
+  "bookId": "frankenstein-b2",
+  "number": 3,
+  "title": "The Chase",
+  "level": "b2",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "Victor returned to his workshop and began a second creation. He worked in a lonely cottage on a small island. But when he saw the female creature open her eyes, he was filled with "
+        },
+        {
+          "text": "regret",
+          "vocabId": "regret"
+        },
+        {
+          "text": " and fear. What if they had children, and a race of monsters filled the earth? He "
+        },
+        {
+          "text": "burned",
+          "vocabId": "burned"
+        },
+        {
+          "text": " the body before it could breathe."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "The creature watched through the window. His "
+        },
+        {
+          "text": "fury",
+          "vocabId": "fury"
+        },
+        {
+          "text": " filled the room. “You have broken your "
+        },
+        {
+          "text": "vow",
+          "vocabId": "vow"
+        },
+        {
+          "text": ",” he said. “I will be with you on your wedding night.” Victor tried to shoot him, but the creature escaped. The wedding was only a month away, and Victor could not sleep. He "
+        },
+        {
+          "text": "feared",
+          "vocabId": "feared"
+        },
+        {
+          "text": " for his bride."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "Victor married Elizabeth in Geneva. That night, he left her in their room and searched the house with a lamp. He heard a scream and ran back. Elizabeth was dead, and the creature stood beside the window. The monster laughed and jumped into the lake. Victor’s father died of "
+        },
+        {
+          "text": "grief",
+          "vocabId": "grief"
+        },
+        {
+          "text": ", and Victor was left alone with his "
+        },
+        {
+          "text": "despair",
+          "vocabId": "despair"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "Victor followed the creature across Europe and into the "
+        },
+        {
+          "text": "frozen",
+          "vocabId": "frozen"
+        },
+        {
+          "text": " north. He "
+        },
+        {
+          "text": "pursued",
+          "vocabId": "pursued"
+        },
+        {
+          "text": " him over mountains of ice and rivers of snow. The creature always stayed a little ahead, as if he wanted to be followed. Victor became thin and "
+        },
+        {
+          "text": "exhausted",
+          "vocabId": "exhausted"
+        },
+        {
+          "text": ", but he did not stop. His only "
+        },
+        {
+          "text": "purpose",
+          "vocabId": "purpose"
+        },
+        {
+          "text": " was revenge."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "An English ship found Victor on the ice. The "
+        },
+        {
+          "text": "captain",
+          "vocabId": "captain"
+        },
+        {
+          "text": ", Robert Walton, listened to his story and wrote it in a letter. A few days later, Victor died. That night, the creature came to the ship. He looked at the body of his creator and cried. “I was "
+        },
+        {
+          "text": "wicked",
+          "vocabId": "wicked"
+        },
+        {
+          "text": ", but I was also unhappy,” he said. Then he jumped onto an "
+        },
+        {
+          "text": "iceberg",
+          "vocabId": "iceberg"
+        },
+        {
+          "text": " and disappeared into the darkness."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "regret",
+      "word": "regret",
+      "partOfSpeech": "noun",
+      "phonetic": "/rɪˈɡret/",
+      "definitionEn": "sadness about something you did",
+      "translationFr": "le regret",
+      "example": "He was filled with regret and fear.",
+      "cefr": "b2"
+    },
+    {
+      "id": "burned",
+      "word": "burned",
+      "partOfSpeech": "verb",
+      "phonetic": "/bɜːnd/",
+      "definitionEn": "destroyed or damaged by fire",
+      "translationFr": "brûla",
+      "example": "He burned the body before it could breathe.",
+      "cefr": "b1"
+    },
+    {
+      "id": "fury",
+      "word": "fury",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈfjʊəri/",
+      "definitionEn": "extreme anger",
+      "translationFr": "la fureur",
+      "example": "His fury filled the room.",
+      "cefr": "b2"
+    },
+    {
+      "id": "vow",
+      "word": "vow",
+      "partOfSpeech": "noun",
+      "phonetic": "/vaʊ/",
+      "definitionEn": "a serious promise",
+      "translationFr": "un serment",
+      "example": "You have broken your vow.",
+      "cefr": "b2"
+    },
+    {
+      "id": "feared",
+      "word": "feared",
+      "partOfSpeech": "verb",
+      "phonetic": "/fɪəd/",
+      "definitionEn": "felt afraid of something",
+      "translationFr": "craignait",
+      "example": "He feared for his bride.",
+      "cefr": "b1"
+    },
+    {
+      "id": "grief",
+      "word": "grief",
+      "partOfSpeech": "noun",
+      "phonetic": "/ɡriːf/",
+      "definitionEn": "deep sadness after a loss",
+      "translationFr": "le chagrin",
+      "example": "His father died of grief.",
+      "cefr": "b2"
+    },
+    {
+      "id": "despair",
+      "word": "despair",
+      "partOfSpeech": "noun",
+      "phonetic": "/dɪˈspeə/",
+      "definitionEn": "the feeling that there is no hope",
+      "translationFr": "le désespoir",
+      "example": "He was left alone with his despair.",
+      "cefr": "b2"
+    },
+    {
+      "id": "frozen",
+      "word": "frozen",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈfrəʊzn/",
+      "definitionEn": "turned into ice; extremely cold",
+      "translationFr": "gelé",
+      "example": "He followed the creature into the frozen north.",
+      "cefr": "b1"
+    },
+    {
+      "id": "pursued",
+      "word": "pursued",
+      "partOfSpeech": "verb",
+      "phonetic": "/pəˈsjuːd/",
+      "definitionEn": "followed someone in order to catch them",
+      "translationFr": "poursuivit",
+      "example": "He pursued the creature over the ice.",
+      "cefr": "b2"
+    },
+    {
+      "id": "exhausted",
+      "word": "exhausted",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ɪɡˈzɔːstɪd/",
+      "definitionEn": "extremely tired",
+      "translationFr": "épuisé",
+      "example": "Victor became thin and exhausted.",
+      "cefr": "b1"
+    },
+    {
+      "id": "purpose",
+      "word": "purpose",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈpɜːpəs/",
+      "definitionEn": "the reason for doing something",
+      "translationFr": "le but",
+      "example": "His only purpose was revenge.",
+      "cefr": "b1"
+    },
+    {
+      "id": "captain",
+      "word": "captain",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈkæptɪn/",
+      "definitionEn": "the person in charge of a ship",
+      "translationFr": "un capitaine",
+      "example": "The captain listened to his story.",
+      "cefr": "b1"
+    },
+    {
+      "id": "wicked",
+      "word": "wicked",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈwɪkɪd/",
+      "definitionEn": "evil and morally bad",
+      "translationFr": "méchant",
+      "example": "I was wicked, but I was also unhappy.",
+      "cefr": "b1"
+    },
+    {
+      "id": "iceberg",
+      "word": "iceberg",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈaɪsbɜːɡ/",
+      "definitionEn": "a large mass of ice floating in the sea",
+      "translationFr": "un iceberg",
+      "example": "He jumped onto an iceberg.",
+      "cefr": "b1"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/frankenstein-b2/audio/chapter-03.mp3",
+    "durationMs": 107600,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "Victor",
+        "startMs": 100,
+        "endMs": 575
+      },
+      {
+        "text": "returned",
+        "startMs": 588,
+        "endMs": 1000
+      },
+      {
+        "text": "to",
+        "startMs": 1012,
+        "endMs": 1100
+      },
+      {
+        "text": "his",
+        "startMs": 1112,
+        "endMs": 1262
+      },
+      {
+        "text": "workshop",
+        "startMs": 1275,
+        "endMs": 1862
+      },
+      {
+        "text": "and",
+        "startMs": 1875,
+        "endMs": 1975
+      },
+      {
+        "text": "began",
+        "startMs": 1988,
+        "endMs": 2338
+      },
+      {
+        "text": "a",
+        "startMs": 2350,
+        "endMs": 2412
+      },
+      {
+        "text": "second",
+        "startMs": 2425,
+        "endMs": 2775
+      },
+      {
+        "text": "creation",
+        "startMs": 2788,
+        "endMs": 3438
+      },
+      {
+        "text": "He",
+        "startMs": 4312,
+        "endMs": 4475
+      },
+      {
+        "text": "worked",
+        "startMs": 4488,
+        "endMs": 4788
+      },
+      {
+        "text": "in",
+        "startMs": 4800,
+        "endMs": 4862
+      },
+      {
+        "text": "a",
+        "startMs": 4875,
+        "endMs": 4925
+      },
+      {
+        "text": "lonely",
+        "startMs": 4938,
+        "endMs": 5288
+      },
+      {
+        "text": "cottage",
+        "startMs": 5300,
+        "endMs": 5738
+      },
+      {
+        "text": "on",
+        "startMs": 5750,
+        "endMs": 5875
+      },
+      {
+        "text": "a",
+        "startMs": 5888,
+        "endMs": 5938
+      },
+      {
+        "text": "small",
+        "startMs": 5950,
+        "endMs": 6325
+      },
+      {
+        "text": "island",
+        "startMs": 6338,
+        "endMs": 6862
+      },
+      {
+        "text": "But",
+        "startMs": 7725,
+        "endMs": 7912
+      },
+      {
+        "text": "when",
+        "startMs": 7925,
+        "endMs": 8088
+      },
+      {
+        "text": "he",
+        "startMs": 8100,
+        "endMs": 8225
+      },
+      {
+        "text": "saw",
+        "startMs": 8238,
+        "endMs": 8475
+      },
+      {
+        "text": "the",
+        "startMs": 8488,
+        "endMs": 8600
+      },
+      {
+        "text": "female",
+        "startMs": 8612,
+        "endMs": 9038
+      },
+      {
+        "text": "creature",
+        "startMs": 9050,
+        "endMs": 9525
+      },
+      {
+        "text": "open",
+        "startMs": 9538,
+        "endMs": 9775
+      },
+      {
+        "text": "her",
+        "startMs": 9788,
+        "endMs": 9938
+      },
+      {
+        "text": "eyes",
+        "startMs": 9950,
+        "endMs": 10312
+      },
+      {
+        "text": "he",
+        "startMs": 10612,
+        "endMs": 10688
+      },
+      {
+        "text": "was",
+        "startMs": 10700,
+        "endMs": 10888
+      },
+      {
+        "text": "filled",
+        "startMs": 10900,
+        "endMs": 11150
+      },
+      {
+        "text": "with",
+        "startMs": 11162,
+        "endMs": 11312
+      },
+      {
+        "text": "regret",
+        "startMs": 11325,
+        "endMs": 11675
+      },
+      {
+        "text": "and",
+        "startMs": 11688,
+        "endMs": 11800
+      },
+      {
+        "text": "fear",
+        "startMs": 11812,
+        "endMs": 12275
+      },
+      {
+        "text": "What",
+        "startMs": 13150,
+        "endMs": 13412
+      },
+      {
+        "text": "if",
+        "startMs": 13425,
+        "endMs": 13538
+      },
+      {
+        "text": "they",
+        "startMs": 13550,
+        "endMs": 13650
+      },
+      {
+        "text": "had",
+        "startMs": 13662,
+        "endMs": 13850
+      },
+      {
+        "text": "children",
+        "startMs": 13862,
+        "endMs": 14325
+      },
+      {
+        "text": "and",
+        "startMs": 14500,
+        "endMs": 14612
+      },
+      {
+        "text": "a",
+        "startMs": 14625,
+        "endMs": 14675
+      },
+      {
+        "text": "race",
+        "startMs": 14688,
+        "endMs": 14975
+      },
+      {
+        "text": "of",
+        "startMs": 14988,
+        "endMs": 15062
+      },
+      {
+        "text": "monsters",
+        "startMs": 15075,
+        "endMs": 15625
+      },
+      {
+        "text": "filled",
+        "startMs": 15638,
+        "endMs": 15875
+      },
+      {
+        "text": "the",
+        "startMs": 15888,
+        "endMs": 15988
+      },
+      {
+        "text": "earth",
+        "startMs": 16000,
+        "endMs": 16412
+      },
+      {
+        "text": "He",
+        "startMs": 17275,
+        "endMs": 17450
+      },
+      {
+        "text": "burned",
+        "startMs": 17462,
+        "endMs": 17788
+      },
+      {
+        "text": "the",
+        "startMs": 17800,
+        "endMs": 17888
+      },
+      {
+        "text": "body",
+        "startMs": 17900,
+        "endMs": 18238
+      },
+      {
+        "text": "before",
+        "startMs": 18250,
+        "endMs": 18562
+      },
+      {
+        "text": "it",
+        "startMs": 18575,
+        "endMs": 18662
+      },
+      {
+        "text": "could",
+        "startMs": 18675,
+        "endMs": 18875
+      },
+      {
+        "text": "breathe",
+        "startMs": 18888,
+        "endMs": 19362
+      },
+      {
+        "text": "The",
+        "startMs": 20238,
+        "endMs": 20400
+      },
+      {
+        "text": "creature",
+        "startMs": 20412,
+        "endMs": 20888
+      },
+      {
+        "text": "watched",
+        "startMs": 20900,
+        "endMs": 21288
+      },
+      {
+        "text": "through",
+        "startMs": 21300,
+        "endMs": 21450
+      },
+      {
+        "text": "the",
+        "startMs": 21462,
+        "endMs": 21562
+      },
+      {
+        "text": "window",
+        "startMs": 21575,
+        "endMs": 22088
+      },
+      {
+        "text": "His",
+        "startMs": 22962,
+        "endMs": 23200
+      },
+      {
+        "text": "fury",
+        "startMs": 23212,
+        "endMs": 23588
+      },
+      {
+        "text": "filled",
+        "startMs": 23600,
+        "endMs": 23900
+      },
+      {
+        "text": "the",
+        "startMs": 23912,
+        "endMs": 24012
+      },
+      {
+        "text": "room",
+        "startMs": 24025,
+        "endMs": 24425
+      },
+      {
+        "text": "You",
+        "startMs": 25300,
+        "endMs": 25500
+      },
+      {
+        "text": "have",
+        "startMs": 25512,
+        "endMs": 25675
+      },
+      {
+        "text": "broken",
+        "startMs": 25688,
+        "endMs": 26038
+      },
+      {
+        "text": "your",
+        "startMs": 26050,
+        "endMs": 26175
+      },
+      {
+        "text": "vow",
+        "startMs": 26188,
+        "endMs": 26538
+      },
+      {
+        "text": "he",
+        "startMs": 26700,
+        "endMs": 26825
+      },
+      {
+        "text": "said",
+        "startMs": 26838,
+        "endMs": 27238
+      },
+      {
+        "text": "I",
+        "startMs": 28112,
+        "endMs": 28262
+      },
+      {
+        "text": "will",
+        "startMs": 28275,
+        "endMs": 28412
+      },
+      {
+        "text": "be",
+        "startMs": 28425,
+        "endMs": 28575
+      },
+      {
+        "text": "with",
+        "startMs": 28588,
+        "endMs": 28775
+      },
+      {
+        "text": "you",
+        "startMs": 28788,
+        "endMs": 28925
+      },
+      {
+        "text": "on",
+        "startMs": 28938,
+        "endMs": 29088
+      },
+      {
+        "text": "your",
+        "startMs": 29100,
+        "endMs": 29225
+      },
+      {
+        "text": "wedding",
+        "startMs": 29238,
+        "endMs": 29538
+      },
+      {
+        "text": "night",
+        "startMs": 29550,
+        "endMs": 29975
+      },
+      {
+        "text": "Victor",
+        "startMs": 30838,
+        "endMs": 31262
+      },
+      {
+        "text": "tried",
+        "startMs": 31275,
+        "endMs": 31550
+      },
+      {
+        "text": "to",
+        "startMs": 31562,
+        "endMs": 31638
+      },
+      {
+        "text": "shoot",
+        "startMs": 31650,
+        "endMs": 31888
+      },
+      {
+        "text": "him",
+        "startMs": 31900,
+        "endMs": 32100
+      },
+      {
+        "text": "but",
+        "startMs": 32325,
+        "endMs": 32462
+      },
+      {
+        "text": "the",
+        "startMs": 32475,
+        "endMs": 32562
+      },
+      {
+        "text": "creature",
+        "startMs": 32575,
+        "endMs": 32988
+      },
+      {
+        "text": "escaped",
+        "startMs": 33000,
+        "endMs": 33638
+      },
+      {
+        "text": "The",
+        "startMs": 34500,
+        "endMs": 34675
+      },
+      {
+        "text": "wedding",
+        "startMs": 34688,
+        "endMs": 35000
+      },
+      {
+        "text": "was",
+        "startMs": 35012,
+        "endMs": 35188
+      },
+      {
+        "text": "only",
+        "startMs": 35200,
+        "endMs": 35450
+      },
+      {
+        "text": "a",
+        "startMs": 35462,
+        "endMs": 35512
+      },
+      {
+        "text": "month",
+        "startMs": 35525,
+        "endMs": 35775
+      },
+      {
+        "text": "away",
+        "startMs": 35788,
+        "endMs": 36150
+      },
+      {
+        "text": "and",
+        "startMs": 36350,
+        "endMs": 36512
+      },
+      {
+        "text": "Victor",
+        "startMs": 36525,
+        "endMs": 36900
+      },
+      {
+        "text": "could",
+        "startMs": 36912,
+        "endMs": 37050
+      },
+      {
+        "text": "not",
+        "startMs": 37062,
+        "endMs": 37300
+      },
+      {
+        "text": "sleep",
+        "startMs": 37312,
+        "endMs": 37825
+      },
+      {
+        "text": "He",
+        "startMs": 38688,
+        "endMs": 38862
+      },
+      {
+        "text": "feared",
+        "startMs": 38875,
+        "endMs": 39238
+      },
+      {
+        "text": "for",
+        "startMs": 39250,
+        "endMs": 39388
+      },
+      {
+        "text": "his",
+        "startMs": 39400,
+        "endMs": 39550
+      },
+      {
+        "text": "bride",
+        "startMs": 39562,
+        "endMs": 40062
+      },
+      {
+        "text": "Victor",
+        "startMs": 40925,
+        "endMs": 41400
+      },
+      {
+        "text": "married",
+        "startMs": 41412,
+        "endMs": 41738
+      },
+      {
+        "text": "Elizabeth",
+        "startMs": 41750,
+        "endMs": 42288
+      },
+      {
+        "text": "in",
+        "startMs": 42300,
+        "endMs": 42425
+      },
+      {
+        "text": "Geneva",
+        "startMs": 42438,
+        "endMs": 43012
+      },
+      {
+        "text": "That",
+        "startMs": 43875,
+        "endMs": 44162
+      },
+      {
+        "text": "night",
+        "startMs": 44175,
+        "endMs": 44538
+      },
+      {
+        "text": "he",
+        "startMs": 44800,
+        "endMs": 44888
+      },
+      {
+        "text": "left",
+        "startMs": 44900,
+        "endMs": 45200
+      },
+      {
+        "text": "her",
+        "startMs": 45212,
+        "endMs": 45312
+      },
+      {
+        "text": "in",
+        "startMs": 45325,
+        "endMs": 45425
+      },
+      {
+        "text": "their",
+        "startMs": 45438,
+        "endMs": 45588
+      },
+      {
+        "text": "room",
+        "startMs": 45600,
+        "endMs": 45875
+      },
+      {
+        "text": "and",
+        "startMs": 45888,
+        "endMs": 46025
+      },
+      {
+        "text": "searched",
+        "startMs": 46038,
+        "endMs": 46412
+      },
+      {
+        "text": "the",
+        "startMs": 46425,
+        "endMs": 46500
+      },
+      {
+        "text": "house",
+        "startMs": 46512,
+        "endMs": 46850
+      },
+      {
+        "text": "with",
+        "startMs": 46862,
+        "endMs": 46975
+      },
+      {
+        "text": "a",
+        "startMs": 46988,
+        "endMs": 47050
+      },
+      {
+        "text": "lamp",
+        "startMs": 47062,
+        "endMs": 47500
+      },
+      {
+        "text": "He",
+        "startMs": 48362,
+        "endMs": 48525
+      },
+      {
+        "text": "heard",
+        "startMs": 48538,
+        "endMs": 48750
+      },
+      {
+        "text": "a",
+        "startMs": 48762,
+        "endMs": 48812
+      },
+      {
+        "text": "scream",
+        "startMs": 48825,
+        "endMs": 49250
+      },
+      {
+        "text": "and",
+        "startMs": 49262,
+        "endMs": 49375
+      },
+      {
+        "text": "ran",
+        "startMs": 49388,
+        "endMs": 49650
+      },
+      {
+        "text": "back",
+        "startMs": 49662,
+        "endMs": 50125
+      },
+      {
+        "text": "Elizabeth",
+        "startMs": 51000,
+        "endMs": 51550
+      },
+      {
+        "text": "was",
+        "startMs": 51562,
+        "endMs": 51725
+      },
+      {
+        "text": "dead",
+        "startMs": 51738,
+        "endMs": 52075
+      },
+      {
+        "text": "and",
+        "startMs": 52288,
+        "endMs": 52400
+      },
+      {
+        "text": "the",
+        "startMs": 52412,
+        "endMs": 52500
+      },
+      {
+        "text": "creature",
+        "startMs": 52512,
+        "endMs": 52938
+      },
+      {
+        "text": "stood",
+        "startMs": 52950,
+        "endMs": 53225
+      },
+      {
+        "text": "beside",
+        "startMs": 53238,
+        "endMs": 53625
+      },
+      {
+        "text": "the",
+        "startMs": 53638,
+        "endMs": 53725
+      },
+      {
+        "text": "window",
+        "startMs": 53738,
+        "endMs": 54238
+      },
+      {
+        "text": "The",
+        "startMs": 55100,
+        "endMs": 55262
+      },
+      {
+        "text": "monster",
+        "startMs": 55275,
+        "endMs": 55738
+      },
+      {
+        "text": "laughed",
+        "startMs": 55750,
+        "endMs": 56162
+      },
+      {
+        "text": "and",
+        "startMs": 56175,
+        "endMs": 56288
+      },
+      {
+        "text": "jumped",
+        "startMs": 56300,
+        "endMs": 56588
+      },
+      {
+        "text": "into",
+        "startMs": 56600,
+        "endMs": 56762
+      },
+      {
+        "text": "the",
+        "startMs": 56775,
+        "endMs": 56875
+      },
+      {
+        "text": "lake",
+        "startMs": 56888,
+        "endMs": 57312
+      },
+      {
+        "text": "Victor’s",
+        "startMs": 58175,
+        "endMs": 58700
+      },
+      {
+        "text": "father",
+        "startMs": 58712,
+        "endMs": 59050
+      },
+      {
+        "text": "died",
+        "startMs": 59062,
+        "endMs": 59350
+      },
+      {
+        "text": "of",
+        "startMs": 59362,
+        "endMs": 59438
+      },
+      {
+        "text": "grief",
+        "startMs": 59450,
+        "endMs": 59812
+      },
+      {
+        "text": "and",
+        "startMs": 60088,
+        "endMs": 60212
+      },
+      {
+        "text": "Victor",
+        "startMs": 60225,
+        "endMs": 60625
+      },
+      {
+        "text": "was",
+        "startMs": 60638,
+        "endMs": 60800
+      },
+      {
+        "text": "left",
+        "startMs": 60812,
+        "endMs": 61062
+      },
+      {
+        "text": "alone",
+        "startMs": 61075,
+        "endMs": 61438
+      },
+      {
+        "text": "with",
+        "startMs": 61450,
+        "endMs": 61562
+      },
+      {
+        "text": "his",
+        "startMs": 61575,
+        "endMs": 61712
+      },
+      {
+        "text": "despair",
+        "startMs": 61725,
+        "endMs": 62312
+      },
+      {
+        "text": "Victor",
+        "startMs": 63188,
+        "endMs": 63638
+      },
+      {
+        "text": "followed",
+        "startMs": 63650,
+        "endMs": 63975
+      },
+      {
+        "text": "the",
+        "startMs": 63988,
+        "endMs": 64050
+      },
+      {
+        "text": "creature",
+        "startMs": 64062,
+        "endMs": 64488
+      },
+      {
+        "text": "across",
+        "startMs": 64500,
+        "endMs": 64862
+      },
+      {
+        "text": "Europe",
+        "startMs": 64875,
+        "endMs": 65275
+      },
+      {
+        "text": "and",
+        "startMs": 65288,
+        "endMs": 65400
+      },
+      {
+        "text": "into",
+        "startMs": 65412,
+        "endMs": 65625
+      },
+      {
+        "text": "the",
+        "startMs": 65638,
+        "endMs": 65750
+      },
+      {
+        "text": "frozen",
+        "startMs": 65762,
+        "endMs": 66138
+      },
+      {
+        "text": "north",
+        "startMs": 66150,
+        "endMs": 66588
+      },
+      {
+        "text": "He",
+        "startMs": 67462,
+        "endMs": 67612
+      },
+      {
+        "text": "pursued",
+        "startMs": 67625,
+        "endMs": 68012
+      },
+      {
+        "text": "him",
+        "startMs": 68025,
+        "endMs": 68212
+      },
+      {
+        "text": "over",
+        "startMs": 68225,
+        "endMs": 68488
+      },
+      {
+        "text": "mountains",
+        "startMs": 68500,
+        "endMs": 68925
+      },
+      {
+        "text": "of",
+        "startMs": 68938,
+        "endMs": 69062
+      },
+      {
+        "text": "ice",
+        "startMs": 69075,
+        "endMs": 69375
+      },
+      {
+        "text": "and",
+        "startMs": 69388,
+        "endMs": 69550
+      },
+      {
+        "text": "rivers",
+        "startMs": 69562,
+        "endMs": 69888
+      },
+      {
+        "text": "of",
+        "startMs": 69900,
+        "endMs": 69988
+      },
+      {
+        "text": "snow",
+        "startMs": 70000,
+        "endMs": 70475
+      },
+      {
+        "text": "The",
+        "startMs": 71350,
+        "endMs": 71500
+      },
+      {
+        "text": "creature",
+        "startMs": 71512,
+        "endMs": 72012
+      },
+      {
+        "text": "always",
+        "startMs": 72025,
+        "endMs": 72350
+      },
+      {
+        "text": "stayed",
+        "startMs": 72362,
+        "endMs": 72638
+      },
+      {
+        "text": "a",
+        "startMs": 72650,
+        "endMs": 72700
+      },
+      {
+        "text": "little",
+        "startMs": 72712,
+        "endMs": 72975
+      },
+      {
+        "text": "ahead",
+        "startMs": 72988,
+        "endMs": 73375
+      },
+      {
+        "text": "as",
+        "startMs": 73600,
+        "endMs": 73738
+      },
+      {
+        "text": "if",
+        "startMs": 73750,
+        "endMs": 73875
+      },
+      {
+        "text": "he",
+        "startMs": 73888,
+        "endMs": 73988
+      },
+      {
+        "text": "wanted",
+        "startMs": 74000,
+        "endMs": 74338
+      },
+      {
+        "text": "to",
+        "startMs": 74350,
+        "endMs": 74438
+      },
+      {
+        "text": "be",
+        "startMs": 74450,
+        "endMs": 74575
+      },
+      {
+        "text": "followed",
+        "startMs": 74588,
+        "endMs": 75175
+      },
+      {
+        "text": "Victor",
+        "startMs": 76050,
+        "endMs": 76488
+      },
+      {
+        "text": "became",
+        "startMs": 76500,
+        "endMs": 76850
+      },
+      {
+        "text": "thin",
+        "startMs": 76862,
+        "endMs": 77150
+      },
+      {
+        "text": "and",
+        "startMs": 77162,
+        "endMs": 77262
+      },
+      {
+        "text": "exhausted",
+        "startMs": 77275,
+        "endMs": 77888
+      },
+      {
+        "text": "but",
+        "startMs": 78062,
+        "endMs": 78188
+      },
+      {
+        "text": "he",
+        "startMs": 78200,
+        "endMs": 78300
+      },
+      {
+        "text": "did",
+        "startMs": 78312,
+        "endMs": 78475
+      },
+      {
+        "text": "not",
+        "startMs": 78488,
+        "endMs": 78725
+      },
+      {
+        "text": "stop",
+        "startMs": 78738,
+        "endMs": 79262
+      },
+      {
+        "text": "His",
+        "startMs": 80125,
+        "endMs": 80375
+      },
+      {
+        "text": "only",
+        "startMs": 80388,
+        "endMs": 80662
+      },
+      {
+        "text": "purpose",
+        "startMs": 80675,
+        "endMs": 81125
+      },
+      {
+        "text": "was",
+        "startMs": 81138,
+        "endMs": 81288
+      },
+      {
+        "text": "revenge",
+        "startMs": 81300,
+        "endMs": 81938
+      },
+      {
+        "text": "An",
+        "startMs": 82800,
+        "endMs": 83012
+      },
+      {
+        "text": "English",
+        "startMs": 83025,
+        "endMs": 83325
+      },
+      {
+        "text": "ship",
+        "startMs": 83338,
+        "endMs": 83612
+      },
+      {
+        "text": "found",
+        "startMs": 83625,
+        "endMs": 83912
+      },
+      {
+        "text": "Victor",
+        "startMs": 83925,
+        "endMs": 84300
+      },
+      {
+        "text": "on",
+        "startMs": 84312,
+        "endMs": 84425
+      },
+      {
+        "text": "the",
+        "startMs": 84438,
+        "endMs": 84512
+      },
+      {
+        "text": "ice",
+        "startMs": 84525,
+        "endMs": 85012
+      },
+      {
+        "text": "The",
+        "startMs": 85875,
+        "endMs": 86038
+      },
+      {
+        "text": "captain",
+        "startMs": 86050,
+        "endMs": 86538
+      },
+      {
+        "text": "Robert",
+        "startMs": 86750,
+        "endMs": 87075
+      },
+      {
+        "text": "Walton",
+        "startMs": 87088,
+        "endMs": 87500
+      },
+      {
+        "text": "listened",
+        "startMs": 87775,
+        "endMs": 88088
+      },
+      {
+        "text": "to",
+        "startMs": 88100,
+        "endMs": 88188
+      },
+      {
+        "text": "his",
+        "startMs": 88200,
+        "endMs": 88338
+      },
+      {
+        "text": "story",
+        "startMs": 88350,
+        "endMs": 88825
+      },
+      {
+        "text": "and",
+        "startMs": 88838,
+        "endMs": 89025
+      },
+      {
+        "text": "wrote",
+        "startMs": 89038,
+        "endMs": 89238
+      },
+      {
+        "text": "it",
+        "startMs": 89250,
+        "endMs": 89362
+      },
+      {
+        "text": "in",
+        "startMs": 89375,
+        "endMs": 89475
+      },
+      {
+        "text": "a",
+        "startMs": 89488,
+        "endMs": 89550
+      },
+      {
+        "text": "letter",
+        "startMs": 89562,
+        "endMs": 89962
+      },
+      {
+        "text": "A",
+        "startMs": 90825,
+        "endMs": 90962
+      },
+      {
+        "text": "few",
+        "startMs": 90975,
+        "endMs": 91188
+      },
+      {
+        "text": "days",
+        "startMs": 91200,
+        "endMs": 91475
+      },
+      {
+        "text": "later",
+        "startMs": 91488,
+        "endMs": 91850
+      },
+      {
+        "text": "Victor",
+        "startMs": 92012,
+        "endMs": 92325
+      },
+      {
+        "text": "died",
+        "startMs": 92338,
+        "endMs": 92812
+      },
+      {
+        "text": "That",
+        "startMs": 93675,
+        "endMs": 93950
+      },
+      {
+        "text": "night",
+        "startMs": 93962,
+        "endMs": 94300
+      },
+      {
+        "text": "the",
+        "startMs": 94462,
+        "endMs": 94562
+      },
+      {
+        "text": "creature",
+        "startMs": 94575,
+        "endMs": 95000
+      },
+      {
+        "text": "came",
+        "startMs": 95012,
+        "endMs": 95250
+      },
+      {
+        "text": "to",
+        "startMs": 95262,
+        "endMs": 95338
+      },
+      {
+        "text": "the",
+        "startMs": 95350,
+        "endMs": 95450
+      },
+      {
+        "text": "ship",
+        "startMs": 95462,
+        "endMs": 95912
+      },
+      {
+        "text": "He",
+        "startMs": 96775,
+        "endMs": 96938
+      },
+      {
+        "text": "looked",
+        "startMs": 96950,
+        "endMs": 97212
+      },
+      {
+        "text": "at",
+        "startMs": 97225,
+        "endMs": 97288
+      },
+      {
+        "text": "the",
+        "startMs": 97300,
+        "endMs": 97388
+      },
+      {
+        "text": "body",
+        "startMs": 97400,
+        "endMs": 97738
+      },
+      {
+        "text": "of",
+        "startMs": 97750,
+        "endMs": 97800
+      },
+      {
+        "text": "his",
+        "startMs": 97812,
+        "endMs": 97962
+      },
+      {
+        "text": "creator",
+        "startMs": 97975,
+        "endMs": 98475
+      },
+      {
+        "text": "and",
+        "startMs": 98488,
+        "endMs": 98612
+      },
+      {
+        "text": "cried",
+        "startMs": 98625,
+        "endMs": 99150
+      },
+      {
+        "text": "I",
+        "startMs": 100025,
+        "endMs": 100162
+      },
+      {
+        "text": "was",
+        "startMs": 100175,
+        "endMs": 100338
+      },
+      {
+        "text": "wicked",
+        "startMs": 100350,
+        "endMs": 100738
+      },
+      {
+        "text": "but",
+        "startMs": 100900,
+        "endMs": 101038
+      },
+      {
+        "text": "I",
+        "startMs": 101050,
+        "endMs": 101100
+      },
+      {
+        "text": "was",
+        "startMs": 101112,
+        "endMs": 101262
+      },
+      {
+        "text": "also",
+        "startMs": 101275,
+        "endMs": 101650
+      },
+      {
+        "text": "unhappy",
+        "startMs": 101662,
+        "endMs": 102262
+      },
+      {
+        "text": "he",
+        "startMs": 102412,
+        "endMs": 102525
+      },
+      {
+        "text": "said",
+        "startMs": 102538,
+        "endMs": 102950
+      },
+      {
+        "text": "Then",
+        "startMs": 103812,
+        "endMs": 104062
+      },
+      {
+        "text": "he",
+        "startMs": 104075,
+        "endMs": 104212
+      },
+      {
+        "text": "jumped",
+        "startMs": 104225,
+        "endMs": 104525
+      },
+      {
+        "text": "onto",
+        "startMs": 104538,
+        "endMs": 104800
+      },
+      {
+        "text": "an",
+        "startMs": 104812,
+        "endMs": 104938
+      },
+      {
+        "text": "iceberg",
+        "startMs": 104950,
+        "endMs": 105475
+      },
+      {
+        "text": "and",
+        "startMs": 105488,
+        "endMs": 105612
+      },
+      {
+        "text": "disappeared",
+        "startMs": 105625,
+        "endMs": 106200
+      },
+      {
+        "text": "into",
+        "startMs": 106212,
+        "endMs": 106375
+      },
+      {
+        "text": "the",
+        "startMs": 106388,
+        "endMs": 106500
+      },
+      {
+        "text": "darkness",
+        "startMs": 106512,
+        "endMs": 107200
+      }
+    ]
+  }
+}

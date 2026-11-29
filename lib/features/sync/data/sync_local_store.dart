@@ -93,8 +93,7 @@ class SyncLocalStore {
           namespace: 'srs',
           id: card.entry.id,
           updatedAt:
-              (card.lastReviewedAt ?? card.introducedAt)
-                  .millisecondsSinceEpoch,
+              (card.lastReviewedAt ?? card.introducedAt).millisecondsSinceEpoch,
           payload: card.toJson(),
         ),
     ];
@@ -163,9 +162,7 @@ class SyncLocalStore {
   }
 
   Future<void> _applyWords(List<SyncRecord> records) async {
-    final current = {
-      for (final saved in words.load()) saved.entry.id: saved,
-    };
+    final current = {for (final saved in words.load()) saved.entry.id: saved};
     final tombstones = {...words.loadTombstones()};
     var wordsChanged = false;
     var tombstonesChanged = false;
@@ -195,9 +192,7 @@ class SyncLocalStore {
   }
 
   Future<void> _applySrs(List<SyncRecord> records) async {
-    final current = {
-      for (final card in srs.load()) card.entry.id: card,
-    };
+    final current = {for (final card in srs.load()) card.entry.id: card};
     var changed = false;
     for (final record in records) {
       final payload = record.payload;

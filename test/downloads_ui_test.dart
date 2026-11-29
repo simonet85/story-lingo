@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,6 +39,21 @@ class _ControlledDownloader extends PackDownloader {
     onProgress?.call(5, 10);
     cancelToken?.throwIfCancelled();
     return completer.future;
+  }
+}
+
+class _ForbiddenDownloader extends PackDownloader {
+  _ForbiddenDownloader({required super.store}) : super(baseUrl: _baseUrl);
+
+  @override
+  Future<InstalledPack> download({
+    required String bookId,
+    DownloadProgress? onProgress,
+    DownloadCancelToken? cancelToken,
+  }) {
+    throw const DownloadForbiddenException(
+      'Abonnement requis pour ce téléchargement.',
+    );
   }
 }
 
@@ -231,6 +247,61 @@ void main() {
     expect(find.textContaining('Le serveur a répondu 500'), findsOneWidget);
     expect(find.text('Réessayer'), findsOneWidget);
     expect(await store.exists(PackPaths.pack(fixture.bookId)), isFalse);
+  });
+
+  testWidgets('a forbidden download opens the paywall', (tester) async {
+    final router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: BookDownloadControl(
+                bookId: fixture.bookId,
+                availableVersion: '1.0.0',
+              ),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: '/paywall',
+          builder: (context, state) =>
+              const Scaffold(body: Text('ÉCRAN PAYWALL')),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          downloadPlatformProvider.overrideWithValue(DownloadPlatform.mobile),
+          packStoreProvider.overrideWithValue(store),
+          apiBaseUrlProvider.overrideWithValue(_baseUrl),
+          downloadHttpClientProvider.overrideWithValue(_successClient(fixture)),
+          bookAccessProvider.overrideWith((ref, bookId) => BookAccess.free),
+          packDownloaderProvider.overrideWithValue(
+            _ForbiddenDownloader(store: store),
+          ),
+        ],
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Télécharger'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Abonnement requis pour ce téléchargement.'),
+      findsOneWidget,
+    );
+    expect(find.text('Voir l’abonnement'), findsOneWidget);
+
+    await tester.tap(find.text('Voir l’abonnement'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('ÉCRAN PAYWALL'), findsOneWidget);
   });
 
   testWidgets('an installed pack with a newer version advertises the update', (

@@ -9,7 +9,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from server.app.config import Settings  # noqa: E402
-from server.app.db import Base, make_engine, make_session_factory  # noqa: E402
+from server.app.db import (  # noqa: E402
+    Base,
+    ensure_schema,
+    make_engine,
+    make_session_factory,
+)
 from server.app.packs import PackError, publish_pack  # noqa: E402
 
 
@@ -43,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     content_dir = args.content_dir or settings.content_dir
     engine = make_engine(settings.database_url)
     Base.metadata.create_all(engine)
+    ensure_schema(engine)
     factory = make_session_factory(engine)
     try:
         with factory() as session:

@@ -111,9 +111,11 @@ cible Android uniquement : vendre un abonnement numérique hors des stores ne
 peut pas être publié sur les stores, et iOS n’est pas vérifié. Le package
 `money_fusion` est consommé depuis Git, épinglé au tag `v0.3.0`.
 
-Prérequis : serveur local, faux MoneyFusion et émulateur Android. L’alias
-`10.0.2.2` désigne la machine hôte vue depuis l’émulateur ; le cleartext HTTP
-n’est autorisé qu’en debug (`android/app/src/debug/AndroidManifest.xml`).
+Prérequis : serveur local, faux MoneyFusion et émulateur Android. Le venv
+`.venv-server` et l’installation des dépendances sont décrits dans
+« Catalogue serveur ». L’alias `10.0.2.2` désigne la machine hôte vue depuis
+l’émulateur ; le cleartext HTTP n’est autorisé qu’en debug
+(`android/app/src/debug/AndroidManifest.xml`).
 
 ```bash
 # 1. Serveur (écoute sur toutes les interfaces pour l’émulateur)
@@ -121,7 +123,8 @@ export STORYLINGO_DEV_AUTH=1
 export STORYLINGO_PUBLIC_BASE_URL=http://10.0.2.2:8000
 export STORYLINGO_MONEYFUSION_API_URL=http://127.0.0.1:8091/payments
 export STORYLINGO_MONEYFUSION_STATUS_BASE_URL=http://127.0.0.1:8091
-python -m uvicorn server.app.main:create_app --factory --host 0.0.0.0 --port 8000
+.venv-server/Scripts/python.exe -m uvicorn server.app.main:create_app \
+  --factory --host 0.0.0.0 --port 8000
 
 # 2. Faux MoneyFusion (page de paiement, statut, webhook)
 dart run tool/fake_moneyfusion/server.dart
@@ -139,6 +142,123 @@ factice propose « Payer » et « Annuler ». L’activation vient du webhook se
 serveur n’appelle jamais MoneyFusion et ne journalise ni téléphone ni nom.
 
 iOS, le web et les builds release restent hors périmètre de cette démo.
+
+## Catalogue serveur
+
+Les trois starters A2/B1/B2 (`sleepy-hollow-a2`, `speckled-band-b1`,
+`frankenstein-b2`) sont embarqués dans l'app. Les trois autres livres
+(`wizard-oz-a2`, `jekyll-hyde-b1`, `rue-morgue-b2`) sont publiés côté serveur
+comme packs payants et téléchargés à la demande.
+
+### Prérequis serveur local
+
+```bash
+python -m venv .venv-server
+.venv-server/Scripts/python.exe -m pip install -r server/requirements.txt
+
+export STORYLINGO_DEV_AUTH=1
+export STORYLINGO_CONTENT_DIR=server/data/packs
+export STORYLINGO_PUBLIC_BASE_URL=http://10.0.2.2:8000
+.venv-server/Scripts/python.exe -m uvicorn server.app.main:create_app \
+  --factory --host 0.0.0.0 --port 8000
+```
+
+`STORYLINGO_CONTENT_DIR` est le dossier où les packs publiés sont copiés et
+servis. `STORYLINGO_PUBLIC_BASE_URL` doit être l'URL vue par le client (alias
+`10.0.2.2` depuis un émulateur Android) pour que les manifestes pointent vers
+des fichiers joignables. `STORYLINGO_DEV_AUTH=1` active les routes `dev-*` ;
+sans lui, elles répondent 404.
+
+Lancer le serveur dans un terminal et garder un autre terminal pour la
+publication : les packs sont lus depuis `STORYLINGO_CONTENT_DIR`.
+
+### Publier les packs payants
+
+```bash
+export STORYLINGO_CONTENT_DIR=server/data/packs
+export STORYLINGO_PUBLIC_BASE_URL=http://10.0.2.2:8000
+
+for pack in wizard-oz-a2 jekyll-hyde-b1 rue-morgue-b2; do
+  .venv-server/Scripts/python.exe server/scripts/publish_pack.py \
+    "assets/content/$pack" --paid
+done
+```
+
+`--free` publie un livre accessible sans abonnement. Pour reproduire la
+matrice API à six livres, publier aussi les trois starters en `--free`
+(l'app les affiche de toute façon depuis l'embarqué) :
+
+```bash
+for pack in sleepy-hollow-a2 speckled-band-b1 frankenstein-b2; do
+  .venv-server/Scripts/python.exe server/scripts/publish_pack.py \
+    "assets/content/$pack" --free
+done
+```
+
+### Build visant l'API
+
+Le cleartext HTTP n'est autorisé qu'en debug
+(`android/app/src/debug/AndroidManifest.xml`) : la validation locale contre
+une API en `http://` se fait avec une build debug.
+
+```bash
+flutter run --debug \
+  --dart-define=API_BASE_URL=http://10.0.2.2:8000
+```
+
+Une build release doit viser une API **HTTPS** ; un AAB release pointant sur
+`http://…` ne peut pas joindre le serveur (Android et Flutter refusent le
+cleartext hors debug).
+
+```bash
+flutter build appbundle --release \
+  --dart-define=API_BASE_URL=https://api.example.com
+```
+
+Sans `API_BASE_URL`, l'app reste en mode hors-ligne complet : les trois
+starters embarqués et les packs déjà téléchargés restent disponibles, aucun
+nouveau téléchargement n'est possible. Aucun secret n'est requis pour cette
+build ; `MOBILE_MONEY_ENABLED` reste absent. Voir « Build release Android »
+pour la signature.
+
+### Vérifier le 403 puis l'accès après `dev-grant`
+
+`STORYLINGO_DEV_AUTH=1` expose aussi `POST /v1/auth/dev/login`, réservé aux
+vérifications curl ci-dessous. L'app se connecte avec l'authentification
+email + mot de passe décrite dans « Comptes ».
+
+```bash
+TOKEN=$(curl -s -X POST http://127.0.0.1:8000/v1/auth/dev/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"demo@storylingo.local"}' \
+  | .venv-server/Scripts/python.exe -c \
+    "import json,sys; print(json.load(sys.stdin)['accessToken'])")
+
+# Livre payant sans abonnement actif : 403
+curl -s -o /dev/null -w '%{http_code}\n' \
+  -H "Authorization: Bearer $TOKEN" \
+  http://127.0.0.1:8000/v1/books/rue-morgue-b2/download
+
+# Abonnement de démonstration (30 jours par défaut)
+curl -s -X POST -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' -d '{}' \
+  http://127.0.0.1:8000/v1/entitlements/dev-grant
+
+# Le même téléchargement passe à 200
+curl -s -o /dev/null -w '%{http_code}\n' \
+  -H "Authorization: Bearer $TOKEN" \
+  http://127.0.0.1:8000/v1/books/rue-morgue-b2/download
+
+# Révocation : de nouveau 403
+curl -s -X POST -H "Authorization: Bearer $TOKEN" \
+  http://127.0.0.1:8000/v1/entitlements/dev-revoke
+
+curl -s -o /dev/null -w '%{http_code}\n' \
+  -H "Authorization: Bearer $TOKEN" \
+  http://127.0.0.1:8000/v1/books/rue-morgue-b2/download
+```
+
+Sans `STORYLINGO_DEV_AUTH=1`, les routes `dev-*` répondent 404.
 
 ## Comptes (email + mot de passe)
 
@@ -221,8 +341,9 @@ Version de travail : `version: 1.0.0+1` dans `pubspec.yaml` (nom `1.0.0`,
    `apksigner verify --print-certs`.
 
 4. **Défines** : sans `API_BASE_URL`, la build release fonctionne en mode
-   hors-ligne complet (pack embarqué) ; avec
-   `--dart-define=API_BASE_URL=…`, elle vise l'API de démonstration.
+   hors-ligne complet (pack embarqué). En release, `API_BASE_URL` doit être
+   en HTTPS : le cleartext HTTP n'est autorisé qu'en debug, donc la
+   validation locale en `http://` se fait avec `flutter run --debug`.
    `MOBILE_MONEY_ENABLED` n'est jamais défini en release.
 
 5. **Installation directe** : une build release étant signée avec la clé

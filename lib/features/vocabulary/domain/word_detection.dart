@@ -29,14 +29,16 @@ List<WordEntry> detectNewWords({
       vocabulary.id: index,
   };
 
-  final pool = <VocabularyEntry>[
-    for (final vocabulary in chapter.vocabulary)
-      if (isCardWorthy(vocabulary) && !introducedIds.contains(idOf(vocabulary)))
-        vocabulary,
-  ]..sort((a, b) {
-    final byLevel = (b.cefr?.index ?? -1).compareTo(a.cefr?.index ?? -1);
-    return byLevel != 0 ? byLevel : order[a.id]!.compareTo(order[b.id]!);
-  });
+  final pool =
+      <VocabularyEntry>[
+        for (final vocabulary in chapter.vocabulary)
+          if (isCardWorthy(vocabulary) &&
+              !introducedIds.contains(idOf(vocabulary)))
+            vocabulary,
+      ]..sort((a, b) {
+        final byLevel = (b.cefr?.index ?? -1).compareTo(a.cefr?.index ?? -1);
+        return byLevel != 0 ? byLevel : order[a.id]!.compareTo(order[b.id]!);
+      });
 
   final selected = <VocabularyEntry>[];
   final selectedIds = <String>{};
@@ -51,8 +53,7 @@ List<WordEntry> detectNewWords({
   final primary = <VocabularyEntry>[
     for (final vocabulary in pool)
       if (!selectedIds.contains(vocabulary.id) &&
-          (vocabulary.cefr == null ||
-              vocabulary.cefr!.index >= level.index))
+          (vocabulary.cefr == null || vocabulary.cefr!.index >= level.index))
         vocabulary,
   ];
   for (final vocabulary in primary) {

@@ -16,6 +16,7 @@ import '../../content/domain/chapter.dart';
 import '../../content/domain/chapter_dictionary.dart';
 import '../../content/domain/content_offline_exception.dart';
 import '../../content/presentation/content_level_badge.dart';
+import '../../library/application/start_book_provider.dart';
 import '../../program/presentation/program_provider.dart';
 import '../../shell/presentation/storylingo_app_bar.dart';
 import '../../telemetry/presentation/telemetry_provider.dart';
@@ -289,7 +290,9 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
     final chapter = _chapter;
     if (_completing || chapter == null) return;
     final elapsedSeconds = _clock?.elapsedSeconds ?? 0;
-    final programDay = ref.read(programProgressProvider).currentDay;
+    final programDay = ref
+        .read(programProgressForBookProvider(widget.bookId))
+        .currentDay;
     setState(() => _completing = true);
     _ticker?.cancel();
     _ticker = null;
@@ -298,15 +301,13 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
     await ref
         .read(readingProgressProvider.notifier)
         .complete(widget.bookId, widget.chapterId);
-    final pilot = await ref.read(pilotBookProvider.future);
-    if (pilot.id == widget.bookId) {
-      await ref
-          .read(programProvider.notifier)
-          .recordSession(
-            at: ref.read(nowProvider)(),
-            elapsedSeconds: elapsedSeconds,
-          );
-    }
+    await ref
+        .read(programProvider.notifier)
+        .recordSession(
+          at: ref.read(nowProvider)(),
+          elapsedSeconds: elapsedSeconds,
+          bookId: widget.bookId,
+        );
 
     final savedIds = {
       for (final saved in ref.read(savedWordsProvider)) saved.entry.id,
@@ -357,6 +358,10 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
     final chapter = ref.watch(chapterProvider(request));
     final book = ref.watch(bookManifestProvider(widget.bookId));
     final isPilotBook = ref.watch(pilotBookProvider).value?.id == widget.bookId;
+    final activeBookId =
+        ref.watch(startBookProvider)?.id ??
+        ref.watch(pilotBookProvider).value?.id;
+    final isProgramBook = activeBookId == widget.bookId;
 
     final summary = switch (book) {
       AsyncValue(:final value?) => _findSummary(
@@ -384,6 +389,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
           summary,
           book.value!,
           isPilotBook: isPilotBook,
+          isProgramBook: isProgramBook,
         ),
         _ => _scaffold(const Center(child: CircularProgressIndicator())),
       },
@@ -400,6 +406,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
     BookChapterSummary? summary,
     BookManifest manifest, {
     required bool isPilotBook,
+    required bool isProgramBook,
   }) {
     _chapter = chapter;
     _ensureTimerStarted(summary);
@@ -425,6 +432,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
           chapter: chapter,
           manifest: manifest,
           isPilotBook: isPilotBook,
+          isProgramBook: isProgramBook,
           elapsedSeconds: _clock?.elapsedSeconds ?? 0,
           introducedCount: _introducedCount,
           onReturnToPath: _leaveReader,
@@ -834,6 +842,7 @@ class _ChapterRecap extends ConsumerWidget {
     required this.chapter,
     required this.manifest,
     required this.isPilotBook,
+    required this.isProgramBook,
     required this.elapsedSeconds,
     required this.introducedCount,
     required this.onReturnToPath,
@@ -843,6 +852,7 @@ class _ChapterRecap extends ConsumerWidget {
   final Chapter chapter;
   final BookManifest manifest;
   final bool isPilotBook;
+  final bool isProgramBook;
   final int elapsedSeconds;
   final int introducedCount;
   final VoidCallback onReturnToPath;
@@ -853,7 +863,7 @@ class _ChapterRecap extends ConsumerWidget {
     final theme = Theme.of(context);
     final queue = ref.watch(reviewQueueProvider);
     final ready = queue.cards.length;
-    final progress = ref.watch(programProgressProvider);
+    final progress = ref.watch(programProgressForBookProvider(chapter.bookId));
     final bookComplete = manifest.chapters.every(
       (summary) => ref
           .read(readingProgressProvider.notifier)
@@ -932,6 +942,8 @@ class _ChapterRecap extends ConsumerWidget {
                             child: Text(
                               isPilotBook
                                   ? 'Vous avez terminé le livre pilote !'
+                                  : isProgramBook
+                                  ? 'Vous avez terminé le livre du parcours !'
                                   : 'Vous avez terminé ce livre !',
                               style: theme.textTheme.titleSmall?.copyWith(
                                 color: theme.colorScheme.onSecondaryContainer,
@@ -1041,7 +1053,7 @@ class _ChapterRecap extends ConsumerWidget {
                 FilledButton(
                   onPressed: onReturnToPath,
                   child: Text(
-                    isPilotBook
+                    isProgramBook
                         ? 'Retour au parcours'
                         : 'Retour à la bibliothèque',
                   ),

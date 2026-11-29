@@ -11,9 +11,9 @@ import '../../account/domain/auth_session.dart';
 import '../../account/presentation/auth_provider.dart';
 import '../../analytics/presentation/analytics_providers.dart';
 import '../../billing/presentation/subscription_section.dart';
-import '../../content/data/content_repository.dart';
 import '../../downloads/data/download_platform.dart';
 import '../../downloads/presentation/downloads_section.dart';
+import '../../library/application/start_book_provider.dart';
 import '../../onboarding/domain/user_level.dart';
 import '../../program/presentation/program_provider.dart';
 import '../../reminders/presentation/reminder_providers.dart';
@@ -177,7 +177,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   Future<void> _copyExport(BuildContext context, WidgetRef ref) async {
-    final book = ref.read(pilotBookProvider).value;
+    final book = ref.read(todayBookProvider).value?.manifest;
     final payload = encodeTelemetryExport(
       events: ref.read(telemetryProvider),
       sessions: ref.read(programProvider),

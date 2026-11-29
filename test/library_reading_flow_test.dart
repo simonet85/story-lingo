@@ -19,10 +19,22 @@ import 'package:storylingo/features/vocabulary/data/srs_repository.dart';
 import 'package:storylingo/features/vocabulary/presentation/saved_words_provider.dart';
 import 'package:storylingo/features/vocabulary/presentation/srs_provider.dart';
 
+import 'support/library_finders.dart';
+
 class _MissingBundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async {
     throw FlutterError('Missing asset: $key');
+  }
+}
+
+class _CorruptSpeckledBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) {
+    if (key == 'assets/content/speckled-band-b1/manifest.json') {
+      throw FlutterError('Corrupt asset: $key');
+    }
+    return rootBundle.load(key);
   }
 }
 
@@ -65,8 +77,7 @@ Future<void> _openLibrary(WidgetTester tester) async {
 }
 
 Future<void> _openChapter(WidgetTester tester) async {
-  await tester.tap(find.widgetWithText(FilledButton, 'Lire le chapitre 1'));
-  await tester.pumpAndSettle();
+  await tapPilotChapterCta(tester, 'Lire le chapitre 1');
 }
 
 void main() {
@@ -81,7 +92,10 @@ void main() {
     expect(find.text('The Legend of Sleepy Hollow'), findsOneWidget);
     expect(find.text('La Légende de Sleepy Hollow'), findsOneWidget);
     expect(find.text('Washington Irving'), findsOneWidget);
-    expect(find.text('A2'), findsOneWidget);
+    expect(
+      find.descendant(of: pilotBookCard(), matching: find.text('A2')),
+      findsOneWidget,
+    );
     expect(
       find.text('≈ 18 min · 56 mots nouveaux · 3 chapitres'),
       findsOneWidget,
@@ -115,7 +129,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Choisissez une histoire'), findsOneWidget);
-    expect(find.text('Lire le chapitre 1'), findsOneWidget);
+    expect(pilotChapterCta('Lire le chapitre 1'), findsOneWidget);
   });
 
   testWidgets('annotated segments are highlighted inside the paragraph', (
@@ -186,5 +200,22 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Impossible de charger la bibliothèque.'), findsOneWidget);
+  });
+
+  testWidgets('a corrupt embedded pack does not hide the other books', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      await _buildApp(
+        contentRepository: ContentRepository(bundle: _CorruptSpeckledBundle()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _openLibrary(tester);
+
+    expect(find.text('Impossible de charger la bibliothèque.'), findsNothing);
+    expect(find.text('The Speckled Band'), findsNothing);
+    expect(find.text('The Legend of Sleepy Hollow'), findsOneWidget);
+    expect(pilotChapterCta('Lire le chapitre 1'), findsOneWidget);
   });
 }

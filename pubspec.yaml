@@ -50,3 +50,6 @@ flutter:
     - assets/content/speckled-band-b1/manifest.json
     - assets/content/speckled-band-b1/chapters/
     - assets/content/speckled-band-b1/audio/
+    - assets/content/frankenstein-b2/manifest.json
+    - assets/content/frankenstein-b2/chapters/
+    - assets/content/frankenstein-b2/audio/

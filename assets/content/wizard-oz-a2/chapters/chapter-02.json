@@ -1,0 +1,1648 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-02",
+  "bookId": "wizard-oz-a2",
+  "number": 2,
+  "title": "The Land of the Munchkins",
+  "level": "a2",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "Dorothy did not understand. She looked at her house and saw a pair of feet under it. The feet wore "
+        },
+        {
+          "text": "silver",
+          "vocabId": "silver"
+        },
+        {
+          "text": " shoes with pointed toes. “The wicked witch of the East is dead,” said the old woman. “Her shoes are now yours.” The small people began to "
+        },
+        {
+          "text": "celebrate",
+          "vocabId": "celebrate"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "The old woman was the good witch of the North. She explained that Dorothy was in the land of Oz, far from Kansas. “I cannot send you home,” she said. “Only the great "
+        },
+        {
+          "text": "wizard",
+          "vocabId": "wizard"
+        },
+        {
+          "text": " of the Emerald City can help you. Follow the yellow brick "
+        },
+        {
+          "text": "road",
+          "vocabId": "road"
+        },
+        {
+          "text": ".” She "
+        },
+        {
+          "text": "kissed",
+          "vocabId": "kissed"
+        },
+        {
+          "text": " Dorothy on the forehead and left a bright "
+        },
+        {
+          "text": "mark",
+          "vocabId": "mark"
+        },
+        {
+          "text": " there."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "The Munchkins were "
+        },
+        {
+          "text": "grateful",
+          "vocabId": "grateful"
+        },
+        {
+          "text": ". They gave Dorothy food, water, and a warm bed. In the morning, she put on the silver shoes and started her "
+        },
+        {
+          "text": "journey",
+          "vocabId": "journey"
+        },
+        {
+          "text": ". The road was made of yellow brick, and it shone in the sun. Fields and streams lay on both sides, and the "
+        },
+        {
+          "text": "distant",
+          "vocabId": "distant"
+        },
+        {
+          "text": " city looked like a green jewel."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "Dorothy walked for many hours. She met farmers, children, and birds, and she asked everyone the same question: “How far is the Emerald City?” The answer was always the same: “Keep walking.” The tallest emerald "
+        },
+        {
+          "text": "tower",
+          "vocabId": "tower"
+        },
+        {
+          "text": " grew slowly larger, and hope grew in her heart. Toto ran beside her and barked at the butterflies."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "That evening, she stopped near a small house. An old man told her that the wizard could take any shape. “He may be a head, a lady, or a ball of fire,” he "
+        },
+        {
+          "text": "warned",
+          "vocabId": "warned"
+        },
+        {
+          "text": ". “No one has seen his true "
+        },
+        {
+          "text": "shape",
+          "vocabId": "shape"
+        },
+        {
+          "text": ".” Dorothy was not afraid. She touched the mark on her forehead and said, “I have come too far to stop now.”"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "silver",
+      "word": "silver",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈsɪlvə/",
+      "definitionEn": "shiny and grey-white, like the metal",
+      "translationFr": "argenté",
+      "example": "She wore silver shoes with pointed toes.",
+      "cefr": "a2"
+    },
+    {
+      "id": "celebrate",
+      "word": "celebrate",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈselɪbreɪt/",
+      "definitionEn": "to do something special for a happy event",
+      "translationFr": "célébrer",
+      "example": "The Munchkins began to celebrate.",
+      "cefr": "b1"
+    },
+    {
+      "id": "wizard",
+      "word": "wizard",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈwɪzəd/",
+      "definitionEn": "a man with magic powers",
+      "translationFr": "un magicien",
+      "example": "The wizard lived in the Emerald City.",
+      "cefr": "a2"
+    },
+    {
+      "id": "road",
+      "word": "road",
+      "partOfSpeech": "noun",
+      "phonetic": "/rəʊd/",
+      "definitionEn": "a way for travelling between places",
+      "translationFr": "une route",
+      "example": "Follow the yellow brick road.",
+      "cefr": "a2"
+    },
+    {
+      "id": "kissed",
+      "word": "kissed",
+      "partOfSpeech": "verb",
+      "phonetic": "/kɪst/",
+      "definitionEn": "touched someone with the lips to show love",
+      "translationFr": "embrassa",
+      "example": "The good witch kissed her on the forehead.",
+      "cefr": "a2"
+    },
+    {
+      "id": "mark",
+      "word": "mark",
+      "partOfSpeech": "noun",
+      "phonetic": "/mɑːk/",
+      "definitionEn": "a small spot or sign on a surface",
+      "translationFr": "une marque",
+      "example": "The kiss left a bright mark on her skin.",
+      "cefr": "b1"
+    },
+    {
+      "id": "grateful",
+      "word": "grateful",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈɡreɪtfl/",
+      "definitionEn": "feeling thankful for something",
+      "translationFr": "reconnaissant",
+      "example": "The Munchkins were grateful to Dorothy.",
+      "cefr": "b1"
+    },
+    {
+      "id": "journey",
+      "word": "journey",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈdʒɜːni/",
+      "definitionEn": "a long trip from one place to another",
+      "translationFr": "un voyage",
+      "example": "She started her journey in the morning.",
+      "cefr": "b1"
+    },
+    {
+      "id": "distant",
+      "word": "distant",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈdɪstənt/",
+      "definitionEn": "far away",
+      "translationFr": "lointain",
+      "example": "The distant city looked like a jewel.",
+      "cefr": "b1"
+    },
+    {
+      "id": "tower",
+      "word": "tower",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈtaʊə/",
+      "definitionEn": "a tall narrow building or part of one",
+      "translationFr": "une tour",
+      "example": "The tallest tower was green.",
+      "cefr": "b1"
+    },
+    {
+      "id": "warned",
+      "word": "warned",
+      "partOfSpeech": "verb",
+      "phonetic": "/wɔːnd/",
+      "definitionEn": "told someone about a possible danger",
+      "translationFr": "avertit",
+      "example": "The old man warned her about the wizard.",
+      "cefr": "b1"
+    },
+    {
+      "id": "shape",
+      "word": "shape",
+      "partOfSpeech": "noun",
+      "phonetic": "/ʃeɪp/",
+      "definitionEn": "the outer form of something",
+      "translationFr": "une forme",
+      "example": "Nobody has seen his true shape.",
+      "cefr": "b1"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/wizard-oz-a2/audio/chapter-02.mp3",
+    "durationMs": 102462,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "Dorothy",
+        "startMs": 100,
+        "endMs": 562
+      },
+      {
+        "text": "did",
+        "startMs": 575,
+        "endMs": 738
+      },
+      {
+        "text": "not",
+        "startMs": 750,
+        "endMs": 988
+      },
+      {
+        "text": "understand",
+        "startMs": 1000,
+        "endMs": 1762
+      },
+      {
+        "text": "She",
+        "startMs": 2638,
+        "endMs": 2875
+      },
+      {
+        "text": "looked",
+        "startMs": 2888,
+        "endMs": 3138
+      },
+      {
+        "text": "at",
+        "startMs": 3150,
+        "endMs": 3200
+      },
+      {
+        "text": "her",
+        "startMs": 3212,
+        "endMs": 3362
+      },
+      {
+        "text": "house",
+        "startMs": 3375,
+        "endMs": 3738
+      },
+      {
+        "text": "and",
+        "startMs": 3750,
+        "endMs": 3938
+      },
+      {
+        "text": "saw",
+        "startMs": 3950,
+        "endMs": 4188
+      },
+      {
+        "text": "a",
+        "startMs": 4200,
+        "endMs": 4262
+      },
+      {
+        "text": "pair",
+        "startMs": 4275,
+        "endMs": 4512
+      },
+      {
+        "text": "of",
+        "startMs": 4525,
+        "endMs": 4600
+      },
+      {
+        "text": "feet",
+        "startMs": 4612,
+        "endMs": 4862
+      },
+      {
+        "text": "under",
+        "startMs": 4875,
+        "endMs": 5125
+      },
+      {
+        "text": "it",
+        "startMs": 5138,
+        "endMs": 5425
+      },
+      {
+        "text": "The",
+        "startMs": 6300,
+        "endMs": 6475
+      },
+      {
+        "text": "feet",
+        "startMs": 6488,
+        "endMs": 6762
+      },
+      {
+        "text": "wore",
+        "startMs": 6775,
+        "endMs": 7000
+      },
+      {
+        "text": "silver",
+        "startMs": 7012,
+        "endMs": 7375
+      },
+      {
+        "text": "shoes",
+        "startMs": 7388,
+        "endMs": 7750
+      },
+      {
+        "text": "with",
+        "startMs": 7762,
+        "endMs": 7912
+      },
+      {
+        "text": "pointed",
+        "startMs": 7925,
+        "endMs": 8312
+      },
+      {
+        "text": "toes",
+        "startMs": 8325,
+        "endMs": 8875
+      },
+      {
+        "text": "The",
+        "startMs": 9750,
+        "endMs": 9925
+      },
+      {
+        "text": "wicked",
+        "startMs": 9938,
+        "endMs": 10262
+      },
+      {
+        "text": "witch",
+        "startMs": 10275,
+        "endMs": 10488
+      },
+      {
+        "text": "of",
+        "startMs": 10500,
+        "endMs": 10575
+      },
+      {
+        "text": "the",
+        "startMs": 10588,
+        "endMs": 10675
+      },
+      {
+        "text": "East",
+        "startMs": 10688,
+        "endMs": 11000
+      },
+      {
+        "text": "is",
+        "startMs": 11012,
+        "endMs": 11112
+      },
+      {
+        "text": "dead",
+        "startMs": 11125,
+        "endMs": 11462
+      },
+      {
+        "text": "said",
+        "startMs": 11712,
+        "endMs": 11912
+      },
+      {
+        "text": "the",
+        "startMs": 11925,
+        "endMs": 12012
+      },
+      {
+        "text": "old",
+        "startMs": 12025,
+        "endMs": 12225
+      },
+      {
+        "text": "woman",
+        "startMs": 12238,
+        "endMs": 12625
+      },
+      {
+        "text": "Her",
+        "startMs": 13488,
+        "endMs": 13675
+      },
+      {
+        "text": "shoes",
+        "startMs": 13688,
+        "endMs": 14038
+      },
+      {
+        "text": "are",
+        "startMs": 14050,
+        "endMs": 14138
+      },
+      {
+        "text": "now",
+        "startMs": 14150,
+        "endMs": 14338
+      },
+      {
+        "text": "yours",
+        "startMs": 14350,
+        "endMs": 14938
+      },
+      {
+        "text": "The",
+        "startMs": 15800,
+        "endMs": 15975
+      },
+      {
+        "text": "small",
+        "startMs": 15988,
+        "endMs": 16312
+      },
+      {
+        "text": "people",
+        "startMs": 16325,
+        "endMs": 16688
+      },
+      {
+        "text": "began",
+        "startMs": 16700,
+        "endMs": 17062
+      },
+      {
+        "text": "to",
+        "startMs": 17075,
+        "endMs": 17138
+      },
+      {
+        "text": "celebrate",
+        "startMs": 17150,
+        "endMs": 17900
+      },
+      {
+        "text": "The",
+        "startMs": 18762,
+        "endMs": 18938
+      },
+      {
+        "text": "old",
+        "startMs": 18950,
+        "endMs": 19225
+      },
+      {
+        "text": "woman",
+        "startMs": 19238,
+        "endMs": 19538
+      },
+      {
+        "text": "was",
+        "startMs": 19550,
+        "endMs": 19688
+      },
+      {
+        "text": "the",
+        "startMs": 19700,
+        "endMs": 19800
+      },
+      {
+        "text": "good",
+        "startMs": 19812,
+        "endMs": 20025
+      },
+      {
+        "text": "witch",
+        "startMs": 20038,
+        "endMs": 20250
+      },
+      {
+        "text": "of",
+        "startMs": 20262,
+        "endMs": 20350
+      },
+      {
+        "text": "the",
+        "startMs": 20362,
+        "endMs": 20438
+      },
+      {
+        "text": "North",
+        "startMs": 20450,
+        "endMs": 20938
+      },
+      {
+        "text": "She",
+        "startMs": 21812,
+        "endMs": 22038
+      },
+      {
+        "text": "explained",
+        "startMs": 22050,
+        "endMs": 22612
+      },
+      {
+        "text": "that",
+        "startMs": 22625,
+        "endMs": 22762
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 22775,
+        "endMs": 23162
+      },
+      {
+        "text": "was",
+        "startMs": 23175,
+        "endMs": 23325
+      },
+      {
+        "text": "in",
+        "startMs": 23338,
+        "endMs": 23400
+      },
+      {
+        "text": "the",
+        "startMs": 23412,
+        "endMs": 23500
+      },
+      {
+        "text": "land",
+        "startMs": 23512,
+        "endMs": 23775
+      },
+      {
+        "text": "of",
+        "startMs": 23788,
+        "endMs": 23875
+      },
+      {
+        "text": "Oz",
+        "startMs": 23888,
+        "endMs": 24250
+      },
+      {
+        "text": "far",
+        "startMs": 24450,
+        "endMs": 24662
+      },
+      {
+        "text": "from",
+        "startMs": 24675,
+        "endMs": 24838
+      },
+      {
+        "text": "Kansas",
+        "startMs": 24850,
+        "endMs": 25512
+      },
+      {
+        "text": "I",
+        "startMs": 26375,
+        "endMs": 26525
+      },
+      {
+        "text": "cannot",
+        "startMs": 26538,
+        "endMs": 26925
+      },
+      {
+        "text": "send",
+        "startMs": 26938,
+        "endMs": 27175
+      },
+      {
+        "text": "you",
+        "startMs": 27188,
+        "endMs": 27300
+      },
+      {
+        "text": "home",
+        "startMs": 27312,
+        "endMs": 27688
+      },
+      {
+        "text": "she",
+        "startMs": 27850,
+        "endMs": 28012
+      },
+      {
+        "text": "said",
+        "startMs": 28025,
+        "endMs": 28438
+      },
+      {
+        "text": "Only",
+        "startMs": 29312,
+        "endMs": 29638
+      },
+      {
+        "text": "the",
+        "startMs": 29650,
+        "endMs": 29762
+      },
+      {
+        "text": "great",
+        "startMs": 29775,
+        "endMs": 30062
+      },
+      {
+        "text": "wizard",
+        "startMs": 30075,
+        "endMs": 30412
+      },
+      {
+        "text": "of",
+        "startMs": 30425,
+        "endMs": 30500
+      },
+      {
+        "text": "the",
+        "startMs": 30512,
+        "endMs": 30600
+      },
+      {
+        "text": "Emerald",
+        "startMs": 30612,
+        "endMs": 31012
+      },
+      {
+        "text": "City",
+        "startMs": 31025,
+        "endMs": 31338
+      },
+      {
+        "text": "can",
+        "startMs": 31350,
+        "endMs": 31500
+      },
+      {
+        "text": "help",
+        "startMs": 31512,
+        "endMs": 31762
+      },
+      {
+        "text": "you",
+        "startMs": 31775,
+        "endMs": 32075
+      },
+      {
+        "text": "Follow",
+        "startMs": 32950,
+        "endMs": 33350
+      },
+      {
+        "text": "the",
+        "startMs": 33362,
+        "endMs": 33438
+      },
+      {
+        "text": "yellow",
+        "startMs": 33450,
+        "endMs": 33788
+      },
+      {
+        "text": "brick",
+        "startMs": 33800,
+        "endMs": 34050
+      },
+      {
+        "text": "road",
+        "startMs": 34062,
+        "endMs": 34488
+      },
+      {
+        "text": "She",
+        "startMs": 35350,
+        "endMs": 35588
+      },
+      {
+        "text": "kissed",
+        "startMs": 35600,
+        "endMs": 35888
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 35900,
+        "endMs": 36288
+      },
+      {
+        "text": "on",
+        "startMs": 36300,
+        "endMs": 36400
+      },
+      {
+        "text": "the",
+        "startMs": 36412,
+        "endMs": 36488
+      },
+      {
+        "text": "forehead",
+        "startMs": 36500,
+        "endMs": 37025
+      },
+      {
+        "text": "and",
+        "startMs": 37038,
+        "endMs": 37225
+      },
+      {
+        "text": "left",
+        "startMs": 37238,
+        "endMs": 37488
+      },
+      {
+        "text": "a",
+        "startMs": 37500,
+        "endMs": 37562
+      },
+      {
+        "text": "bright",
+        "startMs": 37575,
+        "endMs": 37812
+      },
+      {
+        "text": "mark",
+        "startMs": 37825,
+        "endMs": 38088
+      },
+      {
+        "text": "there",
+        "startMs": 38100,
+        "endMs": 38462
+      },
+      {
+        "text": "The",
+        "startMs": 39338,
+        "endMs": 39500
+      },
+      {
+        "text": "Munchkins",
+        "startMs": 39512,
+        "endMs": 40062
+      },
+      {
+        "text": "were",
+        "startMs": 40075,
+        "endMs": 40212
+      },
+      {
+        "text": "grateful",
+        "startMs": 40225,
+        "endMs": 40838
+      },
+      {
+        "text": "They",
+        "startMs": 41700,
+        "endMs": 41888
+      },
+      {
+        "text": "gave",
+        "startMs": 41900,
+        "endMs": 42138
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 42150,
+        "endMs": 42525
+      },
+      {
+        "text": "food",
+        "startMs": 42538,
+        "endMs": 42888
+      },
+      {
+        "text": "water",
+        "startMs": 43062,
+        "endMs": 43475
+      },
+      {
+        "text": "and",
+        "startMs": 43625,
+        "endMs": 43725
+      },
+      {
+        "text": "a",
+        "startMs": 43738,
+        "endMs": 43800
+      },
+      {
+        "text": "warm",
+        "startMs": 43812,
+        "endMs": 44112
+      },
+      {
+        "text": "bed",
+        "startMs": 44125,
+        "endMs": 44538
+      },
+      {
+        "text": "In",
+        "startMs": 45400,
+        "endMs": 45575
+      },
+      {
+        "text": "the",
+        "startMs": 45588,
+        "endMs": 45650
+      },
+      {
+        "text": "morning",
+        "startMs": 45662,
+        "endMs": 46075
+      },
+      {
+        "text": "she",
+        "startMs": 46275,
+        "endMs": 46412
+      },
+      {
+        "text": "put",
+        "startMs": 46425,
+        "endMs": 46638
+      },
+      {
+        "text": "on",
+        "startMs": 46650,
+        "endMs": 46775
+      },
+      {
+        "text": "the",
+        "startMs": 46788,
+        "endMs": 46875
+      },
+      {
+        "text": "silver",
+        "startMs": 46888,
+        "endMs": 47250
+      },
+      {
+        "text": "shoes",
+        "startMs": 47262,
+        "endMs": 47688
+      },
+      {
+        "text": "and",
+        "startMs": 47700,
+        "endMs": 47900
+      },
+      {
+        "text": "started",
+        "startMs": 47912,
+        "endMs": 48288
+      },
+      {
+        "text": "her",
+        "startMs": 48300,
+        "endMs": 48438
+      },
+      {
+        "text": "journey",
+        "startMs": 48450,
+        "endMs": 48925
+      },
+      {
+        "text": "The",
+        "startMs": 49788,
+        "endMs": 49981
+      },
+      {
+        "text": "road",
+        "startMs": 49981,
+        "endMs": 50238
+      },
+      {
+        "text": "was",
+        "startMs": 50250,
+        "endMs": 50400
+      },
+      {
+        "text": "made",
+        "startMs": 50412,
+        "endMs": 50625
+      },
+      {
+        "text": "of",
+        "startMs": 50638,
+        "endMs": 50712
+      },
+      {
+        "text": "yellow",
+        "startMs": 50725,
+        "endMs": 51050
+      },
+      {
+        "text": "brick",
+        "startMs": 51062,
+        "endMs": 51425
+      },
+      {
+        "text": "and",
+        "startMs": 51650,
+        "endMs": 51750
+      },
+      {
+        "text": "it",
+        "startMs": 51762,
+        "endMs": 51862
+      },
+      {
+        "text": "shone",
+        "startMs": 51875,
+        "endMs": 52175
+      },
+      {
+        "text": "in",
+        "startMs": 52188,
+        "endMs": 52250
+      },
+      {
+        "text": "the",
+        "startMs": 52262,
+        "endMs": 52338
+      },
+      {
+        "text": "sun",
+        "startMs": 52350,
+        "endMs": 52775
+      },
+      {
+        "text": "Fields",
+        "startMs": 53638,
+        "endMs": 54100
+      },
+      {
+        "text": "and",
+        "startMs": 54112,
+        "endMs": 54238
+      },
+      {
+        "text": "streams",
+        "startMs": 54250,
+        "endMs": 54725
+      },
+      {
+        "text": "lay",
+        "startMs": 54738,
+        "endMs": 54950
+      },
+      {
+        "text": "on",
+        "startMs": 54962,
+        "endMs": 55088
+      },
+      {
+        "text": "both",
+        "startMs": 55100,
+        "endMs": 55338
+      },
+      {
+        "text": "sides",
+        "startMs": 55350,
+        "endMs": 55850
+      },
+      {
+        "text": "and",
+        "startMs": 56025,
+        "endMs": 56162
+      },
+      {
+        "text": "the",
+        "startMs": 56175,
+        "endMs": 56288
+      },
+      {
+        "text": "distant",
+        "startMs": 56300,
+        "endMs": 56688
+      },
+      {
+        "text": "city",
+        "startMs": 56700,
+        "endMs": 57000
+      },
+      {
+        "text": "looked",
+        "startMs": 57012,
+        "endMs": 57262
+      },
+      {
+        "text": "like",
+        "startMs": 57275,
+        "endMs": 57438
+      },
+      {
+        "text": "a",
+        "startMs": 57450,
+        "endMs": 57525
+      },
+      {
+        "text": "green",
+        "startMs": 57538,
+        "endMs": 57850
+      },
+      {
+        "text": "jewel",
+        "startMs": 57862,
+        "endMs": 58275
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 59138,
+        "endMs": 59588
+      },
+      {
+        "text": "walked",
+        "startMs": 59600,
+        "endMs": 59925
+      },
+      {
+        "text": "for",
+        "startMs": 59938,
+        "endMs": 60075
+      },
+      {
+        "text": "many",
+        "startMs": 60088,
+        "endMs": 60388
+      },
+      {
+        "text": "hours",
+        "startMs": 60400,
+        "endMs": 60962
+      },
+      {
+        "text": "She",
+        "startMs": 61825,
+        "endMs": 62062
+      },
+      {
+        "text": "met",
+        "startMs": 62075,
+        "endMs": 62300
+      },
+      {
+        "text": "farmers",
+        "startMs": 62312,
+        "endMs": 62838
+      },
+      {
+        "text": "children",
+        "startMs": 63012,
+        "endMs": 63525
+      },
+      {
+        "text": "and",
+        "startMs": 63638,
+        "endMs": 63800
+      },
+      {
+        "text": "birds",
+        "startMs": 63812,
+        "endMs": 64250
+      },
+      {
+        "text": "and",
+        "startMs": 64412,
+        "endMs": 64562
+      },
+      {
+        "text": "she",
+        "startMs": 64575,
+        "endMs": 64738
+      },
+      {
+        "text": "asked",
+        "startMs": 64750,
+        "endMs": 65088
+      },
+      {
+        "text": "everyone",
+        "startMs": 65100,
+        "endMs": 65488
+      },
+      {
+        "text": "the",
+        "startMs": 65500,
+        "endMs": 65575
+      },
+      {
+        "text": "same",
+        "startMs": 65588,
+        "endMs": 65850
+      },
+      {
+        "text": "question",
+        "startMs": 65862,
+        "endMs": 66388
+      },
+      {
+        "text": "How",
+        "startMs": 66688,
+        "endMs": 66850
+      },
+      {
+        "text": "far",
+        "startMs": 66862,
+        "endMs": 67125
+      },
+      {
+        "text": "is",
+        "startMs": 67138,
+        "endMs": 67250
+      },
+      {
+        "text": "the",
+        "startMs": 67262,
+        "endMs": 67350
+      },
+      {
+        "text": "Emerald",
+        "startMs": 67362,
+        "endMs": 67738
+      },
+      {
+        "text": "City",
+        "startMs": 67750,
+        "endMs": 68188
+      },
+      {
+        "text": "The",
+        "startMs": 69062,
+        "endMs": 69238
+      },
+      {
+        "text": "answer",
+        "startMs": 69250,
+        "endMs": 69650
+      },
+      {
+        "text": "was",
+        "startMs": 69662,
+        "endMs": 69812
+      },
+      {
+        "text": "always",
+        "startMs": 69825,
+        "endMs": 70188
+      },
+      {
+        "text": "the",
+        "startMs": 70200,
+        "endMs": 70312
+      },
+      {
+        "text": "same",
+        "startMs": 70325,
+        "endMs": 70750
+      },
+      {
+        "text": "Keep",
+        "startMs": 70912,
+        "endMs": 71150
+      },
+      {
+        "text": "walking",
+        "startMs": 71162,
+        "endMs": 71675
+      },
+      {
+        "text": "The",
+        "startMs": 72550,
+        "endMs": 72700
+      },
+      {
+        "text": "tallest",
+        "startMs": 72712,
+        "endMs": 73175
+      },
+      {
+        "text": "emerald",
+        "startMs": 73188,
+        "endMs": 73512
+      },
+      {
+        "text": "tower",
+        "startMs": 73525,
+        "endMs": 73912
+      },
+      {
+        "text": "grew",
+        "startMs": 73925,
+        "endMs": 74125
+      },
+      {
+        "text": "slowly",
+        "startMs": 74138,
+        "endMs": 74562
+      },
+      {
+        "text": "larger",
+        "startMs": 74575,
+        "endMs": 75075
+      },
+      {
+        "text": "and",
+        "startMs": 75325,
+        "endMs": 75425
+      },
+      {
+        "text": "hope",
+        "startMs": 75438,
+        "endMs": 75700
+      },
+      {
+        "text": "grew",
+        "startMs": 75712,
+        "endMs": 75938
+      },
+      {
+        "text": "in",
+        "startMs": 75950,
+        "endMs": 76038
+      },
+      {
+        "text": "her",
+        "startMs": 76050,
+        "endMs": 76188
+      },
+      {
+        "text": "heart",
+        "startMs": 76200,
+        "endMs": 76625
+      },
+      {
+        "text": "Toto",
+        "startMs": 77488,
+        "endMs": 77938
+      },
+      {
+        "text": "ran",
+        "startMs": 77950,
+        "endMs": 78188
+      },
+      {
+        "text": "beside",
+        "startMs": 78200,
+        "endMs": 78588
+      },
+      {
+        "text": "her",
+        "startMs": 78600,
+        "endMs": 78825
+      },
+      {
+        "text": "and",
+        "startMs": 78838,
+        "endMs": 78950
+      },
+      {
+        "text": "barked",
+        "startMs": 78962,
+        "endMs": 79300
+      },
+      {
+        "text": "at",
+        "startMs": 79312,
+        "endMs": 79375
+      },
+      {
+        "text": "the",
+        "startMs": 79388,
+        "endMs": 79475
+      },
+      {
+        "text": "butterflies",
+        "startMs": 79488,
+        "endMs": 80312
+      },
+      {
+        "text": "That",
+        "startMs": 81175,
+        "endMs": 81475
+      },
+      {
+        "text": "evening",
+        "startMs": 81488,
+        "endMs": 81925
+      },
+      {
+        "text": "she",
+        "startMs": 82075,
+        "endMs": 82225
+      },
+      {
+        "text": "stopped",
+        "startMs": 82238,
+        "endMs": 82625
+      },
+      {
+        "text": "near",
+        "startMs": 82638,
+        "endMs": 82888
+      },
+      {
+        "text": "a",
+        "startMs": 82900,
+        "endMs": 82962
+      },
+      {
+        "text": "small",
+        "startMs": 82975,
+        "endMs": 83300
+      },
+      {
+        "text": "house",
+        "startMs": 83312,
+        "endMs": 83812
+      },
+      {
+        "text": "An",
+        "startMs": 84688,
+        "endMs": 84900
+      },
+      {
+        "text": "old",
+        "startMs": 84912,
+        "endMs": 85138
+      },
+      {
+        "text": "man",
+        "startMs": 85150,
+        "endMs": 85400
+      },
+      {
+        "text": "told",
+        "startMs": 85412,
+        "endMs": 85675
+      },
+      {
+        "text": "her",
+        "startMs": 85688,
+        "endMs": 85838
+      },
+      {
+        "text": "that",
+        "startMs": 85850,
+        "endMs": 85962
+      },
+      {
+        "text": "the",
+        "startMs": 85975,
+        "endMs": 86075
+      },
+      {
+        "text": "wizard",
+        "startMs": 86088,
+        "endMs": 86450
+      },
+      {
+        "text": "could",
+        "startMs": 86462,
+        "endMs": 86612
+      },
+      {
+        "text": "take",
+        "startMs": 86625,
+        "endMs": 86888
+      },
+      {
+        "text": "any",
+        "startMs": 86900,
+        "endMs": 87100
+      },
+      {
+        "text": "shape",
+        "startMs": 87112,
+        "endMs": 87625
+      },
+      {
+        "text": "He",
+        "startMs": 88488,
+        "endMs": 88650
+      },
+      {
+        "text": "may",
+        "startMs": 88662,
+        "endMs": 88862
+      },
+      {
+        "text": "be",
+        "startMs": 88875,
+        "endMs": 89038
+      },
+      {
+        "text": "a",
+        "startMs": 89050,
+        "endMs": 89100
+      },
+      {
+        "text": "head",
+        "startMs": 89112,
+        "endMs": 89462
+      },
+      {
+        "text": "a",
+        "startMs": 89650,
+        "endMs": 89700
+      },
+      {
+        "text": "lady",
+        "startMs": 89712,
+        "endMs": 90112
+      },
+      {
+        "text": "or",
+        "startMs": 90238,
+        "endMs": 90400
+      },
+      {
+        "text": "a",
+        "startMs": 90412,
+        "endMs": 90462
+      },
+      {
+        "text": "ball",
+        "startMs": 90475,
+        "endMs": 90675
+      },
+      {
+        "text": "of",
+        "startMs": 90688,
+        "endMs": 90775
+      },
+      {
+        "text": "fire",
+        "startMs": 90788,
+        "endMs": 91238
+      },
+      {
+        "text": "he",
+        "startMs": 91388,
+        "endMs": 91488
+      },
+      {
+        "text": "warned",
+        "startMs": 91500,
+        "endMs": 92038
+      },
+      {
+        "text": "No",
+        "startMs": 92900,
+        "endMs": 93150
+      },
+      {
+        "text": "one",
+        "startMs": 93162,
+        "endMs": 93312
+      },
+      {
+        "text": "has",
+        "startMs": 93325,
+        "endMs": 93512
+      },
+      {
+        "text": "seen",
+        "startMs": 93525,
+        "endMs": 93750
+      },
+      {
+        "text": "his",
+        "startMs": 93762,
+        "endMs": 93925
+      },
+      {
+        "text": "true",
+        "startMs": 93938,
+        "endMs": 94162
+      },
+      {
+        "text": "shape",
+        "startMs": 94175,
+        "endMs": 94675
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 95538,
+        "endMs": 96012
+      },
+      {
+        "text": "was",
+        "startMs": 96025,
+        "endMs": 96175
+      },
+      {
+        "text": "not",
+        "startMs": 96188,
+        "endMs": 96400
+      },
+      {
+        "text": "afraid",
+        "startMs": 96412,
+        "endMs": 96975
+      },
+      {
+        "text": "She",
+        "startMs": 97850,
+        "endMs": 98062
+      },
+      {
+        "text": "touched",
+        "startMs": 98075,
+        "endMs": 98425
+      },
+      {
+        "text": "the",
+        "startMs": 98438,
+        "endMs": 98512
+      },
+      {
+        "text": "mark",
+        "startMs": 98525,
+        "endMs": 98800
+      },
+      {
+        "text": "on",
+        "startMs": 98812,
+        "endMs": 98925
+      },
+      {
+        "text": "her",
+        "startMs": 98938,
+        "endMs": 99075
+      },
+      {
+        "text": "forehead",
+        "startMs": 99088,
+        "endMs": 99538
+      },
+      {
+        "text": "and",
+        "startMs": 99550,
+        "endMs": 99688
+      },
+      {
+        "text": "said",
+        "startMs": 99700,
+        "endMs": 100025
+      },
+      {
+        "text": "I",
+        "startMs": 100325,
+        "endMs": 100400
+      },
+      {
+        "text": "have",
+        "startMs": 100412,
+        "endMs": 100538
+      },
+      {
+        "text": "come",
+        "startMs": 100550,
+        "endMs": 100762
+      },
+      {
+        "text": "too",
+        "startMs": 100775,
+        "endMs": 100988
+      },
+      {
+        "text": "far",
+        "startMs": 101000,
+        "endMs": 101238
+      },
+      {
+        "text": "to",
+        "startMs": 101250,
+        "endMs": 101312
+      },
+      {
+        "text": "stop",
+        "startMs": 101325,
+        "endMs": 101675
+      },
+      {
+        "text": "now",
+        "startMs": 101688,
+        "endMs": 102062
+      }
+    ]
+  }
+}

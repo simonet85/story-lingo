@@ -31,14 +31,14 @@ import 'support/in_memory_token_store.dart';
 
 WordEntry _entry(String word) {
   return WordEntry(
-    id: 'sleepy-hollow/$word',
+    id: 'sleepy-hollow-a2/$word',
     word: word,
     partOfSpeech: 'noun',
     phonetic: '/$word/',
     definitionEn: 'definition of $word',
     translationFr: 'traduction',
     example: 'An example with $word.',
-    bookId: 'sleepy-hollow',
+    bookId: 'sleepy-hollow-a2',
     chapterId: 'chapter-01',
   );
 }
@@ -47,7 +47,7 @@ SrsCard _card(String word, {int reviews = 0}) {
   return SrsCard(
     entry: _entry(word),
     card: fsrs.Card(
-      cardId: srsCardIdFor('sleepy-hollow/$word'),
+      cardId: srsCardIdFor('sleepy-hollow-a2/$word'),
       due: DateTime.utc(2026, 11, 22, 8),
       lastReview: reviews == 0 ? null : DateTime.utc(2026, 11, 21, 8),
     ),
@@ -73,6 +73,7 @@ Future<Widget> _buildApp({
     PrefsKeys.analyticsConsent: false,
     PrefsKeys.userLevel: 'b1',
     PrefsKeys.userInterests: <String>['mystery', 'gothic'],
+    PrefsKeys.programActiveBook: 'sleepy-hollow-a2',
     if (sessions.isNotEmpty)
       PrefsKeys.programSessions: <String>[
         for (final session in sessions) jsonEncode(session.toJson()),
@@ -216,7 +217,7 @@ void main() {
     await tester.pumpWidget(
       await _buildApp(
         extraValues: {
-          PrefsKeys.readingPosition('sleepy-hollow', 'chapter-01'):
+          PrefsKeys.readingPosition('sleepy-hollow-a2', 'chapter-01'):
               'paragraph-02',
         },
       ),
@@ -348,8 +349,8 @@ void main() {
       await _buildApp(
         sessions: [_session(20), _session(21)],
         extraValues: {
-          PrefsKeys.readingCompleted('sleepy-hollow', 'chapter-01'): true,
-          PrefsKeys.readingCompleted('sleepy-hollow', 'chapter-02'): true,
+          PrefsKeys.readingCompleted('sleepy-hollow-a2', 'chapter-01'): true,
+          PrefsKeys.readingCompleted('sleepy-hollow-a2', 'chapter-02'): true,
         },
       ),
     );
@@ -413,7 +414,7 @@ void main() {
     expect(export['schemaVersion'], 1);
     expect((export['participant'] as Map<String, dynamic>)['level'], 'b1');
     final content = export['content'] as Map<String, dynamic>;
-    expect(content['packVersion'], '1.3.0');
+    expect(content['packVersion'], '1.4.0');
     expect(content['chapters'], 3);
     expect((export['program'] as Map<String, dynamic>)['currentDay'], 1);
     final exportedEvents = (export['events'] as List<dynamic>)

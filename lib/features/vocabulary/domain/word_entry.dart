@@ -3,11 +3,16 @@ class PronunciationClip {
     required this.asset,
     required this.start,
     required this.end,
+    this.isLocalFile = false,
   });
 
+  /// Asset key or absolute file path of the audio track.
   final String asset;
   final Duration start;
   final Duration end;
+
+  /// True when [asset] is a downloaded file rather than a bundled asset.
+  final bool isLocalFile;
 
   Duration get duration => end - start;
 
@@ -15,6 +20,7 @@ class PronunciationClip {
     'asset': asset,
     'startMs': start.inMilliseconds,
     'endMs': end.inMilliseconds,
+    if (isLocalFile) 'isLocalFile': true,
   };
 
   static PronunciationClip? fromJson(Object? source) {
@@ -29,6 +35,7 @@ class PronunciationClip {
       asset: asset,
       start: Duration(milliseconds: startMs),
       end: Duration(milliseconds: endMs),
+      isLocalFile: source['isLocalFile'] == true,
     );
   }
 }

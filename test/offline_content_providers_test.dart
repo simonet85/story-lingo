@@ -99,7 +99,7 @@ void main() {
     expect(entry.isEmbedded, isFalse);
     expect(
       view.books.map((book) => book.id),
-      containsAll(['sleepy-hollow', 'quiet-road']),
+      containsAll(['sleepy-hollow-a2', 'quiet-road']),
     );
 
     final manifest = await container.read(
@@ -125,7 +125,12 @@ void main() {
 
     final view = await container.read(catalogueProvider.future);
     expect(view.source, CatalogueSource.fallback);
-    expect(view.books.map((book) => book.id), ['quiet-road', 'sleepy-hollow']);
+    expect(view.books.map((book) => book.id), [
+      'quiet-road',
+      'sleepy-hollow-a2',
+      'speckled-band-b1',
+      'frankenstein-b2',
+    ]);
   });
 
   test('an uninstalled chapter offline tells the user to download', () async {
@@ -166,26 +171,30 @@ void main() {
     );
   });
 
-  test('a corrupted installed chapter fails fast with a clear message', () async {
-    await seedPack(store, fixture);
-    await store.writeStringAtomic(
-      PackPaths.relative('quiet-road', 'chapters/chapter-01.json'),
-      '{ broken',
-    );
-    final container = containerWith(null);
-    addTearDown(container.dispose);
+  test(
+    'a corrupted installed chapter fails fast with a clear message',
+    () async {
+      await seedPack(store, fixture);
+      await store.writeStringAtomic(
+        PackPaths.relative('quiet-road', 'chapters/chapter-01.json'),
+        '{ broken',
+      );
+      final container = containerWith(null);
+      addTearDown(container.dispose);
 
-    await expectLater(
-      container.read(
-        chapterProvider((bookId: 'quiet-road', chapterId: 'chapter-01')).future,
-      ),
-      throwsA(
-        isA<ContentOfflineException>().having(
-          (error) => error.message,
-          'message',
-          contains('endommagé'),
+      await expectLater(
+        container.read(
+          chapterProvider((bookId: 'quiet-road', chapterId: 'chapter-01'))
+              .future,
         ),
-      ),
-    );
-  });
+        throwsA(
+          isA<ContentOfflineException>().having(
+            (error) => error.message,
+            'message',
+            contains('endommagé'),
+          ),
+        ),
+      );
+    },
+  );
 }

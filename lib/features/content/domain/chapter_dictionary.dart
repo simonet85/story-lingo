@@ -30,7 +30,11 @@ WordEntry? dictionaryEntryFor(Chapter chapter, ChapterWord word) {
 
 PronunciationClip? _clipFor(Chapter chapter, ChapterWord word) {
   final audio = chapter.audio;
-  if (audio == null || audio.asset == null) return null;
+  if (audio == null) return null;
+  // URL-only tracks stay on the device voice; downloaded or bundled audio
+  // can be clipped locally.
+  final location = audio.localFile ?? audio.asset;
+  if (location == null) return null;
 
   final paragraphs = chapter.layout.paragraphs;
   if (word.paragraphIndex >= paragraphs.length) return null;
@@ -51,8 +55,9 @@ PronunciationClip? _clipFor(Chapter chapter, ChapterWord word) {
   if (endIndex >= audio.words.length) return null;
 
   return PronunciationClip(
-    asset: audio.asset!,
+    asset: location,
     start: audio.words[startIndex].start,
     end: audio.words[endIndex].end,
+    isLocalFile: audio.localFile != null,
   );
 }

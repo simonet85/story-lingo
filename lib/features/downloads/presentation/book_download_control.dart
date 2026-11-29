@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/config/api_config.dart';
@@ -12,11 +13,13 @@ class BookDownloadControl extends ConsumerWidget {
   const BookDownloadControl({
     required this.bookId,
     required this.availableVersion,
+    this.downloadLabel = 'Télécharger',
     super.key,
   });
 
   final String bookId;
   final String availableVersion;
+  final String downloadLabel;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -98,6 +101,42 @@ class BookDownloadControl extends ConsumerWidget {
                   child: const Text('Annuler'),
                 ),
               ],
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (job?.status == DownloadJobStatus.error && job!.forbidden) {
+      return Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.lock_outline,
+                  size: 18,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    job.error ?? 'Abonnement requis pour télécharger ce livre.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            OutlinedButton.icon(
+              onPressed: () => context.push('/paywall?source=locked_book'),
+              icon: const Icon(Icons.lock_open),
+              label: const Text('Voir l’abonnement'),
             ),
           ],
         ),
@@ -188,7 +227,7 @@ class BookDownloadControl extends ConsumerWidget {
       child: OutlinedButton.icon(
         onPressed: () => ref.read(downloadJobsProvider.notifier).start(bookId),
         icon: const Icon(Icons.download_outlined),
-        label: const Text('Télécharger'),
+        label: Text(downloadLabel),
       ),
     );
   }

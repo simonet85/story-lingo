@@ -114,8 +114,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  'Un seul abonnement pour lire tous les livres Storylingo, '
-                  'au rythme qui vous convient.',
+                  '3 livres offerts, un par niveau. L’abonnement débloque '
+                  'les 3 autres livres Storylingo, au rythme qui vous '
+                  'convient.',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -126,10 +127,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   child: Column(
                     children: [
                       _Benefit(
+                        icon: Icons.card_giftcard_outlined,
+                        text: '3 livres offerts, un par niveau (A2, B1, B2).',
+                      ),
+                      _Benefit(
                         icon: Icons.menu_book_outlined,
                         text:
-                            'La bibliothèque complète, y compris les livres '
-                            'rares et les grands classiques.',
+                            'L’abonnement débloque les 3 autres livres et '
+                            'toute la bibliothèque Storylingo.',
                       ),
                       _Benefit(
                         icon: Icons.new_releases_outlined,

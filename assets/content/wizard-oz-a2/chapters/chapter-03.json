@@ -1,0 +1,1658 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-03",
+  "bookId": "wizard-oz-a2",
+  "number": 3,
+  "title": "The Yellow Brick Road",
+  "level": "a2",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "After a week of walking, Dorothy came to a large field of corn. In the middle stood a "
+        },
+        {
+          "text": "scarecrow",
+          "vocabId": "scarecrow"
+        },
+        {
+          "text": " on a tall "
+        },
+        {
+          "text": "pole",
+          "vocabId": "pole"
+        },
+        {
+          "text": ". He wore an old blue coat and a pointed hat, and his head was full of "
+        },
+        {
+          "text": "straw",
+          "vocabId": "straw"
+        },
+        {
+          "text": ". When Dorothy looked at him, he moved his head and spoke. “Good morning,” he said. “Could you please help me down?”"
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "Dorothy was surprised, but she was also kind. She lifted the scarecrow from the pole and put him on the ground. He told her that he wanted a "
+        },
+        {
+          "text": "brain",
+          "vocabId": "brain"
+        },
+        {
+          "text": ". “I have no thoughts,” he said. “I want to understand the world.” Dorothy told him about the wizard, and the scarecrow decided to walk with her."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "Soon they met a man made of tin. He stood beside the road with an "
+        },
+        {
+          "text": "axe",
+          "vocabId": "axe"
+        },
+        {
+          "text": " in his hands. He could not move because his arms were full of "
+        },
+        {
+          "text": "rust",
+          "vocabId": "rust"
+        },
+        {
+          "text": ". Dorothy found some "
+        },
+        {
+          "text": "oil",
+          "vocabId": "oil"
+        },
+        {
+          "text": " in an old house, and she put it on his arms and legs. The tin man moved slowly and thanked her with tears of joy."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "The tin man wanted a "
+        },
+        {
+          "text": "heart",
+          "vocabId": "heart"
+        },
+        {
+          "text": ". “Without a heart, I cannot love,” he said. The scarecrow wanted a brain, and Dorothy wanted to go home. They became "
+        },
+        {
+          "text": "companions",
+          "vocabId": "companions"
+        },
+        {
+          "text": " on the yellow brick road. The tin man walked with a heavy sound, and the scarecrow was often "
+        },
+        {
+          "text": "clumsy",
+          "vocabId": "clumsy"
+        },
+        {
+          "text": ", but nobody laughed at him."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "At sunset, they saw a dark forest in front of them. Strange sounds came from the trees, and the road became "
+        },
+        {
+          "text": "narrow",
+          "vocabId": "narrow"
+        },
+        {
+          "text": ". “We must stay together,” said Dorothy. The scarecrow took her arm, and the tin man walked in front. Far away, a lion "
+        },
+        {
+          "text": "roared",
+          "vocabId": "roared"
+        },
+        {
+          "text": ", and the ground shook under their feet."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "scarecrow",
+      "word": "scarecrow",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈskeəkrəʊ/",
+      "definitionEn": "a figure of straw and old clothes put in a field",
+      "translationFr": "un épouvantail",
+      "example": "The scarecrow stood in the middle of the field.",
+      "cefr": "b1"
+    },
+    {
+      "id": "pole",
+      "word": "pole",
+      "partOfSpeech": "noun",
+      "phonetic": "/pəʊl/",
+      "definitionEn": "a long wooden post",
+      "translationFr": "un poteau",
+      "example": "He was fixed to a tall pole.",
+      "cefr": "b1"
+    },
+    {
+      "id": "straw",
+      "word": "straw",
+      "partOfSpeech": "noun",
+      "phonetic": "/strɔː/",
+      "definitionEn": "dried yellow stems of plants",
+      "translationFr": "la paille",
+      "example": "His head was full of straw.",
+      "cefr": "b1"
+    },
+    {
+      "id": "brain",
+      "word": "brain",
+      "partOfSpeech": "noun",
+      "phonetic": "/breɪn/",
+      "definitionEn": "the part of the body used for thinking",
+      "translationFr": "le cerveau",
+      "example": "I want a brain, said the scarecrow.",
+      "cefr": "a2"
+    },
+    {
+      "id": "axe",
+      "word": "axe",
+      "partOfSpeech": "noun",
+      "phonetic": "/æks/",
+      "definitionEn": "a tool with a sharp blade for cutting wood",
+      "translationFr": "une hache",
+      "example": "The tin man held an axe in his hands.",
+      "cefr": "b1"
+    },
+    {
+      "id": "rust",
+      "word": "rust",
+      "partOfSpeech": "noun",
+      "phonetic": "/rʌst/",
+      "definitionEn": "the red-brown coating on old iron",
+      "translationFr": "la rouille",
+      "example": "His arms were full of rust.",
+      "cefr": "b1"
+    },
+    {
+      "id": "oil",
+      "word": "oil",
+      "partOfSpeech": "noun",
+      "phonetic": "/ɔɪl/",
+      "definitionEn": "a thick liquid used to make machines move",
+      "translationFr": "l’huile",
+      "example": "She put oil on his arms and legs.",
+      "cefr": "a2"
+    },
+    {
+      "id": "heart",
+      "word": "heart",
+      "partOfSpeech": "noun",
+      "phonetic": "/hɑːt/",
+      "definitionEn": "the organ that pumps blood; the centre of feelings",
+      "translationFr": "le cœur",
+      "example": "Without a heart, I cannot love.",
+      "cefr": "a2"
+    },
+    {
+      "id": "companions",
+      "word": "companions",
+      "partOfSpeech": "noun",
+      "phonetic": "/kəmˈpæniənz/",
+      "definitionEn": "people who travel with you",
+      "translationFr": "des compagnons",
+      "example": "They became companions on the road.",
+      "cefr": "b1"
+    },
+    {
+      "id": "clumsy",
+      "word": "clumsy",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈklʌmzi/",
+      "definitionEn": "moving in an awkward way",
+      "translationFr": "maladroit",
+      "example": "The scarecrow was often clumsy.",
+      "cefr": "b2"
+    },
+    {
+      "id": "narrow",
+      "word": "narrow",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈnærəʊ/",
+      "definitionEn": "not wide",
+      "translationFr": "étroit",
+      "example": "The road became narrow in the forest.",
+      "cefr": "b1"
+    },
+    {
+      "id": "roared",
+      "word": "roared",
+      "partOfSpeech": "verb",
+      "phonetic": "/rɔːd/",
+      "definitionEn": "made a very loud, deep sound",
+      "translationFr": "rugit",
+      "example": "A lion roared in the distance.",
+      "cefr": "b1"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/wizard-oz-a2/audio/chapter-03.mp3",
+    "durationMs": 99700,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "After",
+        "startMs": 100,
+        "endMs": 500
+      },
+      {
+        "text": "a",
+        "startMs": 512,
+        "endMs": 588
+      },
+      {
+        "text": "week",
+        "startMs": 600,
+        "endMs": 812
+      },
+      {
+        "text": "of",
+        "startMs": 825,
+        "endMs": 938
+      },
+      {
+        "text": "walking",
+        "startMs": 950,
+        "endMs": 1438
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 1675,
+        "endMs": 2038
+      },
+      {
+        "text": "came",
+        "startMs": 2050,
+        "endMs": 2312
+      },
+      {
+        "text": "to",
+        "startMs": 2325,
+        "endMs": 2438
+      },
+      {
+        "text": "a",
+        "startMs": 2450,
+        "endMs": 2525
+      },
+      {
+        "text": "large",
+        "startMs": 2538,
+        "endMs": 2875
+      },
+      {
+        "text": "field",
+        "startMs": 2888,
+        "endMs": 3175
+      },
+      {
+        "text": "of",
+        "startMs": 3188,
+        "endMs": 3262
+      },
+      {
+        "text": "corn",
+        "startMs": 3275,
+        "endMs": 3762
+      },
+      {
+        "text": "In",
+        "startMs": 4625,
+        "endMs": 4788
+      },
+      {
+        "text": "the",
+        "startMs": 4800,
+        "endMs": 4862
+      },
+      {
+        "text": "middle",
+        "startMs": 4875,
+        "endMs": 5188
+      },
+      {
+        "text": "stood",
+        "startMs": 5200,
+        "endMs": 5438
+      },
+      {
+        "text": "a",
+        "startMs": 5450,
+        "endMs": 5500
+      },
+      {
+        "text": "scarecrow",
+        "startMs": 5512,
+        "endMs": 6138
+      },
+      {
+        "text": "on",
+        "startMs": 6150,
+        "endMs": 6262
+      },
+      {
+        "text": "a",
+        "startMs": 6275,
+        "endMs": 6325
+      },
+      {
+        "text": "tall",
+        "startMs": 6338,
+        "endMs": 6600
+      },
+      {
+        "text": "pole",
+        "startMs": 6612,
+        "endMs": 7000
+      },
+      {
+        "text": "He",
+        "startMs": 7862,
+        "endMs": 8038
+      },
+      {
+        "text": "wore",
+        "startMs": 8050,
+        "endMs": 8288
+      },
+      {
+        "text": "an",
+        "startMs": 8300,
+        "endMs": 8438
+      },
+      {
+        "text": "old",
+        "startMs": 8450,
+        "endMs": 8750
+      },
+      {
+        "text": "blue",
+        "startMs": 8762,
+        "endMs": 9000
+      },
+      {
+        "text": "coat",
+        "startMs": 9012,
+        "endMs": 9338
+      },
+      {
+        "text": "and",
+        "startMs": 9350,
+        "endMs": 9450
+      },
+      {
+        "text": "a",
+        "startMs": 9462,
+        "endMs": 9525
+      },
+      {
+        "text": "pointed",
+        "startMs": 9538,
+        "endMs": 9900
+      },
+      {
+        "text": "hat",
+        "startMs": 9912,
+        "endMs": 10288
+      },
+      {
+        "text": "and",
+        "startMs": 10562,
+        "endMs": 10650
+      },
+      {
+        "text": "his",
+        "startMs": 10662,
+        "endMs": 10812
+      },
+      {
+        "text": "head",
+        "startMs": 10825,
+        "endMs": 11100
+      },
+      {
+        "text": "was",
+        "startMs": 11112,
+        "endMs": 11288
+      },
+      {
+        "text": "full",
+        "startMs": 11300,
+        "endMs": 11475
+      },
+      {
+        "text": "of",
+        "startMs": 11488,
+        "endMs": 11588
+      },
+      {
+        "text": "straw",
+        "startMs": 11600,
+        "endMs": 12050
+      },
+      {
+        "text": "When",
+        "startMs": 12912,
+        "endMs": 13125
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 13138,
+        "endMs": 13512
+      },
+      {
+        "text": "looked",
+        "startMs": 13525,
+        "endMs": 13775
+      },
+      {
+        "text": "at",
+        "startMs": 13788,
+        "endMs": 13875
+      },
+      {
+        "text": "him",
+        "startMs": 13888,
+        "endMs": 14138
+      },
+      {
+        "text": "he",
+        "startMs": 14350,
+        "endMs": 14438
+      },
+      {
+        "text": "moved",
+        "startMs": 14450,
+        "endMs": 14725
+      },
+      {
+        "text": "his",
+        "startMs": 14738,
+        "endMs": 14875
+      },
+      {
+        "text": "head",
+        "startMs": 14888,
+        "endMs": 15125
+      },
+      {
+        "text": "and",
+        "startMs": 15138,
+        "endMs": 15262
+      },
+      {
+        "text": "spoke",
+        "startMs": 15275,
+        "endMs": 15788
+      },
+      {
+        "text": "Good",
+        "startMs": 16650,
+        "endMs": 16838
+      },
+      {
+        "text": "morning",
+        "startMs": 16850,
+        "endMs": 17262
+      },
+      {
+        "text": "he",
+        "startMs": 17375,
+        "endMs": 17500
+      },
+      {
+        "text": "said",
+        "startMs": 17512,
+        "endMs": 17912
+      },
+      {
+        "text": "Could",
+        "startMs": 18788,
+        "endMs": 19012
+      },
+      {
+        "text": "you",
+        "startMs": 19025,
+        "endMs": 19125
+      },
+      {
+        "text": "please",
+        "startMs": 19138,
+        "endMs": 19425
+      },
+      {
+        "text": "help",
+        "startMs": 19438,
+        "endMs": 19650
+      },
+      {
+        "text": "me",
+        "startMs": 19662,
+        "endMs": 19775
+      },
+      {
+        "text": "down",
+        "startMs": 19788,
+        "endMs": 20200
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 21062,
+        "endMs": 21500
+      },
+      {
+        "text": "was",
+        "startMs": 21512,
+        "endMs": 21675
+      },
+      {
+        "text": "surprised",
+        "startMs": 21688,
+        "endMs": 22350
+      },
+      {
+        "text": "but",
+        "startMs": 22500,
+        "endMs": 22650
+      },
+      {
+        "text": "she",
+        "startMs": 22662,
+        "endMs": 22788
+      },
+      {
+        "text": "was",
+        "startMs": 22800,
+        "endMs": 22938
+      },
+      {
+        "text": "also",
+        "startMs": 22950,
+        "endMs": 23275
+      },
+      {
+        "text": "kind",
+        "startMs": 23288,
+        "endMs": 23800
+      },
+      {
+        "text": "She",
+        "startMs": 24662,
+        "endMs": 24900
+      },
+      {
+        "text": "lifted",
+        "startMs": 24912,
+        "endMs": 25275
+      },
+      {
+        "text": "the",
+        "startMs": 25288,
+        "endMs": 25375
+      },
+      {
+        "text": "scarecrow",
+        "startMs": 25388,
+        "endMs": 25912
+      },
+      {
+        "text": "from",
+        "startMs": 25925,
+        "endMs": 26075
+      },
+      {
+        "text": "the",
+        "startMs": 26088,
+        "endMs": 26175
+      },
+      {
+        "text": "pole",
+        "startMs": 26188,
+        "endMs": 26550
+      },
+      {
+        "text": "and",
+        "startMs": 26562,
+        "endMs": 26675
+      },
+      {
+        "text": "put",
+        "startMs": 26688,
+        "endMs": 26875
+      },
+      {
+        "text": "him",
+        "startMs": 26888,
+        "endMs": 27012
+      },
+      {
+        "text": "on",
+        "startMs": 27025,
+        "endMs": 27150
+      },
+      {
+        "text": "the",
+        "startMs": 27162,
+        "endMs": 27225
+      },
+      {
+        "text": "ground",
+        "startMs": 27238,
+        "endMs": 27788
+      },
+      {
+        "text": "He",
+        "startMs": 28662,
+        "endMs": 28838
+      },
+      {
+        "text": "told",
+        "startMs": 28850,
+        "endMs": 29125
+      },
+      {
+        "text": "her",
+        "startMs": 29138,
+        "endMs": 29312
+      },
+      {
+        "text": "that",
+        "startMs": 29325,
+        "endMs": 29438
+      },
+      {
+        "text": "he",
+        "startMs": 29450,
+        "endMs": 29562
+      },
+      {
+        "text": "wanted",
+        "startMs": 29575,
+        "endMs": 29925
+      },
+      {
+        "text": "a",
+        "startMs": 29938,
+        "endMs": 30000
+      },
+      {
+        "text": "brain",
+        "startMs": 30012,
+        "endMs": 30462
+      },
+      {
+        "text": "I",
+        "startMs": 31325,
+        "endMs": 31462
+      },
+      {
+        "text": "have",
+        "startMs": 31475,
+        "endMs": 31675
+      },
+      {
+        "text": "no",
+        "startMs": 31688,
+        "endMs": 31875
+      },
+      {
+        "text": "thoughts",
+        "startMs": 31888,
+        "endMs": 32350
+      },
+      {
+        "text": "he",
+        "startMs": 32450,
+        "endMs": 32588
+      },
+      {
+        "text": "said",
+        "startMs": 32600,
+        "endMs": 32988
+      },
+      {
+        "text": "I",
+        "startMs": 33862,
+        "endMs": 34000
+      },
+      {
+        "text": "want",
+        "startMs": 34012,
+        "endMs": 34250
+      },
+      {
+        "text": "to",
+        "startMs": 34262,
+        "endMs": 34350
+      },
+      {
+        "text": "understand",
+        "startMs": 34362,
+        "endMs": 34938
+      },
+      {
+        "text": "the",
+        "startMs": 34950,
+        "endMs": 35038
+      },
+      {
+        "text": "world",
+        "startMs": 35050,
+        "endMs": 35525
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 36388,
+        "endMs": 36838
+      },
+      {
+        "text": "told",
+        "startMs": 36850,
+        "endMs": 37125
+      },
+      {
+        "text": "him",
+        "startMs": 37138,
+        "endMs": 37262
+      },
+      {
+        "text": "about",
+        "startMs": 37275,
+        "endMs": 37538
+      },
+      {
+        "text": "the",
+        "startMs": 37550,
+        "endMs": 37638
+      },
+      {
+        "text": "wizard",
+        "startMs": 37650,
+        "endMs": 38038
+      },
+      {
+        "text": "and",
+        "startMs": 38238,
+        "endMs": 38362
+      },
+      {
+        "text": "the",
+        "startMs": 38375,
+        "endMs": 38462
+      },
+      {
+        "text": "scarecrow",
+        "startMs": 38475,
+        "endMs": 39000
+      },
+      {
+        "text": "decided",
+        "startMs": 39012,
+        "endMs": 39488
+      },
+      {
+        "text": "to",
+        "startMs": 39500,
+        "endMs": 39600
+      },
+      {
+        "text": "walk",
+        "startMs": 39612,
+        "endMs": 39888
+      },
+      {
+        "text": "with",
+        "startMs": 39900,
+        "endMs": 40025
+      },
+      {
+        "text": "her",
+        "startMs": 40038,
+        "endMs": 40312
+      },
+      {
+        "text": "Soon",
+        "startMs": 41188,
+        "endMs": 41588
+      },
+      {
+        "text": "they",
+        "startMs": 41600,
+        "endMs": 41712
+      },
+      {
+        "text": "met",
+        "startMs": 41725,
+        "endMs": 41925
+      },
+      {
+        "text": "a",
+        "startMs": 41938,
+        "endMs": 41988
+      },
+      {
+        "text": "man",
+        "startMs": 42000,
+        "endMs": 42275
+      },
+      {
+        "text": "made",
+        "startMs": 42288,
+        "endMs": 42475
+      },
+      {
+        "text": "of",
+        "startMs": 42488,
+        "endMs": 42575
+      },
+      {
+        "text": "tin",
+        "startMs": 42588,
+        "endMs": 43012
+      },
+      {
+        "text": "He",
+        "startMs": 43875,
+        "endMs": 44038
+      },
+      {
+        "text": "stood",
+        "startMs": 44050,
+        "endMs": 44338
+      },
+      {
+        "text": "beside",
+        "startMs": 44350,
+        "endMs": 44738
+      },
+      {
+        "text": "the",
+        "startMs": 44750,
+        "endMs": 44850
+      },
+      {
+        "text": "road",
+        "startMs": 44862,
+        "endMs": 45162
+      },
+      {
+        "text": "with",
+        "startMs": 45175,
+        "endMs": 45300
+      },
+      {
+        "text": "an",
+        "startMs": 45312,
+        "endMs": 45425
+      },
+      {
+        "text": "axe",
+        "startMs": 45438,
+        "endMs": 45712
+      },
+      {
+        "text": "in",
+        "startMs": 45725,
+        "endMs": 45812
+      },
+      {
+        "text": "his",
+        "startMs": 45825,
+        "endMs": 45962
+      },
+      {
+        "text": "hands",
+        "startMs": 45975,
+        "endMs": 46525
+      },
+      {
+        "text": "He",
+        "startMs": 47388,
+        "endMs": 47538
+      },
+      {
+        "text": "could",
+        "startMs": 47550,
+        "endMs": 47712
+      },
+      {
+        "text": "not",
+        "startMs": 47725,
+        "endMs": 47950
+      },
+      {
+        "text": "move",
+        "startMs": 47962,
+        "endMs": 48288
+      },
+      {
+        "text": "because",
+        "startMs": 48300,
+        "endMs": 48612
+      },
+      {
+        "text": "his",
+        "startMs": 48625,
+        "endMs": 48762
+      },
+      {
+        "text": "arms",
+        "startMs": 48775,
+        "endMs": 49112
+      },
+      {
+        "text": "were",
+        "startMs": 49125,
+        "endMs": 49250
+      },
+      {
+        "text": "full",
+        "startMs": 49262,
+        "endMs": 49462
+      },
+      {
+        "text": "of",
+        "startMs": 49475,
+        "endMs": 49588
+      },
+      {
+        "text": "rust",
+        "startMs": 49600,
+        "endMs": 50088
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 50950,
+        "endMs": 51388
+      },
+      {
+        "text": "found",
+        "startMs": 51400,
+        "endMs": 51700
+      },
+      {
+        "text": "some",
+        "startMs": 51712,
+        "endMs": 51888
+      },
+      {
+        "text": "oil",
+        "startMs": 51900,
+        "endMs": 52225
+      },
+      {
+        "text": "in",
+        "startMs": 52238,
+        "endMs": 52325
+      },
+      {
+        "text": "an",
+        "startMs": 52338,
+        "endMs": 52450
+      },
+      {
+        "text": "old",
+        "startMs": 52462,
+        "endMs": 52662
+      },
+      {
+        "text": "house",
+        "startMs": 52675,
+        "endMs": 53075
+      },
+      {
+        "text": "and",
+        "startMs": 53400,
+        "endMs": 53538
+      },
+      {
+        "text": "she",
+        "startMs": 53550,
+        "endMs": 53675
+      },
+      {
+        "text": "put",
+        "startMs": 53688,
+        "endMs": 53900
+      },
+      {
+        "text": "it",
+        "startMs": 53912,
+        "endMs": 54000
+      },
+      {
+        "text": "on",
+        "startMs": 54012,
+        "endMs": 54150
+      },
+      {
+        "text": "his",
+        "startMs": 54162,
+        "endMs": 54288
+      },
+      {
+        "text": "arms",
+        "startMs": 54300,
+        "endMs": 54638
+      },
+      {
+        "text": "and",
+        "startMs": 54650,
+        "endMs": 54762
+      },
+      {
+        "text": "legs",
+        "startMs": 54775,
+        "endMs": 55325
+      },
+      {
+        "text": "The",
+        "startMs": 56200,
+        "endMs": 56375
+      },
+      {
+        "text": "tin",
+        "startMs": 56388,
+        "endMs": 56650
+      },
+      {
+        "text": "man",
+        "startMs": 56662,
+        "endMs": 56912
+      },
+      {
+        "text": "moved",
+        "startMs": 56925,
+        "endMs": 57175
+      },
+      {
+        "text": "slowly",
+        "startMs": 57188,
+        "endMs": 57688
+      },
+      {
+        "text": "and",
+        "startMs": 57700,
+        "endMs": 57812
+      },
+      {
+        "text": "thanked",
+        "startMs": 57825,
+        "endMs": 58125
+      },
+      {
+        "text": "her",
+        "startMs": 58138,
+        "endMs": 58250
+      },
+      {
+        "text": "with",
+        "startMs": 58262,
+        "endMs": 58425
+      },
+      {
+        "text": "tears",
+        "startMs": 58438,
+        "endMs": 58762
+      },
+      {
+        "text": "of",
+        "startMs": 58775,
+        "endMs": 58862
+      },
+      {
+        "text": "joy",
+        "startMs": 58875,
+        "endMs": 59312
+      },
+      {
+        "text": "The",
+        "startMs": 60188,
+        "endMs": 60362
+      },
+      {
+        "text": "tin",
+        "startMs": 60375,
+        "endMs": 60638
+      },
+      {
+        "text": "man",
+        "startMs": 60650,
+        "endMs": 60938
+      },
+      {
+        "text": "wanted",
+        "startMs": 60950,
+        "endMs": 61262
+      },
+      {
+        "text": "a",
+        "startMs": 61275,
+        "endMs": 61312
+      },
+      {
+        "text": "heart",
+        "startMs": 61325,
+        "endMs": 61812
+      },
+      {
+        "text": "Without",
+        "startMs": 62688,
+        "endMs": 63100
+      },
+      {
+        "text": "a",
+        "startMs": 63112,
+        "endMs": 63150
+      },
+      {
+        "text": "heart",
+        "startMs": 63162,
+        "endMs": 63525
+      },
+      {
+        "text": "I",
+        "startMs": 63688,
+        "endMs": 63775
+      },
+      {
+        "text": "cannot",
+        "startMs": 63788,
+        "endMs": 64138
+      },
+      {
+        "text": "love",
+        "startMs": 64150,
+        "endMs": 64525
+      },
+      {
+        "text": "he",
+        "startMs": 64688,
+        "endMs": 64825
+      },
+      {
+        "text": "said",
+        "startMs": 64838,
+        "endMs": 65238
+      },
+      {
+        "text": "The",
+        "startMs": 66100,
+        "endMs": 66275
+      },
+      {
+        "text": "scarecrow",
+        "startMs": 66288,
+        "endMs": 66838
+      },
+      {
+        "text": "wanted",
+        "startMs": 66850,
+        "endMs": 67162
+      },
+      {
+        "text": "a",
+        "startMs": 67175,
+        "endMs": 67225
+      },
+      {
+        "text": "brain",
+        "startMs": 67238,
+        "endMs": 67625
+      },
+      {
+        "text": "and",
+        "startMs": 67875,
+        "endMs": 68000
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 68012,
+        "endMs": 68425
+      },
+      {
+        "text": "wanted",
+        "startMs": 68438,
+        "endMs": 68762
+      },
+      {
+        "text": "to",
+        "startMs": 68775,
+        "endMs": 68862
+      },
+      {
+        "text": "go",
+        "startMs": 68875,
+        "endMs": 69038
+      },
+      {
+        "text": "home",
+        "startMs": 69050,
+        "endMs": 69475
+      },
+      {
+        "text": "They",
+        "startMs": 70338,
+        "endMs": 70538
+      },
+      {
+        "text": "became",
+        "startMs": 70550,
+        "endMs": 70925
+      },
+      {
+        "text": "companions",
+        "startMs": 70938,
+        "endMs": 71638
+      },
+      {
+        "text": "on",
+        "startMs": 71650,
+        "endMs": 71750
+      },
+      {
+        "text": "the",
+        "startMs": 71762,
+        "endMs": 71812
+      },
+      {
+        "text": "yellow",
+        "startMs": 71825,
+        "endMs": 72175
+      },
+      {
+        "text": "brick",
+        "startMs": 72188,
+        "endMs": 72438
+      },
+      {
+        "text": "road",
+        "startMs": 72450,
+        "endMs": 72888
+      },
+      {
+        "text": "The",
+        "startMs": 73750,
+        "endMs": 73925
+      },
+      {
+        "text": "tin",
+        "startMs": 73938,
+        "endMs": 74200
+      },
+      {
+        "text": "man",
+        "startMs": 74212,
+        "endMs": 74488
+      },
+      {
+        "text": "walked",
+        "startMs": 74500,
+        "endMs": 74800
+      },
+      {
+        "text": "with",
+        "startMs": 74812,
+        "endMs": 74925
+      },
+      {
+        "text": "a",
+        "startMs": 74938,
+        "endMs": 74975
+      },
+      {
+        "text": "heavy",
+        "startMs": 74988,
+        "endMs": 75300
+      },
+      {
+        "text": "sound",
+        "startMs": 75312,
+        "endMs": 75738
+      },
+      {
+        "text": "and",
+        "startMs": 75962,
+        "endMs": 76088
+      },
+      {
+        "text": "the",
+        "startMs": 76100,
+        "endMs": 76188
+      },
+      {
+        "text": "scarecrow",
+        "startMs": 76200,
+        "endMs": 76775
+      },
+      {
+        "text": "was",
+        "startMs": 76788,
+        "endMs": 76950
+      },
+      {
+        "text": "often",
+        "startMs": 76962,
+        "endMs": 77375
+      },
+      {
+        "text": "clumsy",
+        "startMs": 77388,
+        "endMs": 77888
+      },
+      {
+        "text": "but",
+        "startMs": 78125,
+        "endMs": 78300
+      },
+      {
+        "text": "nobody",
+        "startMs": 78312,
+        "endMs": 78675
+      },
+      {
+        "text": "laughed",
+        "startMs": 78688,
+        "endMs": 79025
+      },
+      {
+        "text": "at",
+        "startMs": 79038,
+        "endMs": 79100
+      },
+      {
+        "text": "him",
+        "startMs": 79112,
+        "endMs": 79425
+      },
+      {
+        "text": "At",
+        "startMs": 80288,
+        "endMs": 80525
+      },
+      {
+        "text": "sunset",
+        "startMs": 80538,
+        "endMs": 81100
+      },
+      {
+        "text": "they",
+        "startMs": 81250,
+        "endMs": 81375
+      },
+      {
+        "text": "saw",
+        "startMs": 81388,
+        "endMs": 81625
+      },
+      {
+        "text": "a",
+        "startMs": 81638,
+        "endMs": 81712
+      },
+      {
+        "text": "dark",
+        "startMs": 81725,
+        "endMs": 82000
+      },
+      {
+        "text": "forest",
+        "startMs": 82012,
+        "endMs": 82438
+      },
+      {
+        "text": "in",
+        "startMs": 82450,
+        "endMs": 82550
+      },
+      {
+        "text": "front",
+        "startMs": 82562,
+        "endMs": 82775
+      },
+      {
+        "text": "of",
+        "startMs": 82788,
+        "endMs": 82862
+      },
+      {
+        "text": "them",
+        "startMs": 82875,
+        "endMs": 83175
+      },
+      {
+        "text": "Strange",
+        "startMs": 84038,
+        "endMs": 84575
+      },
+      {
+        "text": "sounds",
+        "startMs": 84588,
+        "endMs": 84950
+      },
+      {
+        "text": "came",
+        "startMs": 84962,
+        "endMs": 85225
+      },
+      {
+        "text": "from",
+        "startMs": 85238,
+        "endMs": 85388
+      },
+      {
+        "text": "the",
+        "startMs": 85400,
+        "endMs": 85475
+      },
+      {
+        "text": "trees",
+        "startMs": 85488,
+        "endMs": 86012
+      },
+      {
+        "text": "and",
+        "startMs": 86300,
+        "endMs": 86438
+      },
+      {
+        "text": "the",
+        "startMs": 86450,
+        "endMs": 86550
+      },
+      {
+        "text": "road",
+        "startMs": 86562,
+        "endMs": 86862
+      },
+      {
+        "text": "became",
+        "startMs": 86875,
+        "endMs": 87212
+      },
+      {
+        "text": "narrow",
+        "startMs": 87225,
+        "endMs": 87712
+      },
+      {
+        "text": "We",
+        "startMs": 88575,
+        "endMs": 88738
+      },
+      {
+        "text": "must",
+        "startMs": 88750,
+        "endMs": 89050
+      },
+      {
+        "text": "stay",
+        "startMs": 89062,
+        "endMs": 89288
+      },
+      {
+        "text": "together",
+        "startMs": 89300,
+        "endMs": 89838
+      },
+      {
+        "text": "said",
+        "startMs": 89975,
+        "endMs": 90200
+      },
+      {
+        "text": "Dorothy",
+        "startMs": 90212,
+        "endMs": 90712
+      },
+      {
+        "text": "The",
+        "startMs": 91575,
+        "endMs": 91750
+      },
+      {
+        "text": "scarecrow",
+        "startMs": 91762,
+        "endMs": 92288
+      },
+      {
+        "text": "took",
+        "startMs": 92300,
+        "endMs": 92525
+      },
+      {
+        "text": "her",
+        "startMs": 92538,
+        "endMs": 92688
+      },
+      {
+        "text": "arm",
+        "startMs": 92700,
+        "endMs": 92988
+      },
+      {
+        "text": "and",
+        "startMs": 93188,
+        "endMs": 93275
+      },
+      {
+        "text": "the",
+        "startMs": 93288,
+        "endMs": 93388
+      },
+      {
+        "text": "tin",
+        "startMs": 93400,
+        "endMs": 93662
+      },
+      {
+        "text": "man",
+        "startMs": 93675,
+        "endMs": 93938
+      },
+      {
+        "text": "walked",
+        "startMs": 93950,
+        "endMs": 94250
+      },
+      {
+        "text": "in",
+        "startMs": 94262,
+        "endMs": 94350
+      },
+      {
+        "text": "front",
+        "startMs": 94362,
+        "endMs": 94825
+      },
+      {
+        "text": "Far",
+        "startMs": 95688,
+        "endMs": 96012
+      },
+      {
+        "text": "away",
+        "startMs": 96025,
+        "endMs": 96400
+      },
+      {
+        "text": "a",
+        "startMs": 96600,
+        "endMs": 96638
+      },
+      {
+        "text": "lion",
+        "startMs": 96650,
+        "endMs": 97025
+      },
+      {
+        "text": "roared",
+        "startMs": 97038,
+        "endMs": 97375
+      },
+      {
+        "text": "and",
+        "startMs": 97550,
+        "endMs": 97675
+      },
+      {
+        "text": "the",
+        "startMs": 97688,
+        "endMs": 97775
+      },
+      {
+        "text": "ground",
+        "startMs": 97788,
+        "endMs": 98125
+      },
+      {
+        "text": "shook",
+        "startMs": 98138,
+        "endMs": 98475
+      },
+      {
+        "text": "under",
+        "startMs": 98488,
+        "endMs": 98662
+      },
+      {
+        "text": "their",
+        "startMs": 98675,
+        "endMs": 98838
+      },
+      {
+        "text": "feet",
+        "startMs": 98850,
+        "endMs": 99300
+      }
+    ]
+  }
+}

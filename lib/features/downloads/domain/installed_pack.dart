@@ -130,6 +130,7 @@ class DownloadJob {
     required this.bytesDownloaded,
     required this.totalBytes,
     this.error,
+    this.forbidden = false,
   });
 
   factory DownloadJob.starting(String bookId, int totalBytes) => DownloadJob(
@@ -145,6 +146,9 @@ class DownloadJob {
   final int totalBytes;
   final String? error;
 
+  /// The server refused the download (missing session or entitlement).
+  final bool forbidden;
+
   bool get isActive =>
       status == DownloadJobStatus.downloading ||
       status == DownloadJobStatus.cancelling;
@@ -159,6 +163,7 @@ class DownloadJob {
     int? bytesDownloaded,
     int? totalBytes,
     String? error,
+    bool? forbidden,
     bool clearError = false,
   }) => DownloadJob(
     bookId: bookId,
@@ -166,6 +171,7 @@ class DownloadJob {
     bytesDownloaded: bytesDownloaded ?? this.bytesDownloaded,
     totalBytes: totalBytes ?? this.totalBytes,
     error: clearError ? null : (error ?? this.error),
+    forbidden: forbidden ?? this.forbidden,
   );
 }
 

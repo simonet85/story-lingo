@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/prefs/user_prefs_provider.dart';
@@ -9,16 +8,23 @@ import '../../../core/ui/async_state_view.dart';
 import '../../../core/ui/section_header.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/catalogue.dart';
+import '../../onboarding/domain/user_level.dart';
 import '../../shell/presentation/storylingo_app_bar.dart';
 import '../application/start_book_provider.dart';
 import 'catalogue_book_card.dart';
-import 'pilot_book_card.dart';
 
-class LibraryScreen extends ConsumerWidget {
+class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LibraryScreen> createState() => _LibraryScreenState();
+}
+
+class _LibraryScreenState extends ConsumerState<LibraryScreen> {
+  UserLevel? _level;
+
+  @override
+  Widget build(BuildContext context) {
     final catalogue = ref.watch(catalogueProvider);
     final startBook = ref.watch(startBookProvider);
     final prefs = ref.watch(userPrefsProvider);
@@ -30,7 +36,7 @@ class LibraryScreen extends ConsumerWidget {
         value: catalogue,
         errorTitle: 'Impossible de charger la bibliothèque.',
         onRetry: () {
-          ref.invalidate(pilotBookProvider);
+          ref.invalidate(embeddedManifestsProvider);
           ref.invalidate(catalogueProvider);
         },
         builder: (value) => ListView(
@@ -52,28 +58,23 @@ class LibraryScreen extends ConsumerWidget {
                         onRetry: () => ref.invalidate(catalogueProvider),
                       ),
                     ],
+                    const SizedBox(height: AppSpacing.md),
+                    _LevelFilter(
+                      selected: _level,
+                      onSelected: (level) => setState(() => _level = level),
+                    ),
                     _BookGrid(
                       books: booksForYou(
                         books: value.books
-                            .where((book) => !book.isEmbedded)
+                            .where(
+                              (book) => _level == null || book.level == _level,
+                            )
                             .toList(growable: false),
                         level: prefs.level,
                         interests: prefs.interests,
                       ),
                       startBookId: startBook?.id,
                     ),
-                    for (final _ in value.books.where((b) => b.isEmbedded))
-                      Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.md),
-                        child: PilotBookCard(
-                          manifest: value.pilot,
-                          isForYou: startBook?.id == value.pilot.id,
-                          onRead: () => context.push(
-                            '/read/${value.pilot.id}/'
-                            '${value.pilot.chapters.first.id}',
-                          ),
-                        ),
-                      ),
                   ],
                 ),
               ),
@@ -81,6 +82,36 @@ class LibraryScreen extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _LevelFilter extends StatelessWidget {
+  const _LevelFilter({required this.selected, required this.onSelected});
+
+  final UserLevel? selected;
+  final ValueChanged<UserLevel?> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
+      children: [
+        ChoiceChip(
+          key: const ValueKey('level-filter-all'),
+          label: const Text('Tous'),
+          selected: selected == null,
+          onSelected: (_) => onSelected(null),
+        ),
+        for (final level in UserLevel.values)
+          ChoiceChip(
+            key: ValueKey('level-filter-${level.shortLabel}'),
+            label: Text(level.shortLabel),
+            selected: selected == level,
+            onSelected: (_) => onSelected(level),
+          ),
+      ],
     );
   }
 }

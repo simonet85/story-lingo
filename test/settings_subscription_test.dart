@@ -54,9 +54,7 @@ Future<Widget> _buildApp({DateTime? expiresAt}) async {
       savedWordsRepositoryProvider.overrideWithValue(
         SavedWordsRepository(sharedPreferences),
       ),
-      srsRepositoryProvider.overrideWithValue(
-        SrsRepository(sharedPreferences),
-      ),
+      srsRepositoryProvider.overrideWithValue(SrsRepository(sharedPreferences)),
       programRepositoryProvider.overrideWithValue(
         ProgramRepository(sharedPreferences),
       ),

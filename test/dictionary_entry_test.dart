@@ -103,6 +103,32 @@ void main() {
       expect(entry.translationFr, 'la brume');
       expect(entry.clip, isNull);
     });
+
+    test('clips a downloaded track from its local file', () {
+      final chapter = Chapter.fromJson(validAudioChapterJson());
+      const localPath = '/packs/sleepy-hollow/audio/chapter-01.mp3';
+      final downloaded = chapter.withAudio(
+        chapter.audio!.withLocalFile(localPath),
+      );
+
+      final entry = dictionaryEntryFor(downloaded, _word(downloaded, 'mist'))!;
+
+      expect(entry.clip!.asset, localPath);
+      expect(entry.clip!.isLocalFile, isTrue);
+      expect(entry.clip!.start, const Duration(milliseconds: 300));
+    });
+
+    test('a URL-only track stays on the device voice', () {
+      final json = validAudioChapterJson();
+      audioOf(json)
+        ..remove('asset')
+        ..['url'] = 'http://content.test/audio/chapter-01.mp3';
+      final chapter = Chapter.fromJson(json);
+
+      final entry = dictionaryEntryFor(chapter, _word(chapter, 'mist'))!;
+
+      expect(entry.clip, isNull);
+    });
   });
 
   group('partOfSpeechLabel', () {

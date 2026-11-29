@@ -54,17 +54,11 @@ class SavedWordsRepository {
   }
 
   Future<void> saveTombstones(Map<String, int> tombstones) {
-    return _prefs.setString(
-      PrefsKeys.wordTombstones,
-      jsonEncode(tombstones),
-    );
+    return _prefs.setString(PrefsKeys.wordTombstones, jsonEncode(tombstones));
   }
 
   Future<void> markDeleted(String id, DateTime at) {
-    return saveTombstones({
-      ...loadTombstones(),
-      id: at.millisecondsSinceEpoch,
-    });
+    return saveTombstones({...loadTombstones(), id: at.millisecondsSinceEpoch});
   }
 
   Future<void> clearTombstone(String id) async {

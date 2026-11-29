@@ -14,6 +14,7 @@ abstract final class PrefsKeys {
   static const String savedWords = 'words.saved';
   static const String srsCards = 'srs.cards';
   static const String programSessions = 'program.sessions';
+  static const String programActiveBook = 'program.active_book';
   static const String telemetryEvents = 'telemetry.events';
   static const String settingsUpdated = 'settings.updated';
   static const String wordTombstones = 'sync.tombstones.words';

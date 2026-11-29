@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -12,6 +13,8 @@ import 'package:storylingo/core/prefs/prefs_repository.dart';
 import 'package:storylingo/core/prefs/user_prefs_provider.dart';
 import 'package:storylingo/features/content/data/catalogue_repository.dart';
 import 'package:storylingo/features/content/data/content_repository.dart';
+import 'package:storylingo/features/content/domain/book_manifest.dart';
+import 'package:storylingo/features/library/application/start_book_provider.dart';
 import 'package:storylingo/features/library/presentation/catalogue_book_card.dart';
 import 'package:storylingo/features/program/data/program_repository.dart';
 import 'package:storylingo/features/program/presentation/program_provider.dart';
@@ -30,7 +33,7 @@ import 'support/fake_audio_engine.dart';
 const String _baseUrl = 'http://content.test';
 
 Map<String, dynamic> _pilotCatalogueEntry() => {
-  'id': 'sleepy-hollow',
+  'id': 'sleepy-hollow-a2',
   'title': 'The Legend of Sleepy Hollow',
   'titleFr': 'La Légende de Sleepy Hollow',
   'author': 'Washington Irving',
@@ -41,7 +44,7 @@ Map<String, dynamic> _pilotCatalogueEntry() => {
   'totalMinutes': 18,
   'newWordCount': 56,
   'isFree': true,
-  'manifestUrl': '/v1/books/sleepy-hollow',
+  'manifestUrl': '/v1/books/sleepy-hollow-a2',
 };
 
 Map<String, dynamic> _remoteCatalogueEntry() => {
@@ -171,6 +174,7 @@ Future<Widget> _buildApp({
   required SharedPreferences sharedPreferences,
   required CatalogueRepository repository,
   required _Harness harness,
+  List<Override> overrides = const [],
 }) async {
   final prefs = PrefsRepository(sharedPreferences);
   await prefs.ensureSchemaVersion();
@@ -193,6 +197,7 @@ Future<Widget> _buildApp({
       ),
       catalogueRepositoryProvider.overrideWithValue(repository),
       audioEngineFactoryProvider.overrideWithValue(harness.createEngine),
+      ...overrides,
     ],
     child: const StorylingoApp(),
   );
@@ -224,11 +229,11 @@ Future<void> _openLibrary(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+Finder _remoteCard() =>
+    find.widgetWithText(CatalogueBookCard, 'The Night Train');
+
 Finder _remoteCta(String label) {
-  return find.descendant(
-    of: find.byType(CatalogueBookCard),
-    matching: find.text(label),
-  );
+  return find.descendant(of: _remoteCard(), matching: find.text(label));
 }
 
 Future<void> _disposeTree(WidgetTester tester) async {
@@ -255,11 +260,11 @@ void main() {
     expect(find.text('Le Train de Nuit'), findsOneWidget);
     expect(find.text('La Légende de Sleepy Hollow'), findsOneWidget);
     expect(find.text('Ada Marchand'), findsOneWidget);
-    expect(find.text('B1'), findsOneWidget);
     expect(
-      find.text('≈ 5 min · 1 mots nouveaux · 1 chapitre'),
+      find.descendant(of: _remoteCard(), matching: find.text('B1')),
       findsOneWidget,
     );
+    expect(find.text('≈ 5 min · 1 mots nouveaux · 1 chapitre'), findsOneWidget);
     expect(_remoteCta('Lire le chapitre 1'), findsOneWidget);
 
     final remoteTop = tester.getTopLeft(find.text('Le Train de Nuit')).dy;
@@ -268,6 +273,8 @@ void main() {
         .dy;
     expect(remoteTop, lessThan(pilotTop));
 
+    await tester.ensureVisible(_remoteCta('Lire le chapitre 1'));
+    await tester.pumpAndSettle();
     await tester.tap(_remoteCta('Lire le chapitre 1'));
     await tester.pumpAndSettle();
 
@@ -304,6 +311,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     await _openLibrary(tester);
+    await tester.ensureVisible(_remoteCta('Lire le chapitre 1'));
+    await tester.pumpAndSettle();
     await tester.tap(_remoteCta('Lire le chapitre 1'));
     await tester.pumpAndSettle();
 
@@ -313,24 +322,71 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Chapitre terminé'), findsOneWidget);
-    expect(find.text('Vous avez terminé ce livre !'), findsOneWidget);
-    expect(find.text('Retour à la bibliothèque'), findsOneWidget);
+    expect(
+      find.text('Vous avez terminé le livre du parcours !'),
+      findsOneWidget,
+    );
+    expect(find.text('Retour au parcours'), findsOneWidget);
     expect(
       sharedPreferences.getBool(
         PrefsKeys.readingCompleted('night-train', 'chapter-01'),
       ),
       isTrue,
     );
-    expect(sharedPreferences.getString(PrefsKeys.programSessions), isNull);
+    final sessions = sharedPreferences.getStringList(PrefsKeys.programSessions);
+    expect(sessions, isNotNull);
+    expect(sessions!.single, contains('"bookId":"night-train"'));
 
-    await tester.ensureVisible(find.text('Retour à la bibliothèque'));
+    await tester.ensureVisible(find.text('Retour au parcours'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Retour à la bibliothèque'));
+    await tester.tap(find.text('Retour au parcours'));
     await tester.pumpAndSettle();
 
     expect(find.text('Choisissez une histoire'), findsOneWidget);
     await _disposeTree(tester);
   });
+
+  testWidgets(
+    'finishing a program book that is not the pilot returns to the path',
+    (tester) async {
+      final server = _ContentServer();
+      final sharedPreferences = await _prefsWith();
+      final harness = _Harness(server);
+      final remote = BookManifest.fromJson(_remoteManifestJson());
+      await tester.pumpWidget(
+        await _buildApp(
+          sharedPreferences: sharedPreferences,
+          repository: _repository(server, sharedPreferences),
+          harness: harness,
+          overrides: [
+            todayManifestProvider.overrideWith((ref) async => remote),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _openLibrary(tester);
+      await tester.ensureVisible(_remoteCta('Lire le chapitre 1'));
+      await tester.pumpAndSettle();
+      await tester.tap(_remoteCta('Lire le chapitre 1'));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Terminer le chapitre'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Terminer le chapitre'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Vous avez terminé le livre du parcours !'),
+        findsOneWidget,
+      );
+      expect(find.text('Retour au parcours'), findsOneWidget);
+      expect(
+        sharedPreferences.getStringList(PrefsKeys.programSessions),
+        isNotNull,
+      );
+      await _disposeTree(tester);
+    },
+  );
 
   testWidgets('an offline start falls back to the embedded pilot', (
     tester,
@@ -354,6 +410,64 @@ void main() {
     );
     expect(find.text('La Légende de Sleepy Hollow'), findsOneWidget);
     expect(find.text('Le Train de Nuit'), findsNothing);
+  });
+
+  testWidgets('the library renders one card per embedded book', (tester) async {
+    final server = _ContentServer()..offline = true;
+    final sharedPreferences = await _prefsWith();
+    final harness = _Harness(server);
+    final speckled = BookManifest.fromJson({
+      'schemaVersion': 1,
+      'packVersion': '1.0.0',
+      'id': 'speckled-band',
+      'title': 'The Speckled Band',
+      'titleFr': 'La Bande Mouchetée',
+      'author': 'Arthur Conan Doyle',
+      'level': 'b1',
+      'descriptionFr': 'Une jeune femme redoute la nuit.',
+      'genres': ['mystery'],
+      'chapters': <Map<String, dynamic>>[
+        {
+          'id': 'chapter-01',
+          'number': 1,
+          'title': 'La Peur',
+          'url': '/v1/books/speckled-band/chapters/chapter-01',
+          'estimatedMinutes': 5,
+          'newWordCount': 3,
+        },
+      ],
+    });
+    await tester.pumpWidget(
+      await _buildApp(
+        sharedPreferences: sharedPreferences,
+        repository: _repository(server, sharedPreferences),
+        harness: harness,
+        overrides: [
+          embeddedManifestsProvider.overrideWith((ref) async {
+            final pilot = await ref
+                .watch(contentRepositoryProvider)
+                .loadPilotManifest();
+            return [pilot, speckled];
+          }),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _openLibrary(tester);
+
+    expect(find.byType(CatalogueBookCard), findsNWidgets(2));
+    expect(find.text('La Légende de Sleepy Hollow'), findsOneWidget);
+    expect(find.text('La Bande Mouchetée'), findsOneWidget);
+    expect(find.text('Lire le chapitre 1'), findsNWidgets(2));
+    expect(find.text('Pour toi'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(CatalogueBookCard),
+        matching: find.text('La Bande Mouchetée'),
+      ),
+      findsOneWidget,
+    );
+    await _disposeTree(tester);
   });
 
   testWidgets('a cached catalogue is shown when the network is down', (

@@ -14,7 +14,11 @@ class JustAudioClipPronouncer implements ClipPronouncer {
   @override
   Future<void> play(PronunciationClip clip) async {
     _stopTimer?.cancel();
-    await _player.setAsset(clip.asset);
+    if (clip.isLocalFile) {
+      await _player.setFilePath(clip.asset);
+    } else {
+      await _player.setAsset(clip.asset);
+    }
     await _player.seek(clip.start);
     unawaited(_player.play());
     _stopTimer = Timer(clip.duration + const Duration(milliseconds: 150), () {

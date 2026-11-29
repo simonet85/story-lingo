@@ -86,6 +86,7 @@ class _StorylingoAppState extends ConsumerState<StorylingoApp>
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(programLegacyMigrationProvider);
     ref.listen(programProgressProvider, (previous, next) {
       if (previous != null && previous.doneToday != next.doneToday) {
         unawaited(ref.read(reminderSettingsProvider.notifier).syncSchedule());

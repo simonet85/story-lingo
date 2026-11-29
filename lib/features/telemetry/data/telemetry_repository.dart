@@ -34,9 +34,7 @@ class TelemetryRepository {
   }
 
   Future<void> save(List<TelemetryEvent> events) {
-    final start = events.length > maxEvents
-        ? events.length - maxEvents
-        : 0;
+    final start = events.length > maxEvents ? events.length - maxEvents : 0;
     return _prefs.setStringList(PrefsKeys.telemetryEvents, [
       for (final event in events.skip(start)) jsonEncode(event.toJson()),
     ]);

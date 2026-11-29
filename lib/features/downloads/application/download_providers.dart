@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../core/config/api_config.dart';
+import '../../account/presentation/auth_provider.dart';
 import '../data/download_platform.dart';
 import '../data/download_repository.dart';
 import '../data/pack_downloader.dart';
@@ -27,6 +28,7 @@ final packDownloaderProvider = Provider<PackDownloader>((ref) {
     store: ref.watch(packStoreProvider),
     baseUrl: ref.watch(apiBaseUrlProvider),
     client: ref.watch(downloadHttpClientProvider),
+    accessToken: () => ref.read(authControllerProvider).session?.accessToken,
   );
   ref.onDispose(downloader.dispose);
   return downloader;
@@ -131,6 +133,7 @@ class DownloadJobsNotifier extends Notifier<Map<String, DownloadJob>> {
           bytesDownloaded: 0,
           totalBytes: 0,
           error: downloadErrorMessage(error),
+          forbidden: error is DownloadForbiddenException,
         ),
       );
     }

@@ -32,10 +32,7 @@ class SecureTokenStore implements TokenStore {
 
   @override
   Future<void> write(AuthSession session) {
-    return _storage.write(
-      key: _key,
-      value: jsonEncode(session.toJson()),
-    );
+    return _storage.write(key: _key, value: jsonEncode(session.toJson()));
   }
 
   @override

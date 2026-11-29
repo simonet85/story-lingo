@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "1.0.0",
+  "id": "rue-morgue-b2",
+  "title": "The Murders in the Rue Morgue",
+  "titleFr": "Double assassinat dans la rue Morgue",
+  "author": "Edgar Allan Poe",
+  "level": "b2",
+  "descriptionFr": "À Paris, deux femmes sont tuées dans une chambre fermée de l’intérieur. Les voisins ont entendu deux voix, dont une dans une langue inconnue. Dupin, amateur de logique, reprend l’enquête.",
+  "genres": [
+    "mystery"
+  ],
+  "isFree": false,
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "number": 1,
+      "title": "The Two Voices",
+      "asset": "assets/content/rue-morgue-b2/chapters/chapter-01.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 13
+    },
+    {
+      "id": "chapter-02",
+      "number": 2,
+      "title": "The Locked Room",
+      "asset": "assets/content/rue-morgue-b2/chapters/chapter-02.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 15
+    },
+    {
+      "id": "chapter-03",
+      "number": 3,
+      "title": "The Orangutan",
+      "asset": "assets/content/rue-morgue-b2/chapters/chapter-03.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 13
+    }
+  ]
+}

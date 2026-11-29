@@ -1,0 +1,1673 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-03",
+  "bookId": "jekyll-hyde-b1",
+  "number": 3,
+  "title": "The Transformation",
+  "level": "b1",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "One evening, Doctor Lanyon received a letter from Jekyll. It asked him to go to the old laboratory, take a "
+        },
+        {
+          "text": "drawer",
+          "vocabId": "drawer"
+        },
+        {
+          "text": " from a cupboard, and wait for a visitor at midnight. Lanyon did not understand, but he "
+        },
+        {
+          "text": "obeyed",
+          "vocabId": "obeyed"
+        },
+        {
+          "text": ". At midnight, a small man arrived. His clothes were too large for him, and his face was white with fear."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "The visitor was Hyde. He took a small "
+        },
+        {
+          "text": "vial",
+          "vocabId": "vial"
+        },
+        {
+          "text": " from the drawer and mixed it with a red "
+        },
+        {
+          "text": "mixture",
+          "vocabId": "mixture"
+        },
+        {
+          "text": " in a glass. “You will see a strange thing,” he said. “Please promise to keep it secret.” He drank the "
+        },
+        {
+          "text": "liquid",
+          "vocabId": "liquid"
+        },
+        {
+          "text": ". His body began to "
+        },
+        {
+          "text": "tremble",
+          "vocabId": "tremble"
+        },
+        {
+          "text": ", his face changed, and in a few seconds Doctor Jekyll stood in front of Lanyon. The doctor was "
+        },
+        {
+          "text": "horrified",
+          "vocabId": "horrified"
+        },
+        {
+          "text": " and could not move."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "Jekyll explained that he had found a way to separate the good and the bad parts of a man. He used a "
+        },
+        {
+          "text": "potion",
+          "vocabId": "potion"
+        },
+        {
+          "text": " to become Hyde and another potion to become himself again. At first, the change was exciting. But Hyde was growing stronger, and Jekyll could no longer "
+        },
+        {
+          "text": "control",
+          "vocabId": "control"
+        },
+        {
+          "text": " him."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "Jekyll tried to stop the changes, but the "
+        },
+        {
+          "text": "temptation",
+          "vocabId": "temptation"
+        },
+        {
+          "text": " was too strong. One night, he fell asleep as Jekyll and woke up as Hyde without drinking anything. He hid in the laboratory and wrote a long "
+        },
+        {
+          "text": "confession",
+          "vocabId": "confession"
+        },
+        {
+          "text": ". Hyde was becoming the real person, and Jekyll was only a visitor in his own body."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "Utterson read the confession after both men had disappeared. The letter ended with a warning: “Hyde will not return, and Jekyll cannot. Do not look for us.” The lawyer sat in silence. He remembered the small, deformed figure and the cold laugh. Some "
+        },
+        {
+          "text": "secrets",
+          "vocabId": "secrets"
+        },
+        {
+          "text": ", he understood, are safer in a locked room."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "drawer",
+      "word": "drawer",
+      "partOfSpeech": "noun",
+      "phonetic": "/drɔː/",
+      "definitionEn": "a box that slides in and out of a piece of furniture",
+      "translationFr": "un tiroir",
+      "example": "Take a drawer from the cupboard.",
+      "cefr": "b1"
+    },
+    {
+      "id": "obeyed",
+      "word": "obeyed",
+      "partOfSpeech": "verb",
+      "phonetic": "/əˈbeɪd/",
+      "definitionEn": "did what you were told to do",
+      "translationFr": "obéit",
+      "example": "Lanyon did not understand, but he obeyed.",
+      "cefr": "b1"
+    },
+    {
+      "id": "vial",
+      "word": "vial",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈvaɪəl/",
+      "definitionEn": "a small glass bottle for liquid medicine",
+      "translationFr": "une fiole",
+      "example": "Hyde took a small vial from the drawer.",
+      "cefr": "b2"
+    },
+    {
+      "id": "mixture",
+      "word": "mixture",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈmɪkstʃə/",
+      "definitionEn": "a combination of different things",
+      "translationFr": "un mélange",
+      "example": "He mixed the liquid with a red mixture.",
+      "cefr": "b1"
+    },
+    {
+      "id": "liquid",
+      "word": "liquid",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈlɪkwɪd/",
+      "definitionEn": "a substance that flows, like water",
+      "translationFr": "un liquide",
+      "example": "He drank the liquid in one go.",
+      "cefr": "b1"
+    },
+    {
+      "id": "tremble",
+      "word": "tremble",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈtrembl/",
+      "definitionEn": "to shake slightly",
+      "translationFr": "trembler",
+      "example": "His body began to tremble.",
+      "cefr": "b1"
+    },
+    {
+      "id": "horrified",
+      "word": "horrified",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈhɒrɪfaɪd/",
+      "definitionEn": "extremely shocked and frightened",
+      "translationFr": "horrifié",
+      "example": "Lanyon was horrified by the change.",
+      "cefr": "b1"
+    },
+    {
+      "id": "potion",
+      "word": "potion",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈpəʊʃn/",
+      "definitionEn": "a magic or medicinal drink",
+      "translationFr": "une potion",
+      "example": "He used a potion to become Hyde.",
+      "cefr": "b1"
+    },
+    {
+      "id": "control",
+      "word": "control",
+      "partOfSpeech": "verb",
+      "phonetic": "/kənˈtrəʊl/",
+      "definitionEn": "to make something do what you want",
+      "translationFr": "contrôler",
+      "example": "Jekyll could no longer control him.",
+      "cefr": "b1"
+    },
+    {
+      "id": "temptation",
+      "word": "temptation",
+      "partOfSpeech": "noun",
+      "phonetic": "/tempˈteɪʃn/",
+      "definitionEn": "a strong wish to do something you should not do",
+      "translationFr": "la tentation",
+      "example": "The temptation was too strong.",
+      "cefr": "b2"
+    },
+    {
+      "id": "confession",
+      "word": "confession",
+      "partOfSpeech": "noun",
+      "phonetic": "/kənˈfeʃn/",
+      "definitionEn": "a statement admitting what you did",
+      "translationFr": "une confession",
+      "example": "He wrote a long confession.",
+      "cefr": "b2"
+    },
+    {
+      "id": "secrets",
+      "word": "secrets",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈsiːkrəts/",
+      "definitionEn": "things you do not tell other people",
+      "translationFr": "des secrets",
+      "example": "Some secrets are safer in a locked room.",
+      "cefr": "b1"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/jekyll-hyde-b1/audio/chapter-03.mp3",
+    "durationMs": 105662,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "One",
+        "startMs": 100,
+        "endMs": 400
+      },
+      {
+        "text": "evening",
+        "startMs": 412,
+        "endMs": 838
+      },
+      {
+        "text": "Doctor",
+        "startMs": 1050,
+        "endMs": 1438
+      },
+      {
+        "text": "Lanyon",
+        "startMs": 1450,
+        "endMs": 1912
+      },
+      {
+        "text": "received",
+        "startMs": 1925,
+        "endMs": 2312
+      },
+      {
+        "text": "a",
+        "startMs": 2325,
+        "endMs": 2388
+      },
+      {
+        "text": "letter",
+        "startMs": 2400,
+        "endMs": 2700
+      },
+      {
+        "text": "from",
+        "startMs": 2712,
+        "endMs": 2888
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 2900,
+        "endMs": 3375
+      },
+      {
+        "text": "It",
+        "startMs": 4238,
+        "endMs": 4450
+      },
+      {
+        "text": "asked",
+        "startMs": 4462,
+        "endMs": 4738
+      },
+      {
+        "text": "him",
+        "startMs": 4750,
+        "endMs": 4888
+      },
+      {
+        "text": "to",
+        "startMs": 4900,
+        "endMs": 5000
+      },
+      {
+        "text": "go",
+        "startMs": 5012,
+        "endMs": 5188
+      },
+      {
+        "text": "to",
+        "startMs": 5200,
+        "endMs": 5288
+      },
+      {
+        "text": "the",
+        "startMs": 5300,
+        "endMs": 5412
+      },
+      {
+        "text": "old",
+        "startMs": 5425,
+        "endMs": 5662
+      },
+      {
+        "text": "laboratory",
+        "startMs": 5675,
+        "endMs": 6400
+      },
+      {
+        "text": "take",
+        "startMs": 6612,
+        "endMs": 6838
+      },
+      {
+        "text": "a",
+        "startMs": 6850,
+        "endMs": 6912
+      },
+      {
+        "text": "drawer",
+        "startMs": 6925,
+        "endMs": 7238
+      },
+      {
+        "text": "from",
+        "startMs": 7250,
+        "endMs": 7400
+      },
+      {
+        "text": "a",
+        "startMs": 7412,
+        "endMs": 7475
+      },
+      {
+        "text": "cupboard",
+        "startMs": 7488,
+        "endMs": 7888
+      },
+      {
+        "text": "and",
+        "startMs": 8088,
+        "endMs": 8262
+      },
+      {
+        "text": "wait",
+        "startMs": 8275,
+        "endMs": 8512
+      },
+      {
+        "text": "for",
+        "startMs": 8525,
+        "endMs": 8688
+      },
+      {
+        "text": "a",
+        "startMs": 8700,
+        "endMs": 8750
+      },
+      {
+        "text": "visitor",
+        "startMs": 8762,
+        "endMs": 9162
+      },
+      {
+        "text": "at",
+        "startMs": 9175,
+        "endMs": 9250
+      },
+      {
+        "text": "midnight",
+        "startMs": 9262,
+        "endMs": 9888
+      },
+      {
+        "text": "Lanyon",
+        "startMs": 10750,
+        "endMs": 11262
+      },
+      {
+        "text": "did",
+        "startMs": 11275,
+        "endMs": 11412
+      },
+      {
+        "text": "not",
+        "startMs": 11425,
+        "endMs": 11650
+      },
+      {
+        "text": "understand",
+        "startMs": 11662,
+        "endMs": 12325
+      },
+      {
+        "text": "but",
+        "startMs": 12488,
+        "endMs": 12625
+      },
+      {
+        "text": "he",
+        "startMs": 12638,
+        "endMs": 12750
+      },
+      {
+        "text": "obeyed",
+        "startMs": 12762,
+        "endMs": 13275
+      },
+      {
+        "text": "At",
+        "startMs": 14150,
+        "endMs": 14388
+      },
+      {
+        "text": "midnight",
+        "startMs": 14400,
+        "endMs": 14912
+      },
+      {
+        "text": "a",
+        "startMs": 15088,
+        "endMs": 15138
+      },
+      {
+        "text": "small",
+        "startMs": 15150,
+        "endMs": 15462
+      },
+      {
+        "text": "man",
+        "startMs": 15475,
+        "endMs": 15675
+      },
+      {
+        "text": "arrived",
+        "startMs": 15688,
+        "endMs": 16288
+      },
+      {
+        "text": "His",
+        "startMs": 17150,
+        "endMs": 17375
+      },
+      {
+        "text": "clothes",
+        "startMs": 17388,
+        "endMs": 17800
+      },
+      {
+        "text": "were",
+        "startMs": 17812,
+        "endMs": 17925
+      },
+      {
+        "text": "too",
+        "startMs": 17938,
+        "endMs": 18162
+      },
+      {
+        "text": "large",
+        "startMs": 18175,
+        "endMs": 18500
+      },
+      {
+        "text": "for",
+        "startMs": 18512,
+        "endMs": 18650
+      },
+      {
+        "text": "him",
+        "startMs": 18662,
+        "endMs": 18862
+      },
+      {
+        "text": "and",
+        "startMs": 19225,
+        "endMs": 19312
+      },
+      {
+        "text": "his",
+        "startMs": 19325,
+        "endMs": 19500
+      },
+      {
+        "text": "face",
+        "startMs": 19512,
+        "endMs": 19812
+      },
+      {
+        "text": "was",
+        "startMs": 19825,
+        "endMs": 19975
+      },
+      {
+        "text": "white",
+        "startMs": 19988,
+        "endMs": 20250
+      },
+      {
+        "text": "with",
+        "startMs": 20262,
+        "endMs": 20425
+      },
+      {
+        "text": "fear",
+        "startMs": 20438,
+        "endMs": 20875
+      },
+      {
+        "text": "The",
+        "startMs": 21750,
+        "endMs": 21925
+      },
+      {
+        "text": "visitor",
+        "startMs": 21938,
+        "endMs": 22350
+      },
+      {
+        "text": "was",
+        "startMs": 22362,
+        "endMs": 22500
+      },
+      {
+        "text": "Hyde",
+        "startMs": 22512,
+        "endMs": 22975
+      },
+      {
+        "text": "He",
+        "startMs": 23838,
+        "endMs": 24000
+      },
+      {
+        "text": "took",
+        "startMs": 24012,
+        "endMs": 24225
+      },
+      {
+        "text": "a",
+        "startMs": 24238,
+        "endMs": 24312
+      },
+      {
+        "text": "small",
+        "startMs": 24325,
+        "endMs": 24662
+      },
+      {
+        "text": "vial",
+        "startMs": 24675,
+        "endMs": 25012
+      },
+      {
+        "text": "from",
+        "startMs": 25025,
+        "endMs": 25175
+      },
+      {
+        "text": "the",
+        "startMs": 25188,
+        "endMs": 25275
+      },
+      {
+        "text": "drawer",
+        "startMs": 25288,
+        "endMs": 25775
+      },
+      {
+        "text": "and",
+        "startMs": 25788,
+        "endMs": 25900
+      },
+      {
+        "text": "mixed",
+        "startMs": 25912,
+        "endMs": 26225
+      },
+      {
+        "text": "it",
+        "startMs": 26238,
+        "endMs": 26350
+      },
+      {
+        "text": "with",
+        "startMs": 26362,
+        "endMs": 26488
+      },
+      {
+        "text": "a",
+        "startMs": 26500,
+        "endMs": 26550
+      },
+      {
+        "text": "red",
+        "startMs": 26562,
+        "endMs": 26812
+      },
+      {
+        "text": "mixture",
+        "startMs": 26825,
+        "endMs": 27275
+      },
+      {
+        "text": "in",
+        "startMs": 27288,
+        "endMs": 27375
+      },
+      {
+        "text": "a",
+        "startMs": 27388,
+        "endMs": 27438
+      },
+      {
+        "text": "glass",
+        "startMs": 27450,
+        "endMs": 28012
+      },
+      {
+        "text": "You",
+        "startMs": 28875,
+        "endMs": 29062
+      },
+      {
+        "text": "will",
+        "startMs": 29075,
+        "endMs": 29200
+      },
+      {
+        "text": "see",
+        "startMs": 29212,
+        "endMs": 29412
+      },
+      {
+        "text": "a",
+        "startMs": 29425,
+        "endMs": 29488
+      },
+      {
+        "text": "strange",
+        "startMs": 29500,
+        "endMs": 29912
+      },
+      {
+        "text": "thing",
+        "startMs": 29925,
+        "endMs": 30262
+      },
+      {
+        "text": "he",
+        "startMs": 30438,
+        "endMs": 30550
+      },
+      {
+        "text": "said",
+        "startMs": 30562,
+        "endMs": 30975
+      },
+      {
+        "text": "Please",
+        "startMs": 31838,
+        "endMs": 32162
+      },
+      {
+        "text": "promise",
+        "startMs": 32175,
+        "endMs": 32600
+      },
+      {
+        "text": "to",
+        "startMs": 32612,
+        "endMs": 32712
+      },
+      {
+        "text": "keep",
+        "startMs": 32725,
+        "endMs": 32938
+      },
+      {
+        "text": "it",
+        "startMs": 32950,
+        "endMs": 33075
+      },
+      {
+        "text": "secret",
+        "startMs": 33088,
+        "endMs": 33675
+      },
+      {
+        "text": "He",
+        "startMs": 34550,
+        "endMs": 34712
+      },
+      {
+        "text": "drank",
+        "startMs": 34725,
+        "endMs": 35025
+      },
+      {
+        "text": "the",
+        "startMs": 35038,
+        "endMs": 35138
+      },
+      {
+        "text": "liquid",
+        "startMs": 35150,
+        "endMs": 35700
+      },
+      {
+        "text": "His",
+        "startMs": 36562,
+        "endMs": 36775
+      },
+      {
+        "text": "body",
+        "startMs": 36788,
+        "endMs": 37125
+      },
+      {
+        "text": "began",
+        "startMs": 37138,
+        "endMs": 37488
+      },
+      {
+        "text": "to",
+        "startMs": 37500,
+        "endMs": 37575
+      },
+      {
+        "text": "tremble",
+        "startMs": 37588,
+        "endMs": 38088
+      },
+      {
+        "text": "his",
+        "startMs": 38275,
+        "endMs": 38450
+      },
+      {
+        "text": "face",
+        "startMs": 38462,
+        "endMs": 38762
+      },
+      {
+        "text": "changed",
+        "startMs": 38775,
+        "endMs": 39250
+      },
+      {
+        "text": "and",
+        "startMs": 39500,
+        "endMs": 39650
+      },
+      {
+        "text": "in",
+        "startMs": 39662,
+        "endMs": 39762
+      },
+      {
+        "text": "a",
+        "startMs": 39775,
+        "endMs": 39838
+      },
+      {
+        "text": "few",
+        "startMs": 39850,
+        "endMs": 40088
+      },
+      {
+        "text": "seconds",
+        "startMs": 40100,
+        "endMs": 40525
+      },
+      {
+        "text": "Doctor",
+        "startMs": 40538,
+        "endMs": 40900
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 40912,
+        "endMs": 41300
+      },
+      {
+        "text": "stood",
+        "startMs": 41312,
+        "endMs": 41638
+      },
+      {
+        "text": "in",
+        "startMs": 41650,
+        "endMs": 41750
+      },
+      {
+        "text": "front",
+        "startMs": 41762,
+        "endMs": 41988
+      },
+      {
+        "text": "of",
+        "startMs": 42000,
+        "endMs": 42075
+      },
+      {
+        "text": "Lanyon",
+        "startMs": 42088,
+        "endMs": 42612
+      },
+      {
+        "text": "The",
+        "startMs": 43475,
+        "endMs": 43650
+      },
+      {
+        "text": "doctor",
+        "startMs": 43662,
+        "endMs": 44038
+      },
+      {
+        "text": "was",
+        "startMs": 44050,
+        "endMs": 44188
+      },
+      {
+        "text": "horrified",
+        "startMs": 44200,
+        "endMs": 44825
+      },
+      {
+        "text": "and",
+        "startMs": 44838,
+        "endMs": 44988
+      },
+      {
+        "text": "could",
+        "startMs": 45000,
+        "endMs": 45175
+      },
+      {
+        "text": "not",
+        "startMs": 45188,
+        "endMs": 45412
+      },
+      {
+        "text": "move",
+        "startMs": 45425,
+        "endMs": 45900
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 46775,
+        "endMs": 47175
+      },
+      {
+        "text": "explained",
+        "startMs": 47188,
+        "endMs": 47812
+      },
+      {
+        "text": "that",
+        "startMs": 47825,
+        "endMs": 47925
+      },
+      {
+        "text": "he",
+        "startMs": 47938,
+        "endMs": 48038
+      },
+      {
+        "text": "had",
+        "startMs": 48050,
+        "endMs": 48200
+      },
+      {
+        "text": "found",
+        "startMs": 48212,
+        "endMs": 48488
+      },
+      {
+        "text": "a",
+        "startMs": 48500,
+        "endMs": 48550
+      },
+      {
+        "text": "way",
+        "startMs": 48562,
+        "endMs": 48750
+      },
+      {
+        "text": "to",
+        "startMs": 48762,
+        "endMs": 48850
+      },
+      {
+        "text": "separate",
+        "startMs": 48862,
+        "endMs": 49388
+      },
+      {
+        "text": "the",
+        "startMs": 49400,
+        "endMs": 49488
+      },
+      {
+        "text": "good",
+        "startMs": 49500,
+        "endMs": 49825
+      },
+      {
+        "text": "and",
+        "startMs": 49838,
+        "endMs": 49950
+      },
+      {
+        "text": "the",
+        "startMs": 49962,
+        "endMs": 50062
+      },
+      {
+        "text": "bad",
+        "startMs": 50075,
+        "endMs": 50375
+      },
+      {
+        "text": "parts",
+        "startMs": 50388,
+        "endMs": 50700
+      },
+      {
+        "text": "of",
+        "startMs": 50712,
+        "endMs": 50762
+      },
+      {
+        "text": "a",
+        "startMs": 50775,
+        "endMs": 50838
+      },
+      {
+        "text": "man",
+        "startMs": 50850,
+        "endMs": 51288
+      },
+      {
+        "text": "He",
+        "startMs": 52150,
+        "endMs": 52312
+      },
+      {
+        "text": "used",
+        "startMs": 52325,
+        "endMs": 52612
+      },
+      {
+        "text": "a",
+        "startMs": 52625,
+        "endMs": 52688
+      },
+      {
+        "text": "potion",
+        "startMs": 52700,
+        "endMs": 53112
+      },
+      {
+        "text": "to",
+        "startMs": 53125,
+        "endMs": 53200
+      },
+      {
+        "text": "become",
+        "startMs": 53212,
+        "endMs": 53550
+      },
+      {
+        "text": "Hyde",
+        "startMs": 53562,
+        "endMs": 53950
+      },
+      {
+        "text": "and",
+        "startMs": 53962,
+        "endMs": 54075
+      },
+      {
+        "text": "another",
+        "startMs": 54088,
+        "endMs": 54412
+      },
+      {
+        "text": "potion",
+        "startMs": 54425,
+        "endMs": 54862
+      },
+      {
+        "text": "to",
+        "startMs": 54875,
+        "endMs": 54962
+      },
+      {
+        "text": "become",
+        "startMs": 54975,
+        "endMs": 55288
+      },
+      {
+        "text": "himself",
+        "startMs": 55300,
+        "endMs": 55725
+      },
+      {
+        "text": "again",
+        "startMs": 55738,
+        "endMs": 56200
+      },
+      {
+        "text": "At",
+        "startMs": 57062,
+        "endMs": 57275
+      },
+      {
+        "text": "first",
+        "startMs": 57288,
+        "endMs": 57712
+      },
+      {
+        "text": "the",
+        "startMs": 57850,
+        "endMs": 57950
+      },
+      {
+        "text": "change",
+        "startMs": 57962,
+        "endMs": 58350
+      },
+      {
+        "text": "was",
+        "startMs": 58362,
+        "endMs": 58500
+      },
+      {
+        "text": "exciting",
+        "startMs": 58512,
+        "endMs": 59125
+      },
+      {
+        "text": "But",
+        "startMs": 59988,
+        "endMs": 60175
+      },
+      {
+        "text": "Hyde",
+        "startMs": 60188,
+        "endMs": 60500
+      },
+      {
+        "text": "was",
+        "startMs": 60512,
+        "endMs": 60662
+      },
+      {
+        "text": "growing",
+        "startMs": 60675,
+        "endMs": 61062
+      },
+      {
+        "text": "stronger",
+        "startMs": 61075,
+        "endMs": 61600
+      },
+      {
+        "text": "and",
+        "startMs": 61862,
+        "endMs": 61988
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 62000,
+        "endMs": 62375
+      },
+      {
+        "text": "could",
+        "startMs": 62388,
+        "endMs": 62562
+      },
+      {
+        "text": "no",
+        "startMs": 62575,
+        "endMs": 62750
+      },
+      {
+        "text": "longer",
+        "startMs": 62762,
+        "endMs": 63100
+      },
+      {
+        "text": "control",
+        "startMs": 63112,
+        "endMs": 63525
+      },
+      {
+        "text": "him",
+        "startMs": 63538,
+        "endMs": 63850
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 64725,
+        "endMs": 65150
+      },
+      {
+        "text": "tried",
+        "startMs": 65162,
+        "endMs": 65450
+      },
+      {
+        "text": "to",
+        "startMs": 65462,
+        "endMs": 65512
+      },
+      {
+        "text": "stop",
+        "startMs": 65525,
+        "endMs": 65862
+      },
+      {
+        "text": "the",
+        "startMs": 65875,
+        "endMs": 65962
+      },
+      {
+        "text": "changes",
+        "startMs": 65975,
+        "endMs": 66588
+      },
+      {
+        "text": "but",
+        "startMs": 66775,
+        "endMs": 66900
+      },
+      {
+        "text": "the",
+        "startMs": 66912,
+        "endMs": 67000
+      },
+      {
+        "text": "temptation",
+        "startMs": 67012,
+        "endMs": 67662
+      },
+      {
+        "text": "was",
+        "startMs": 67675,
+        "endMs": 67850
+      },
+      {
+        "text": "too",
+        "startMs": 67862,
+        "endMs": 68050
+      },
+      {
+        "text": "strong",
+        "startMs": 68062,
+        "endMs": 68600
+      },
+      {
+        "text": "One",
+        "startMs": 69462,
+        "endMs": 69762
+      },
+      {
+        "text": "night",
+        "startMs": 69775,
+        "endMs": 70100
+      },
+      {
+        "text": "he",
+        "startMs": 70375,
+        "endMs": 70488
+      },
+      {
+        "text": "fell",
+        "startMs": 70500,
+        "endMs": 70725
+      },
+      {
+        "text": "asleep",
+        "startMs": 70738,
+        "endMs": 71112
+      },
+      {
+        "text": "as",
+        "startMs": 71125,
+        "endMs": 71262
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 71275,
+        "endMs": 71750
+      },
+      {
+        "text": "and",
+        "startMs": 71762,
+        "endMs": 71875
+      },
+      {
+        "text": "woke",
+        "startMs": 71888,
+        "endMs": 72125
+      },
+      {
+        "text": "up",
+        "startMs": 72138,
+        "endMs": 72288
+      },
+      {
+        "text": "as",
+        "startMs": 72300,
+        "endMs": 72412
+      },
+      {
+        "text": "Hyde",
+        "startMs": 72425,
+        "endMs": 72762
+      },
+      {
+        "text": "without",
+        "startMs": 72775,
+        "endMs": 73100
+      },
+      {
+        "text": "drinking",
+        "startMs": 73112,
+        "endMs": 73488
+      },
+      {
+        "text": "anything",
+        "startMs": 73500,
+        "endMs": 74038
+      },
+      {
+        "text": "He",
+        "startMs": 74912,
+        "endMs": 75075
+      },
+      {
+        "text": "hid",
+        "startMs": 75088,
+        "endMs": 75275
+      },
+      {
+        "text": "in",
+        "startMs": 75288,
+        "endMs": 75350
+      },
+      {
+        "text": "the",
+        "startMs": 75362,
+        "endMs": 75450
+      },
+      {
+        "text": "laboratory",
+        "startMs": 75462,
+        "endMs": 76175
+      },
+      {
+        "text": "and",
+        "startMs": 76188,
+        "endMs": 76388
+      },
+      {
+        "text": "wrote",
+        "startMs": 76400,
+        "endMs": 76600
+      },
+      {
+        "text": "a",
+        "startMs": 76612,
+        "endMs": 76662
+      },
+      {
+        "text": "long",
+        "startMs": 76675,
+        "endMs": 76962
+      },
+      {
+        "text": "confession",
+        "startMs": 76975,
+        "endMs": 77650
+      },
+      {
+        "text": "Hyde",
+        "startMs": 78512,
+        "endMs": 78912
+      },
+      {
+        "text": "was",
+        "startMs": 78925,
+        "endMs": 79075
+      },
+      {
+        "text": "becoming",
+        "startMs": 79088,
+        "endMs": 79512
+      },
+      {
+        "text": "the",
+        "startMs": 79525,
+        "endMs": 79625
+      },
+      {
+        "text": "real",
+        "startMs": 79638,
+        "endMs": 79875
+      },
+      {
+        "text": "person",
+        "startMs": 79888,
+        "endMs": 80338
+      },
+      {
+        "text": "and",
+        "startMs": 80588,
+        "endMs": 80738
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 80750,
+        "endMs": 81112
+      },
+      {
+        "text": "was",
+        "startMs": 81125,
+        "endMs": 81300
+      },
+      {
+        "text": "only",
+        "startMs": 81312,
+        "endMs": 81575
+      },
+      {
+        "text": "a",
+        "startMs": 81588,
+        "endMs": 81650
+      },
+      {
+        "text": "visitor",
+        "startMs": 81662,
+        "endMs": 82112
+      },
+      {
+        "text": "in",
+        "startMs": 82125,
+        "endMs": 82262
+      },
+      {
+        "text": "his",
+        "startMs": 82275,
+        "endMs": 82475
+      },
+      {
+        "text": "own",
+        "startMs": 82488,
+        "endMs": 82700
+      },
+      {
+        "text": "body",
+        "startMs": 82712,
+        "endMs": 83150
+      },
+      {
+        "text": "Utterson",
+        "startMs": 84012,
+        "endMs": 84562
+      },
+      {
+        "text": "read",
+        "startMs": 84575,
+        "endMs": 84788
+      },
+      {
+        "text": "the",
+        "startMs": 84800,
+        "endMs": 84875
+      },
+      {
+        "text": "confession",
+        "startMs": 84888,
+        "endMs": 85500
+      },
+      {
+        "text": "after",
+        "startMs": 85512,
+        "endMs": 85800
+      },
+      {
+        "text": "both",
+        "startMs": 85812,
+        "endMs": 86075
+      },
+      {
+        "text": "men",
+        "startMs": 86088,
+        "endMs": 86350
+      },
+      {
+        "text": "had",
+        "startMs": 86362,
+        "endMs": 86538
+      },
+      {
+        "text": "disappeared",
+        "startMs": 86550,
+        "endMs": 87275
+      },
+      {
+        "text": "The",
+        "startMs": 88138,
+        "endMs": 88325
+      },
+      {
+        "text": "letter",
+        "startMs": 88338,
+        "endMs": 88700
+      },
+      {
+        "text": "ended",
+        "startMs": 88712,
+        "endMs": 88988
+      },
+      {
+        "text": "with",
+        "startMs": 89000,
+        "endMs": 89125
+      },
+      {
+        "text": "a",
+        "startMs": 89138,
+        "endMs": 89212
+      },
+      {
+        "text": "warning",
+        "startMs": 89225,
+        "endMs": 89650
+      },
+      {
+        "text": "Hyde",
+        "startMs": 89950,
+        "endMs": 90225
+      },
+      {
+        "text": "will",
+        "startMs": 90238,
+        "endMs": 90362
+      },
+      {
+        "text": "not",
+        "startMs": 90375,
+        "endMs": 90600
+      },
+      {
+        "text": "return",
+        "startMs": 90612,
+        "endMs": 91062
+      },
+      {
+        "text": "and",
+        "startMs": 91262,
+        "endMs": 91412
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 91425,
+        "endMs": 91750
+      },
+      {
+        "text": "cannot",
+        "startMs": 91762,
+        "endMs": 92300
+      },
+      {
+        "text": "Do",
+        "startMs": 93162,
+        "endMs": 93350
+      },
+      {
+        "text": "not",
+        "startMs": 93362,
+        "endMs": 93588
+      },
+      {
+        "text": "look",
+        "startMs": 93600,
+        "endMs": 93812
+      },
+      {
+        "text": "for",
+        "startMs": 93825,
+        "endMs": 94012
+      },
+      {
+        "text": "us",
+        "startMs": 94025,
+        "endMs": 94400
+      },
+      {
+        "text": "The",
+        "startMs": 95275,
+        "endMs": 95438
+      },
+      {
+        "text": "lawyer",
+        "startMs": 95450,
+        "endMs": 95825
+      },
+      {
+        "text": "sat",
+        "startMs": 95838,
+        "endMs": 96088
+      },
+      {
+        "text": "in",
+        "startMs": 96100,
+        "endMs": 96225
+      },
+      {
+        "text": "silence",
+        "startMs": 96238,
+        "endMs": 96912
+      },
+      {
+        "text": "He",
+        "startMs": 97775,
+        "endMs": 97925
+      },
+      {
+        "text": "remembered",
+        "startMs": 97938,
+        "endMs": 98375
+      },
+      {
+        "text": "the",
+        "startMs": 98388,
+        "endMs": 98475
+      },
+      {
+        "text": "small",
+        "startMs": 98488,
+        "endMs": 98938
+      },
+      {
+        "text": "deformed",
+        "startMs": 99075,
+        "endMs": 99525
+      },
+      {
+        "text": "figure",
+        "startMs": 99538,
+        "endMs": 100000
+      },
+      {
+        "text": "and",
+        "startMs": 100012,
+        "endMs": 100100
+      },
+      {
+        "text": "the",
+        "startMs": 100112,
+        "endMs": 100200
+      },
+      {
+        "text": "cold",
+        "startMs": 100212,
+        "endMs": 100488
+      },
+      {
+        "text": "laugh",
+        "startMs": 100500,
+        "endMs": 100975
+      },
+      {
+        "text": "Some",
+        "startMs": 101838,
+        "endMs": 102175
+      },
+      {
+        "text": "secrets",
+        "startMs": 102188,
+        "endMs": 102712
+      },
+      {
+        "text": "he",
+        "startMs": 102850,
+        "endMs": 102962
+      },
+      {
+        "text": "understood",
+        "startMs": 102975,
+        "endMs": 103600
+      },
+      {
+        "text": "are",
+        "startMs": 103762,
+        "endMs": 103925
+      },
+      {
+        "text": "safer",
+        "startMs": 103938,
+        "endMs": 104362
+      },
+      {
+        "text": "in",
+        "startMs": 104375,
+        "endMs": 104462
+      },
+      {
+        "text": "a",
+        "startMs": 104475,
+        "endMs": 104525
+      },
+      {
+        "text": "locked",
+        "startMs": 104538,
+        "endMs": 104838
+      },
+      {
+        "text": "room",
+        "startMs": 104850,
+        "endMs": 105262
+      }
+    ]
+  }
+}

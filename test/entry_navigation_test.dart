@@ -106,7 +106,7 @@ BookManifest _manifest(String id, {required bool isFree}) => BookManifest(
 );
 
 CatalogueView _catalogue() {
-  final pilot = _manifest('sleepy-hollow', isFree: true);
+  final pilot = _manifest('sleepy-hollow-a2', isFree: true);
   return CatalogueView(
     pilot: pilot,
     books: [
@@ -357,6 +357,26 @@ void main() {
     },
   );
 
+  testWidgets('the paywall announces the three offered books', (tester) async {
+    _setViewport(tester, const Size(360, 800));
+    final harness = await _buildApp();
+    await tester.pumpWidget(harness.app);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Réglages'));
+    await tester.pumpAndSettle();
+    await _scrollTo(tester, find.text('Découvrir l’abonnement'));
+    await tester.tap(find.text('Découvrir l’abonnement'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining('3 livres offerts, un par niveau'),
+      findsWidgets,
+    );
+    await _scrollTo(tester, find.textContaining('débloque les 3 autres').first);
+    expect(find.textContaining('débloque les 3 autres livres'), findsWidgets);
+  });
+
   testWidgets('pausing the app saves the current reading anchor', (
     tester,
   ) async {
@@ -366,7 +386,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await _openLibrary(tester);
-    final readButton = find.widgetWithText(FilledButton, 'Lire le chapitre 1');
+    final readButton = find.text('Lire le chapitre 1');
     await _scrollTo(tester, readButton);
     await tester.tap(readButton);
     await tester.pumpAndSettle();
@@ -378,7 +398,7 @@ void main() {
     await tester.pump();
 
     final saved = harness.preferences.getString(
-      PrefsKeys.readingPosition('sleepy-hollow', 'chapter-01'),
+      PrefsKeys.readingPosition('sleepy-hollow-a2', 'chapter-01'),
     );
     expect(saved, isNotNull);
     expect(saved, isNot('p-01'));
@@ -396,7 +416,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await _openLibrary(tester);
-    final readButton = find.widgetWithText(FilledButton, 'Lire le chapitre 1');
+    final readButton = find.text('Lire le chapitre 1');
     await _scrollTo(tester, readButton);
     await tester.tap(readButton);
     await tester.pumpAndSettle();
@@ -409,7 +429,7 @@ void main() {
 
     expect(find.byType(TodayScreen), findsOneWidget);
     final saved = harness.preferences.getString(
-      PrefsKeys.readingPosition('sleepy-hollow', 'chapter-01'),
+      PrefsKeys.readingPosition('sleepy-hollow-a2', 'chapter-01'),
     );
     expect(saved, isNotNull);
     expect(saved, isNot('p-01'));

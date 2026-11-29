@@ -13,7 +13,7 @@ class ProgramRepository {
   List<ProgramSession> load() {
     final raw = _prefs.get(PrefsKeys.programSessions);
     if (raw is! List) return const [];
-    final byDay = <String, ProgramSession>{};
+    final byDayAndBook = <String, ProgramSession>{};
     for (final item in raw) {
       if (item is! String) continue;
       final Object? decoded;
@@ -24,21 +24,26 @@ class ProgramRepository {
       }
       final session = ProgramSession.fromJson(decoded);
       if (session == null) continue;
-      final key = formatProgramDay(session.date);
-      final existing = byDay[key];
+      final key = '${session.bookId ?? ''}|${formatProgramDay(session.date)}';
+      final existing = byDayAndBook[key];
       if (existing == null || session.minutes > existing.minutes) {
-        byDay[key] = session;
+        byDayAndBook[key] = session;
       }
     }
-    final sessions = byDay.values.toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
+    final sessions = byDayAndBook.values.toList()..sort(_compareSessions);
     return List.unmodifiable(sessions);
   }
 
   Future<void> save(List<ProgramSession> sessions) {
-    final sorted = [...sessions]..sort((a, b) => a.date.compareTo(b.date));
+    final sorted = [...sessions]..sort(_compareSessions);
     return _prefs.setStringList(PrefsKeys.programSessions, [
       for (final session in sorted) jsonEncode(session.toJson()),
     ]);
   }
+}
+
+int _compareSessions(ProgramSession a, ProgramSession b) {
+  final byDate = a.date.compareTo(b.date);
+  if (byDate != 0) return byDate;
+  return (a.bookId ?? '').compareTo(b.bookId ?? '');
 }

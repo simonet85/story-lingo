@@ -1,0 +1,1673 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-01",
+  "bookId": "jekyll-hyde-b1",
+  "number": 1,
+  "title": "The Door in the Street",
+  "level": "b1",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "On Sundays, the lawyer Utterson and his cousin Enfield walked through the streets of London. They were quiet, "
+        },
+        {
+          "text": "respectable",
+          "vocabId": "respectable"
+        },
+        {
+          "text": " men, and they liked to talk about ordinary things. One day, Enfield pointed to a narrow side street. “Do you see that door?” he asked. “It belongs to a house that has a very strange story.”"
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "Enfield told him about a winter night. A small girl ran across the street and bumped into a man. The man did not stop. He walked over the child and "
+        },
+        {
+          "text": "trampled",
+          "vocabId": "trampled"
+        },
+        {
+          "text": " her. People ran out of their houses and shouted. The stranger was small, pale, and strangely "
+        },
+        {
+          "text": "deformed",
+          "vocabId": "deformed"
+        },
+        {
+          "text": ". Everyone felt "
+        },
+        {
+          "text": "disgust",
+          "vocabId": "disgust"
+        },
+        {
+          "text": " when they looked at him."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "Enfield wanted to call the police, but the man offered money. He led them to the door and came back with a "
+        },
+        {
+          "text": "cheque",
+          "vocabId": "cheque"
+        },
+        {
+          "text": ". The "
+        },
+        {
+          "text": "signature",
+          "vocabId": "signature"
+        },
+        {
+          "text": " on it belonged to a famous doctor, Henry Jekyll. “A bad man can always make a good friend pay,” said Enfield. “But I did not like the look of that door.”"
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "Utterson knew Doctor Jekyll. He was a rich, "
+        },
+        {
+          "text": "generous",
+          "vocabId": "generous"
+        },
+        {
+          "text": " man who helped many people. The lawyer could not believe that his friend was connected with such a "
+        },
+        {
+          "text": "sinister",
+          "vocabId": "sinister"
+        },
+        {
+          "text": " stranger. That night, he dreamed of a "
+        },
+        {
+          "text": "shabby",
+          "vocabId": "shabby"
+        },
+        {
+          "text": " street and a door without a handle. In his dream, a small figure ran over a child and laughed."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "The next day, Utterson visited Jekyll’s house. It stood in a wide, clean square, and its windows were bright. But behind the garden there was an old "
+        },
+        {
+          "text": "laboratory",
+          "vocabId": "laboratory"
+        },
+        {
+          "text": ", and its door opened onto the narrow street. The lawyer knocked, and a "
+        },
+        {
+          "text": "servant",
+          "vocabId": "servant"
+        },
+        {
+          "text": " told him that Doctor Jekyll was not at home. The man was "
+        },
+        {
+          "text": "calm",
+          "vocabId": "calm"
+        },
+        {
+          "text": ", but his eyes looked afraid."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "respectable",
+      "word": "respectable",
+      "partOfSpeech": "adjective",
+      "phonetic": "/rɪˈspektəbl/",
+      "definitionEn": "considered good and correct by society",
+      "translationFr": "respectable",
+      "example": "They were quiet, respectable men.",
+      "cefr": "b2"
+    },
+    {
+      "id": "trampled",
+      "word": "trampled",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈtræmpld/",
+      "definitionEn": "walked heavily over something",
+      "translationFr": "piétina",
+      "example": "The man trampled the child and walked on.",
+      "cefr": "b2"
+    },
+    {
+      "id": "deformed",
+      "word": "deformed",
+      "partOfSpeech": "adjective",
+      "phonetic": "/dɪˈfɔːmd/",
+      "definitionEn": "not having a normal shape",
+      "translationFr": "déformé",
+      "example": "His body looked small and deformed.",
+      "cefr": "b1"
+    },
+    {
+      "id": "disgust",
+      "word": "disgust",
+      "partOfSpeech": "noun",
+      "phonetic": "/dɪsˈɡʌst/",
+      "definitionEn": "a strong feeling of dislike",
+      "translationFr": "le dégoût",
+      "example": "Everyone felt disgust when they saw him.",
+      "cefr": "b1"
+    },
+    {
+      "id": "cheque",
+      "word": "cheque",
+      "partOfSpeech": "noun",
+      "phonetic": "/tʃek/",
+      "definitionEn": "a printed paper used to pay from a bank account",
+      "translationFr": "un chèque",
+      "example": "He came back with a cheque.",
+      "cefr": "b1"
+    },
+    {
+      "id": "signature",
+      "word": "signature",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈsɪɡnətʃə/",
+      "definitionEn": "your name written by yourself",
+      "translationFr": "une signature",
+      "example": "The signature belonged to Doctor Jekyll.",
+      "cefr": "b1"
+    },
+    {
+      "id": "generous",
+      "word": "generous",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈdʒenərəs/",
+      "definitionEn": "happy to give money or help",
+      "translationFr": "généreux",
+      "example": "Jekyll was a rich and generous man.",
+      "cefr": "b1"
+    },
+    {
+      "id": "sinister",
+      "word": "sinister",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈsɪnɪstə/",
+      "definitionEn": "seeming evil or dangerous",
+      "translationFr": "sinistre",
+      "example": "The stranger had a sinister face.",
+      "cefr": "b2"
+    },
+    {
+      "id": "shabby",
+      "word": "shabby",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈʃæbi/",
+      "definitionEn": "old and worn",
+      "translationFr": "usé",
+      "example": "He dreamed of a shabby street.",
+      "cefr": "b2"
+    },
+    {
+      "id": "laboratory",
+      "word": "laboratory",
+      "partOfSpeech": "noun",
+      "phonetic": "/ləˈbɒrətri/",
+      "definitionEn": "a room used for scientific work",
+      "translationFr": "un laboratoire",
+      "example": "The old laboratory was behind the garden.",
+      "cefr": "b1"
+    },
+    {
+      "id": "servant",
+      "word": "servant",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈsɜːvənt/",
+      "definitionEn": "someone who works in another person’s house",
+      "translationFr": "un domestique",
+      "example": "A servant opened the door.",
+      "cefr": "a2"
+    },
+    {
+      "id": "calm",
+      "word": "calm",
+      "partOfSpeech": "adjective",
+      "phonetic": "/kɑːm/",
+      "definitionEn": "quiet and not worried",
+      "translationFr": "calme",
+      "example": "The servant was calm, but his eyes looked afraid.",
+      "cefr": "a2"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/jekyll-hyde-b1/audio/chapter-01.mp3",
+    "durationMs": 105150,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "On",
+        "startMs": 100,
+        "endMs": 338
+      },
+      {
+        "text": "Sundays",
+        "startMs": 350,
+        "endMs": 912
+      },
+      {
+        "text": "the",
+        "startMs": 1125,
+        "endMs": 1238
+      },
+      {
+        "text": "lawyer",
+        "startMs": 1250,
+        "endMs": 1662
+      },
+      {
+        "text": "Utterson",
+        "startMs": 1675,
+        "endMs": 2175
+      },
+      {
+        "text": "and",
+        "startMs": 2188,
+        "endMs": 2275
+      },
+      {
+        "text": "his",
+        "startMs": 2288,
+        "endMs": 2450
+      },
+      {
+        "text": "cousin",
+        "startMs": 2462,
+        "endMs": 2862
+      },
+      {
+        "text": "Enfield",
+        "startMs": 2875,
+        "endMs": 3450
+      },
+      {
+        "text": "walked",
+        "startMs": 3462,
+        "endMs": 3775
+      },
+      {
+        "text": "through",
+        "startMs": 3788,
+        "endMs": 3925
+      },
+      {
+        "text": "the",
+        "startMs": 3938,
+        "endMs": 4038
+      },
+      {
+        "text": "streets",
+        "startMs": 4050,
+        "endMs": 4412
+      },
+      {
+        "text": "of",
+        "startMs": 4425,
+        "endMs": 4500
+      },
+      {
+        "text": "London",
+        "startMs": 4512,
+        "endMs": 5012
+      },
+      {
+        "text": "They",
+        "startMs": 5875,
+        "endMs": 6075
+      },
+      {
+        "text": "were",
+        "startMs": 6088,
+        "endMs": 6212
+      },
+      {
+        "text": "quiet",
+        "startMs": 6225,
+        "endMs": 6700
+      },
+      {
+        "text": "respectable",
+        "startMs": 6888,
+        "endMs": 7488
+      },
+      {
+        "text": "men",
+        "startMs": 7500,
+        "endMs": 7825
+      },
+      {
+        "text": "and",
+        "startMs": 8012,
+        "endMs": 8125
+      },
+      {
+        "text": "they",
+        "startMs": 8138,
+        "endMs": 8238
+      },
+      {
+        "text": "liked",
+        "startMs": 8250,
+        "endMs": 8512
+      },
+      {
+        "text": "to",
+        "startMs": 8525,
+        "endMs": 8600
+      },
+      {
+        "text": "talk",
+        "startMs": 8612,
+        "endMs": 8900
+      },
+      {
+        "text": "about",
+        "startMs": 8912,
+        "endMs": 9200
+      },
+      {
+        "text": "ordinary",
+        "startMs": 9212,
+        "endMs": 9688
+      },
+      {
+        "text": "things",
+        "startMs": 9700,
+        "endMs": 10262
+      },
+      {
+        "text": "One",
+        "startMs": 11125,
+        "endMs": 11425
+      },
+      {
+        "text": "day",
+        "startMs": 11438,
+        "endMs": 11750
+      },
+      {
+        "text": "Enfield",
+        "startMs": 11912,
+        "endMs": 12500
+      },
+      {
+        "text": "pointed",
+        "startMs": 12512,
+        "endMs": 12912
+      },
+      {
+        "text": "to",
+        "startMs": 12925,
+        "endMs": 13025
+      },
+      {
+        "text": "a",
+        "startMs": 13038,
+        "endMs": 13112
+      },
+      {
+        "text": "narrow",
+        "startMs": 13125,
+        "endMs": 13462
+      },
+      {
+        "text": "side",
+        "startMs": 13475,
+        "endMs": 13800
+      },
+      {
+        "text": "street",
+        "startMs": 13812,
+        "endMs": 14275
+      },
+      {
+        "text": "Do",
+        "startMs": 15138,
+        "endMs": 15275
+      },
+      {
+        "text": "you",
+        "startMs": 15288,
+        "endMs": 15388
+      },
+      {
+        "text": "see",
+        "startMs": 15400,
+        "endMs": 15588
+      },
+      {
+        "text": "that",
+        "startMs": 15600,
+        "endMs": 15825
+      },
+      {
+        "text": "door",
+        "startMs": 15838,
+        "endMs": 16188
+      },
+      {
+        "text": "he",
+        "startMs": 16350,
+        "endMs": 16488
+      },
+      {
+        "text": "asked",
+        "startMs": 16500,
+        "endMs": 17000
+      },
+      {
+        "text": "It",
+        "startMs": 17862,
+        "endMs": 18038
+      },
+      {
+        "text": "belongs",
+        "startMs": 18050,
+        "endMs": 18500
+      },
+      {
+        "text": "to",
+        "startMs": 18512,
+        "endMs": 18625
+      },
+      {
+        "text": "a",
+        "startMs": 18638,
+        "endMs": 18712
+      },
+      {
+        "text": "house",
+        "startMs": 18725,
+        "endMs": 19112
+      },
+      {
+        "text": "that",
+        "startMs": 19125,
+        "endMs": 19225
+      },
+      {
+        "text": "has",
+        "startMs": 19238,
+        "endMs": 19400
+      },
+      {
+        "text": "a",
+        "startMs": 19412,
+        "endMs": 19475
+      },
+      {
+        "text": "very",
+        "startMs": 19488,
+        "endMs": 19788
+      },
+      {
+        "text": "strange",
+        "startMs": 19800,
+        "endMs": 20212
+      },
+      {
+        "text": "story",
+        "startMs": 20225,
+        "endMs": 20750
+      },
+      {
+        "text": "Enfield",
+        "startMs": 21612,
+        "endMs": 22200
+      },
+      {
+        "text": "told",
+        "startMs": 22212,
+        "endMs": 22438
+      },
+      {
+        "text": "him",
+        "startMs": 22450,
+        "endMs": 22562
+      },
+      {
+        "text": "about",
+        "startMs": 22575,
+        "endMs": 22838
+      },
+      {
+        "text": "a",
+        "startMs": 22850,
+        "endMs": 22912
+      },
+      {
+        "text": "winter",
+        "startMs": 22925,
+        "endMs": 23200
+      },
+      {
+        "text": "night",
+        "startMs": 23212,
+        "endMs": 23662
+      },
+      {
+        "text": "A",
+        "startMs": 24525,
+        "endMs": 24650
+      },
+      {
+        "text": "small",
+        "startMs": 24662,
+        "endMs": 25012
+      },
+      {
+        "text": "girl",
+        "startMs": 25025,
+        "endMs": 25350
+      },
+      {
+        "text": "ran",
+        "startMs": 25362,
+        "endMs": 25575
+      },
+      {
+        "text": "across",
+        "startMs": 25588,
+        "endMs": 25950
+      },
+      {
+        "text": "the",
+        "startMs": 25962,
+        "endMs": 26075
+      },
+      {
+        "text": "street",
+        "startMs": 26088,
+        "endMs": 26450
+      },
+      {
+        "text": "and",
+        "startMs": 26462,
+        "endMs": 26600
+      },
+      {
+        "text": "bumped",
+        "startMs": 26612,
+        "endMs": 26888
+      },
+      {
+        "text": "into",
+        "startMs": 26900,
+        "endMs": 27100
+      },
+      {
+        "text": "a",
+        "startMs": 27112,
+        "endMs": 27188
+      },
+      {
+        "text": "man",
+        "startMs": 27200,
+        "endMs": 27662
+      },
+      {
+        "text": "The",
+        "startMs": 28525,
+        "endMs": 28688
+      },
+      {
+        "text": "man",
+        "startMs": 28700,
+        "endMs": 28975
+      },
+      {
+        "text": "did",
+        "startMs": 28988,
+        "endMs": 29125
+      },
+      {
+        "text": "not",
+        "startMs": 29138,
+        "endMs": 29375
+      },
+      {
+        "text": "stop",
+        "startMs": 29388,
+        "endMs": 29925
+      },
+      {
+        "text": "He",
+        "startMs": 30788,
+        "endMs": 30962
+      },
+      {
+        "text": "walked",
+        "startMs": 30975,
+        "endMs": 31288
+      },
+      {
+        "text": "over",
+        "startMs": 31300,
+        "endMs": 31512
+      },
+      {
+        "text": "the",
+        "startMs": 31525,
+        "endMs": 31612
+      },
+      {
+        "text": "child",
+        "startMs": 31625,
+        "endMs": 32062
+      },
+      {
+        "text": "and",
+        "startMs": 32075,
+        "endMs": 32175
+      },
+      {
+        "text": "trampled",
+        "startMs": 32188,
+        "endMs": 32638
+      },
+      {
+        "text": "her",
+        "startMs": 32650,
+        "endMs": 32925
+      },
+      {
+        "text": "People",
+        "startMs": 33788,
+        "endMs": 34175
+      },
+      {
+        "text": "ran",
+        "startMs": 34188,
+        "endMs": 34425
+      },
+      {
+        "text": "out",
+        "startMs": 34438,
+        "endMs": 34588
+      },
+      {
+        "text": "of",
+        "startMs": 34600,
+        "endMs": 34688
+      },
+      {
+        "text": "their",
+        "startMs": 34700,
+        "endMs": 34838
+      },
+      {
+        "text": "houses",
+        "startMs": 34850,
+        "endMs": 35288
+      },
+      {
+        "text": "and",
+        "startMs": 35300,
+        "endMs": 35400
+      },
+      {
+        "text": "shouted",
+        "startMs": 35412,
+        "endMs": 35950
+      },
+      {
+        "text": "The",
+        "startMs": 36812,
+        "endMs": 36988
+      },
+      {
+        "text": "stranger",
+        "startMs": 37000,
+        "endMs": 37488
+      },
+      {
+        "text": "was",
+        "startMs": 37500,
+        "endMs": 37650
+      },
+      {
+        "text": "small",
+        "startMs": 37662,
+        "endMs": 38088
+      },
+      {
+        "text": "pale",
+        "startMs": 38200,
+        "endMs": 38662
+      },
+      {
+        "text": "and",
+        "startMs": 38838,
+        "endMs": 38938
+      },
+      {
+        "text": "strangely",
+        "startMs": 38950,
+        "endMs": 39475
+      },
+      {
+        "text": "deformed",
+        "startMs": 39488,
+        "endMs": 40150
+      },
+      {
+        "text": "Everyone",
+        "startMs": 41012,
+        "endMs": 41525
+      },
+      {
+        "text": "felt",
+        "startMs": 41538,
+        "endMs": 41800
+      },
+      {
+        "text": "disgust",
+        "startMs": 41812,
+        "endMs": 42338
+      },
+      {
+        "text": "when",
+        "startMs": 42350,
+        "endMs": 42450
+      },
+      {
+        "text": "they",
+        "startMs": 42462,
+        "endMs": 42538
+      },
+      {
+        "text": "looked",
+        "startMs": 42550,
+        "endMs": 42800
+      },
+      {
+        "text": "at",
+        "startMs": 42812,
+        "endMs": 42888
+      },
+      {
+        "text": "him",
+        "startMs": 42900,
+        "endMs": 43212
+      },
+      {
+        "text": "Enfield",
+        "startMs": 44088,
+        "endMs": 44688
+      },
+      {
+        "text": "wanted",
+        "startMs": 44700,
+        "endMs": 45012
+      },
+      {
+        "text": "to",
+        "startMs": 45025,
+        "endMs": 45112
+      },
+      {
+        "text": "call",
+        "startMs": 45125,
+        "endMs": 45338
+      },
+      {
+        "text": "the",
+        "startMs": 45350,
+        "endMs": 45438
+      },
+      {
+        "text": "police",
+        "startMs": 45450,
+        "endMs": 45975
+      },
+      {
+        "text": "but",
+        "startMs": 46200,
+        "endMs": 46325
+      },
+      {
+        "text": "the",
+        "startMs": 46338,
+        "endMs": 46412
+      },
+      {
+        "text": "man",
+        "startMs": 46425,
+        "endMs": 46712
+      },
+      {
+        "text": "offered",
+        "startMs": 46725,
+        "endMs": 47062
+      },
+      {
+        "text": "money",
+        "startMs": 47075,
+        "endMs": 47500
+      },
+      {
+        "text": "He",
+        "startMs": 48362,
+        "endMs": 48525
+      },
+      {
+        "text": "led",
+        "startMs": 48538,
+        "endMs": 48788
+      },
+      {
+        "text": "them",
+        "startMs": 48800,
+        "endMs": 48925
+      },
+      {
+        "text": "to",
+        "startMs": 48938,
+        "endMs": 49012
+      },
+      {
+        "text": "the",
+        "startMs": 49025,
+        "endMs": 49138
+      },
+      {
+        "text": "door",
+        "startMs": 49150,
+        "endMs": 49462
+      },
+      {
+        "text": "and",
+        "startMs": 49475,
+        "endMs": 49588
+      },
+      {
+        "text": "came",
+        "startMs": 49600,
+        "endMs": 49850
+      },
+      {
+        "text": "back",
+        "startMs": 49862,
+        "endMs": 50112
+      },
+      {
+        "text": "with",
+        "startMs": 50125,
+        "endMs": 50238
+      },
+      {
+        "text": "a",
+        "startMs": 50250,
+        "endMs": 50300
+      },
+      {
+        "text": "cheque",
+        "startMs": 50312,
+        "endMs": 50812
+      },
+      {
+        "text": "The",
+        "startMs": 51675,
+        "endMs": 51850
+      },
+      {
+        "text": "signature",
+        "startMs": 51862,
+        "endMs": 52400
+      },
+      {
+        "text": "on",
+        "startMs": 52412,
+        "endMs": 52550
+      },
+      {
+        "text": "it",
+        "startMs": 52562,
+        "endMs": 52675
+      },
+      {
+        "text": "belonged",
+        "startMs": 52688,
+        "endMs": 53088
+      },
+      {
+        "text": "to",
+        "startMs": 53100,
+        "endMs": 53200
+      },
+      {
+        "text": "a",
+        "startMs": 53212,
+        "endMs": 53300
+      },
+      {
+        "text": "famous",
+        "startMs": 53312,
+        "endMs": 53700
+      },
+      {
+        "text": "doctor",
+        "startMs": 53712,
+        "endMs": 54175
+      },
+      {
+        "text": "Henry",
+        "startMs": 54375,
+        "endMs": 54662
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 54675,
+        "endMs": 55162
+      },
+      {
+        "text": "A",
+        "startMs": 56025,
+        "endMs": 56162
+      },
+      {
+        "text": "bad",
+        "startMs": 56175,
+        "endMs": 56462
+      },
+      {
+        "text": "man",
+        "startMs": 56475,
+        "endMs": 56725
+      },
+      {
+        "text": "can",
+        "startMs": 56738,
+        "endMs": 56912
+      },
+      {
+        "text": "always",
+        "startMs": 56925,
+        "endMs": 57288
+      },
+      {
+        "text": "make",
+        "startMs": 57300,
+        "endMs": 57475
+      },
+      {
+        "text": "a",
+        "startMs": 57488,
+        "endMs": 57562
+      },
+      {
+        "text": "good",
+        "startMs": 57575,
+        "endMs": 57775
+      },
+      {
+        "text": "friend",
+        "startMs": 57788,
+        "endMs": 58088
+      },
+      {
+        "text": "pay",
+        "startMs": 58100,
+        "endMs": 58462
+      },
+      {
+        "text": "said",
+        "startMs": 58662,
+        "endMs": 58875
+      },
+      {
+        "text": "Enfield",
+        "startMs": 58888,
+        "endMs": 59500
+      },
+      {
+        "text": "But",
+        "startMs": 60362,
+        "endMs": 60575
+      },
+      {
+        "text": "I",
+        "startMs": 60588,
+        "endMs": 60650
+      },
+      {
+        "text": "did",
+        "startMs": 60662,
+        "endMs": 60850
+      },
+      {
+        "text": "not",
+        "startMs": 60862,
+        "endMs": 61088
+      },
+      {
+        "text": "like",
+        "startMs": 61100,
+        "endMs": 61312
+      },
+      {
+        "text": "the",
+        "startMs": 61325,
+        "endMs": 61425
+      },
+      {
+        "text": "look",
+        "startMs": 61438,
+        "endMs": 61638
+      },
+      {
+        "text": "of",
+        "startMs": 61650,
+        "endMs": 61725
+      },
+      {
+        "text": "that",
+        "startMs": 61738,
+        "endMs": 61962
+      },
+      {
+        "text": "door",
+        "startMs": 61975,
+        "endMs": 62400
+      },
+      {
+        "text": "Utterson",
+        "startMs": 63275,
+        "endMs": 63825
+      },
+      {
+        "text": "knew",
+        "startMs": 63838,
+        "endMs": 63988
+      },
+      {
+        "text": "Doctor",
+        "startMs": 64000,
+        "endMs": 64375
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 64388,
+        "endMs": 64875
+      },
+      {
+        "text": "He",
+        "startMs": 65738,
+        "endMs": 65900
+      },
+      {
+        "text": "was",
+        "startMs": 65912,
+        "endMs": 66050
+      },
+      {
+        "text": "a",
+        "startMs": 66062,
+        "endMs": 66138
+      },
+      {
+        "text": "rich",
+        "startMs": 66150,
+        "endMs": 66512
+      },
+      {
+        "text": "generous",
+        "startMs": 66675,
+        "endMs": 67125
+      },
+      {
+        "text": "man",
+        "startMs": 67138,
+        "endMs": 67425
+      },
+      {
+        "text": "who",
+        "startMs": 67438,
+        "endMs": 67575
+      },
+      {
+        "text": "helped",
+        "startMs": 67588,
+        "endMs": 67875
+      },
+      {
+        "text": "many",
+        "startMs": 67888,
+        "endMs": 68150
+      },
+      {
+        "text": "people",
+        "startMs": 68162,
+        "endMs": 68650
+      },
+      {
+        "text": "The",
+        "startMs": 69512,
+        "endMs": 69675
+      },
+      {
+        "text": "lawyer",
+        "startMs": 69688,
+        "endMs": 70038
+      },
+      {
+        "text": "could",
+        "startMs": 70050,
+        "endMs": 70212
+      },
+      {
+        "text": "not",
+        "startMs": 70225,
+        "endMs": 70450
+      },
+      {
+        "text": "believe",
+        "startMs": 70462,
+        "endMs": 70850
+      },
+      {
+        "text": "that",
+        "startMs": 70862,
+        "endMs": 70975
+      },
+      {
+        "text": "his",
+        "startMs": 70988,
+        "endMs": 71162
+      },
+      {
+        "text": "friend",
+        "startMs": 71175,
+        "endMs": 71475
+      },
+      {
+        "text": "was",
+        "startMs": 71488,
+        "endMs": 71638
+      },
+      {
+        "text": "connected",
+        "startMs": 71650,
+        "endMs": 72125
+      },
+      {
+        "text": "with",
+        "startMs": 72138,
+        "endMs": 72275
+      },
+      {
+        "text": "such",
+        "startMs": 72288,
+        "endMs": 72538
+      },
+      {
+        "text": "a",
+        "startMs": 72550,
+        "endMs": 72612
+      },
+      {
+        "text": "sinister",
+        "startMs": 72625,
+        "endMs": 73100
+      },
+      {
+        "text": "stranger",
+        "startMs": 73112,
+        "endMs": 73738
+      },
+      {
+        "text": "That",
+        "startMs": 74600,
+        "endMs": 74888
+      },
+      {
+        "text": "night",
+        "startMs": 74900,
+        "endMs": 75262
+      },
+      {
+        "text": "he",
+        "startMs": 75525,
+        "endMs": 75638
+      },
+      {
+        "text": "dreamed",
+        "startMs": 75650,
+        "endMs": 75988
+      },
+      {
+        "text": "of",
+        "startMs": 76000,
+        "endMs": 76050
+      },
+      {
+        "text": "a",
+        "startMs": 76062,
+        "endMs": 76125
+      },
+      {
+        "text": "shabby",
+        "startMs": 76138,
+        "endMs": 76538
+      },
+      {
+        "text": "street",
+        "startMs": 76550,
+        "endMs": 76875
+      },
+      {
+        "text": "and",
+        "startMs": 76888,
+        "endMs": 76988
+      },
+      {
+        "text": "a",
+        "startMs": 77000,
+        "endMs": 77075
+      },
+      {
+        "text": "door",
+        "startMs": 77088,
+        "endMs": 77388
+      },
+      {
+        "text": "without",
+        "startMs": 77400,
+        "endMs": 77762
+      },
+      {
+        "text": "a",
+        "startMs": 77775,
+        "endMs": 77800
+      },
+      {
+        "text": "handle",
+        "startMs": 77812,
+        "endMs": 78338
+      },
+      {
+        "text": "In",
+        "startMs": 79200,
+        "endMs": 79375
+      },
+      {
+        "text": "his",
+        "startMs": 79388,
+        "endMs": 79550
+      },
+      {
+        "text": "dream",
+        "startMs": 79562,
+        "endMs": 79938
+      },
+      {
+        "text": "a",
+        "startMs": 80150,
+        "endMs": 80212
+      },
+      {
+        "text": "small",
+        "startMs": 80225,
+        "endMs": 80562
+      },
+      {
+        "text": "figure",
+        "startMs": 80575,
+        "endMs": 80962
+      },
+      {
+        "text": "ran",
+        "startMs": 80975,
+        "endMs": 81238
+      },
+      {
+        "text": "over",
+        "startMs": 81250,
+        "endMs": 81500
+      },
+      {
+        "text": "a",
+        "startMs": 81512,
+        "endMs": 81562
+      },
+      {
+        "text": "child",
+        "startMs": 81575,
+        "endMs": 82000
+      },
+      {
+        "text": "and",
+        "startMs": 82012,
+        "endMs": 82112
+      },
+      {
+        "text": "laughed",
+        "startMs": 82125,
+        "endMs": 82638
+      },
+      {
+        "text": "The",
+        "startMs": 83500,
+        "endMs": 83662
+      },
+      {
+        "text": "next",
+        "startMs": 83675,
+        "endMs": 84000
+      },
+      {
+        "text": "day",
+        "startMs": 84012,
+        "endMs": 84312
+      },
+      {
+        "text": "Utterson",
+        "startMs": 84475,
+        "endMs": 84962
+      },
+      {
+        "text": "visited",
+        "startMs": 84975,
+        "endMs": 85400
+      },
+      {
+        "text": "Jekyll’s",
+        "startMs": 85412,
+        "endMs": 85775
+      },
+      {
+        "text": "house",
+        "startMs": 85788,
+        "endMs": 86262
+      },
+      {
+        "text": "It",
+        "startMs": 87138,
+        "endMs": 87338
+      },
+      {
+        "text": "stood",
+        "startMs": 87350,
+        "endMs": 87675
+      },
+      {
+        "text": "in",
+        "startMs": 87688,
+        "endMs": 87762
+      },
+      {
+        "text": "a",
+        "startMs": 87775,
+        "endMs": 87850
+      },
+      {
+        "text": "wide",
+        "startMs": 87862,
+        "endMs": 88225
+      },
+      {
+        "text": "clean",
+        "startMs": 88388,
+        "endMs": 88700
+      },
+      {
+        "text": "square",
+        "startMs": 88712,
+        "endMs": 89150
+      },
+      {
+        "text": "and",
+        "startMs": 89338,
+        "endMs": 89438
+      },
+      {
+        "text": "its",
+        "startMs": 89450,
+        "endMs": 89588
+      },
+      {
+        "text": "windows",
+        "startMs": 89600,
+        "endMs": 90050
+      },
+      {
+        "text": "were",
+        "startMs": 90062,
+        "endMs": 90188
+      },
+      {
+        "text": "bright",
+        "startMs": 90200,
+        "endMs": 90662
+      },
+      {
+        "text": "But",
+        "startMs": 91538,
+        "endMs": 91725
+      },
+      {
+        "text": "behind",
+        "startMs": 91738,
+        "endMs": 92112
+      },
+      {
+        "text": "the",
+        "startMs": 92125,
+        "endMs": 92212
+      },
+      {
+        "text": "garden",
+        "startMs": 92225,
+        "endMs": 92600
+      },
+      {
+        "text": "there",
+        "startMs": 92612,
+        "endMs": 92725
+      },
+      {
+        "text": "was",
+        "startMs": 92738,
+        "endMs": 92850
+      },
+      {
+        "text": "an",
+        "startMs": 92862,
+        "endMs": 93012
+      },
+      {
+        "text": "old",
+        "startMs": 93025,
+        "endMs": 93250
+      },
+      {
+        "text": "laboratory",
+        "startMs": 93262,
+        "endMs": 93950
+      },
+      {
+        "text": "and",
+        "startMs": 94225,
+        "endMs": 94375
+      },
+      {
+        "text": "its",
+        "startMs": 94388,
+        "endMs": 94550
+      },
+      {
+        "text": "door",
+        "startMs": 94562,
+        "endMs": 94888
+      },
+      {
+        "text": "opened",
+        "startMs": 94900,
+        "endMs": 95262
+      },
+      {
+        "text": "onto",
+        "startMs": 95275,
+        "endMs": 95525
+      },
+      {
+        "text": "the",
+        "startMs": 95538,
+        "endMs": 95638
+      },
+      {
+        "text": "narrow",
+        "startMs": 95650,
+        "endMs": 95962
+      },
+      {
+        "text": "street",
+        "startMs": 95975,
+        "endMs": 96488
+      },
+      {
+        "text": "The",
+        "startMs": 97350,
+        "endMs": 97525
+      },
+      {
+        "text": "lawyer",
+        "startMs": 97538,
+        "endMs": 97850
+      },
+      {
+        "text": "knocked",
+        "startMs": 97862,
+        "endMs": 98262
+      },
+      {
+        "text": "and",
+        "startMs": 98450,
+        "endMs": 98550
+      },
+      {
+        "text": "a",
+        "startMs": 98562,
+        "endMs": 98625
+      },
+      {
+        "text": "servant",
+        "startMs": 98638,
+        "endMs": 99000
+      },
+      {
+        "text": "told",
+        "startMs": 99012,
+        "endMs": 99262
+      },
+      {
+        "text": "him",
+        "startMs": 99275,
+        "endMs": 99450
+      },
+      {
+        "text": "that",
+        "startMs": 99462,
+        "endMs": 99600
+      },
+      {
+        "text": "Doctor",
+        "startMs": 99612,
+        "endMs": 99962
+      },
+      {
+        "text": "Jekyll",
+        "startMs": 99975,
+        "endMs": 100338
+      },
+      {
+        "text": "was",
+        "startMs": 100350,
+        "endMs": 100500
+      },
+      {
+        "text": "not",
+        "startMs": 100512,
+        "endMs": 100738
+      },
+      {
+        "text": "at",
+        "startMs": 100750,
+        "endMs": 100825
+      },
+      {
+        "text": "home",
+        "startMs": 100838,
+        "endMs": 101262
+      },
+      {
+        "text": "The",
+        "startMs": 102125,
+        "endMs": 102300
+      },
+      {
+        "text": "man",
+        "startMs": 102312,
+        "endMs": 102550
+      },
+      {
+        "text": "was",
+        "startMs": 102562,
+        "endMs": 102712
+      },
+      {
+        "text": "calm",
+        "startMs": 102725,
+        "endMs": 103112
+      },
+      {
+        "text": "but",
+        "startMs": 103338,
+        "endMs": 103462
+      },
+      {
+        "text": "his",
+        "startMs": 103475,
+        "endMs": 103662
+      },
+      {
+        "text": "eyes",
+        "startMs": 103675,
+        "endMs": 103988
+      },
+      {
+        "text": "looked",
+        "startMs": 104000,
+        "endMs": 104188
+      },
+      {
+        "text": "afraid",
+        "startMs": 104200,
+        "endMs": 104750
+      }
+    ]
+  }
+}

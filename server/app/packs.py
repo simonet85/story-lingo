@@ -19,12 +19,44 @@ from .models import Book
 BOOK_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 PACK_VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 LEVELS = ("a2", "b1", "b2")
+INTEREST_IDS = frozenset(
+    {"mystery", "adventure", "gothic", "fantasy", "satire", "history"}
+)
 DOWNLOAD_SCHEMA_VERSION = 1
 _STAGING_MAX_AGE_SECONDS = 24 * 60 * 60
 
 
 class PackError(ValueError):
     pass
+
+
+def validate_genres(value: Any) -> list[str]:
+    if not isinstance(value, list) or not value:
+        raise PackError("manifest.genres must be a non-empty list.")
+    genres: list[str] = []
+    for index, genre in enumerate(value):
+        if not isinstance(genre, str) or not genre.strip():
+            raise PackError(
+                f"manifest.genres[{index}] must be a non-empty string."
+            )
+        if genre not in INTEREST_IDS:
+            raise PackError(
+                f"manifest.genres[{index}] is not a known interest: {genre!r}."
+            )
+        genres.append(genre)
+    return genres
+
+
+def book_genres(book: Book | None) -> list[str]:
+    if book is None:
+        return []
+    try:
+        parsed = json.loads(book.genres or "[]")
+    except ValueError:
+        return []
+    if not isinstance(parsed, list):
+        return []
+    return [genre for genre in parsed if isinstance(genre, str)]
 
 
 def _read_json(path: Path) -> Any:
@@ -391,6 +423,13 @@ def publish_pack(
     )
     manifest["isFree"] = effective_free
 
+    raw_genres = manifest.get("genres")
+    genres = (
+        book_genres(existing_book)
+        if raw_genres is None
+        else validate_genres(raw_genres)
+    )
+
     raw_chapters = manifest.get("chapters")
     if not isinstance(raw_chapters, list) or not raw_chapters:
         raise PackError("manifest.chapters must be a non-empty list.")
@@ -504,6 +543,7 @@ def publish_pack(
     book.new_word_count = new_word_count
     book.folder = book_id
     book.is_free = effective_free
+    book.genres = json.dumps(genres, ensure_ascii=False)
     book.updated_at = now
 
     try:
@@ -558,6 +598,7 @@ def catalogue_entry(book: Book) -> dict[str, Any]:
         "totalMinutes": book.total_minutes,
         "newWordCount": book.new_word_count,
         "isFree": book.is_free,
+        "genres": book_genres(book),
         "manifestUrl": f"/v1/books/{book.id}",
     }
 
@@ -568,6 +609,8 @@ def manifest_payload(book: Book, settings: Settings) -> dict[str, Any]:
     )
     # Packs published before the paywall lack isFree; the database is authoritative.
     payload["isFree"] = book.is_free
+    # Genres may predate the column; fall back to the backfilled database.
+    payload.setdefault("genres", book_genres(book))
     return payload
 
 

@@ -22,7 +22,9 @@ class BillingEntitlement {
         : null;
     return BillingEntitlement(
       active: active is bool ? active : false,
-      source: rawSource is String && rawSource.isNotEmpty ? rawSource : 'server',
+      source: rawSource is String && rawSource.isNotEmpty
+          ? rawSource
+          : 'server',
       productId: productId is String && productId.isNotEmpty ? productId : null,
       expiresAt: expiresAt,
     );

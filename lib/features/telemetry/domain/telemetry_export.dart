@@ -17,20 +17,15 @@ Map<String, Object?> buildTelemetryExport({
   required int chapterCount,
   required DateTime exportedAt,
 }) {
-  final sortedSessions = [...sessions]..sort((a, b) => a.date.compareTo(b.date));
+  final sortedSessions = [...sessions]
+    ..sort((a, b) => a.date.compareTo(b.date));
   final reviews = cards.fold<int>(0, (sum, card) => sum + card.reviews);
 
   return {
     'schemaVersion': 1,
     'exportedAt': exportedAt.toUtc().toIso8601String(),
-    'participant': {
-      'level': prefs.level.id,
-      'interests': prefs.interests,
-    },
-    'content': {
-      'packVersion': packVersion,
-      'chapters': chapterCount,
-    },
+    'participant': {'level': prefs.level.id, 'interests': prefs.interests},
+    'content': {'packVersion': packVersion, 'chapters': chapterCount},
     'program': {
       'daysCompleted': progress.daysCompleted,
       'currentDay': progress.currentDay,
@@ -43,10 +38,7 @@ Map<String, Object?> buildTelemetryExport({
       'programComplete': progress.programComplete,
       'sessions': [
         for (final session in sortedSessions)
-          {
-            'date': formatProgramDay(session.date),
-            'minutes': session.minutes,
-          },
+          {'date': formatProgramDay(session.date), 'minutes': session.minutes},
       ],
     },
     'vocabulary': {

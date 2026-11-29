@@ -1,0 +1,1679 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-01",
+  "bookId": "frankenstein-b2",
+  "number": 1,
+  "title": "The Creation",
+  "level": "b2",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "Victor Frankenstein was a "
+        },
+        {
+          "text": "brilliant",
+          "vocabId": "brilliant"
+        },
+        {
+          "text": " young scientist from Geneva. At the university of Ingolstadt, he studied the human body with a dangerous "
+        },
+        {
+          "text": "ambition",
+          "vocabId": "ambition"
+        },
+        {
+          "text": ". He wanted to discover the secret of life and to "
+        },
+        {
+          "text": "defeat",
+          "vocabId": "defeat"
+        },
+        {
+          "text": " death. Night after night, he stole "
+        },
+        {
+          "text": "corpses",
+          "vocabId": "corpses"
+        },
+        {
+          "text": " from "
+        },
+        {
+          "text": "graves",
+          "vocabId": "graves"
+        },
+        {
+          "text": " and carried them to his "
+        },
+        {
+          "text": "workshop",
+          "vocabId": "workshop"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "His teachers warned him, but Victor did not listen. He stopped writing to his family and forgot the seasons. His only friends were his "
+        },
+        {
+          "text": "instruments",
+          "vocabId": "instruments"
+        },
+        {
+          "text": " and his terrible hope. “If I can give life to dead "
+        },
+        {
+          "text": "matter",
+          "vocabId": "matter"
+        },
+        {
+          "text": ",” he thought, “I will be greater than any king.” Slowly, the work became an "
+        },
+        {
+          "text": "obsession",
+          "vocabId": "obsession"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "On a cold November night, the "
+        },
+        {
+          "text": "assembly",
+          "vocabId": "assembly"
+        },
+        {
+          "text": " was finished. Victor lit his lamps and poured the last "
+        },
+        {
+          "text": "chemical",
+          "vocabId": "chemical"
+        },
+        {
+          "text": " into the body. A "
+        },
+        {
+          "text": "flash",
+          "vocabId": "flash"
+        },
+        {
+          "text": " of lightning crossed the sky as the creature opened his eyes. They were yellow, watery, and full of life. The thin lips moved, and a strange sound came from his throat."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "Victor’s heart filled with "
+        },
+        {
+          "text": "horror",
+          "vocabId": "horror"
+        },
+        {
+          "text": ". The face was ugly, the skin was yellow, and the limbs were too long. He had dreamed of a beautiful being, but this was a "
+        },
+        {
+          "text": "monster",
+          "vocabId": "monster"
+        },
+        {
+          "text": ". He ran out of the room and did not look back. Behind him, the creature raised a hand as if asking for help."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "Victor walked all night through the streets. When he returned, the workshop was empty. The creature had gone. Victor fell into a long illness and could not speak. When he woke, spring had come, and his friend Clerval was beside him. “You have been very sick,” Clerval said. “What terrible "
+        },
+        {
+          "text": "secret",
+          "vocabId": "secret"
+        },
+        {
+          "text": " were you hiding?” Victor turned his face to the wall and said nothing."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "brilliant",
+      "word": "brilliant",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈbrɪliənt/",
+      "definitionEn": "extremely intelligent or talented",
+      "translationFr": "brillant",
+      "example": "Victor was a brilliant young scientist.",
+      "cefr": "b1"
+    },
+    {
+      "id": "ambition",
+      "word": "ambition",
+      "partOfSpeech": "noun",
+      "phonetic": "/æmˈbɪʃn/",
+      "definitionEn": "a strong wish to achieve something",
+      "translationFr": "l’ambition",
+      "example": "He studied the human body with a dangerous ambition.",
+      "cefr": "b2"
+    },
+    {
+      "id": "defeat",
+      "word": "defeat",
+      "partOfSpeech": "verb",
+      "phonetic": "/dɪˈfiːt/",
+      "definitionEn": "to win against something",
+      "translationFr": "vaincre",
+      "example": "He wanted to defeat death.",
+      "cefr": "b2"
+    },
+    {
+      "id": "corpses",
+      "word": "corpses",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈkɔːpsɪz/",
+      "definitionEn": "dead bodies",
+      "translationFr": "des cadavres",
+      "example": "He stole corpses from the graveyard.",
+      "cefr": "b2"
+    },
+    {
+      "id": "graves",
+      "word": "graves",
+      "partOfSpeech": "noun",
+      "phonetic": "/ɡreɪvz/",
+      "definitionEn": "places in the ground where dead people are buried",
+      "translationFr": "des tombes",
+      "example": "The graves were cold and silent.",
+      "cefr": "b1"
+    },
+    {
+      "id": "workshop",
+      "word": "workshop",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈwɜːkʃɒp/",
+      "definitionEn": "a room where someone makes or repairs things",
+      "translationFr": "un atelier",
+      "example": "He carried the bodies to his workshop.",
+      "cefr": "b1"
+    },
+    {
+      "id": "instruments",
+      "word": "instruments",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈɪnstrəmənts/",
+      "definitionEn": "tools used for careful or scientific work",
+      "translationFr": "des instruments",
+      "example": "His instruments lay on the table.",
+      "cefr": "b2"
+    },
+    {
+      "id": "matter",
+      "word": "matter",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈmætə/",
+      "definitionEn": "the physical material of which things are made",
+      "translationFr": "la matière",
+      "example": "He wanted to give life to dead matter.",
+      "cefr": "b2"
+    },
+    {
+      "id": "obsession",
+      "word": "obsession",
+      "partOfSpeech": "noun",
+      "phonetic": "/əbˈseʃn/",
+      "definitionEn": "a thought you cannot stop having",
+      "translationFr": "une obsession",
+      "example": "The work became an obsession.",
+      "cefr": "b2"
+    },
+    {
+      "id": "assembly",
+      "word": "assembly",
+      "partOfSpeech": "noun",
+      "phonetic": "/əˈsembli/",
+      "definitionEn": "the joining of parts into one thing",
+      "translationFr": "un assemblage",
+      "example": "The assembly was finished at last.",
+      "cefr": "b2"
+    },
+    {
+      "id": "chemical",
+      "word": "chemical",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈkemɪkl/",
+      "definitionEn": "a substance used in chemistry",
+      "translationFr": "un produit chimique",
+      "example": "He poured the last chemical into the body.",
+      "cefr": "b1"
+    },
+    {
+      "id": "flash",
+      "word": "flash",
+      "partOfSpeech": "noun",
+      "phonetic": "/flæʃ/",
+      "definitionEn": "a sudden bright light",
+      "translationFr": "un éclair",
+      "example": "A flash of lightning crossed the sky.",
+      "cefr": "b1"
+    },
+    {
+      "id": "horror",
+      "word": "horror",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈhɒrə/",
+      "definitionEn": "a strong feeling of fear and shock",
+      "translationFr": "l’horreur",
+      "example": "His heart filled with horror.",
+      "cefr": "b1"
+    },
+    {
+      "id": "monster",
+      "word": "monster",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈmɒnstə/",
+      "definitionEn": "a frightening creature",
+      "translationFr": "un monstre",
+      "example": "He had created a monster.",
+      "cefr": "a2"
+    },
+    {
+      "id": "secret",
+      "word": "secret",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈsiːkrət/",
+      "definitionEn": "something you do not tell other people",
+      "translationFr": "un secret",
+      "example": "What terrible secret were you hiding?",
+      "cefr": "a2"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/frankenstein-b2/audio/chapter-01.mp3",
+    "durationMs": 103712,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "Victor",
+        "startMs": 100,
+        "endMs": 525
+      },
+      {
+        "text": "Frankenstein",
+        "startMs": 538,
+        "endMs": 1300
+      },
+      {
+        "text": "was",
+        "startMs": 1312,
+        "endMs": 1450
+      },
+      {
+        "text": "a",
+        "startMs": 1462,
+        "endMs": 1538
+      },
+      {
+        "text": "brilliant",
+        "startMs": 1550,
+        "endMs": 2000
+      },
+      {
+        "text": "young",
+        "startMs": 2012,
+        "endMs": 2288
+      },
+      {
+        "text": "scientist",
+        "startMs": 2300,
+        "endMs": 2900
+      },
+      {
+        "text": "from",
+        "startMs": 2912,
+        "endMs": 3062
+      },
+      {
+        "text": "Geneva",
+        "startMs": 3075,
+        "endMs": 3662
+      },
+      {
+        "text": "At",
+        "startMs": 4525,
+        "endMs": 4700
+      },
+      {
+        "text": "the",
+        "startMs": 4712,
+        "endMs": 4762
+      },
+      {
+        "text": "university",
+        "startMs": 4775,
+        "endMs": 5475
+      },
+      {
+        "text": "of",
+        "startMs": 5488,
+        "endMs": 5562
+      },
+      {
+        "text": "Ingolstadt",
+        "startMs": 5575,
+        "endMs": 6238
+      },
+      {
+        "text": "he",
+        "startMs": 6550,
+        "endMs": 6662
+      },
+      {
+        "text": "studied",
+        "startMs": 6675,
+        "endMs": 7062
+      },
+      {
+        "text": "the",
+        "startMs": 7075,
+        "endMs": 7125
+      },
+      {
+        "text": "human",
+        "startMs": 7138,
+        "endMs": 7500
+      },
+      {
+        "text": "body",
+        "startMs": 7512,
+        "endMs": 7850
+      },
+      {
+        "text": "with",
+        "startMs": 7862,
+        "endMs": 8012
+      },
+      {
+        "text": "a",
+        "startMs": 8025,
+        "endMs": 8088
+      },
+      {
+        "text": "dangerous",
+        "startMs": 8100,
+        "endMs": 8625
+      },
+      {
+        "text": "ambition",
+        "startMs": 8638,
+        "endMs": 9238
+      },
+      {
+        "text": "He",
+        "startMs": 10100,
+        "endMs": 10275
+      },
+      {
+        "text": "wanted",
+        "startMs": 10288,
+        "endMs": 10612
+      },
+      {
+        "text": "to",
+        "startMs": 10625,
+        "endMs": 10700
+      },
+      {
+        "text": "discover",
+        "startMs": 10712,
+        "endMs": 11188
+      },
+      {
+        "text": "the",
+        "startMs": 11200,
+        "endMs": 11312
+      },
+      {
+        "text": "secret",
+        "startMs": 11325,
+        "endMs": 11662
+      },
+      {
+        "text": "of",
+        "startMs": 11675,
+        "endMs": 11762
+      },
+      {
+        "text": "life",
+        "startMs": 11775,
+        "endMs": 12138
+      },
+      {
+        "text": "and",
+        "startMs": 12150,
+        "endMs": 12275
+      },
+      {
+        "text": "to",
+        "startMs": 12288,
+        "endMs": 12388
+      },
+      {
+        "text": "defeat",
+        "startMs": 12400,
+        "endMs": 12812
+      },
+      {
+        "text": "death",
+        "startMs": 12825,
+        "endMs": 13250
+      },
+      {
+        "text": "Night",
+        "startMs": 14125,
+        "endMs": 14450
+      },
+      {
+        "text": "after",
+        "startMs": 14462,
+        "endMs": 14750
+      },
+      {
+        "text": "night",
+        "startMs": 14762,
+        "endMs": 15112
+      },
+      {
+        "text": "he",
+        "startMs": 15438,
+        "endMs": 15550
+      },
+      {
+        "text": "stole",
+        "startMs": 15562,
+        "endMs": 15900
+      },
+      {
+        "text": "corpses",
+        "startMs": 15912,
+        "endMs": 16375
+      },
+      {
+        "text": "from",
+        "startMs": 16388,
+        "endMs": 16525
+      },
+      {
+        "text": "graves",
+        "startMs": 16538,
+        "endMs": 17012
+      },
+      {
+        "text": "and",
+        "startMs": 17025,
+        "endMs": 17238
+      },
+      {
+        "text": "carried",
+        "startMs": 17250,
+        "endMs": 17600
+      },
+      {
+        "text": "them",
+        "startMs": 17612,
+        "endMs": 17775
+      },
+      {
+        "text": "to",
+        "startMs": 17788,
+        "endMs": 17900
+      },
+      {
+        "text": "his",
+        "startMs": 17912,
+        "endMs": 18038
+      },
+      {
+        "text": "workshop",
+        "startMs": 18050,
+        "endMs": 18738
+      },
+      {
+        "text": "His",
+        "startMs": 19600,
+        "endMs": 19825
+      },
+      {
+        "text": "teachers",
+        "startMs": 19838,
+        "endMs": 20275
+      },
+      {
+        "text": "warned",
+        "startMs": 20288,
+        "endMs": 20575
+      },
+      {
+        "text": "him",
+        "startMs": 20588,
+        "endMs": 20788
+      },
+      {
+        "text": "but",
+        "startMs": 21062,
+        "endMs": 21238
+      },
+      {
+        "text": "Victor",
+        "startMs": 21250,
+        "endMs": 21600
+      },
+      {
+        "text": "did",
+        "startMs": 21612,
+        "endMs": 21750
+      },
+      {
+        "text": "not",
+        "startMs": 21762,
+        "endMs": 21988
+      },
+      {
+        "text": "listen",
+        "startMs": 22000,
+        "endMs": 22462
+      },
+      {
+        "text": "He",
+        "startMs": 23338,
+        "endMs": 23500
+      },
+      {
+        "text": "stopped",
+        "startMs": 23512,
+        "endMs": 23862
+      },
+      {
+        "text": "writing",
+        "startMs": 23875,
+        "endMs": 24200
+      },
+      {
+        "text": "to",
+        "startMs": 24212,
+        "endMs": 24325
+      },
+      {
+        "text": "his",
+        "startMs": 24338,
+        "endMs": 24500
+      },
+      {
+        "text": "family",
+        "startMs": 24512,
+        "endMs": 24962
+      },
+      {
+        "text": "and",
+        "startMs": 24975,
+        "endMs": 25112
+      },
+      {
+        "text": "forgot",
+        "startMs": 25125,
+        "endMs": 25525
+      },
+      {
+        "text": "the",
+        "startMs": 25538,
+        "endMs": 25625
+      },
+      {
+        "text": "seasons",
+        "startMs": 25638,
+        "endMs": 26288
+      },
+      {
+        "text": "His",
+        "startMs": 27150,
+        "endMs": 27400
+      },
+      {
+        "text": "only",
+        "startMs": 27412,
+        "endMs": 27700
+      },
+      {
+        "text": "friends",
+        "startMs": 27712,
+        "endMs": 28125
+      },
+      {
+        "text": "were",
+        "startMs": 28138,
+        "endMs": 28238
+      },
+      {
+        "text": "his",
+        "startMs": 28250,
+        "endMs": 28400
+      },
+      {
+        "text": "instruments",
+        "startMs": 28412,
+        "endMs": 29062
+      },
+      {
+        "text": "and",
+        "startMs": 29075,
+        "endMs": 29275
+      },
+      {
+        "text": "his",
+        "startMs": 29288,
+        "endMs": 29438
+      },
+      {
+        "text": "terrible",
+        "startMs": 29450,
+        "endMs": 29888
+      },
+      {
+        "text": "hope",
+        "startMs": 29900,
+        "endMs": 30325
+      },
+      {
+        "text": "If",
+        "startMs": 31188,
+        "endMs": 31362
+      },
+      {
+        "text": "I",
+        "startMs": 31375,
+        "endMs": 31500
+      },
+      {
+        "text": "can",
+        "startMs": 31512,
+        "endMs": 31662
+      },
+      {
+        "text": "give",
+        "startMs": 31675,
+        "endMs": 31850
+      },
+      {
+        "text": "life",
+        "startMs": 31862,
+        "endMs": 32138
+      },
+      {
+        "text": "to",
+        "startMs": 32150,
+        "endMs": 32250
+      },
+      {
+        "text": "dead",
+        "startMs": 32262,
+        "endMs": 32488
+      },
+      {
+        "text": "matter",
+        "startMs": 32500,
+        "endMs": 32850
+      },
+      {
+        "text": "he",
+        "startMs": 33100,
+        "endMs": 33200
+      },
+      {
+        "text": "thought",
+        "startMs": 33212,
+        "endMs": 33588
+      },
+      {
+        "text": "I",
+        "startMs": 33788,
+        "endMs": 33838
+      },
+      {
+        "text": "will",
+        "startMs": 33850,
+        "endMs": 33988
+      },
+      {
+        "text": "be",
+        "startMs": 34000,
+        "endMs": 34112
+      },
+      {
+        "text": "greater",
+        "startMs": 34125,
+        "endMs": 34500
+      },
+      {
+        "text": "than",
+        "startMs": 34512,
+        "endMs": 34688
+      },
+      {
+        "text": "any",
+        "startMs": 34700,
+        "endMs": 34912
+      },
+      {
+        "text": "king",
+        "startMs": 34925,
+        "endMs": 35362
+      },
+      {
+        "text": "Slowly",
+        "startMs": 36225,
+        "endMs": 36838
+      },
+      {
+        "text": "the",
+        "startMs": 37038,
+        "endMs": 37138
+      },
+      {
+        "text": "work",
+        "startMs": 37150,
+        "endMs": 37425
+      },
+      {
+        "text": "became",
+        "startMs": 37438,
+        "endMs": 37800
+      },
+      {
+        "text": "an",
+        "startMs": 37812,
+        "endMs": 37900
+      },
+      {
+        "text": "obsession",
+        "startMs": 37912,
+        "endMs": 38538
+      },
+      {
+        "text": "On",
+        "startMs": 39400,
+        "endMs": 39575
+      },
+      {
+        "text": "a",
+        "startMs": 39588,
+        "endMs": 39650
+      },
+      {
+        "text": "cold",
+        "startMs": 39662,
+        "endMs": 39950
+      },
+      {
+        "text": "November",
+        "startMs": 39962,
+        "endMs": 40388
+      },
+      {
+        "text": "night",
+        "startMs": 40400,
+        "endMs": 40725
+      },
+      {
+        "text": "the",
+        "startMs": 40950,
+        "endMs": 41050
+      },
+      {
+        "text": "assembly",
+        "startMs": 41062,
+        "endMs": 41538
+      },
+      {
+        "text": "was",
+        "startMs": 41550,
+        "endMs": 41738
+      },
+      {
+        "text": "finished",
+        "startMs": 41750,
+        "endMs": 42312
+      },
+      {
+        "text": "Victor",
+        "startMs": 43175,
+        "endMs": 43650
+      },
+      {
+        "text": "lit",
+        "startMs": 43662,
+        "endMs": 43825
+      },
+      {
+        "text": "his",
+        "startMs": 43838,
+        "endMs": 43988
+      },
+      {
+        "text": "lamps",
+        "startMs": 44000,
+        "endMs": 44400
+      },
+      {
+        "text": "and",
+        "startMs": 44412,
+        "endMs": 44588
+      },
+      {
+        "text": "poured",
+        "startMs": 44600,
+        "endMs": 44888
+      },
+      {
+        "text": "the",
+        "startMs": 44900,
+        "endMs": 44988
+      },
+      {
+        "text": "last",
+        "startMs": 45000,
+        "endMs": 45350
+      },
+      {
+        "text": "chemical",
+        "startMs": 45362,
+        "endMs": 45800
+      },
+      {
+        "text": "into",
+        "startMs": 45812,
+        "endMs": 46025
+      },
+      {
+        "text": "the",
+        "startMs": 46038,
+        "endMs": 46138
+      },
+      {
+        "text": "body",
+        "startMs": 46150,
+        "endMs": 46588
+      },
+      {
+        "text": "A",
+        "startMs": 47462,
+        "endMs": 47600
+      },
+      {
+        "text": "flash",
+        "startMs": 47612,
+        "endMs": 48000
+      },
+      {
+        "text": "of",
+        "startMs": 48012,
+        "endMs": 48088
+      },
+      {
+        "text": "lightning",
+        "startMs": 48100,
+        "endMs": 48500
+      },
+      {
+        "text": "crossed",
+        "startMs": 48512,
+        "endMs": 48888
+      },
+      {
+        "text": "the",
+        "startMs": 48900,
+        "endMs": 49000
+      },
+      {
+        "text": "sky",
+        "startMs": 49012,
+        "endMs": 49412
+      },
+      {
+        "text": "as",
+        "startMs": 49425,
+        "endMs": 49550
+      },
+      {
+        "text": "the",
+        "startMs": 49562,
+        "endMs": 49662
+      },
+      {
+        "text": "creature",
+        "startMs": 49675,
+        "endMs": 50138
+      },
+      {
+        "text": "opened",
+        "startMs": 50150,
+        "endMs": 50438
+      },
+      {
+        "text": "his",
+        "startMs": 50450,
+        "endMs": 50600
+      },
+      {
+        "text": "eyes",
+        "startMs": 50612,
+        "endMs": 51112
+      },
+      {
+        "text": "They",
+        "startMs": 51975,
+        "endMs": 52150
+      },
+      {
+        "text": "were",
+        "startMs": 52162,
+        "endMs": 52288
+      },
+      {
+        "text": "yellow",
+        "startMs": 52300,
+        "endMs": 52712
+      },
+      {
+        "text": "watery",
+        "startMs": 52925,
+        "endMs": 53450
+      },
+      {
+        "text": "and",
+        "startMs": 53600,
+        "endMs": 53762
+      },
+      {
+        "text": "full",
+        "startMs": 53775,
+        "endMs": 54012
+      },
+      {
+        "text": "of",
+        "startMs": 54025,
+        "endMs": 54112
+      },
+      {
+        "text": "life",
+        "startMs": 54125,
+        "endMs": 54588
+      },
+      {
+        "text": "The",
+        "startMs": 55450,
+        "endMs": 55625
+      },
+      {
+        "text": "thin",
+        "startMs": 55638,
+        "endMs": 55900
+      },
+      {
+        "text": "lips",
+        "startMs": 55912,
+        "endMs": 56162
+      },
+      {
+        "text": "moved",
+        "startMs": 56175,
+        "endMs": 56600
+      },
+      {
+        "text": "and",
+        "startMs": 56762,
+        "endMs": 56900
+      },
+      {
+        "text": "a",
+        "startMs": 56912,
+        "endMs": 56962
+      },
+      {
+        "text": "strange",
+        "startMs": 56975,
+        "endMs": 57400
+      },
+      {
+        "text": "sound",
+        "startMs": 57412,
+        "endMs": 57812
+      },
+      {
+        "text": "came",
+        "startMs": 57825,
+        "endMs": 58075
+      },
+      {
+        "text": "from",
+        "startMs": 58088,
+        "endMs": 58238
+      },
+      {
+        "text": "his",
+        "startMs": 58250,
+        "endMs": 58425
+      },
+      {
+        "text": "throat",
+        "startMs": 58438,
+        "endMs": 58938
+      },
+      {
+        "text": "Victor’s",
+        "startMs": 59800,
+        "endMs": 60275
+      },
+      {
+        "text": "heart",
+        "startMs": 60288,
+        "endMs": 60600
+      },
+      {
+        "text": "filled",
+        "startMs": 60612,
+        "endMs": 60912
+      },
+      {
+        "text": "with",
+        "startMs": 60925,
+        "endMs": 61038
+      },
+      {
+        "text": "horror",
+        "startMs": 61050,
+        "endMs": 61500
+      },
+      {
+        "text": "The",
+        "startMs": 62362,
+        "endMs": 62538
+      },
+      {
+        "text": "face",
+        "startMs": 62550,
+        "endMs": 62862
+      },
+      {
+        "text": "was",
+        "startMs": 62875,
+        "endMs": 63038
+      },
+      {
+        "text": "ugly",
+        "startMs": 63050,
+        "endMs": 63450
+      },
+      {
+        "text": "the",
+        "startMs": 63612,
+        "endMs": 63725
+      },
+      {
+        "text": "skin",
+        "startMs": 63738,
+        "endMs": 64025
+      },
+      {
+        "text": "was",
+        "startMs": 64038,
+        "endMs": 64188
+      },
+      {
+        "text": "yellow",
+        "startMs": 64200,
+        "endMs": 64600
+      },
+      {
+        "text": "and",
+        "startMs": 64788,
+        "endMs": 64925
+      },
+      {
+        "text": "the",
+        "startMs": 64938,
+        "endMs": 65038
+      },
+      {
+        "text": "limbs",
+        "startMs": 65050,
+        "endMs": 65388
+      },
+      {
+        "text": "were",
+        "startMs": 65400,
+        "endMs": 65500
+      },
+      {
+        "text": "too",
+        "startMs": 65512,
+        "endMs": 65725
+      },
+      {
+        "text": "long",
+        "startMs": 65738,
+        "endMs": 66162
+      },
+      {
+        "text": "He",
+        "startMs": 67038,
+        "endMs": 67200
+      },
+      {
+        "text": "had",
+        "startMs": 67212,
+        "endMs": 67388
+      },
+      {
+        "text": "dreamed",
+        "startMs": 67400,
+        "endMs": 67738
+      },
+      {
+        "text": "of",
+        "startMs": 67750,
+        "endMs": 67800
+      },
+      {
+        "text": "a",
+        "startMs": 67812,
+        "endMs": 67888
+      },
+      {
+        "text": "beautiful",
+        "startMs": 67900,
+        "endMs": 68338
+      },
+      {
+        "text": "being",
+        "startMs": 68350,
+        "endMs": 68688
+      },
+      {
+        "text": "but",
+        "startMs": 68888,
+        "endMs": 69025
+      },
+      {
+        "text": "this",
+        "startMs": 69038,
+        "endMs": 69225
+      },
+      {
+        "text": "was",
+        "startMs": 69238,
+        "endMs": 69375
+      },
+      {
+        "text": "a",
+        "startMs": 69388,
+        "endMs": 69438
+      },
+      {
+        "text": "monster",
+        "startMs": 69450,
+        "endMs": 70050
+      },
+      {
+        "text": "He",
+        "startMs": 70912,
+        "endMs": 71088
+      },
+      {
+        "text": "ran",
+        "startMs": 71100,
+        "endMs": 71350
+      },
+      {
+        "text": "out",
+        "startMs": 71362,
+        "endMs": 71512
+      },
+      {
+        "text": "of",
+        "startMs": 71525,
+        "endMs": 71612
+      },
+      {
+        "text": "the",
+        "startMs": 71625,
+        "endMs": 71725
+      },
+      {
+        "text": "room",
+        "startMs": 71738,
+        "endMs": 72025
+      },
+      {
+        "text": "and",
+        "startMs": 72038,
+        "endMs": 72125
+      },
+      {
+        "text": "did",
+        "startMs": 72138,
+        "endMs": 72288
+      },
+      {
+        "text": "not",
+        "startMs": 72300,
+        "endMs": 72512
+      },
+      {
+        "text": "look",
+        "startMs": 72525,
+        "endMs": 72700
+      },
+      {
+        "text": "back",
+        "startMs": 72712,
+        "endMs": 73175
+      },
+      {
+        "text": "Behind",
+        "startMs": 74050,
+        "endMs": 74462
+      },
+      {
+        "text": "him",
+        "startMs": 74475,
+        "endMs": 74738
+      },
+      {
+        "text": "the",
+        "startMs": 74975,
+        "endMs": 75062
+      },
+      {
+        "text": "creature",
+        "startMs": 75075,
+        "endMs": 75512
+      },
+      {
+        "text": "raised",
+        "startMs": 75525,
+        "endMs": 75812
+      },
+      {
+        "text": "a",
+        "startMs": 75825,
+        "endMs": 75862
+      },
+      {
+        "text": "hand",
+        "startMs": 75875,
+        "endMs": 76275
+      },
+      {
+        "text": "as",
+        "startMs": 76288,
+        "endMs": 76400
+      },
+      {
+        "text": "if",
+        "startMs": 76412,
+        "endMs": 76550
+      },
+      {
+        "text": "asking",
+        "startMs": 76562,
+        "endMs": 76975
+      },
+      {
+        "text": "for",
+        "startMs": 76988,
+        "endMs": 77138
+      },
+      {
+        "text": "help",
+        "startMs": 77150,
+        "endMs": 77562
+      },
+      {
+        "text": "Victor",
+        "startMs": 78425,
+        "endMs": 78900
+      },
+      {
+        "text": "walked",
+        "startMs": 78912,
+        "endMs": 79175
+      },
+      {
+        "text": "all",
+        "startMs": 79188,
+        "endMs": 79375
+      },
+      {
+        "text": "night",
+        "startMs": 79388,
+        "endMs": 79650
+      },
+      {
+        "text": "through",
+        "startMs": 79662,
+        "endMs": 79800
+      },
+      {
+        "text": "the",
+        "startMs": 79812,
+        "endMs": 79912
+      },
+      {
+        "text": "streets",
+        "startMs": 79925,
+        "endMs": 80500
+      },
+      {
+        "text": "When",
+        "startMs": 81362,
+        "endMs": 81575
+      },
+      {
+        "text": "he",
+        "startMs": 81588,
+        "endMs": 81712
+      },
+      {
+        "text": "returned",
+        "startMs": 81725,
+        "endMs": 82200
+      },
+      {
+        "text": "the",
+        "startMs": 82438,
+        "endMs": 82538
+      },
+      {
+        "text": "workshop",
+        "startMs": 82550,
+        "endMs": 83088
+      },
+      {
+        "text": "was",
+        "startMs": 83100,
+        "endMs": 83262
+      },
+      {
+        "text": "empty",
+        "startMs": 83275,
+        "endMs": 83738
+      },
+      {
+        "text": "The",
+        "startMs": 84612,
+        "endMs": 84788
+      },
+      {
+        "text": "creature",
+        "startMs": 84800,
+        "endMs": 85225
+      },
+      {
+        "text": "had",
+        "startMs": 85238,
+        "endMs": 85388
+      },
+      {
+        "text": "gone",
+        "startMs": 85400,
+        "endMs": 85838
+      },
+      {
+        "text": "Victor",
+        "startMs": 86712,
+        "endMs": 87162
+      },
+      {
+        "text": "fell",
+        "startMs": 87175,
+        "endMs": 87400
+      },
+      {
+        "text": "into",
+        "startMs": 87412,
+        "endMs": 87612
+      },
+      {
+        "text": "a",
+        "startMs": 87625,
+        "endMs": 87688
+      },
+      {
+        "text": "long",
+        "startMs": 87700,
+        "endMs": 88025
+      },
+      {
+        "text": "illness",
+        "startMs": 88038,
+        "endMs": 88425
+      },
+      {
+        "text": "and",
+        "startMs": 88438,
+        "endMs": 88638
+      },
+      {
+        "text": "could",
+        "startMs": 88650,
+        "endMs": 88812
+      },
+      {
+        "text": "not",
+        "startMs": 88825,
+        "endMs": 89062
+      },
+      {
+        "text": "speak",
+        "startMs": 89075,
+        "endMs": 89588
+      },
+      {
+        "text": "When",
+        "startMs": 90450,
+        "endMs": 90662
+      },
+      {
+        "text": "he",
+        "startMs": 90675,
+        "endMs": 90812
+      },
+      {
+        "text": "woke",
+        "startMs": 90825,
+        "endMs": 91188
+      },
+      {
+        "text": "spring",
+        "startMs": 91362,
+        "endMs": 91675
+      },
+      {
+        "text": "had",
+        "startMs": 91688,
+        "endMs": 91838
+      },
+      {
+        "text": "come",
+        "startMs": 91850,
+        "endMs": 92150
+      },
+      {
+        "text": "and",
+        "startMs": 92388,
+        "endMs": 92462
+      },
+      {
+        "text": "his",
+        "startMs": 92475,
+        "endMs": 92650
+      },
+      {
+        "text": "friend",
+        "startMs": 92662,
+        "endMs": 92938
+      },
+      {
+        "text": "Clerval",
+        "startMs": 92950,
+        "endMs": 93325
+      },
+      {
+        "text": "was",
+        "startMs": 93338,
+        "endMs": 93475
+      },
+      {
+        "text": "beside",
+        "startMs": 93488,
+        "endMs": 93838
+      },
+      {
+        "text": "him",
+        "startMs": 93850,
+        "endMs": 94150
+      },
+      {
+        "text": "You",
+        "startMs": 95025,
+        "endMs": 95212
+      },
+      {
+        "text": "have",
+        "startMs": 95225,
+        "endMs": 95362
+      },
+      {
+        "text": "been",
+        "startMs": 95375,
+        "endMs": 95562
+      },
+      {
+        "text": "very",
+        "startMs": 95575,
+        "endMs": 95862
+      },
+      {
+        "text": "sick",
+        "startMs": 95875,
+        "endMs": 96212
+      },
+      {
+        "text": "Clerval",
+        "startMs": 96312,
+        "endMs": 96650
+      },
+      {
+        "text": "said",
+        "startMs": 96662,
+        "endMs": 97050
+      },
+      {
+        "text": "What",
+        "startMs": 97912,
+        "endMs": 98212
+      },
+      {
+        "text": "terrible",
+        "startMs": 98225,
+        "endMs": 98638
+      },
+      {
+        "text": "secret",
+        "startMs": 98650,
+        "endMs": 99038
+      },
+      {
+        "text": "were",
+        "startMs": 99050,
+        "endMs": 99162
+      },
+      {
+        "text": "you",
+        "startMs": 99175,
+        "endMs": 99288
+      },
+      {
+        "text": "hiding",
+        "startMs": 99300,
+        "endMs": 99800
+      },
+      {
+        "text": "Victor",
+        "startMs": 100662,
+        "endMs": 101125
+      },
+      {
+        "text": "turned",
+        "startMs": 101138,
+        "endMs": 101412
+      },
+      {
+        "text": "his",
+        "startMs": 101425,
+        "endMs": 101588
+      },
+      {
+        "text": "face",
+        "startMs": 101600,
+        "endMs": 101888
+      },
+      {
+        "text": "to",
+        "startMs": 101900,
+        "endMs": 101988
+      },
+      {
+        "text": "the",
+        "startMs": 102000,
+        "endMs": 102112
+      },
+      {
+        "text": "wall",
+        "startMs": 102125,
+        "endMs": 102462
+      },
+      {
+        "text": "and",
+        "startMs": 102475,
+        "endMs": 102588
+      },
+      {
+        "text": "said",
+        "startMs": 102600,
+        "endMs": 102838
+      },
+      {
+        "text": "nothing",
+        "startMs": 102850,
+        "endMs": 103312
+      }
+    ]
+  }
+}

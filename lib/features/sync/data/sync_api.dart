@@ -62,19 +62,12 @@ class SyncApi {
     if (revision is! int || rawRecords is! List) {
       throw const SyncException('Réponse de synchronisation invalide.');
     }
-    return PushResult(
-      revision: revision,
-      records: _parseRecords(rawRecords),
-    );
+    return PushResult(revision: revision, records: _parseRecords(rawRecords));
   }
 
-  Future<PullResult> pull({
-    required String token,
-    required int since,
-  }) async {
-    final uri = Uri.parse('$_root/v1/sync/pull').replace(
-      queryParameters: {'since': '$since'},
-    );
+  Future<PullResult> pull({required String token, required int since}) async {
+    final uri = Uri.parse('$_root/v1/sync/pull')
+        .replace(queryParameters: {'since': '$since'});
     final response = await _send(
       () => _client.get(uri, headers: _headers(token)),
     );
@@ -85,10 +78,7 @@ class SyncApi {
     if (revision is! int || rawRecords is! List) {
       throw const SyncException('Réponse de synchronisation invalide.');
     }
-    return PullResult(
-      revision: revision,
-      records: _parseRecords(rawRecords),
-    );
+    return PullResult(revision: revision, records: _parseRecords(rawRecords));
   }
 
   List<SyncRecord> _parseRecords(List<dynamic> rawRecords) {

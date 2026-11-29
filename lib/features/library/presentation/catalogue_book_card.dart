@@ -9,8 +9,10 @@ import '../../billing/application/book_access_provider.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/catalogue.dart';
 import '../../content/presentation/content_level_badge.dart';
+import '../../downloads/application/download_providers.dart';
 import '../../downloads/presentation/book_download_control.dart';
 import '../../reading/presentation/reading_progress_provider.dart';
+import '../application/active_book_provider.dart';
 
 class CatalogueBookCard extends ConsumerWidget {
   const CatalogueBookCard({
@@ -27,6 +29,7 @@ class CatalogueBookCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final locked = ref.watch(bookAccessProvider(book.id)) == BookAccess.locked;
+    final installed = ref.watch(installedPackProvider(book.id)) != null;
     final manifest = ref.watch(bookManifestProvider(book.id)).value;
     final firstChapter = manifest == null || manifest.chapters.isEmpty
         ? null
@@ -77,14 +80,16 @@ class CatalogueBookCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    Wrap(
+                      spacing: AppSpacing.xs,
+                      runSpacing: AppSpacing.xs,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         ContentLevelBadge(level: book.level.shortLabel),
-                        const SizedBox(width: AppSpacing.xs),
-                        Icon(
-                          locked ? Icons.lock_outline : Icons.cloud_outlined,
-                          size: 16,
-                          color: scheme.onSurfaceVariant,
+                        _StatusBadge(
+                          locked: locked,
+                          embedded: book.isEmbedded,
+                          installed: installed,
                         ),
                       ],
                     ),
@@ -144,6 +149,7 @@ class CatalogueBookCard extends ConsumerWidget {
                   context.push('/paywall?source=library');
                   return;
                 }
+                ref.read(activeBookIdProvider.notifier).select(book.id);
                 context.push(
                   firstChapter == null
                       ? '/read/${book.id}'
@@ -158,12 +164,63 @@ class CatalogueBookCard extends ConsumerWidget {
               ),
             ),
           ),
-          if (!locked)
+          if (!locked && !book.isEmbedded)
             BookDownloadControl(
               bookId: book.id,
               availableVersion: book.packVersion,
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _StatusBadge extends StatelessWidget {
+  const _StatusBadge({
+    required this.locked,
+    required this.embedded,
+    required this.installed,
+  });
+
+  final bool locked;
+  final bool embedded;
+  final bool installed;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final (label, background, foreground) = locked
+        ? (
+            'Abonnement',
+            theme.colorScheme.surfaceContainerHighest,
+            theme.colorScheme.onSurfaceVariant,
+          )
+        : embedded
+        ? (
+            'Inclus',
+            theme.colorScheme.secondaryContainer,
+            theme.colorScheme.onSecondaryContainer,
+          )
+        : installed
+        ? (
+            'Téléchargé',
+            theme.colorScheme.surfaceContainerHighest,
+            theme.colorScheme.onSurfaceVariant,
+          )
+        : (
+            'À télécharger',
+            theme.colorScheme.surfaceContainerHighest,
+            theme.colorScheme.onSurfaceVariant,
+          );
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: AppRadii.pillBorder,
+      ),
+      child: Text(
+        label,
+        style: theme.textTheme.labelSmall?.copyWith(color: foreground),
       ),
     );
   }
