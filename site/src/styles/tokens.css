@@ -1,0 +1,52 @@
+/* Tokens Storylingo — source : DESIGN.md (« La salle de lecture »). */
+:root {
+  color-scheme: light;
+
+  --paper: #f7f1e6;
+  --card: #fffcf5;
+  --ink: #1b1f1d;
+  --ink-muted: #4e5249;
+  --ink-soft: #6b6f66;
+  --line: #d9cfbc;
+  --line-strong: #c8bca4;
+
+  --forest: #2f5d50;
+  --forest-deep: #234a3f;
+  --forest-ink: #10251f;
+  --sage: #d7e6dd;
+  --sage-line: #b9d2c4;
+
+  --amber: #e4a23c;
+  --amber-deep: #8a5a16;
+  --amber-soft: #f6e3c2;
+  --error: #b3261e;
+
+  --font-sans: Roboto, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue',
+    Arial, sans-serif;
+
+  --radius-card: 20px;
+  --radius-large: 24px;
+  --radius-button: 14px;
+  --radius-pill: 999px;
+
+  --step-1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1r: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --step-4: clamp(2.4rem, 5vw, 3.5rem);
+  --step-5: clamp(2.8rem, 7vw, 4.5rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 72px;
+  --space-8: 104px;
+
+  --container: 1120px;
+  --reading: 68ch;
+  --focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--forest);
+}

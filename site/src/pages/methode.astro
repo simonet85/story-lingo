@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { loadSiteContent } from '../lib/site-content';
+
+const content = loadSiteContent();
+const page = content.pages.methode;
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} intro={page.intro}>
+    <div class="header-actions">
+      <a class="button button--primary" href="/livres">Voir les livres</a>
+      <a class="button button--ghost" href="/tarifs">Comparer les offres</a>
+    </div>
+  </PageHeader>
+
+  <section class="container method" aria-labelledby="rituel">
+    <SectionHeader
+      id="rituel"
+      eyebrow="Le rituel quotidien"
+      title={content.method.title}
+      lede={content.method.body}
+    />
+    <dl class="facts">
+      {
+        content.method.facts.map((fact) => (
+          <div class="facts__item">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="timeline" aria-labelledby="semaines">
+    <div class="container">
+      <SectionHeader
+        id="semaines"
+        eyebrow="Quatre semaines"
+        title="Ce qui change, semaine après semaine"
+        lede="Le programme avance avec le livre : chaque semaine ajoute une compétence sans ajouter de temps."
+      />
+      <ol class="weeks">
+        {
+          content.method.weeks.map((week, index) => (
+            <li class="week">
+              <span class="week__index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <p class="week__label">{week.label}</p>
+                <h3>{week.title}</h3>
+                <p>{week.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="container details" aria-labelledby="details">
+    <SectionHeader
+      id="details"
+      eyebrow="Dans le lecteur"
+      title="Six détails qui rendent la lecture possible"
+      lede="Rien de décoratif : chaque élément du lecteur sert la compréhension ou la mémorisation."
+    />
+    <ul class="details__grid">
+      {
+        content.methodDetails.map((detail) => (
+          <li class="detail">
+            <h3>{detail.title}</h3>
+            <p>{detail.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container cta">
+    <div class="cta__panel">
+      <div>
+        <p class="eyebrow">Commencer</p>
+        <h2>Trois livres gratuits, dès aujourd'hui</h2>
+        <p class="lede">
+          L'application arrive sur Android et iOS. Le guide de prise en main
+          détaille la première session.
+        </p>
+      </div>
+      <div class="cta__actions">
+        <span class="button button--primary" aria-disabled="true">
+          Bientôt sur les stores
+        </span>
+        <a class="button button--ghost" href="/docs/guide/prise-en-main">
+          Lire le guide
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .method {
+    padding-block: clamp(48px, 7vw, 80px) 0;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .facts__item {
+    padding: var(--space-4);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+
+  .facts dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .facts dd {
+    margin: 6px 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .timeline {
+    margin-top: clamp(56px, 8vw, 96px);
+    padding-block: clamp(48px, 7vw, 80px);
+    background: var(--forest-ink);
+  }
+
+  .timeline :global(h2),
+  .timeline :global(.eyebrow) {
+    color: var(--paper);
+  }
+
+  .timeline :global(.eyebrow::before) {
+    background: var(--amber);
+  }
+
+  .timeline :global(.lede) {
+    color: #cfd9d1;
+  }
+
+  .weeks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    counter-reset: week;
+  }
+
+  .week {
+    position: relative;
+    padding: var(--space-4);
+    border: 1px solid #33463d;
+    border-radius: var(--radius-card);
+  }
+
+  .week__index {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: var(--space-3);
+  }
+
+  .week__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a9b8ae;
+    margin-bottom: 4px;
+  }
+
+  .week h3 {
+    color: var(--paper);
+    font-size: 1.125rem;
+    margin-bottom: 6px;
+  }
+
+  .week p {
+    color: #cfd9d1;
+    font-size: 0.9375rem;
+    margin: 0;
+  }
+
+  .details {
+    padding-block: clamp(56px, 8vw, 96px) 0;
+  }
+
+  .details__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .detail {
+    padding: var(--space-4);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    border-top: 3px solid var(--sage-line);
+  }
+
+  .detail h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .detail p {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .cta {
+    padding-block: clamp(56px, 8vw, 96px) 0;
+  }
+
+  .cta__panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--sage);
+    border: 1px solid var(--sage-line);
+    border-radius: var(--radius-large);
+  }
+
+  .cta h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin-block: var(--space-2) var(--space-3);
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 960px) {
+    .facts,
+    .weeks,
+    .details__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .facts,
+    .weeks,
+    .details__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

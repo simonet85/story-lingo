@@ -1,0 +1,119 @@
+---
+import type { Book } from '../lib/site-content';
+
+interface Props {
+  book: Book;
+  variant?: 'card' | 'hero';
+}
+
+const { book, variant = 'card' } = Astro.props;
+const compactTitle = book.title.length > 26;
+---
+
+<div
+  class:list={['cover', `cover--${book.level}`, `cover--${variant}`]}
+  role="img"
+  aria-label={`${book.title} de ${book.author}, niveau ${book.level.toUpperCase()}`}
+>
+  <span class="cover__spine" aria-hidden="true"></span>
+  <div class="cover__top" aria-hidden="true">
+    <span>Storylingo</span>
+    <span>{book.level.toUpperCase()}</span>
+  </div>
+  <p class:list={['cover__title', { 'cover__title--compact': compactTitle }]} aria-hidden="true">
+    {book.title}
+  </p>
+  <div class="cover__bottom" aria-hidden="true">
+    <span class="cover__author">{book.author}</span>
+    <span class="cover__rule"></span>
+  </div>
+</div>
+
+<style>
+  .cover {
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--line-strong);
+    padding: 7% 8% 7% 10%;
+    overflow: hidden;
+  }
+
+  .cover__spine {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5%;
+    background: rgb(255 255 255 / 0.18);
+    border-right: 1px solid rgb(0 0 0 / 0.08);
+  }
+
+  .cover--a2 {
+    background: var(--sage);
+    color: var(--forest-ink);
+  }
+
+  .cover--b1 {
+    background: var(--forest);
+    color: #f7f1e6;
+  }
+
+  .cover--b2 {
+    background: var(--forest-ink);
+    color: var(--paper);
+  }
+
+  .cover__top,
+  .cover__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: clamp(0.5rem, 3.4cqw, 0.6875rem);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.82;
+  }
+
+  .cover__title {
+    font-size: clamp(1rem, 11.5cqw, 2rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    margin-block: 0.35em;
+  }
+
+  .cover__title--compact {
+    font-size: clamp(0.875rem, 9.6cqw, 1.75rem);
+  }
+
+  .cover__author {
+    font-size: clamp(0.5625rem, 3.2cqw, 0.75rem);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-weight: 500;
+  }
+
+  .cover__rule {
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.4;
+  }
+
+  .cover--b2 .cover__rule {
+    background: var(--amber);
+    opacity: 0.9;
+  }
+
+  .cover--hero {
+    border-radius: var(--radius-large);
+    border-color: rgb(0 0 0 / 0.18);
+  }
+</style>

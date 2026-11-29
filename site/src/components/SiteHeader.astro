@@ -1,0 +1,146 @@
+---
+import Logo from './Logo.astro';
+
+const links = [
+  { href: '/methode', label: 'La méthode' },
+  { href: '/livres', label: 'Les livres' },
+  { href: '/tarifs', label: 'Tarifs' },
+  { href: '/docs', label: 'Documentation' },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href="/" aria-label="Storylingo, accueil">
+      <Logo />
+    </a>
+    <nav class="site-header__nav" aria-label="Navigation principale">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a class="site-header__cta" href="/livres">Commencer</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    min-height: 72px;
+    flex-wrap: wrap;
+    padding-block: var(--space-2);
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .site-header__nav {
+    margin-left: auto;
+  }
+
+  .site-header__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-header__nav a {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: var(--radius-pill);
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .site-header__nav a:hover {
+    color: var(--forest-deep);
+    background: var(--sage);
+  }
+
+  .site-header__nav a[aria-current='page'] {
+    color: var(--forest-ink);
+    background: var(--sage);
+    font-weight: 600;
+  }
+
+  .site-header__cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-button);
+    background: var(--forest);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .site-header__cta:hover {
+    background: var(--forest-deep);
+    color: #fff;
+  }
+
+  @media (max-width: 860px) {
+    .site-header__inner {
+      gap: var(--space-3);
+      min-height: 64px;
+    }
+
+    .site-header__nav {
+      order: 3;
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .site-header__nav ul {
+      gap: 2px;
+    }
+
+    .site-header__nav a {
+      padding: 6px 10px;
+      font-size: 0.875rem;
+    }
+
+    .site-header__cta {
+      margin-left: auto;
+      min-height: 40px;
+      padding: 0 14px;
+      font-size: 0.875rem;
+    }
+  }
+</style>

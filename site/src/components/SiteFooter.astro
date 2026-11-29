@@ -1,0 +1,155 @@
+---
+import Logo from './Logo.astro';
+import { loadSiteContent } from '../lib/site-content';
+
+const content = loadSiteContent();
+const year = new Date().getFullYear();
+const columns = [
+  {
+    title: 'Découvrir',
+    links: [
+      { href: '/methode', label: 'La méthode' },
+      { href: '/livres', label: 'Les six livres' },
+      { href: '/tarifs', label: 'Tarifs' },
+    ],
+  },
+  {
+    title: 'Documentation',
+    links: [
+      { href: '/docs', label: 'Tous les guides' },
+      { href: '/docs/guide/prise-en-main', label: 'Prise en main' },
+      { href: '/docs/tech/catalogue-api', label: 'API catalogue' },
+    ],
+  },
+  {
+    title: 'Informations',
+    links: [
+      { href: '/legal/confidentialite', label: 'Confidentialité' },
+      { href: '/legal/cgu', label: "Conditions d'utilisation" },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="site-footer__brand-link" href="/" aria-label="Storylingo, accueil">
+          <Logo size={32} />
+        </a>
+        <p>{content.site.tagline}</p>
+        <p class="site-footer__notice">{content.site.storeNotice}</p>
+      </div>
+      {
+        columns.map((column) => (
+          <nav aria-label={column.title}>
+            <h2>{column.title}</h2>
+            <ul>
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+    <div class="site-footer__baseline">
+      <p>© {year} Storylingo. Textes de référence du domaine public, adaptés par niveau.</p>
+      <p>Site statique, sans cookie ni traceur.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: var(--space-5);
+    padding-block: var(--space-6) var(--space-5);
+  }
+
+  .site-footer__brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: var(--space-3);
+  }
+
+  .site-footer__brand p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    max-width: 32ch;
+  }
+
+  .site-footer__notice {
+    margin-top: var(--space-2) !important;
+    font-size: 0.875rem !important;
+    color: var(--ink-soft) !important;
+  }
+
+  .site-footer h2 {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-3);
+  }
+
+  .site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .site-footer ul a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .site-footer ul a:hover {
+    color: var(--forest-deep);
+    text-decoration: underline;
+  }
+
+  .site-footer__baseline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+
+  .site-footer__baseline p {
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

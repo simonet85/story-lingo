@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { loadSiteContent } from '../../lib/site-content';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const content = loadSiteContent();
+export const getStaticPaths = (() => {
+  const legal = loadSiteContent().legal;
+  const pages = {
+    confidentialite: legal.confidentialite,
+    cgu: legal.cgu,
+  };
+  return Object.entries(pages).map(([slug, page]) => ({
+    params: { page: slug },
+    props: { page },
+  }));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const updated = new Intl.DateTimeFormat('fr-FR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(new Date(content.legal.updated));
+
+const jsonLd = [
+  breadcrumbJsonLd(Astro.site!, [
+    { name: 'Accueil', href: '/' },
+    { name: page.title, href: `/legal/${Astro.params.page}` },
+  ]),
+];
+---
+
+<BaseLayout title={page.title} description={page.description} jsonLd={jsonLd}>
+  <PageHeader eyebrow="Informations légales" title={page.title} intro={page.intro}>
+    <p class="updated">Dernière mise à jour : {updated}</p>
+  </PageHeader>
+
+  <div class="container legal">
+    <div class="prose">
+      {
+        page.sections.map((section) => (
+          <>
+            <h2>{section.title}</h2>
+            <p>{section.body}</p>
+          </>
+        ))
+      }
+      <h2>Contact</h2>
+      <p>
+        Pour toute question sur ces conditions ou sur tes données, l'adresse de
+        contact de l'éditeur sera publiée à la mise en ligne du service.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .updated {
+    margin-top: var(--space-4);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .legal {
+    padding-block: clamp(40px, 6vw, 72px) 0;
+  }
+</style>

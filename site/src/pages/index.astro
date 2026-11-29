@@ -1,0 +1,755 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookCover from '../components/BookCover.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import {
+  featuredBook,
+  formatPrice,
+  loadSiteContent,
+  levelLabel,
+} from '../lib/site-content';
+import {
+  organizationJsonLd,
+  softwareApplicationJsonLd,
+  webSiteJsonLd,
+} from '../lib/seo';
+
+const content = loadSiteContent();
+const book = featuredBook(content);
+const siteUrl = Astro.site!;
+const premium = content.pricing.premium;
+
+const jsonLd = [
+  organizationJsonLd(siteUrl, content),
+  webSiteJsonLd(siteUrl, content),
+  softwareApplicationJsonLd(siteUrl, content),
+];
+---
+
+<BaseLayout
+  title={content.pages.home.title}
+  description={content.site.description}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">{content.hero.eyebrow}</p>
+        <h1>
+          {content.hero.titleLead} <em>{content.hero.titleEmphasis}</em>{content.hero.titleTail}
+        </h1>
+        <p class="lede">{content.hero.body}</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href={content.hero.primaryCta.href}>
+            {content.hero.primaryCta.label}
+          </a>
+          <a class="button button--ghost" href={content.hero.secondaryCta.href}>
+            {content.hero.secondaryCta.label}
+          </a>
+        </div>
+        <p class="hero__note">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M3 8.5 6.2 11.5 13 4.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+          {content.hero.note}
+        </p>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <div class="session">
+          <p class="session__kicker">Aujourd'hui · session guidée</p>
+          <p class="session__book">{book.titleFr}</p>
+          <ul class="session__steps">
+            <li>
+              <span class="session__num">01</span>
+              <span class="session__label">Lire</span>
+              <span class="session__detail">Chapitre 3</span>
+              <span class="session__bar"><i></i></span>
+            </li>
+            <li>
+              <span class="session__num">02</span>
+              <span class="session__label">Écouter</span>
+              <span class="session__detail">6 min · 1,0×</span>
+              <span class="session__bar"><i></i></span>
+            </li>
+            <li>
+              <span class="session__num">03</span>
+              <span class="session__label">Réviser</span>
+              <span class="session__detail">6 mots</span>
+              <span class="session__bar"><i></i></span>
+            </li>
+          </ul>
+        </div>
+        <div class="hero__cover">
+          <BookCover book={book} variant="hero" />
+        </div>
+        <span class="hero__ribbon">28 jours</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="gestures container" aria-labelledby="gestes">
+    <SectionHeader
+      id="gestes"
+      eyebrow={content.sections.gestures.eyebrow}
+      title={content.sections.gestures.title}
+      lede={content.sections.gestures.lede}
+    />
+    <ol class="gestures__list">
+      {
+        content.gestures.map((gesture, index) => (
+          <li class="gesture">
+            <span class="gesture__index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3>{gesture.title}</h3>
+            <p>{gesture.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="days">
+    <div class="container days__grid">
+      <div class="days__intro">
+        <SectionHeader
+          eyebrow="Le parcours"
+          title={content.method.title}
+          lede={content.method.body}
+        />
+        <dl class="facts">
+          {
+            content.method.facts.map((fact) => (
+              <div class="facts__item">
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a class="button button--ghost" href="/methode">Voir la méthode en détail</a>
+      </div>
+      <ol class="weeks">
+        {
+          content.method.weeks.map((week) => (
+            <li class="week">
+              <p class="week__label">{week.label}</p>
+              <h3>{week.title}</h3>
+              <p>{week.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="catalogue container" aria-labelledby="catalogue">
+    <SectionHeader
+      id="catalogue"
+      eyebrow={content.sections.catalogue.eyebrow}
+      title={content.sections.catalogue.title}
+      lede={content.sections.catalogue.lede}
+    />
+    <ul class="catalogue__grid">
+      {
+        content.books.map((item) => (
+          <li class="catalogue__item">
+            <a class="catalogue__link" href={`/livres#livre-${item.id}`}>
+              <BookCover book={item} />
+              <span class="catalogue__title">{item.titleFr}</span>
+              <span class="catalogue__meta">
+                {levelLabel(item.level)} · {item.isFree ? 'Gratuit' : 'Premium'}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="catalogue__footer">
+      <p>
+        {content.sections.catalogue.footer}
+        {' '}L'offre démarre à
+        {formatPrice(premium.monthly, premium.currency)}
+        par mois.
+      </p>
+      <a class="button button--ghost" href="/livres">Parcourir les livres</a>
+    </div>
+  </section>
+
+  <section class="docs-teaser">
+    <div class="container docs-teaser__card">
+      <div>
+        <p class="eyebrow">{content.sections.docsTeaser.eyebrow}</p>
+        <h2>{content.sections.docsTeaser.title}</h2>
+        <p>{content.sections.docsTeaser.body}</p>
+      </div>
+      <div class="docs-teaser__links">
+        {
+          content.sections.docsTeaser.links.map((link) => (
+            <a href={link.href}>
+              <span>{link.kicker}</span>
+              {link.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="closing container">
+    <div class="closing__panel">
+      <div>
+        <p class="eyebrow">{content.sections.closing.eyebrow}</p>
+        <h2>{content.sections.closing.title}</h2>
+        <p class="lede">{content.sections.closing.body}</p>
+      </div>
+      <div class="closing__actions">
+        <span class="button button--primary" aria-disabled="true">
+          {content.sections.closing.primaryLabel}
+        </span>
+        <a
+          class="button button--ghost"
+          href={content.sections.closing.secondaryCta.href}
+        >
+          {content.sections.closing.secondaryCta.label}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(48px, 7vw, 96px) clamp(56px, 8vw, 104px);
+    background:
+      radial-gradient(
+        1200px 520px at 82% 8%,
+        rgb(215 230 221 / 0.75),
+        transparent 62%
+      ),
+      var(--paper);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 72px);
+  }
+
+  .hero h1 {
+    font-size: var(--step-5);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-block: var(--space-4) var(--space-4);
+    max-width: 15ch;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--forest);
+    background: linear-gradient(transparent 64%, var(--amber-soft) 64%);
+    padding-inline: 0.06em;
+  }
+
+  .hero .lede {
+    max-width: 46ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .hero__note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: var(--space-4);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .hero__note svg {
+    color: var(--forest);
+  }
+
+  .hero__art {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    min-height: 430px;
+  }
+
+  .session {
+    position: absolute;
+    top: 8%;
+    right: 0;
+    width: min(100%, 350px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-large);
+    padding: var(--space-4);
+    transform: rotate(3.5deg);
+  }
+
+  .session__kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+  }
+
+  .session__book {
+    font-weight: 700;
+    font-size: 1.0625rem;
+    margin-block: 6px var(--space-3);
+  }
+
+  .session__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .session__steps li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 4px 10px;
+    font-size: 0.875rem;
+  }
+
+  .session__num {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--forest);
+    letter-spacing: 0.06em;
+  }
+
+  .session__label {
+    font-weight: 600;
+  }
+
+  .session__detail {
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+  }
+
+  .session__bar {
+    grid-column: 2 / -1;
+    display: block;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--sage);
+    overflow: hidden;
+  }
+
+  .session__bar i {
+    display: block;
+    height: 100%;
+    background: var(--forest);
+    border-radius: inherit;
+  }
+
+  .session__steps li:nth-child(1) .session__bar i {
+    width: 72%;
+  }
+
+  .session__steps li:nth-child(2) .session__bar i {
+    width: 48%;
+  }
+
+  .session__steps li:nth-child(3) .session__bar i {
+    width: 24%;
+  }
+
+  .hero__cover {
+    position: relative;
+    z-index: 1;
+    width: min(58%, 250px);
+    margin-top: 26%;
+    margin-right: auto;
+    margin-left: 4%;
+    transform: rotate(-4deg);
+  }
+
+  .hero__ribbon {
+    position: absolute;
+    right: 12%;
+    bottom: 6%;
+    background: var(--amber);
+    color: var(--forest-ink);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    transform: rotate(-2deg);
+  }
+
+  .gestures {
+    padding-block: clamp(56px, 8vw, 96px) 0;
+  }
+
+  .gestures__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .gesture {
+    position: relative;
+    padding: var(--space-5) var(--space-4) var(--space-4);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+
+  .gesture__index {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--amber-deep);
+    line-height: 1;
+    margin-bottom: var(--space-3);
+  }
+
+  .gesture h3 {
+    font-size: var(--step-1r);
+    margin-bottom: 8px;
+  }
+
+  .gesture p {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .days {
+    margin-top: clamp(56px, 8vw, 96px);
+    padding-block: clamp(48px, 7vw, 80px);
+    background: var(--forest-ink);
+    color: var(--paper);
+  }
+
+  .days :global(h2),
+  .days :global(.eyebrow) {
+    color: var(--paper);
+  }
+
+  .days :global(.eyebrow::before) {
+    background: var(--amber);
+  }
+
+  .days :global(.lede) {
+    color: #cfd9d1;
+  }
+
+  .days__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: 0 0 var(--space-5);
+  }
+
+  .facts__item {
+    padding: var(--space-3);
+    border: 1px solid #33463d;
+    border-radius: var(--radius-card);
+  }
+
+  .facts dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a9b8ae;
+  }
+
+  .facts dd {
+    margin: 4px 0 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--paper);
+  }
+
+  .days :global(.button--ghost) {
+    border-color: #46594f;
+    color: var(--paper);
+  }
+
+  .days :global(.button--ghost:hover) {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  .weeks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  .week {
+    position: relative;
+    padding: 0 0 var(--space-5) var(--space-5);
+    border-left: 1px solid #33463d;
+  }
+
+  .week::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+
+  .week:last-child {
+    padding-bottom: 0;
+  }
+
+  .week__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+
+  .week h3 {
+    font-size: 1.125rem;
+    color: var(--paper);
+    margin-bottom: 4px;
+  }
+
+  .week p {
+    color: #cfd9d1;
+    font-size: 0.95rem;
+  }
+
+  .catalogue {
+    padding-block: clamp(56px, 8vw, 96px) 0;
+  }
+
+  .catalogue__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .catalogue__link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .catalogue__link:hover .catalogue__title {
+    color: var(--forest-deep);
+    text-decoration: underline;
+  }
+
+  .catalogue__title {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .catalogue__meta {
+    margin-top: auto;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .catalogue__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .catalogue__footer p {
+    max-width: 52ch;
+    color: var(--ink-muted);
+  }
+
+  .docs-teaser {
+    margin-top: clamp(56px, 8vw, 96px);
+  }
+
+  .docs-teaser__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--sage);
+    border: 1px solid var(--sage-line);
+    border-radius: var(--radius-large);
+  }
+
+  .docs-teaser h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin-block: var(--space-2) var(--space-3);
+    max-width: 22ch;
+  }
+
+  .docs-teaser p {
+    color: var(--forest-ink);
+    max-width: 48ch;
+  }
+
+  .docs-teaser__links {
+    display: grid;
+    gap: var(--space-2);
+    align-content: center;
+  }
+
+  .docs-teaser__links a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px 12px;
+    padding: var(--space-3);
+    background: var(--card);
+    border: 1px solid var(--sage-line);
+    border-radius: var(--radius-button);
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--forest-ink);
+  }
+
+  .docs-teaser__links a span:first-child {
+    grid-column: 1 / -1;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--forest);
+  }
+
+  .docs-teaser__links a:hover {
+    border-color: var(--forest);
+  }
+
+  .closing {
+    padding-block: clamp(56px, 8vw, 96px) 0;
+  }
+
+  .closing__panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-large);
+  }
+
+  .closing h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin-block: var(--space-2) var(--space-3);
+  }
+
+  .closing .lede {
+    max-width: 48ch;
+  }
+
+  .closing__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 960px) {
+    .hero__grid,
+    .days__grid,
+    .docs-teaser__card {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__art {
+      min-height: 380px;
+      max-width: 520px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .catalogue__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--space-5);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .gestures__list {
+      grid-template-columns: 1fr;
+    }
+
+    .session {
+      right: 4%;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .hero__art {
+      min-height: 330px;
+    }
+
+    .hero__cover {
+      width: min(64%, 190px);
+    }
+
+    .catalogue__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .facts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

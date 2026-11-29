@@ -1,0 +1,35 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 36 } = Astro.props;
+---
+
+<span class="logo" aria-hidden="true">
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <rect width="40" height="40" rx="11" fill="#2F5D50"></rect>
+    <path
+      d="M9 12.5c3.6-1.6 7.2-1.4 10.4 1.1v16.2c-3.2-2.1-6.8-2.3-10.4-.9V12.5Z"
+      fill="#F7F1E6"></path>
+    <path
+      d="M31 12.5c-3.6-1.6-7.2-1.4-10.4 1.1v16.2c3.2-2.1 6.8-2.3 10.4-.9V12.5Z"
+      fill="#FFFCF5"></path>
+    <path d="M19.4 13.6h1.4v16.2h-1.4V13.6Z" fill="#D7E6DD"></path>
+    <path d="M26.6 8.5h3.2v10.8l-1.6-1.4-1.6 1.4V8.5Z" fill="#E4A23C"></path>
+  </svg>
+</span>
+<span class="logo__word">Storylingo</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .logo__word {
+    font-weight: 700;
+    font-size: 1.1875rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+</style>

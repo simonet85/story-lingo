@@ -1,0 +1,358 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+interface NavEntry {
+  id: string;
+  title: string;
+  section: 'guide' | 'tech';
+}
+
+interface Props {
+  title: string;
+  description: string;
+  sectionLabel: string;
+  entries: NavEntry[];
+  currentId: string;
+  headings: { depth: number; slug: string; text: string }[];
+  prev?: NavEntry;
+  next?: NavEntry;
+}
+
+const {
+  title,
+  description,
+  sectionLabel,
+  entries,
+  currentId,
+  headings,
+  prev,
+  next,
+} = Astro.props;
+
+const groups = [
+  { label: 'Guides', section: 'guide', items: entries.filter((entry) => entry.section === 'guide') },
+  { label: 'Technique', section: 'tech', items: entries.filter((entry) => entry.section === 'tech') },
+] as const;
+const currentSection = entries.find((entry) => entry.id === currentId)?.section;
+const toc = headings.filter((heading) => heading.depth <= 3);
+const jsonLd = [
+  {
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    inLanguage: 'fr',
+    url: new URL(Astro.url.pathname, Astro.site).toString(),
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'Storylingo',
+      url: new URL('/', Astro.site).toString(),
+    },
+  },
+  breadcrumbJsonLd(Astro.site!, [
+    { name: 'Accueil', href: '/' },
+    { name: 'Documentation', href: '/docs' },
+    { name: title, href: Astro.url.pathname },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="container docs-shell">
+    <aside class="docs-sidebar" aria-label="Sommaire de la documentation">
+      <a class="docs-sidebar__home" href="/docs">Documentation</a>
+      <nav class="docs-nav" aria-label="Pages de la documentation">
+        {
+          groups.map((group) => (
+            <div
+              class:list={[
+                'docs-nav__group',
+                { 'docs-nav__group--current': group.section === currentSection },
+              ]}
+            >
+              <p class="docs-nav__label">{group.label}</p>
+              <ul>
+                {group.items.map((entry) => (
+                  <li>
+                    <a
+                      href={`/docs/${entry.id}`}
+                      aria-current={entry.id === currentId ? 'page' : undefined}
+                    >
+                      {entry.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </aside>
+
+    <article class="docs-article">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="/">Accueil</a></li>
+          <li><a href="/docs">Documentation</a></li>
+          <li aria-current="page">{sectionLabel}</li>
+        </ol>
+      </nav>
+      <slot />
+      <nav class="docs-pager" aria-label="Pages voisines">
+        {
+          prev ? (
+            <a class="docs-pager__link" href={`/docs/${prev.id}`}>
+              <span>← Précédent</span>
+              {prev.title}
+            </a>
+          ) : (
+            <span></span>
+          )
+        }
+        {
+          next ? (
+            <a class="docs-pager__link docs-pager__link--next" href={`/docs/${next.id}`}>
+              <span>Suivant →</span>
+              {next.title}
+            </a>
+          ) : (
+            <span></span>
+          )
+        }
+      </nav>
+    </article>
+
+    {
+      toc.length > 1 && (
+        <aside class="docs-toc" aria-label="Sur cette page">
+          <p class="docs-toc__label">Sur cette page</p>
+          <ul>
+            {toc.map((heading) => (
+              <li class:list={{ 'docs-toc__sub': heading.depth === 3 }}>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .docs-shell {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 200px;
+    gap: clamp(24px, 4vw, 56px);
+    padding-block: clamp(32px, 5vw, 56px) 0;
+    align-items: start;
+  }
+
+  .docs-sidebar {
+    position: sticky;
+    top: 96px;
+    font-size: 0.9rem;
+  }
+
+  .docs-sidebar__home {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    margin-bottom: var(--space-3);
+  }
+
+  .docs-nav__label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-block: var(--space-3) var(--space-2);
+  }
+
+  .docs-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .docs-nav a {
+    display: block;
+    padding: 5px 8px;
+    border-radius: 8px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+
+  .docs-nav a:hover {
+    background: var(--sage);
+    color: var(--forest-ink);
+  }
+
+  .docs-nav a[aria-current='page'] {
+    background: var(--sage);
+    color: var(--forest-ink);
+    font-weight: 600;
+  }
+
+  .docs-article {
+    min-width: 0;
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .breadcrumb li + li::before {
+    content: '/';
+    margin-right: 6px;
+    color: var(--line-strong);
+  }
+
+  .breadcrumb a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .docs-article :global(h1) {
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+    letter-spacing: -0.025em;
+    margin-bottom: var(--space-4);
+  }
+
+  .docs-article :global(.prose) {
+    max-width: 72ch;
+  }
+
+  .docs-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .docs-pager__link {
+    display: grid;
+    gap: 2px;
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-button);
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .docs-pager__link span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .docs-pager__link:hover {
+    border-color: var(--forest);
+    color: var(--forest-deep);
+  }
+
+  .docs-pager__link--next {
+    text-align: right;
+  }
+
+  .docs-toc {
+    position: sticky;
+    top: 96px;
+    font-size: 0.8125rem;
+  }
+
+  .docs-toc__label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-2);
+  }
+
+  .docs-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    border-left: 1px solid var(--line);
+  }
+
+  .docs-toc a {
+    display: block;
+    padding-left: var(--space-3);
+    color: var(--ink-muted);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+
+  .docs-toc a:hover {
+    color: var(--forest-deep);
+  }
+
+  .docs-toc__sub a {
+    padding-left: calc(var(--space-3) + 10px);
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 1100px) {
+    .docs-shell {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .docs-toc {
+      display: none;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .docs-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .docs-sidebar {
+      position: static;
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .docs-nav__group:not(.docs-nav__group--current) {
+      display: none;
+    }
+
+    .docs-nav__group--current ul {
+      grid-template-columns: 1fr 1fr;
+      gap: 2px var(--space-3);
+    }
+  }
+
+  @media (max-width: 460px) {
+    .docs-nav__group--current ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

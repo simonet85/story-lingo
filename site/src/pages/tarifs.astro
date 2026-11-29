@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import PriceCard from '../components/PriceCard.astro';
+import { formatPrice, loadSiteContent } from '../lib/site-content';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/seo';
+
+const content = loadSiteContent();
+const page = content.pages.tarifs;
+const { free, premium } = content.pricing;
+const siteUrl = Astro.site!;
+
+const jsonLd = [
+  faqJsonLd(content.faq),
+  breadcrumbJsonLd(siteUrl, [
+    { name: 'Accueil', href: '/' },
+    { name: 'Tarifs', href: '/tarifs' },
+  ]),
+];
+---
+
+<BaseLayout title={page.title} description={page.description} jsonLd={jsonLd}>
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} intro={page.intro} />
+
+  <section class="container plans" aria-labelledby="offres">
+    <h2 class="visually-hidden" id="offres">Les deux offres</h2>
+    <div class="plans__grid">
+      <PriceCard
+        label={free.label}
+        summary={free.summary}
+        features={free.features}
+        cta={free.cta}
+        variant="free"
+      >
+        <p slot="price" class="price-main">
+          <strong>{free.price} {premium.currency}</strong>
+          <span>{free.period}</span>
+        </p>
+      </PriceCard>
+
+      <div id="premium">
+        <PriceCard
+          label={premium.label}
+          summary={premium.summary}
+          features={premium.features}
+          cta={premium.cta}
+          variant="premium"
+          note={premium.note}
+        >
+          <div slot="price" class="price-main price-main--premium">
+            <p>
+              <strong>{formatPrice(premium.monthly, premium.currency)}</strong>
+              <span>par mois</span>
+            </p>
+            <p>
+              <strong>{formatPrice(premium.yearly, premium.currency)}</strong>
+              <span>par an</span>
+            </p>
+          </div>
+        </PriceCard>
+      </div>
+    </div>
+    <p class="plans__note">{page.note}</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq">
+    <div class="container faq__inner">
+      <SectionHeader id="faq" eyebrow="Questions" title={page.faqTitle} />
+      <ul class="faq__list">
+        {
+          content.faq.map((entry) => (
+            <li>
+              <details>
+                <summary>{entry.question}</summary>
+                <p>{entry.answer}</p>
+              </details>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="container cta">
+    <div class="cta__panel">
+      <div>
+        <p class="eyebrow">Pour commencer</p>
+        <h2>Les trois livres gratuits n'attendent pas l'abonnement</h2>
+        <p class="lede">
+          Le parcours et la documentation sont consultables dès maintenant.
+        </p>
+      </div>
+      <div class="cta__actions">
+        <a class="button button--primary" href="/livres">Voir les livres</a>
+        <a class="button button--ghost" href="/docs/guide/prise-en-main">
+          Lire le guide
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .plans {
+    padding-block: clamp(48px, 7vw, 80px) 0;
+  }
+
+  .plans__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+
+  .plans__grid > div {
+    display: flex;
+  }
+
+  .plans__grid > div :global(.price-card) {
+    width: 100%;
+  }
+
+  #premium {
+    scroll-margin-top: 110px;
+  }
+
+  .price-main {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    padding-block: var(--space-2) var(--space-3);
+    border-block: 1px solid var(--line);
+  }
+
+  .price-main strong {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .price-main span {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .price-main--premium {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .price-main--premium p {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .price-main--premium p strong {
+    font-size: 1.75rem;
+  }
+
+  .plans__note {
+    margin-top: var(--space-4);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    max-width: 72ch;
+  }
+
+  .faq {
+    margin-top: clamp(56px, 8vw, 96px);
+    padding-block: clamp(48px, 7vw, 80px);
+    background: var(--card);
+    border-block: 1px solid var(--line);
+  }
+
+  .faq__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .faq__inner :global(.section-header) {
+    margin-bottom: 0;
+  }
+
+  .faq__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .faq__list details {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-button);
+    background: var(--paper);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .faq__list summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .faq__list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__list summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    color: var(--forest);
+    line-height: 1;
+    flex: none;
+  }
+
+  .faq__list details[open] summary::after {
+    content: '−';
+  }
+
+  .faq__list details p {
+    margin-top: var(--space-3);
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .cta {
+    padding-block: clamp(56px, 8vw, 96px) 0;
+  }
+
+  .cta__panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--sage);
+    border: 1px solid var(--sage-line);
+    border-radius: var(--radius-large);
+  }
+
+  .cta h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin-block: var(--space-2) var(--space-3);
+    max-width: 28ch;
+  }
+
+  .cta .lede {
+    color: var(--forest-ink);
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 860px) {
+    .plans__grid,
+    .faq__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

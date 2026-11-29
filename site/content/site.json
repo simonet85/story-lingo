@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "site": {
+    "name": "Storylingo",
+    "lang": "fr",
+    "tagline": "Améliore ton anglais en 28 jours avec des livres adaptés.",
+    "description": "Lis, écoute et révise des classiques adaptés à ton niveau, 7 à 10 minutes par jour. Un parcours guidé de 28 jours pour reprendre confiance en anglais.",
+    "appWebUrl": null,
+    "stores": {
+      "android": "soon",
+      "ios": "soon"
+    },
+    "storeNotice": "Bientôt sur les stores. Le référencement est en cours.",
+    "contactEmail": null
+  },
+  "hero": {
+    "eyebrow": "Lire, écouter, réviser",
+    "titleLead": "L'anglais s'apprend",
+    "titleEmphasis": "par l'histoire",
+    "titleTail": ", pas par l'exercice.",
+    "body": "Storylingo adapte des classiques à ton niveau. Chaque jour, une session de 7 à 10 minutes : un chapitre, son audio synchronisé au mot près, et les mots à réviser.",
+    "primaryCta": {
+      "label": "Découvrir la méthode",
+      "href": "/methode"
+    },
+    "secondaryCta": {
+      "label": "Voir les six livres",
+      "href": "/livres"
+    },
+    "note": "Trois livres gratuits, sans compte, hors-ligne."
+  },
+  "sections": {
+    "gestures": {
+      "eyebrow": "Trois gestes, une session",
+      "title": "Lire, écouter, réviser : la boucle complète en moins de dix minutes",
+      "lede": "Chaque session tient dans une pause. Le texte, l'audio et les mots travaillent ensemble, sur le même chapitre."
+    },
+    "catalogue": {
+      "eyebrow": "La bibliothèque",
+      "title": "Six classiques adaptés, de A2 à B2",
+      "lede": "Trois livres gratuits pour démarrer, trois livres premium pour continuer. Chaque texte est réécrit pour son niveau et lu par une voix native.",
+      "footer": "L'offre Premium ouvre les trois livres payants, les téléchargements et les révisions complètes."
+    },
+    "docsTeaser": {
+      "eyebrow": "Mode d'emploi",
+      "title": "Comprendre l'app, le catalogue et le serveur",
+      "body": "Les guides couvrent la prise en main, les niveaux et le hors-ligne. La partie technique décrit le format des packs, l'API catalogue et l'installation du serveur.",
+      "links": [
+        {
+          "kicker": "Guide",
+          "label": "Prise en main",
+          "href": "/docs/guide/prise-en-main"
+        },
+        {
+          "kicker": "Technique",
+          "label": "API catalogue",
+          "href": "/docs/tech/catalogue-api"
+        },
+        {
+          "kicker": "Index",
+          "label": "Toute la documentation",
+          "href": "/docs"
+        }
+      ]
+    },
+    "closing": {
+      "eyebrow": "Bientôt disponible",
+      "title": "Le premier chapitre t'attend",
+      "body": "Storylingo arrive sur Android et iOS. En attendant l'ouverture des stores, la méthode et la documentation sont en ligne.",
+      "primaryLabel": "Bientôt sur les stores",
+      "secondaryCta": {
+        "label": "Lire le guide",
+        "href": "/docs/guide/prise-en-main"
+      }
+    }
+  },
+  "gestures": [
+    {
+      "id": "lire",
+      "title": "Lire",
+      "body": "Un chapitre par jour, dans un texte anglais adapté à ton niveau. Le dictionnaire s'ouvre au tap sur un mot, sans quitter la page."
+    },
+    {
+      "id": "ecouter",
+      "title": "Écouter",
+      "body": "Le même texte en audio natif, surligné au mot près. Vitesse réglable de 0,8× à 1,5× pour suivre à ton rythme."
+    },
+    {
+      "id": "reviser",
+      "title": "Réviser",
+      "body": "Les mots rencontrés dans l'intrigue reviennent en flashcards, selon une répétition espacée qui respecte ton emploi du temps."
+    }
+  ],
+  "method": {
+    "title": "Un seul objectif par jour, pendant 28 jours",
+    "body": "Le programme tient sur quatre semaines. Chaque session dure 7 à 10 minutes : un chapitre, une écoute, une révision. Une journée manquée ne casse rien : la série est protégée et le parcours attend.",
+    "weeks": [
+      {
+        "label": "Semaine 1",
+        "title": "Prendre le rythme",
+        "body": "Le premier livre démarre. Les mots récurrents se mettent en place et la session devient un réflexe."
+      },
+      {
+        "label": "Semaine 2",
+        "title": "Lire sans traduire",
+        "body": "Le vocabulaire revient dans les révisions. Les phrases s'enchaînent sans détour par le français."
+      },
+      {
+        "label": "Semaine 3",
+        "title": "Suivre l'audio",
+        "body": "L'écoute synchronisée porte la compréhension orale. Tu reconnais les mots avant de les relire."
+      },
+      {
+        "label": "Semaine 4",
+        "title": "Terminer son livre",
+        "body": "Le dernier chapitre se lit d'une traite. Le premier livre terminé en anglais ouvre le suivant."
+      }
+    ],
+    "facts": [
+      {
+        "label": "Durée d'une session",
+        "value": "7 à 10 min"
+      },
+      {
+        "label": "Parcours",
+        "value": "28 jours"
+      },
+      {
+        "label": "Niveaux",
+        "value": "A2 à B2"
+      },
+      {
+        "label": "Hors-ligne",
+        "value": "Complet"
+      }
+    ]
+  },
+  "methodDetails": [
+    {
+      "title": "Lecture immersive",
+      "body": "Le lecteur propose trois modes : Lire, Écouter, Lire + Écouter. Le texte reste au centre, sans publicité, sans fil d'actualité."
+    },
+    {
+      "title": "Écoute synchronisée",
+      "body": "L'audio natif suit le texte au mot près. La vitesse se règle de 0,8× à 1,5×, et le surlignage garde la place dans le paragraphe."
+    },
+    {
+      "title": "Dictionnaire au tap",
+      "body": "Un mot inconnu ? Le dictionnaire s'ouvre sans quitter la page. Le mot est ajouté à ta liste de révision avec sa phrase d'origine."
+    },
+    {
+      "title": "Révision espacée",
+      "body": "Les mots reviennent en flashcards selon une répétition espacée locale. Chaque carte montre la phrase du livre pour garder le contexte."
+    },
+    {
+      "title": "Hors-ligne complet",
+      "body": "Texte, audio et révisions sont stockés sur l'appareil. Une session dans les transports fonctionne sans réseau."
+    },
+    {
+      "title": "Série protégée",
+      "body": "Une journée manquée ne remet rien à zéro. La série se protège et le programme reprend au chapitre suivant, sans pénalité."
+    }
+  ],
+  "books": [
+    {
+      "id": "sleepy-hollow-a2",
+      "title": "The Legend of Sleepy Hollow",
+      "titleFr": "La Légende de Sleepy Hollow",
+      "author": "Washington Irving",
+      "level": "a2",
+      "genres": ["mystery", "gothic"],
+      "minutes": 18,
+      "isFree": true,
+      "description": "Ichabod Crane, un maître d'école curieux, arrive dans une vallée paisible que l'on dit hantée par un cavalier sans tête."
+    },
+    {
+      "id": "wizard-oz-a2",
+      "title": "The Wonderful Wizard of Oz",
+      "titleFr": "Le Magicien d'Oz",
+      "author": "L. Frank Baum",
+      "level": "a2",
+      "genres": ["fantasy", "adventure"],
+      "minutes": 15,
+      "isFree": false,
+      "description": "Une tornade emporte Dorothy, sa maison et son chien Toto au pays d'Oz. Sur la route de briques jaunes, elle cherche le magicien qui pourra la ramener au Kansas."
+    },
+    {
+      "id": "speckled-band-b1",
+      "title": "The Speckled Band",
+      "titleFr": "La Bande mouchetée",
+      "author": "Arthur Conan Doyle",
+      "level": "b1",
+      "genres": ["mystery", "adventure"],
+      "minutes": 18,
+      "isFree": true,
+      "description": "Helen Stoner redoute la nuit : sa sœur jumelle est morte en murmurant « la bande mouchetée ». Sherlock Holmes accepte l'enquête."
+    },
+    {
+      "id": "jekyll-hyde-b1",
+      "title": "Dr Jekyll and Mr Hyde",
+      "titleFr": "Docteur Jekyll et Mister Hyde",
+      "author": "Robert Louis Stevenson",
+      "level": "b1",
+      "genres": ["gothic"],
+      "minutes": 18,
+      "isFree": false,
+      "description": "À Londres, un avocat découvre qu'un homme brutal, Edward Hyde, est lié à son ami le docteur Jekyll. Derrière une porte de ruelle se cache une expérience qui sépare le bien du mal."
+    },
+    {
+      "id": "frankenstein-b2",
+      "title": "Frankenstein",
+      "titleFr": "Frankenstein",
+      "author": "Mary Shelley",
+      "level": "b2",
+      "genres": ["gothic"],
+      "minutes": 18,
+      "isFree": true,
+      "description": "À Ingolstadt, Victor Frankenstein donne la vie à une créature faite de chair morte. Rejetée par son créateur, la créature apprend à parler, à haïr et à poursuivre son auteur jusqu'aux glaces du Nord."
+    },
+    {
+      "id": "rue-morgue-b2",
+      "title": "The Murders in the Rue Morgue",
+      "titleFr": "Double assassinat dans la rue Morgue",
+      "author": "Edgar Allan Poe",
+      "level": "b2",
+      "genres": ["mystery"],
+      "minutes": 18,
+      "isFree": false,
+      "description": "À Paris, deux femmes sont tuées dans une chambre fermée de l'intérieur. Les voisins ont entendu deux voix, dont une dans une langue inconnue. Dupin, amateur de logique, reprend l'enquête."
+    }
+  ],
+  "featuredBookId": "speckled-band-b1",
+  "pricing": {
+    "free": {
+      "label": "Gratuit",
+      "price": "0",
+      "period": "pour toujours",
+      "summary": "Trois livres complets pour commencer le parcours.",
+      "features": [
+        "Trois livres adaptés : A2, B1 et B2",
+        "Lecture, écoute synchronisée et révisions",
+        "Progression conservée hors-ligne"
+      ],
+      "cta": {
+        "label": "Commencer gratuitement",
+        "href": "/livres"
+      }
+    },
+    "premium": {
+      "label": "Premium",
+      "monthly": 3500,
+      "yearly": 30000,
+      "currency": "FCFA",
+      "period": "par mois ou par an",
+      "summary": "La bibliothèque complète, les téléchargements et les révisions étendues.",
+      "features": [
+        "Les six livres, dont trois premium",
+        "Téléchargement des livres et audios",
+        "Révisions et statistiques complètes",
+        "Synchronisation entre le téléphone et le web"
+      ],
+      "cta": {
+        "label": "Disponible à la sortie",
+        "href": "/tarifs#premium"
+      },
+      "note": "Tarifs indicatifs, à confirmer à la mise en ligne. Le paiement se fait dans l'application, jamais sur ce site."
+    }
+  },
+  "faq": [
+    {
+      "question": "Faut-il un compte pour commencer ?",
+      "answer": "Non. Les trois livres gratuits se lisent sans compte. Un compte sert à synchroniser la progression entre le téléphone et le web."
+    },
+    {
+      "question": "Quel niveau faut-il avoir ?",
+      "answer": "Le catalogue couvre A2, B1 et B2. Un test court au démarrage propose un niveau de départ, modifiable à tout moment."
+    },
+    {
+      "question": "La lecture fonctionne-t-elle hors-ligne ?",
+      "answer": "Oui. Texte, audio et révisions sont stockés sur l'appareil. La synchronisation reprend quand le réseau revient."
+    },
+    {
+      "question": "Comment le paiement fonctionne-t-il ?",
+      "answer": "Le paiement se fait dans l'application, via les stores ou, selon le pays, le mobile money. Aucun paiement n'est demandé sur ce site."
+    }
+  ],
+  "pages": {
+    "home": {
+      "title": "Storylingo — L'anglais s'apprend par l'histoire"
+    },
+    "methode": {
+      "title": "La méthode Storylingo en 28 jours",
+      "description": "Un chapitre par jour, l'audio synchronisé et les mots à réviser : la méthode Storylingo tient en 7 à 10 minutes quotidiennes pendant 28 jours.",
+      "eyebrow": "La méthode",
+      "heading": "Vingt-huit jours, un livre, trois gestes",
+      "intro": "Pas de leçon de grammaire ni de série d'exercices : tu lis une histoire qui te tient, à ton niveau, et tu en gardes les mots. Le programme organise tout le reste."
+    },
+    "livres": {
+      "title": "Les six livres du catalogue",
+      "description": "Six classiques adaptés en anglais, du niveau A2 au B2 : Sleepy Hollow, Le Magicien d'Oz, Sherlock Holmes, Jekyll et Hyde, Frankenstein, la rue Morgue.",
+      "eyebrow": "Le catalogue",
+      "heading": "Un livre pour chaque niveau",
+      "intro": "Chaque livre est réécrit pour son niveau, découpé en trois chapitres d'environ six minutes et lu par une voix native. Les trois titres marqués Gratuit sont inclus sans compte.",
+      "levelLegend": [
+        {
+          "level": "a2",
+          "label": "A2 — Faux débutant",
+          "body": "Phrases courtes, vocabulaire fréquent : de quoi lire sans dictionnaire à chaque ligne."
+        },
+        {
+          "level": "b1",
+          "label": "B1 — Intermédiaire",
+          "body": "Intrigues plus denses, expressions courantes : le passage vers la lecture autonome."
+        },
+        {
+          "level": "b2",
+          "label": "B2 — Avancé",
+          "body": "Textes plus riches, ironie et descriptions : la lecture d'un classique sans adaptation visible."
+        }
+      ]
+    },
+    "tarifs": {
+      "title": "Tarifs de Storylingo",
+      "description": "Trois livres gratuits pour commencer. L'offre Premium, à 3 500 FCFA par mois ou 30 000 FCFA par an, ouvre la bibliothèque complète et les téléchargements.",
+      "eyebrow": "Tarifs",
+      "heading": "Gratuit pour commencer, Premium pour continuer",
+      "intro": "Le gratuit couvre trois livres complets. Le Premium ouvre les trois autres titres, les téléchargements et les révisions complètes. Le paiement se fait dans l'application.",
+      "faqTitle": "Questions fréquentes",
+      "note": "Les tarifs affichés sont indicatifs et seront confirmés à la mise en ligne. Aucun paiement n'est possible depuis ce site. Les abonnements se gèrent dans l'application, via les stores ou le mobile money selon le pays."
+    },
+    "docs": {
+      "title": "Documentation Storylingo",
+      "description": "Guides utilisateur et documentation technique Storylingo : prise en main, niveaux, lecture, vocabulaire, hors-ligne, packs de contenu, API et serveur.",
+      "eyebrow": "Documentation",
+      "heading": "Guides et documentation technique",
+      "intro": "Deux parcours : les guides pour utiliser l'application, et la documentation technique pour les packs de contenu, l'API catalogue et le serveur.",
+      "sections": [
+        {
+          "id": "guide",
+          "eyebrow": "Guide",
+          "label": "Guides utilisateur",
+          "intro": "Prise en main, niveaux, lecture, vocabulaire, hors-ligne et compte."
+        },
+        {
+          "id": "tech",
+          "eyebrow": "Technique",
+          "label": "Documentation technique",
+          "intro": "Packs de contenu, API catalogue, serveur et builds."
+        }
+      ]
+    }
+  },
+  "legal": {
+    "updated": "2026-11-29",
+    "confidentialite": {
+      "title": "Confidentialité",
+      "description": "Politique de confidentialité de Storylingo : données stockées sur l'appareil, statistiques anonymes opt-in, aucun cookie sur ce site.",
+      "intro": "Storylingo est conçu pour fonctionner sans collecter de données personnelles superflues. Cette page décrit ce qui est stocké, où, et comment le supprimer.",
+      "sections": [
+        {
+          "title": "Sur ce site",
+          "body": "Le site vitrine est statique : aucun cookie, aucun traceur, aucun formulaire. Les journaux du serveur d'hébergement peuvent conserver des données techniques de connexion (adresse IP, date) pour la sécurité, sans usage publicitaire."
+        },
+        {
+          "title": "Dans l'application",
+          "body": "La progression de lecture, les positions et les révisions sont stockées sur l'appareil et fonctionnent hors-ligne. Sans compte, ces données restent locales. Avec un compte, elles sont synchronisées pour retrouver ta progression sur un autre appareil."
+        },
+        {
+          "title": "Statistiques d'usage",
+          "body": "Les statistiques sont anonymes, pseudonymes et désactivées par défaut. Elles ne contiennent ni téléphone, ni nom, ni texte lu. Tu peux les refuser ou les couper à tout moment dans les réglages."
+        },
+        {
+          "title": "Suppression",
+          "body": "Désinstaller l'application supprime les données locales. La suppression d'un compte efface les données synchronisées côté serveur. Une demande peut aussi être adressée à l'éditeur."
+        }
+      ]
+    },
+    "cgu": {
+      "title": "Conditions d'utilisation",
+      "description": "Conditions d'utilisation de Storylingo : usage personnel, contenu adapté sous licence, abonnements et responsabilités.",
+      "intro": "Ces conditions encadrent l'utilisation de l'application Storylingo et de ce site. Elles seront complétées à la mise en ligne (éditeur, contact, droit applicable).",
+      "sections": [
+        {
+          "title": "Objet",
+          "body": "Storylingo propose des classiques de la littérature anglaise adaptés par niveau, avec audio synchronisé et révisions de vocabulaire, dans un parcours de 28 jours."
+        },
+        {
+          "title": "Accès et contenu",
+          "body": "Les textes adaptés sont fournis pour un usage personnel d'apprentissage. Les œuvres d'origine appartiennent au domaine public ; les adaptations, les enregistrements et l'interface sont protégés."
+        },
+        {
+          "title": "Abonnements",
+          "body": "L'offre Premium est vendue dans l'application, via les stores ou le mobile money selon le pays. Les prix affichés ici sont indicatifs. La gestion et l'annulation de l'abonnement se font depuis le compte de l'utilisateur."
+        },
+        {
+          "title": "Disponibilité et responsabilité",
+          "body": "Le service peut évoluer ou être interrompu, notamment pendant la phase de lancement. L'application est fournie en l'état, sans garantie de résultat sur un niveau de langue."
+        }
+      ]
+    }
+  }
+}

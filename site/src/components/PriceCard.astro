@@ -1,0 +1,120 @@
+---
+interface Props {
+  label: string;
+  summary: string;
+  features: string[];
+  cta: { label: string; href: string };
+  variant?: 'free' | 'premium';
+  note?: string;
+}
+
+const { label, summary, features, cta, variant = 'free', note } = Astro.props;
+---
+
+<article class:list={['price-card', `price-card--${variant}`]}>
+  <header class="price-card__head">
+    <p class="price-card__label">{label}</p>
+    <h3>{summary}</h3>
+  </header>
+  <div class="price-card__price">
+    <slot name="price" />
+  </div>
+  <ul class="price-card__features">
+    {
+      features.map((feature) => (
+        <li>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M3 8.5 6.2 11.5 13 4.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          {feature}
+        </li>
+      ))
+    }
+  </ul>
+  <a class:list={['button', variant === 'premium' ? 'button--primary' : 'button--ghost']} href={cta.href}>
+    {cta.label}
+  </a>
+  {note && <p class="price-card__note">{note}</p>}
+</article>
+
+<style>
+  .price-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+    padding: var(--space-5);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-large);
+  }
+
+  .price-card--premium {
+    border-color: var(--forest);
+    background: linear-gradient(180deg, var(--sage) 0%, var(--card) 46%);
+  }
+
+  .price-card__label {
+    font-size: var(--step-1);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+    margin-bottom: var(--space-2);
+  }
+
+  .price-card--premium .price-card__label {
+    color: var(--forest-deep);
+  }
+
+  .price-card h3 {
+    font-size: var(--step-1r);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .price-card__price:empty {
+    display: none;
+  }
+
+  .price-card__features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .price-card__features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .price-card__features svg {
+    flex: none;
+    margin-top: 4px;
+    color: var(--forest);
+  }
+
+  .price-card .button {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  .price-card__note {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+</style>

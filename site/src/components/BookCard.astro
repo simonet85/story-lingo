@@ -1,0 +1,101 @@
+---
+import BookCover from './BookCover.astro';
+import {
+  genreLabel,
+  levelLabel,
+  type Book,
+} from '../lib/site-content';
+
+interface Props {
+  book: Book;
+}
+
+const { book } = Astro.props;
+---
+
+<article class="book-card">
+  <BookCover book={book} />
+  <div class="book-card__body">
+    <div class="book-card__meta">
+      <span class:list={['pill', book.isFree ? 'pill--free' : 'pill--premium']}>
+        {book.isFree ? 'Gratuit' : 'Premium'}
+      </span>
+      <span class="book-card__level">Niveau {levelLabel(book.level)}</span>
+      <span class="book-card__dot" aria-hidden="true"></span>
+      <span>{book.minutes} min</span>
+    </div>
+    <h3 class="book-card__title">{book.titleFr}</h3>
+    <p class="book-card__author">{book.author}</p>
+    <p class="book-card__desc">{book.description}</p>
+    <p class="book-card__genres">
+      {book.genres.map((genre) => genreLabel(genre)).join(' · ')}
+    </p>
+  </div>
+</article>
+
+<style>
+  .book-card {
+    display: grid;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-3);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+
+  .book-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 4px 4px;
+  }
+
+  .book-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+
+  .book-card__level {
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .book-card__dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .book-card__title {
+    font-size: var(--step-1r);
+    margin-top: 2px;
+  }
+
+  .book-card__author {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .book-card__desc {
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin-top: 2px;
+  }
+
+  .book-card__genres {
+    margin-top: auto;
+    padding-top: var(--space-2);
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+</style>

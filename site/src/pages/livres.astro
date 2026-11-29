@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import BookCard from '../components/BookCard.astro';
+import { levelLabel, loadSiteContent } from '../lib/site-content';
+import { bookListJsonLd, breadcrumbJsonLd } from '../lib/seo';
+
+const content = loadSiteContent();
+const page = content.pages.livres;
+const siteUrl = Astro.site!;
+
+const jsonLd = [
+  bookListJsonLd(siteUrl, content.books),
+  breadcrumbJsonLd(siteUrl, [
+    { name: 'Accueil', href: '/' },
+    { name: 'Les livres', href: '/livres' },
+  ]),
+];
+
+const freeBooks = content.books.filter((book) => book.isFree);
+const premiumBooks = content.books.filter((book) => !book.isFree);
+---
+
+<BaseLayout title={page.title} description={page.description} jsonLd={jsonLd}>
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} intro={page.intro}>
+    <p class="summary">
+      <span class="pill pill--free">{freeBooks.length} gratuits</span>
+      <span class="pill pill--premium">{premiumBooks.length} premium</span>
+      <span class="summary__note">
+        Chaque livre : trois chapitres d'environ six minutes.
+      </span>
+    </p>
+  </PageHeader>
+
+  <section class="container legend" aria-labelledby="niveaux">
+    <SectionHeader
+      id="niveaux"
+      eyebrow="Les niveaux"
+      title="A2, B1, B2 : trois marches, pas trois vitesses"
+      lede="Le niveau décrit la langue du texte, jamais la difficulté de l'intrigue. On peut choisir un niveau plus confortable pour prendre confiance."
+    />
+    <ul class="legend__grid">
+      {
+        page.levelLegend.map((entry) => (
+          <li class="legend__item">
+            <span class="legend__level" aria-hidden="true">
+              {levelLabel(entry.level)}
+            </span>
+            <h3>{entry.label}</h3>
+            <p>{entry.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container library" aria-labelledby="catalogue">
+    <SectionHeader
+      id="catalogue"
+      eyebrow="Les six titres"
+      title="Classiques adaptés, du plus accessible au plus dense"
+      lede="Textes du domaine public, réécrits pour chaque niveau et enregistrés par une voix native."
+    />
+    <ul class="library__grid">
+      {
+        content.books.map((book) => (
+          <li id={`livre-${book.id}`}>
+            <BookCard book={book} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container cta">
+    <div class="cta__panel">
+      <div>
+        <p class="eyebrow">Accès</p>
+        <h2>Trois livres inclus, les trois autres en Premium</h2>
+        <p class="lede">
+          Le gratuit couvre un livre par niveau. Le Premium ouvre les trois
+          titres restants et les téléchargements.
+        </p>
+      </div>
+      <div class="cta__actions">
+        <a class="button button--primary" href="/tarifs">Voir les tarifs</a>
+        <a class="button button--ghost" href="/methode">Comprendre la méthode</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .summary__note {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .legend {
+    padding-block: clamp(48px, 7vw, 80px) 0;
+  }
+
+  .legend__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .legend__item {
+    padding: var(--space-4);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+
+  .legend__level {
+    display: inline-block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+    margin-bottom: var(--space-2);
+  }
+
+  .legend__item h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .legend__item p {
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+  }
+
+  .library {
+    padding-block: clamp(56px, 8vw, 96px) 0;
+  }
+
+  .library__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .library__grid > li {
+    scroll-margin-top: 110px;
+  }
+
+  .cta {
+    padding-block: clamp(56px, 8vw, 96px) 0;
+  }
+
+  .cta__panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--sage);
+    border: 1px solid var(--sage-line);
+    border-radius: var(--radius-large);
+  }
+
+  .cta h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin-block: var(--space-2) var(--space-3);
+    max-width: 24ch;
+  }
+
+  .cta .lede {
+    color: var(--forest-ink);
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 960px) {
+    .legend__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .library__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .library__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
