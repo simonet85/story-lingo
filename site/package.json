@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:site": "node scripts/check-site.mjs",
+    "check:api": "node scripts/check-site-api.mjs",
     "og": "node scripts/generate-og.mjs"
   },
   "dependencies": {

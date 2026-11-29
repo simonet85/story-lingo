@@ -29,6 +29,7 @@ from sqlalchemy.orm import Session
 from ..config import Settings
 from ..models import Book
 from ..packs import (
+    INTEREST_IDS,
     LEVELS,
     PackError,
     archive_pack,
@@ -36,7 +37,9 @@ from ..packs import (
     pack_folder,
     publish_pack,
     read_manifest,
+    validate_genres,
 )
+from ..site_content import load_settings as load_site_settings
 from .auth import (
     SESSION_COOKIE,
     SESSION_TTL_SECONDS,
@@ -50,6 +53,19 @@ router = APIRouter(prefix="/admin", tags=["admin"], include_in_schema=False)
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 
 MAX_ARCHIVE_ENTRIES = 2000
+
+INTEREST_LABELS = {
+    "mystery": "Mystère",
+    "adventure": "Aventure",
+    "gothic": "Gothique",
+    "fantasy": "Fantastique",
+    "satire": "Satire",
+    "history": "Histoire",
+}
+GENRE_OPTIONS = [
+    {"id": genre, "label": INTEREST_LABELS[genre]}
+    for genre in sorted(INTEREST_IDS)
+]
 
 
 class UploadTooLarge(PackError):
@@ -225,6 +241,7 @@ def books_page(
     book: str | None = None,
 ):
     records = session_db.scalars(select(Book).order_by(Book.id)).all()
+    featured = load_site_settings(session_db).get("featuredBookId")
     books = [
         {
             "id": record.id,
@@ -234,6 +251,7 @@ def books_page(
             "pack_version": record.pack_version,
             "chapter_count": record.chapter_count,
             "is_free": record.is_free,
+            "featured": record.id == featured,
             "updated_at": _format_updated(record.updated_at),
         }
         for record in records
@@ -291,7 +309,7 @@ def _book_view(book: Book) -> dict:
     }
 
 
-def _book_form(book: Book) -> dict[str, str]:
+def _book_form(book: Book) -> dict[str, str | list[str]]:
     return {
         "title": book.title,
         "title_fr": book.title_fr,
@@ -299,6 +317,7 @@ def _book_form(book: Book) -> dict[str, str]:
         "level": book.level,
         "description_fr": book.description_fr,
         "access": "free" if book.is_free else "paid",
+        "genres": book_genres(book),
     }
 
 
@@ -346,7 +365,7 @@ def _render_edit(
     request: Request,
     session: AdminSession,
     book: Book,
-    form: dict[str, str],
+    form: dict[str, object],
     error: str | None,
     *,
     status_code: int = 400,
@@ -359,6 +378,7 @@ def _render_edit(
             "book": _book_view(book),
             "form": form,
             "error": error,
+            "genre_options": GENRE_OPTIONS,
         },
         status_code=status_code,
     )
@@ -391,6 +411,7 @@ def edit_book_page(
             "book": _book_view(book),
             "form": _book_form(book),
             "error": None,
+            "genre_options": GENRE_OPTIONS,
         },
         status_code=200,
     )
@@ -410,6 +431,7 @@ def edit_book(
     level: str = Form(""),
     description_fr: str = Form(""),
     access: str = Form("free"),
+    genres: list[str] = Form(default=[]),
 ):
     _check_csrf(session, csrf)
     book = _book_or_404(session_db, book_id)
@@ -420,6 +442,7 @@ def edit_book(
         "level": level,
         "description_fr": description_fr,
         "access": access,
+        "genres": genres,
     }
     try:
         if access not in {"free", "paid"}:
@@ -437,7 +460,12 @@ def edit_book(
             raise ValueError(
                 "Niveau invalide : utilisez a2, b1 ou b2."
             )
-    except ValueError as error:
+        if not genres:
+            raise ValueError("Choisissez au moins un genre.")
+        if any(genre not in INTEREST_IDS for genre in genres):
+            raise ValueError("Genre invalide.")
+        selected_genres = validate_genres(genres)
+    except (ValueError, PackError) as error:
         return _render_edit(request, session, book, form, str(error))
 
     try:
@@ -458,6 +486,7 @@ def edit_book(
         manifest_path = source / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest.update(fields)
+        manifest["genres"] = selected_genres
         manifest_path.write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",

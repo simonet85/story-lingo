@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Pages du site{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <h1>Pages du site</h1>
+      <p class="page-sub">
+        Le contenu vitrine édité ici est publié sur <code>/v1/site</code>.
+        Les brouillons et les pages archivées restent privés.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href="/admin/site/reglages">
+        {{ icon('settings', 17) }} Réglages
+      </a>
+      <a class="btn btn-primary" href="/admin/site/new">
+        {{ icon('plus', 17) }} Nouvelle page
+      </a>
+    </div>
+  </header>
+
+  {% if notice %}
+  <p class="notice" role="status">{{ icon('check', 18) }}<span>{{ notice }}</span></p>
+  {% endif %}
+
+  <section class="stats" aria-label="Indicateurs du contenu">
+    <article class="stat">
+      <span class="stat-icon">{{ icon('pages', 18) }}</span>
+      <p class="stat-value">{{ stats.total }}</p>
+      <p class="stat-label">Pages actives</p>
+      <p class="stat-meta">Hors archives</p>
+    </article>
+    <article class="stat">
+      <span class="stat-icon">{{ icon('send', 18) }}</span>
+      <p class="stat-value">{{ stats.published }}</p>
+      <p class="stat-label">Publiées</p>
+      <p class="stat-meta">Servies par /v1/site</p>
+    </article>
+    <article class="stat">
+      <span class="stat-icon">{{ icon('file', 18) }}</span>
+      <p class="stat-value">{{ stats.draft }}</p>
+      <p class="stat-label">Brouillons</p>
+      <p class="stat-meta">Non exportés</p>
+    </article>
+    <article class="stat">
+      <span class="stat-icon">{{ icon('archive', 18) }}</span>
+      <p class="stat-value">{{ stats.archived }}</p>
+      <p class="stat-label">Archivées</p>
+      <p class="stat-meta">Restaurables</p>
+    </article>
+  </section>
+
+  <section class="panel" aria-labelledby="pages-title">
+    <header class="panel-head">
+      <div>
+        <h2 id="pages-title">Contenu vitrine</h2>
+        <p class="panel-sub">
+          {{ pages|length }} page{{ 's' if pages|length != 1 }}
+          affichée{{ 's' if pages|length != 1 }}
+        </p>
+      </div>
+      <form method="get" action="/admin/site" class="filter-bar" role="search">
+        <label class="search">
+          {{ icon('search', 16) }}
+          <span class="sr-only">Rechercher une page</span>
+          <input type="search" name="q" value="{{ query }}"
+                 autocomplete="off" placeholder="Titre ou slug…">
+        </label>
+        <label class="sr-only" for="status-filter">Filtrer par statut</label>
+        <select id="status-filter" name="status">
+          <option value="all"{% if status == 'all' %} selected{% endif %}>Tous les statuts</option>
+          <option value="published"{% if status == 'published' %} selected{% endif %}>Publiées</option>
+          <option value="draft"{% if status == 'draft' %} selected{% endif %}>Brouillons</option>
+          <option value="archived"{% if status == 'archived' %} selected{% endif %}>Archivées</option>
+        </select>
+        <button class="btn btn-secondary btn-small" type="submit">Filtrer</button>
+      </form>
+    </header>
+
+    {% if pages %}
+    <div class="table-wrap">
+      <table class="books">
+        <thead>
+          <tr>
+            <th scope="col">Page</th>
+            <th scope="col">Statut</th>
+            <th scope="col" class="num">Blocs</th>
+            <th scope="col">Mise à jour</th>
+            <th scope="col" class="right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for page in pages %}
+          <tr>
+            <td class="cell-book">
+              <a class="book-title" href="/admin/site/{{ page.slug }}">{{ page.title }}</a>
+              <span class="book-fr">{{ page.meta_description or 'Sans méta-description' }}</span>
+              <span class="book-meta-line"><code class="book-id">{{ page.slug }}</code></span>
+            </td>
+            <td data-label="Statut">
+              {% if page.archived %}
+              <span class="badge badge-archived">Archivée</span>
+              {% elif page.status == 'published' %}
+              <span class="badge badge-published">Publiée</span>
+              {% else %}
+              <span class="badge badge-draft">Brouillon</span>
+              {% endif %}
+            </td>
+            <td class="num" data-label="Blocs">{{ page.block_count }}</td>
+            <td class="cell-date" data-label="Mise à jour">
+              {{ page.updated_at }}<br>
+              <span class="book-fr">{{ page.updated_by }} · v{{ page.version }}</span>
+            </td>
+            <td class="cell-actions" data-label="Actions">
+              <div class="row-actions">
+              <a class="btn btn-secondary btn-small" href="/admin/site/{{ page.slug }}">Modifier</a>
+              {% if page.archived %}
+              <form method="post" action="/admin/site/{{ page.slug }}/restore" class="inline-form">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <button type="submit" class="btn btn-toggle-free btn-small">
+                  Restaurer
+                </button>
+              </form>
+              {% else %}
+              <form method="post"
+                    action="/admin/site/{{ page.slug }}/{{ 'unpublish' if page.status == 'published' else 'publish' }}"
+                    class="inline-form">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <button type="submit" class="btn btn-small {{ 'btn-toggle-paid' if page.status == 'published' else 'btn-toggle-free' }}">
+                  {{ 'Dépublier' if page.status == 'published' else 'Publier' }}
+                </button>
+              </form>
+              <form method="post" action="/admin/site/{{ page.slug }}/duplicate" class="inline-form">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <button type="submit" class="btn btn-secondary btn-small">Dupliquer</button>
+              </form>
+              <form method="post" action="/admin/site/{{ page.slug }}/archive" class="inline-form"
+                    onsubmit="return confirm('Archiver cette page ? Elle ne sera plus servie par l’API.');">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <button type="submit" class="btn btn-small btn-danger">Archiver</button>
+              </form>
+              {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty">
+      <span class="empty-icon">{{ icon('pages', 24) }}</span>
+      <h3>
+        {% if query or status != 'all' %}
+        Aucune page ne correspond à ce filtre
+        {% else %}
+        Aucune page pour l'instant
+        {% endif %}
+      </h3>
+      <p>
+        Créez une page avec des blocs typés (hero, texte, cartes, FAQ, image),
+        puis publiez-la pour l'exposer sur <code>/v1/site</code>.
+      </p>
+      <a class="btn btn-primary" href="/admin/site/new">
+        {{ icon('plus', 17) }} Nouvelle page
+      </a>
+    </div>
+    {% endif %}
+  </section>
+{% endblock %}

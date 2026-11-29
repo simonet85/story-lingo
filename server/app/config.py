@@ -41,6 +41,8 @@ class Settings:
     admin_token: str | None = None
     admin_session_secret: str | None = None
     admin_max_upload_bytes: int = 200 * 1024 * 1024
+    admin_max_media_bytes: int = 8 * 1024 * 1024
+    media_dir: Path = DEFAULT_ROOT / "server" / "media"
 
     @classmethod
     def from_env(cls, root: Path | None = None) -> Settings:
@@ -90,5 +92,11 @@ class Settings:
             ),
             admin_max_upload_bytes=(
                 _env_int("STORYLINGO_ADMIN_MAX_UPLOAD_MB", 200) * 1024 * 1024
+            ),
+            admin_max_media_bytes=(
+                _env_int("STORYLINGO_ADMIN_MAX_MEDIA_MB", 8) * 1024 * 1024
+            ),
+            media_dir=Path(
+                os.getenv("STORYLINGO_MEDIA_DIR", root / "server" / "media")
             ),
         )

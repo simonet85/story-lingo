@@ -90,7 +90,12 @@
             <td class="cell-book">
               <a class="book-title" href="/admin/books/{{ book.id }}">{{ book.title }}</a>
               <span class="book-fr">{{ book.title_fr }}</span>
-              <code class="book-id">{{ book.id }}</code>
+              <span class="book-meta-line">
+                <code class="book-id">{{ book.id }}</code>
+                {% if book.featured %}
+                <span class="pill pill-featured">À la une</span>
+                {% endif %}
+              </span>
             </td>
             <td data-label="Niveau"><span class="level">{{ book.level|upper }}</span></td>
             <td class="num" data-label="Chapitres">{{ book.chapter_count }}</td>

@@ -6,8 +6,8 @@ from pathlib import Path
 from server.app.models import Book
 
 
-def edit_payload(csrf: str, **overrides) -> dict[str, str]:
-    data = {
+def edit_payload(csrf: str, **overrides) -> dict[str, object]:
+    data: dict[str, object] = {
         "csrf": csrf,
         "title": "Demo Book Revised",
         "title_fr": "Livre révisé",
@@ -15,6 +15,7 @@ def edit_payload(csrf: str, **overrides) -> dict[str, str]:
         "level": "B1",
         "description_fr": "Description révisée.",
         "access": "paid",
+        "genres": ["mystery"],
     }
     data.update(overrides)
     return data
@@ -57,6 +58,7 @@ def test_edit_updates_database_manifest_and_catalogue(
     assert entry["level"] == "b1"
     assert entry["descriptionFr"] == "Description révisée."
     assert entry["isFree"] is False
+    assert entry["genres"] == ["mystery"]
 
     manifest = admin_client.get("/v1/books/demo-book").json()
     assert manifest["title"] == "Demo Book Revised"
@@ -125,6 +127,18 @@ def test_edit_rejects_an_invalid_level(admin_client, admin_csrf):
         book for book in catalogue["books"] if book["id"] == "demo-book"
     )
     assert entry["level"] == "a2"
+
+
+def test_edit_rejects_an_unknown_genre(admin_client, admin_csrf):
+    response = edit(admin_client, admin_csrf, genres=["unknown"])
+    assert response.status_code == 400
+    assert "Genre invalide" in response.text
+
+
+def test_edit_requires_at_least_one_genre(admin_client, admin_csrf):
+    response = edit(admin_client, admin_csrf, genres=[])
+    assert response.status_code == 400
+    assert "Choisissez au moins un genre." in response.text
 
 
 def test_edit_returns_404_for_an_unknown_book(admin_client, admin_csrf):

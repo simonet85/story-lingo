@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Réglages du site{% endblock %}
+{% block content %}
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <a href="/admin/site">Pages du site</a>
+    <span aria-hidden="true">/</span>
+    <span>Réglages</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>Réglages du site</h1>
+      <p class="page-sub">
+        Tarifs affichés, état des boutons stores, livre mis en avant et image
+        de partage. Ces valeurs sont publiées sur <code>/v1/site</code>.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href="/v1/site" target="_blank" rel="noreferrer">
+        {{ icon('eye', 17) }} Voir l'export
+      </a>
+    </div>
+  </header>
+
+  {% if notice %}
+  <p class="notice" role="status">{{ icon('check', 18) }}<span>{{ notice }}</span></p>
+  {% endif %}
+  {% if error %}
+  <p class="error" role="alert">{{ icon('alert', 18) }}<span>{{ error }}</span></p>
+  {% endif %}
+
+  <form method="post" action="/admin/site/reglages" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+
+    <section class="panel form stack" aria-labelledby="identity-title">
+      <h2 id="identity-title">Identité</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="site-name">Nom du site</label>
+          <input id="site-name" name="site_name" type="text" maxlength="80"
+                 value="{{ form.site_name }}" required>
+        </div>
+        <div class="field">
+          <label for="tagline">Accroche</label>
+          <input id="tagline" name="tagline" type="text" maxlength="200"
+                 value="{{ form.tagline }}" required>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel form stack" aria-labelledby="app-title">
+      <h2 id="app-title">Application et boutons</h2>
+      <div class="field">
+        <label for="app-web-url">URL de l'app web</label>
+        <input id="app-web-url" name="app_web_url" type="text" maxlength="300"
+               value="{{ form.app_web_url }}" placeholder="https://app.storylingo.example">
+        <p class="hint">Facultative. Laissez vide tant que l'app web n'est pas en ligne.</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="store-android">Bouton Android</label>
+          <select id="store-android" name="store_android">
+            <option value="soon"{% if form.store_android == 'soon' %} selected{% endif %}>Bientôt disponible</option>
+            <option value="live"{% if form.store_android == 'live' %} selected{% endif %}>Actif</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="store-ios">Bouton iOS</label>
+          <select id="store-ios" name="store_ios">
+            <option value="soon"{% if form.store_ios == 'soon' %} selected{% endif %}>Bientôt disponible</option>
+            <option value="live"{% if form.store_ios == 'live' %} selected{% endif %}>Actif</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="store-notice">Message des stores</label>
+        <input id="store-notice" name="store_notice" type="text" maxlength="200"
+               value="{{ form.store_notice }}">
+      </div>
+      <div class="field">
+        <label for="contact-email">E-mail de contact</label>
+        <input id="contact-email" name="contact_email" type="email" maxlength="200"
+               value="{{ form.contact_email }}">
+        <p class="hint">Facultatif. Aucune adresse personnelle n'est publiée par défaut.</p>
+      </div>
+    </section>
+
+    <section class="panel form stack" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Tarifs affichés</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="price-monthly">Prix mensuel</label>
+          <input id="price-monthly" name="price_monthly" type="number" min="0"
+                 max="10000000" step="1" value="{{ form.price_monthly }}" required>
+        </div>
+        <div class="field">
+          <label for="price-yearly">Prix annuel</label>
+          <input id="price-yearly" name="price_yearly" type="number" min="0"
+                 max="10000000" step="1" value="{{ form.price_yearly }}" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="price-currency">Devise</label>
+        <input id="price-currency" name="price_currency" type="text" maxlength="8"
+               value="{{ form.price_currency }}" required>
+      </div>
+      <div class="field">
+        <label for="price-note">Note tarifaire</label>
+        <textarea id="price-note" name="price_note" rows="3" maxlength="300">{{ form.price_note }}</textarea>
+      </div>
+    </section>
+
+    <section class="panel form stack" aria-labelledby="featured-title">
+      <h2 id="featured-title">Mise en avant</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="featured-book">Livre mis en avant</label>
+          <select id="featured-book" name="featured_book_id">
+            <option value="">Aucun</option>
+            {% for book in books %}
+            <option value="{{ book.id }}"{% if form.featured_book_id == book.id %} selected{% endif %}>
+              {{ book.title }} — {{ book.title_fr }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="og-media">Image de partage (OG)</label>
+          <select id="og-media" name="og_media">
+            <option value="">Aucune</option>
+            {% for item in media %}
+            <option value="{{ item.filename }}"{% if form.og_media == item.filename %} selected{% endif %}>
+              {{ item.label }}
+            </option>
+            {% endfor %}
+          </select>
+          <p class="hint">
+            Les images viennent de la <a href="/admin/media">médiathèque</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        {{ icon('check', 17) }} Enregistrer les réglages
+      </button>
+      <a class="btn btn-ghost" href="/admin/site">Retour aux pages</a>
+    </div>
+  </form>
+{% endblock %}

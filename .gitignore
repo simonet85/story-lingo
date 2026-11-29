@@ -62,3 +62,6 @@ __pycache__/
 key.properties
 *.jks
 *.keystore
+
+# Admin media library (runtime uploads)
+/server/media/

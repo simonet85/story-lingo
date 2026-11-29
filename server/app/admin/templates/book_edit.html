@@ -68,6 +68,20 @@
       </div>
     </fieldset>
 
+    <fieldset class="stack">
+      <legend>Genres</legend>
+      <p class="hint">Les genres alimentent les filtres d'intérêts du catalogue et de la vitrine.</p>
+      <div class="check-set">
+        {% for genre in genre_options %}
+        <label class="check">
+          <input type="checkbox" name="genres" value="{{ genre.id }}"
+                 {% if genre.id in form.genres %}checked{% endif %}>
+          <span>{{ genre.label }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
     <fieldset>
       <legend>Accès</legend>
       <div class="choice-set">

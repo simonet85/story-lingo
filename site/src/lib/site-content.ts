@@ -1,4 +1,5 @@
 import siteJson from '../../content/site.json';
+import { fetchSiteExport, mergeSiteContent } from './site-api';
 
 export type BookLevel = 'a2' | 'b1' | 'b2';
 export type StoreStatus = 'soon' | 'live';
@@ -147,7 +148,18 @@ export interface SiteContent {
   };
 }
 
-const content = siteJson as SiteContent;
+const baseContent = siteJson as SiteContent;
+const apiUrl = (
+  (
+    globalThis as {
+      process?: { env?: Record<string, string | undefined> };
+    }
+  ).process?.env?.SITE_API_URL ?? ''
+).trim();
+
+const content = apiUrl
+  ? mergeSiteContent(baseContent, await fetchSiteExport(apiUrl))
+  : baseContent;
 
 export function loadSiteContent(): SiteContent {
   return content;

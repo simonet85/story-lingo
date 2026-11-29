@@ -29,6 +29,7 @@ def settings(tmp_path: Path) -> Settings:
     return Settings(
         database_url=f"sqlite:///{(tmp_path / 'api.db').as_posix()}",
         content_dir=tmp_path / "packs",
+        media_dir=tmp_path / "media",
         public_base_url=None,
         auth_secret=NATIVE_SECRET,
     )

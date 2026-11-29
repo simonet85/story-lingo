@@ -11,10 +11,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import packs
+from . import site_content
 from .access import is_subscription_active
 from .auth import require_user
 from .config import Settings
-from .models import Book, Subscription
+from .models import Book, SitePage, Subscription
 
 router = APIRouter()
 
@@ -85,6 +86,31 @@ def catalogue(request: Request, session: Session = Depends(get_session)) -> Resp
     }
     body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     etag = '"' + hashlib.sha256(body).hexdigest() + '"'
+    headers = {"ETag": etag, "Cache-Control": "public, max-age=60"}
+    incoming = request.headers.get("if-none-match")
+    if incoming and _etag_matches(incoming, etag):
+        return Response(status_code=304, headers=headers)
+    return Response(content=body, media_type="application/json", headers=headers)
+
+
+@router.get("/site")
+def site_content_export(
+    request: Request, session: Session = Depends(get_session)
+) -> Response:
+    records = session.scalars(
+        select(SitePage)
+        .where(
+            SitePage.status == "published",
+            SitePage.archived_at.is_(None),
+        )
+        .order_by(SitePage.slug)
+    ).all()
+    payload = site_content.build_export(
+        [site_content.page_export(page) for page in records],
+        site_content.load_settings(session),
+    )
+    body = site_content.canonical_bytes(payload)
+    etag = site_content.etag_for(payload)
     headers = {"ETag": etag, "Cache-Control": "public, max-age=60"}
     incoming = request.headers.get("if-none-match")
     if incoming and _etag_matches(incoming, etag):

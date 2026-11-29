@@ -2,16 +2,20 @@ from __future__ import annotations
 
 import logging
 import secrets
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from . import auth, billing, payments
 from .admin.auth import AdminAuth
 from .admin.routes import router as admin_router
+from .admin.site_routes import router as admin_site_router
 from .config import Settings
 from .db import Base, ensure_schema, make_engine, make_session_factory
+from .media_routes import router as media_router
 from .routes import router
 from .sync import router as sync_router
 
@@ -37,6 +41,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "the API restarts."
         )
     app.state.auth_verifier = auth.JwtVerifier(settings, dev_secret, native_secret)
+    app.mount(
+        "/admin/static",
+        StaticFiles(directory=str(Path(__file__).parent / "admin" / "static")),
+        name="admin-static",
+    )
     app.state.admin_auth = None
     if settings.admin_token:
         if not settings.admin_session_secret:
@@ -49,6 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             settings.admin_session_secret or secrets.token_urlsafe(32),
         )
         app.include_router(admin_router)
+        app.include_router(admin_site_router)
 
     app.add_middleware(
         CORSMiddleware,
@@ -68,6 +78,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(sync_router, prefix="/v1")
     app.include_router(billing.router, prefix="/v1")
     app.include_router(payments.router, prefix="/v1")
+    app.include_router(media_router)
 
     @app.exception_handler(Exception)
     async def unhandled_error(request: Request, error: Exception) -> JSONResponse:
