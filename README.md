@@ -16,7 +16,7 @@ Application Flutter d'apprentissage de l'anglais par lecture et écoute de class
 |---|---|
 | Nom | Storylingo |
 | Client mobile | Flutter |
-| Backend | Python FastAPI + PostgreSQL (Supabase pour DB/Auth/Storage en early stage) |
+| Backend | Python FastAPI + PostgreSQL (Supabase optionnel ; comptes email + mot de passe natifs) |
 | Stratégie de livraison | MVP offline-first : pack pilote embarqué, puis API, comptes et sync |
 
 ## Specs
@@ -42,6 +42,7 @@ Application Flutter d'apprentissage de l'anglais par lecture et écoute de class
 - Feature spec — CRUD complet du back-office (phase 14b) : [plan](specs/2026-11-23-backoffice-crud/plan.md) · [requirements](specs/2026-11-23-backoffice-crud/requirements.md) · [validation](specs/2026-11-23-backoffice-crud/validation.md)
 - Feature spec — Refonte visuelle mobile & web (phase 16a) : [plan](specs/2026-11-26-refonte-visuelle-mobile-web/plan.md) · [requirements](specs/2026-11-26-refonte-visuelle-mobile-web/requirements.md) · [validation](specs/2026-11-26-refonte-visuelle-mobile-web/validation.md)
 - Feature spec — Analytics, notifications & release (phase 16) : [plan](specs/2026-11-26-analytics-notifications-release/plan.md) · [requirements](specs/2026-11-26-analytics-notifications-release/requirements.md) · [validation](specs/2026-11-26-analytics-notifications-release/validation.md)
+- Feature spec — Comptes natifs email + mot de passe (phase 21) : [plan](specs/2026-11-30-auth-native/plan.md) · [requirements](specs/2026-11-30-auth-native/requirements.md) · [validation](specs/2026-11-30-auth-native/validation.md)
 
 ## Interface
 
@@ -138,6 +139,48 @@ factice propose « Payer » et « Annuler ». L’activation vient du webhook se
 serveur n’appelle jamais MoneyFusion et ne journalise ni téléphone ni nom.
 
 iOS, le web et les builds release restent hors périmètre de cette démo.
+
+## Comptes (email + mot de passe)
+
+Quand Supabase n'est pas configuré, l'app crée les comptes dans l'API
+Storylingo : email + mot de passe (8 caractères minimum), mot de passe
+haché avec scrypt, jeton Bearer de 30 jours. Aucun email de confirmation
+n'est envoyé. Si `SUPABASE_URL` et `SUPABASE_ANON_KEY` sont fournis, l'app
+utilise Supabase à la place ; l'API vérifie alors ses JWT comme avant.
+
+Pour que les sessions survivent à un redémarrage du serveur, définir un
+secret stable avant de lancer l'API (sinon un secret éphémère est généré
+et les jetons natifs tombent au redémarrage) :
+
+```bash
+export STORYLINGO_AUTH_SECRET="$(.venv-server/Scripts/python.exe -c \
+  'import secrets; print(secrets.token_urlsafe(32))')"
+```
+
+Inscription puis vérification du jeton :
+
+```bash
+TOKEN=$(curl -s -X POST http://127.0.0.1:8000/v1/auth/register \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"reader@example.com","password":"correct horse"}' \
+  | .venv-server/Scripts/python.exe -c \
+    "import json,sys; print(json.load(sys.stdin)['accessToken'])")
+
+curl -s -H "Authorization: Bearer $TOKEN" \
+  http://127.0.0.1:8000/v1/auth/me
+```
+
+Reconnexion (autre session ou après redémarrage) :
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"reader@example.com","password":"correct horse"}'
+```
+
+Un email déjà inscrit renvoie 409 ; un mot de passe faux ou un email
+inconnu renvoie le même 401. `STORYLINGO_DEV_AUTH=1` reste utile pour les
+vérifications curl de `dev-grant`, mais l'app ne l'utilise plus.
 
 ## Build release Android
 

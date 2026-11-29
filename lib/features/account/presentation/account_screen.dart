@@ -5,7 +5,6 @@ import '../../../core/router/route_titles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
 import '../../shell/presentation/storylingo_app_bar.dart';
-import '../domain/auth_session.dart';
 import 'auth_provider.dart';
 
 class AccountScreen extends ConsumerStatefulWidget {
@@ -32,10 +31,10 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final auth = ref.watch(authControllerProvider);
-    final mode = ref.watch(authModeProvider);
     final api = ref.watch(authApiProvider);
-    final configProblem = mode == AuthMode.dev && !api.devEnabled
-        ? 'Renseignez API_BASE_URL au lancement pour utiliser le mode dev.'
+    final configProblem = !api.apiEnabled
+        ? 'Renseignez API_BASE_URL au lancement pour vous connecter ou '
+              'créer un compte.'
         : null;
     final busy = auth.isBusy;
 
@@ -50,19 +49,14 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               padding: const EdgeInsets.all(AppSpacing.lg),
               children: [
                 Text(
-                  mode == AuthMode.dev
-                      ? 'Mode développement'
-                      : 'Se connecter à Storylingo',
+                  'Se connecter à Storylingo',
                   style: theme.textTheme.headlineSmall,
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  mode == AuthMode.dev
-                      ? 'L’API locale délivre un jeton de test. Aucun mot de '
-                            'passe n’est demandé et aucune donnée personnelle '
-                            'n’est stockée sur le serveur.'
-                      : 'Connectez-vous pour retrouver votre progression, vos '
-                            'mots et vos révisions sur tous vos appareils.',
+                  'Connectez-vous pour retrouver votre progression, vos mots '
+                  'et vos révisions sur tous vos appareils, ou créez un '
+                  'compte avec votre email.',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -89,44 +83,42 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                         decoration: const InputDecoration(labelText: 'Email'),
                         validator: _validateEmail,
                       ),
-                      if (mode == AuthMode.supabase) ...[
-                        const SizedBox(height: AppSpacing.md),
-                        SegmentedButton<bool>(
-                          segments: const [
-                            ButtonSegment(
-                              value: false,
-                              label: Text('Se connecter'),
-                            ),
-                            ButtonSegment(
-                              value: true,
-                              label: Text('Créer un compte'),
-                            ),
-                          ],
-                          selected: {_createAccount},
-                          showSelectedIcon: false,
-                          onSelectionChanged: busy
-                              ? null
-                              : (selection) => setState(
-                                  () => _createAccount = selection.first,
-                                ),
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        TextFormField(
-                          controller: _passwordController,
-                          enabled: !busy,
-                          obscureText: true,
-                          autofillHints: const [AutofillHints.password],
-                          decoration: const InputDecoration(
-                            labelText: 'Mot de passe',
+                      const SizedBox(height: AppSpacing.md),
+                      SegmentedButton<bool>(
+                        segments: const [
+                          ButtonSegment(
+                            value: false,
+                            label: Text('Se connecter'),
                           ),
-                          validator: (value) {
-                            if (value == null || value.length < 6) {
-                              return '6 caractères minimum.';
-                            }
-                            return null;
-                          },
+                          ButtonSegment(
+                            value: true,
+                            label: Text('Créer un compte'),
+                          ),
+                        ],
+                        selected: {_createAccount},
+                        showSelectedIcon: false,
+                        onSelectionChanged: busy
+                            ? null
+                            : (selection) => setState(
+                                () => _createAccount = selection.first,
+                              ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      TextFormField(
+                        controller: _passwordController,
+                        enabled: !busy,
+                        obscureText: true,
+                        autofillHints: const [AutofillHints.password],
+                        decoration: const InputDecoration(
+                          labelText: 'Mot de passe',
                         ),
-                      ],
+                        validator: (value) {
+                          if (value == null || value.length < 8) {
+                            return '8 caractères minimum.';
+                          }
+                          return null;
+                        },
+                      ),
                       if (auth.error != null) ...[
                         const SizedBox(height: AppSpacing.md),
                         Text(
@@ -149,7 +141,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                                 ),
                               )
                             : Text(
-                                mode == AuthMode.supabase && _createAccount
+                                _createAccount
                                     ? 'Créer mon compte'
                                     : 'Se connecter',
                               ),
@@ -187,9 +179,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     final controller = ref.read(authControllerProvider.notifier);
     final email = _emailController.text.trim();
     final password = _passwordController.text;
-    final mode = ref.read(authModeProvider);
 
-    if (mode == AuthMode.supabase && _createAccount) {
+    if (_createAccount) {
       final outcome = await controller.signUp(email: email, password: password);
       if (!mounted) return;
       if (outcome.session != null) {

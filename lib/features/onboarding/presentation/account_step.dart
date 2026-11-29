@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_card.dart';
-import '../../account/domain/auth_session.dart';
 import '../../account/presentation/auth_provider.dart';
 import '../application/onboarding_controller.dart';
 import 'onboarding_step_header.dart';
@@ -38,8 +37,8 @@ class _AccountStepState extends ConsumerState<AccountStep> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final auth = ref.watch(authControllerProvider);
-    final mode = ref.watch(authModeProvider);
-    final showForm = mode == AuthMode.supabase;
+    final api = ref.watch(authApiProvider);
+    final showForm = api.apiEnabled;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -79,8 +78,9 @@ class _AccountStepState extends ConsumerState<AccountStep> {
                         const SizedBox(width: AppSpacing.md),
                         Expanded(
                           child: Text(
-                            'La création de compte arrive bientôt. Tu pourras '
-                            'la retrouver dans les réglages.',
+                            'La création de compte nécessite une connexion au '
+                            'serveur. Tu peux continuer sans compte et en '
+                            'créer un plus tard dans les réglages.',
                             style: theme.textTheme.bodyMedium,
                           ),
                         ),
@@ -114,8 +114,8 @@ class _AccountStepState extends ConsumerState<AccountStep> {
                               labelText: 'Mot de passe',
                             ),
                             validator: (value) =>
-                                value == null || value.length < 6
-                                ? '6 caractères minimum.'
+                                value == null || value.length < 8
+                                ? '8 caractères minimum.'
                                 : null,
                           ),
                           if (auth.error != null) ...[

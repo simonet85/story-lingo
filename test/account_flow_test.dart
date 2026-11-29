@@ -31,17 +31,20 @@ import 'support/in_memory_token_store.dart';
 final _jsonHeaders = {'content-type': 'application/json; charset=utf-8'};
 
 Future<http.Response> _authHandler(http.Request request) async {
-  if (request.method == 'POST' && request.url.path == '/v1/auth/dev/login') {
+  if (request.method == 'POST' &&
+      (request.url.path == '/v1/auth/login' ||
+          request.url.path == '/v1/auth/register')) {
     final body = jsonDecode(request.body) as Map<String, dynamic>;
+    final status = request.url.path.endsWith('register') ? 201 : 200;
     return http.Response(
       jsonEncode({
-        'accessToken': 'dev-token',
+        'accessToken': 'native-token',
         'tokenType': 'bearer',
-        'expiresIn': 86400,
-        'mode': 'dev',
-        'user': {'id': 'dev_anna', 'email': body['email']},
+        'expiresIn': 2592000,
+        'mode': 'native',
+        'user': {'id': 'usr_anna', 'email': body['email']},
       }),
-      200,
+      status,
       headers: _jsonHeaders,
     );
   }
@@ -73,10 +76,10 @@ Future<http.Response> _failingSyncHandler(http.Request request) async {
 }
 
 AuthSession _storedSession() => AuthSession(
-  userId: 'dev_anna',
+  userId: 'usr_anna',
   email: 'anna@example.com',
-  mode: AuthMode.dev,
-  accessToken: 'dev-token',
+  mode: AuthMode.native,
+  accessToken: 'native-token',
   expiresAt: DateTime.now().add(const Duration(days: 7)),
 );
 
@@ -111,9 +114,7 @@ Future<_TestApp> _buildApp({
       savedWordsRepositoryProvider.overrideWithValue(
         SavedWordsRepository(sharedPreferences),
       ),
-      srsRepositoryProvider.overrideWithValue(
-        SrsRepository(sharedPreferences),
-      ),
+      srsRepositoryProvider.overrideWithValue(SrsRepository(sharedPreferences)),
       programRepositoryProvider.overrideWithValue(
         ProgramRepository(sharedPreferences),
       ),
@@ -151,7 +152,9 @@ Future<void> _signIn(WidgetTester tester) async {
   await _openSettings(tester);
   await tester.tap(find.widgetWithText(FilledButton, 'Se connecter'));
   await tester.pumpAndSettle();
-  await tester.enterText(find.byType(TextFormField), 'anna@example.com');
+  final fields = find.byType(TextFormField);
+  await tester.enterText(fields.at(0), 'anna@example.com');
+  await tester.enterText(fields.at(1), 'secret123');
   await tester.tap(find.widgetWithText(FilledButton, 'Se connecter'));
   await tester.pumpAndSettle();
 }
@@ -167,19 +170,21 @@ void main() {
 
     await tester.tap(find.widgetWithText(FilledButton, 'Se connecter'));
     await tester.pumpAndSettle();
-    expect(find.text('Mode développement'), findsOneWidget);
+    expect(find.text('Se connecter à Storylingo'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilledButton, 'Se connecter'));
     await tester.pumpAndSettle();
     expect(find.text('Adresse email invalide.'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextFormField), 'anna@example.com');
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'anna@example.com');
+    await tester.enterText(fields.at(1), 'secret123');
     await tester.tap(find.widgetWithText(FilledButton, 'Se connecter'));
     await tester.pumpAndSettle();
 
     expect(find.byType(TextFormField), findsNothing);
     expect(find.text('anna@example.com'), findsOneWidget);
-    expect(find.text('Mode développement'), findsOneWidget);
+    expect(find.text('Compte Storylingo'), findsOneWidget);
     expect(find.textContaining('Dernière synchronisation'), findsOneWidget);
     expect(harness.tokenStore.session?.email, 'anna@example.com');
     expect(harness.prefs.loadSyncCursor(), 1);
@@ -206,13 +211,11 @@ void main() {
 
     await _openSettings(tester);
     expect(find.text('anna@example.com'), findsOneWidget);
-    expect(find.text('Mode développement'), findsOneWidget);
+    expect(find.text('Compte Storylingo'), findsOneWidget);
     expect(find.textContaining('Dernière synchronisation'), findsOneWidget);
   });
 
-  testWidgets('missing API configuration disables the dev sign-in', (
-    tester,
-  ) async {
+  testWidgets('missing API configuration disables sign-in', (tester) async {
     final harness = await _buildApp(configured: false);
     await tester.pumpWidget(harness.app);
     await tester.pumpAndSettle();
@@ -222,7 +225,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.text('Renseignez API_BASE_URL au lancement pour utiliser le mode dev.'),
+      find.text(
+        'Renseignez API_BASE_URL au lancement pour vous connecter ou '
+        'créer un compte.',
+      ),
       findsOneWidget,
     );
     final button = tester.widget<FilledButton>(
@@ -276,6 +282,28 @@ void main() {
     expect(find.text('Mot de passe'), findsOneWidget);
   });
 
+  testWidgets('native mode creates an account and signs in', (tester) async {
+    final harness = await _buildApp();
+    await tester.pumpWidget(harness.app);
+    await tester.pumpAndSettle();
+
+    await _openSettings(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Se connecter'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Créer un compte'));
+    await tester.pumpAndSettle();
+
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'anna@example.com');
+    await tester.enterText(fields.at(1), 'secret123');
+    await tester.tap(find.widgetWithText(FilledButton, 'Créer mon compte'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('anna@example.com'), findsOneWidget);
+    expect(find.text('Compte Storylingo'), findsOneWidget);
+    expect(harness.tokenStore.session?.mode, AuthMode.native);
+  });
+
   testWidgets('settings and account fit a 360 px screen', (tester) async {
     tester.view.physicalSize = const Size(360 * 3, 800 * 3);
     tester.view.devicePixelRatio = 3;
@@ -293,6 +321,6 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Se connecter'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(find.text('Mode développement'), findsOneWidget);
+    expect(find.text('Se connecter à Storylingo'), findsOneWidget);
   });
 }

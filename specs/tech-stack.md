@@ -26,13 +26,30 @@ Les timings mot → offset audio sont calculés **hors ligne par le pipeline de 
 |---|---|---|
 | Langage | **Python 3.12 + FastAPI + Pydantic v2** | Cœur métier lexical (annotation CEFR, détection de mots nouveaux) natif en Python ; API typée et OpenAPI gratuite |
 | Base de données | **PostgreSQL** managé | Relationnel pour catalogue, utilisateurs, progression ; recherche plein texte si besoin |
-| Hébergement DB/Auth/Storage | Supabase Postgres + Auth + Storage en early stage | Services managés (auth, stockage) sans enfermer l'API métier, qui reste FastAPI |
+| Hébergement DB/Auth/Storage | PostgreSQL managé + stockage S3-compatible ; Supabase optionnel en early stage | L'API métier reste FastAPI ; Supabase n'est requis ni pour les comptes ni pour le contenu |
 | API | REST versionnée (`/v1`), OpenAPI généré | Simple, cacheable, contrat stable pour le client |
-| Auth | JWT Supabase vérifiés par FastAPI | Email + fournisseurs sociaux ; le serveur reste la seule autorité sur les entitlements |
+| Auth | JWT HS256 natifs (scrypt) ou JWT Supabase vérifiés par FastAPI | Comptes email + mot de passe sans dépendance ; Supabase optionnel ; le serveur reste la seule autorité sur les entitlements |
 | Audio | Stockage S3-compatible (Supabase Storage ou Cloudflare R2) derrière **CDN** | Streaming par plage d'octets + téléchargement hors-ligne |
 | Pipeline de contenu | Scripts Python + file légère (`arq` + Redis) | Ingestion EPUB, découpage en chapitres, annotation CEFR, génération des timings, publication de packs |
 | Analytics | **Mixpanel** (événements client + serveur) | Funnels onboarding → J1 → J7 → J28 ; aucun contenu personnel dans les événements |
 | Observabilité | Sentry (app + API), logs JSON structurés | Diagnostic rapide des erreurs de lecture et de sync |
+
+### Authentification
+
+Deux modes, un seul actif à la fois côté app :
+
+- **Natif (par défaut)** : comptes email + mot de passe stockés dans
+  l'API (`user_accounts`), mot de passe haché avec `hashlib.scrypt`
+  (n=16384, r=8, p=1, sel aléatoire) et comparaison en temps constant ;
+  jeton JWT HS256 (`aud`/`iss` = `storylingo`) de 30 jours signé avec
+  `STORYLINGO_AUTH_SECRET`. Sans ce secret, un secret éphémère est généré
+  au démarrage : les comptes persistent, les sessions non.
+- **Supabase (optionnel)** : si `SUPABASE_URL` et `SUPABASE_ANON_KEY`
+  sont fournis, l'app délègue inscription et connexion à Supabase ;
+  l'API valide ensuite les JWT Supabase (secret HS256 ou JWKS).
+
+Le mode `STORYLINGO_DEV_AUTH=1` (jeton email seul) est réservé aux
+diagnostics et aux vérifications curl ; l'app ne l'utilise pas.
 
 ## Format de contenu
 

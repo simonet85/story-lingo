@@ -1,4 +1,4 @@
-enum AuthMode { dev, supabase }
+enum AuthMode { dev, native, supabase }
 
 class AuthSession {
   const AuthSession({
@@ -57,10 +57,9 @@ class AuthSession {
       email: email is String && email.isNotEmpty ? email : null,
       mode: mode,
       accessToken: accessToken,
-      refreshToken:
-          refreshToken is String && refreshToken.isNotEmpty
-              ? refreshToken
-              : null,
+      refreshToken: refreshToken is String && refreshToken.isNotEmpty
+          ? refreshToken
+          : null,
       expiresAt: expiresAt,
     );
   }
@@ -68,5 +67,6 @@ class AuthSession {
 
 String authModeLabel(AuthMode mode) => switch (mode) {
   AuthMode.dev => 'Mode développement',
+  AuthMode.native => 'Compte Storylingo',
   AuthMode.supabase => 'Supabase',
 };

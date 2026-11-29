@@ -32,6 +32,7 @@ class Settings:
     supabase_audience: str = "authenticated"
     dev_auth: bool = False
     dev_auth_secret: str | None = None
+    auth_secret: str | None = None
     revenuecat_webhook_secret: str | None = None
     moneyfusion_api_url: str | None = None
     moneyfusion_status_base_url: str = "https://pay.moneyfusion.net"
@@ -66,6 +67,7 @@ class Settings:
             ),
             dev_auth=_env_flag("STORYLINGO_DEV_AUTH"),
             dev_auth_secret=os.getenv("STORYLINGO_DEV_AUTH_SECRET") or None,
+            auth_secret=os.getenv("STORYLINGO_AUTH_SECRET") or None,
             revenuecat_webhook_secret=(
                 os.getenv("STORYLINGO_REVENUECAT_WEBHOOK_SECRET") or None
             ),

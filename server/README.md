@@ -2,10 +2,13 @@
 
 FastAPI service that exposes the Storylingo book catalogue, manifests, chapters
 and audio files, and synchronises learning progress for signed-in users.
-SQLite is used by default. The service never stores emails or passwords; sync
-rows hold only learning data (reading positions, saved words, SRS cards,
-program sessions, preferences) keyed by the verified auth subject. In dev mode
-the user id is a SHA-256 hash of the email.
+SQLite is used by default. Sync rows hold only learning data (reading
+positions, saved words, SRS cards, program sessions, preferences) keyed by the
+verified auth subject. In dev mode the user id is a SHA-256 hash of the email.
+
+Native accounts live in `user_accounts` (email + scrypt hash); passwords are
+never stored or logged in clear text. Supabase stays optional and takes
+precedence when configured.
 
 ## Setup
 
@@ -27,6 +30,7 @@ python -m venv .venv-server
 | `STORYLINGO_SUPABASE_AUDIENCE` | `authenticated` | Expected `aud`. |
 | `STORYLINGO_DEV_AUTH` | off | Enables `POST /v1/auth/dev/login` for local development. |
 | `STORYLINGO_DEV_AUTH_SECRET` | random per process | HS256 secret for dev tokens (32+ bytes). |
+| `STORYLINGO_AUTH_SECRET` | random per process | HS256 secret for native accounts. If unset, sessions end at restart while accounts persist. |
 | `STORYLINGO_REVENUECAT_WEBHOOK_SECRET` | empty | Shared secret expected in the webhook `Authorization` header. |
 | `STORYLINGO_MONEYFUSION_API_URL` | empty | MoneyFusion API link used by the server to create payments. **Secret** (the link embeds the account token). |
 | `STORYLINGO_MONEYFUSION_STATUS_BASE_URL` | `https://pay.moneyfusion.net` | Base URL for `paiementNotif/{token}` status checks. Use the host without `www`. |
@@ -79,9 +83,10 @@ link.
 The Flutter app reads its configuration from `--dart-define`:
 
 ```bash
-# Local dev auth
+# Local native auth (email + password)
 flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000   # emulator
+# Real device over USB: adb reverse tcp:8000 tcp:8000, then 127.0.0.1:8000
 
 # Supabase auth (tokens verified by this API)
 flutter run \
@@ -109,6 +114,8 @@ Endpoints:
 - `GET /v1/books/{id}/files/{path}` — canonical JSON bytes hashed by the descriptor.
 - `GET /v1/books/{id}/chapters/{chapterId}` — chapter JSON with audio `url`.
 - `GET /v1/books/{id}/audio/{file}` — MP3 with HTTP Range (200/206/416).
+- `POST /v1/auth/register` — native account creation (`201`, `409` if the email is taken).
+- `POST /v1/auth/login` — native email + password sign-in (`200` / `401`).
 - `POST /v1/auth/dev/login` — dev token (`404` unless dev auth is enabled).
 - `GET /v1/auth/me` — claims of the bearer token.
 - `POST /v1/sync/push` — push local records, returns last-write-wins winners.
@@ -151,6 +158,24 @@ curl -s -X POST http://localhost:8000/v1/sync/push \
 curl -s 'http://localhost:8000/v1/sync/pull?since=0' \
   -H "Authorization: Bearer $TOKEN"
 ```
+
+Native accounts use the same token shape without dev auth:
+
+```bash
+TOKEN=$(curl -s -X POST http://localhost:8000/v1/auth/register \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"reader@example.com","password":"correcthorse"}' \
+  | python -c "import json,sys;print(json.load(sys.stdin)['accessToken'])")
+
+# Later, on any device:
+curl -s -X POST http://localhost:8000/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"reader@example.com","password":"correcthorse"}'
+```
+
+A duplicate email returns `409`; a wrong password and an unknown email both
+return the same `401`. Set `STORYLINGO_AUTH_SECRET` to a stable value, or
+native sessions end at every restart while accounts persist.
 
 Namespaces are `reading`, `words`, `srs`, `program` and `prefs`. Deleted records
 use `"deleted": true` (word tombstones). A push accepts up to 500 records and

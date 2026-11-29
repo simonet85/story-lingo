@@ -19,6 +19,7 @@ from server.tests.support import (  # noqa: E402
     ADMIN_SESSION_SECRET,
     ADMIN_TOKEN,
     DEV_SECRET,
+    NATIVE_SECRET,
     build_pack,
 )
 
@@ -29,6 +30,7 @@ def settings(tmp_path: Path) -> Settings:
         database_url=f"sqlite:///{(tmp_path / 'api.db').as_posix()}",
         content_dir=tmp_path / "packs",
         public_base_url=None,
+        auth_secret=NATIVE_SECRET,
     )
 
 

@@ -28,7 +28,7 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 
 final authModeProvider = Provider<AuthMode>((ref) {
   final api = ref.watch(authApiProvider);
-  return api.supabaseEnabled ? AuthMode.supabase : AuthMode.dev;
+  return api.supabaseEnabled ? AuthMode.supabase : AuthMode.native;
 });
 
 enum AuthStatus { restoring, signedOut, authenticating, signedIn }
@@ -70,19 +70,15 @@ class AuthController extends Notifier<AuthState> {
         : const AuthState(status: AuthStatus.signedOut);
   }
 
-  Future<bool> signIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<bool> signIn({required String email, required String password}) async {
     state = AuthState(
       status: AuthStatus.authenticating,
       session: state.session,
     );
     try {
-      final session = await ref.read(authRepositoryProvider).signIn(
-        email: email,
-        password: password,
-      );
+      final session = await ref
+          .read(authRepositoryProvider)
+          .signIn(email: email, password: password);
       state = AuthState(status: AuthStatus.signedIn, session: session);
       return true;
     } on AuthException catch (error) {
@@ -106,10 +102,9 @@ class AuthController extends Notifier<AuthState> {
       session: state.session,
     );
     try {
-      final outcome = await ref.read(authRepositoryProvider).signUp(
-        email: email,
-        password: password,
-      );
+      final outcome = await ref
+          .read(authRepositoryProvider)
+          .signUp(email: email, password: password);
       final session = outcome.session;
       state = session != null
           ? AuthState(status: AuthStatus.signedIn, session: session)

@@ -29,7 +29,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     dev_secret = settings.dev_auth_secret or (
         secrets.token_urlsafe(32) if settings.dev_auth else None
     )
-    app.state.auth_verifier = auth.JwtVerifier(settings, dev_secret)
+    native_secret = settings.auth_secret or secrets.token_urlsafe(32)
+    if not settings.auth_secret:
+        logger.warning(
+            "STORYLINGO_AUTH_SECRET is unset; native sessions will end when "
+            "the API restarts."
+        )
+    app.state.auth_verifier = auth.JwtVerifier(
+        settings, dev_secret, native_secret
+    )
     app.state.admin_auth = None
     if settings.admin_token:
         if not settings.admin_session_secret:

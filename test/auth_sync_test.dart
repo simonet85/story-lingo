@@ -219,6 +219,7 @@ void main() {
 
     test('only Supabase sessions with a refresh token can refresh', () {
       expect(_session().canRefresh, isFalse);
+      expect(_session(mode: AuthMode.native).canRefresh, isFalse);
       expect(_session(mode: AuthMode.supabase).canRefresh, isFalse);
       expect(
         _session(mode: AuthMode.supabase, refreshToken: 'r').canRefresh,
@@ -227,32 +228,90 @@ void main() {
     });
   });
 
-  group('AuthApi dev login', () {
-    test('parses the dev token and trims the email', () async {
+  group('AuthApi native', () {
+    test('signs in against the API and trims the email', () async {
       late Map<String, dynamic> sent;
       final api = _authApi(
         MockClient((request) async {
           expect(request.method, 'POST');
-          expect(request.url.path, '/v1/auth/dev/login');
+          expect(request.url.path, '/v1/auth/login');
           sent = jsonDecode(request.body) as Map<String, dynamic>;
           return _ok({
-            'accessToken': 'dev-token',
+            'accessToken': 'native-token',
             'tokenType': 'bearer',
-            'expiresIn': 3600,
-            'mode': 'dev',
-            'user': {'id': 'dev_anna', 'email': 'anna@example.com'},
+            'expiresIn': 2592000,
+            'mode': 'native',
+            'user': {'id': 'usr_anna', 'email': 'anna@example.com'},
           });
         }),
       );
 
-      final session = await api.devLogin(' anna@example.com ');
+      final session = await api.nativeSignIn(
+        email: ' anna@example.com ',
+        password: 'secret',
+      );
 
       expect(sent['email'], 'anna@example.com');
-      expect(session.mode, AuthMode.dev);
-      expect(session.accessToken, 'dev-token');
+      expect(sent['password'], 'secret');
+      expect(session.mode, AuthMode.native);
+      expect(session.accessToken, 'native-token');
       expect(session.email, 'anna@example.com');
       expect(session.refreshToken, isNull);
       expect(session.needsRefresh(DateTime.now()), isFalse);
+    });
+
+    test('signs up and returns a session', () async {
+      late Map<String, dynamic> sent;
+      final api = _authApi(
+        MockClient((request) async {
+          expect(request.url.path, '/v1/auth/register');
+          sent = jsonDecode(request.body) as Map<String, dynamic>;
+          return http.Response(
+            jsonEncode({
+              'accessToken': 'native-token',
+              'expiresIn': 2592000,
+              'mode': 'native',
+              'user': {'id': 'usr_anna', 'email': 'anna@example.com'},
+            }),
+            201,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }),
+      );
+
+      final outcome = await api.nativeSignUp(
+        email: 'anna@example.com',
+        password: 'correct horse',
+      );
+
+      expect(sent['email'], 'anna@example.com');
+      expect(sent['password'], 'correct horse');
+      expect(outcome.message, isNull);
+      expect(outcome.session?.mode, AuthMode.native);
+      expect(outcome.session?.accessToken, 'native-token');
+    });
+
+    test('surfaces a duplicate email as an error', () async {
+      final api = _authApi(
+        MockClient(
+          (request) async => http.Response(
+            jsonEncode({'detail': 'Un compte existe déjà avec cet email.'}),
+            409,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          ),
+        ),
+      );
+
+      await expectLater(
+        api.nativeSignUp(email: 'anna@example.com', password: 'secret123'),
+        throwsA(
+          isA<AuthException>().having(
+            (error) => error.message,
+            'message',
+            'Un compte existe déjà avec cet email.',
+          ),
+        ),
+      );
     });
 
     test('surfaces server validation errors', () async {
@@ -266,7 +325,7 @@ void main() {
       );
 
       await expectLater(
-        api.devLogin('nope'),
+        api.nativeSignIn(email: 'nope', password: 'secret123'),
         throwsA(
           isA<AuthException>().having(
             (error) => error.message,
@@ -282,7 +341,10 @@ void main() {
         MockClient((request) async => _ok({'accessToken': '', 'user': {}})),
       );
 
-      await expectLater(api.devLogin('anna@example.com'), throwsA(isA<AuthException>()));
+      await expectLater(
+        api.nativeSignIn(email: 'anna@example.com', password: 'secret123'),
+        throwsA(isA<AuthException>()),
+      );
     });
 
     test('requires an API base URL', () async {
@@ -294,7 +356,7 @@ void main() {
       );
 
       await expectLater(
-        api.devLogin('anna@example.com'),
+        api.nativeSignIn(email: 'anna@example.com', password: 'secret123'),
         throwsA(
           isA<AuthException>().having(
             (error) => error.message,
@@ -358,25 +420,26 @@ void main() {
       );
     });
 
-    test('reports email confirmation when sign-up returns no session', () async {
-      final api = _authApi(
-        MockClient(
-          (request) async => _ok({
-            'id': 'user-1',
-            'email': 'anna@example.com',
-          }),
-        ),
-        supabase: true,
-      );
+    test(
+      'reports email confirmation when sign-up returns no session',
+      () async {
+        final api = _authApi(
+          MockClient(
+            (request) async =>
+                _ok({'id': 'user-1', 'email': 'anna@example.com'}),
+          ),
+          supabase: true,
+        );
 
-      final outcome = await api.supabaseSignUp(
-        email: 'anna@example.com',
-        password: 'secret',
-      );
+        final outcome = await api.supabaseSignUp(
+          email: 'anna@example.com',
+          password: 'secret',
+        );
 
-      expect(outcome.session, isNull);
-      expect(outcome.message, contains('Vérifiez votre email'));
-    });
+        expect(outcome.session, isNull);
+        expect(outcome.message, contains('Vérifiez votre email'));
+      },
+    );
 
     test('refreshes a Supabase session', () async {
       late Map<String, dynamic> sent;
@@ -407,9 +470,7 @@ void main() {
     test('restore returns null without a stored session', () async {
       final store = InMemoryTokenStore();
       final repository = AuthRepository(
-        api: _authApi(
-          MockClient((request) async => http.Response('{}', 500)),
-        ),
+        api: _authApi(MockClient((request) async => http.Response('{}', 500))),
         store: store,
       );
 
@@ -420,9 +481,7 @@ void main() {
       final session = _session();
       final store = InMemoryTokenStore(session);
       final repository = AuthRepository(
-        api: _authApi(
-          MockClient((request) async => http.Response('{}', 500)),
-        ),
+        api: _authApi(MockClient((request) async => http.Response('{}', 500))),
         store: store,
       );
 
@@ -437,9 +496,7 @@ void main() {
         _session(ttl: const Duration(hours: -1)),
       );
       final repository = AuthRepository(
-        api: _authApi(
-          MockClient((request) async => http.Response('{}', 500)),
-        ),
+        api: _authApi(MockClient((request) async => http.Response('{}', 500))),
         store: store,
       );
 
@@ -496,15 +553,15 @@ void main() {
       expect(store.session, isNull);
     });
 
-    test('signIn uses dev auth when Supabase is not configured', () async {
+    test('signIn uses native auth when Supabase is not configured', () async {
       final store = InMemoryTokenStore();
       final repository = AuthRepository(
         api: _authApi(
           MockClient(
             (request) async => _ok({
-              'accessToken': 'dev-token',
-              'expiresIn': 3600,
-              'user': {'id': 'dev_anna', 'email': 'anna@example.com'},
+              'accessToken': 'native-token',
+              'expiresIn': 2592000,
+              'user': {'id': 'usr_anna', 'email': 'anna@example.com'},
             }),
           ),
         ),
@@ -513,11 +570,39 @@ void main() {
 
       final session = await repository.signIn(
         email: 'anna@example.com',
-        password: '',
+        password: 'correct horse',
       );
 
-      expect(session.mode, AuthMode.dev);
-      expect(store.session?.accessToken, 'dev-token');
+      expect(session.mode, AuthMode.native);
+      expect(store.session?.accessToken, 'native-token');
+    });
+
+    test('signUp uses native auth and stores the session', () async {
+      final store = InMemoryTokenStore();
+      final repository = AuthRepository(
+        api: _authApi(
+          MockClient(
+            (request) async => http.Response(
+              jsonEncode({
+                'accessToken': 'native-token',
+                'expiresIn': 2592000,
+                'user': {'id': 'usr_anna', 'email': 'anna@example.com'},
+              }),
+              201,
+              headers: {'content-type': 'application/json; charset=utf-8'},
+            ),
+          ),
+        ),
+        store: store,
+      );
+
+      final outcome = await repository.signUp(
+        email: 'anna@example.com',
+        password: 'correct horse',
+      );
+
+      expect(outcome.session?.mode, AuthMode.native);
+      expect(store.session?.accessToken, 'native-token');
     });
   });
 
@@ -557,11 +642,7 @@ void main() {
       expect(SyncRecord.fromJson(null), isNull);
       expect(SyncRecord.fromJson({'namespace': '', 'id': 'x'}), isNull);
       expect(
-        SyncRecord.fromJson({
-          'namespace': 'words',
-          'id': 'x',
-          'updatedAt': -1,
-        }),
+        SyncRecord.fromJson({'namespace': 'words', 'id': 'x', 'updatedAt': -1}),
         isNull,
       );
       expect(
@@ -713,12 +794,15 @@ void main() {
       final byKey = {for (final record in records) record.key: record};
 
       expect(records, hasLength(6));
-      expect(
-        byKey['reading:sleepy-hollow/chapter-01']?.payload,
-        {'paragraphId': 'p-02', 'completed': false},
-      );
+      expect(byKey['reading:sleepy-hollow/chapter-01']?.payload, {
+        'paragraphId': 'p-02',
+        'completed': false,
+      });
       expect(byKey['reading:sleepy-hollow/chapter-01']?.updatedAt, 3000);
-      expect(byKey['words:sleepy-hollow/mist']?.updatedAt, savedAt.millisecondsSinceEpoch);
+      expect(
+        byKey['words:sleepy-hollow/mist']?.updatedAt,
+        savedAt.millisecondsSinceEpoch,
+      );
       expect(byKey['words:sleepy-hollow/fog']?.deleted, isTrue);
       expect(byKey['words:sleepy-hollow/fog']?.updatedAt, 500);
       expect(byKey['srs:sleepy-hollow/mist'], isNotNull);
@@ -731,88 +815,85 @@ void main() {
       expect(byKey['prefs:profile']?.payload?['readingMode'], 'read');
     });
 
-    test('apply writes remote reading, words, srs, program and prefs', () async {
-      final harness = await _harness(seed());
-      final fog = SavedWord(
-        entry: _entry('fog'),
-        savedAt: DateTime(2026, 11, 22, 11),
-      );
+    test(
+      'apply writes remote reading, words, srs, program and prefs',
+      () async {
+        final harness = await _harness(seed());
+        final fog = SavedWord(
+          entry: _entry('fog'),
+          savedAt: DateTime(2026, 11, 22, 11),
+        );
 
-      await harness.store.apply([
-        SyncRecord(
-          namespace: 'reading',
-          id: 'sleepy-hollow/chapter-02',
-          updatedAt: 9000,
-          payload: const {'paragraphId': 'p-09', 'completed': true},
-        ),
-        SyncRecord(
-          namespace: 'words',
-          id: 'sleepy-hollow/mist',
-          updatedAt: 10000,
-          deleted: true,
-        ),
-        SyncRecord(
-          namespace: 'words',
-          id: 'sleepy-hollow/fog',
-          updatedAt: 11000,
-          payload: fog.toJson(),
-        ),
-        SyncRecord(
-          namespace: 'srs',
-          id: 'sleepy-hollow/fog',
-          updatedAt: 12000,
-          payload: _card('fog').toJson(),
-        ),
-        SyncRecord(
-          namespace: 'program',
-          id: '2026-11-20',
-          updatedAt: 13000,
-          payload: const {'date': '2026-11-20', 'minutes': 25},
-        ),
-        SyncRecord(
-          namespace: 'prefs',
-          id: 'profile',
-          updatedAt: 14000,
-          payload: const {
-            'level': 'b2',
-            'interests': ['gothic'],
-            'onboardingCompleted': true,
-            'themeMode': 'light',
-            'readingMode': 'listen',
-            'audioSpeed': 1.25,
-          },
-        ),
-      ]);
+        await harness.store.apply([
+          SyncRecord(
+            namespace: 'reading',
+            id: 'sleepy-hollow/chapter-02',
+            updatedAt: 9000,
+            payload: const {'paragraphId': 'p-09', 'completed': true},
+          ),
+          SyncRecord(
+            namespace: 'words',
+            id: 'sleepy-hollow/mist',
+            updatedAt: 10000,
+            deleted: true,
+          ),
+          SyncRecord(
+            namespace: 'words',
+            id: 'sleepy-hollow/fog',
+            updatedAt: 11000,
+            payload: fog.toJson(),
+          ),
+          SyncRecord(
+            namespace: 'srs',
+            id: 'sleepy-hollow/fog',
+            updatedAt: 12000,
+            payload: _card('fog').toJson(),
+          ),
+          SyncRecord(
+            namespace: 'program',
+            id: '2026-11-20',
+            updatedAt: 13000,
+            payload: const {'date': '2026-11-20', 'minutes': 25},
+          ),
+          SyncRecord(
+            namespace: 'prefs',
+            id: 'profile',
+            updatedAt: 14000,
+            payload: const {
+              'level': 'b2',
+              'interests': ['gothic'],
+              'onboardingCompleted': true,
+              'themeMode': 'light',
+              'readingMode': 'listen',
+              'audioSpeed': 1.25,
+            },
+          ),
+        ]);
 
-      final reading = harness.reading.load(
-        'sleepy-hollow',
-        'chapter-02',
-      );
-      expect(reading.paragraphId, 'p-09');
-      expect(reading.completed, isTrue);
-      expect(
-        reading.updatedAt?.millisecondsSinceEpoch,
-        9000,
-      );
+        final reading = harness.reading.load('sleepy-hollow', 'chapter-02');
+        expect(reading.paragraphId, 'p-09');
+        expect(reading.completed, isTrue);
+        expect(reading.updatedAt?.millisecondsSinceEpoch, 9000);
 
-      expect(harness.words.load().map((word) => word.entry.id), [
-        'sleepy-hollow/fog',
-      ]);
-      expect(harness.words.loadTombstones(), isEmpty);
-      expect(harness.srs.load().map((card) => card.entry.id), [
-        'sleepy-hollow/mist',
-        'sleepy-hollow/fog',
-      ]);
-      expect(
-        harness.program.load().map((session) => session.minutes),
-        [25, 10],
-      );
-      expect(harness.prefs.load().level, UserLevel.b2);
-      expect(harness.prefs.load().themeMode, ThemeMode.light);
-      expect(harness.prefs.loadReadingMode(), ReadingMode.listen);
-      expect(harness.prefs.loadAudioSpeed(), 1.25);
-      expect(harness.prefs.loadSettingsUpdatedMs(), 14000);
-    });
+        expect(harness.words.load().map((word) => word.entry.id), [
+          'sleepy-hollow/fog',
+        ]);
+        expect(harness.words.loadTombstones(), isEmpty);
+        expect(harness.srs.load().map((card) => card.entry.id), [
+          'sleepy-hollow/mist',
+          'sleepy-hollow/fog',
+        ]);
+        expect(harness.program.load().map((session) => session.minutes), [
+          25,
+          10,
+        ]);
+        expect(harness.prefs.load().level, UserLevel.b2);
+        expect(harness.prefs.load().themeMode, ThemeMode.light);
+        expect(harness.prefs.loadReadingMode(), ReadingMode.listen);
+        expect(harness.prefs.loadAudioSpeed(), 1.25);
+        expect(harness.prefs.loadSettingsUpdatedMs(), 14000);
+      },
+    );
   });
 
   group('SyncController', () {
@@ -844,10 +925,7 @@ void main() {
             auth ?? _SignedInAuthController.new,
           ),
           syncApiProvider.overrideWithValue(
-            SyncApi(
-              baseUrl: 'http://localhost:8000',
-              client: syncClient,
-            ),
+            SyncApi(baseUrl: 'http://localhost:8000', client: syncClient),
           ),
         ],
       );
@@ -929,10 +1007,7 @@ void main() {
           .syncNow();
 
       expect(succeeded, isTrue);
-      expect(
-        container.read(syncControllerProvider).status,
-        SyncStatus.success,
-      );
+      expect(container.read(syncControllerProvider).status, SyncStatus.success);
       expect(container.read(syncControllerProvider).lastSyncedAt, isNotNull);
       expect(harness.prefs.loadSyncCursor(), 5);
       expect(harness.prefs.loadLastSyncAt(), isNotNull);
@@ -943,7 +1018,8 @@ void main() {
         'sleepy-hollow/fog',
       ]);
       expect(
-        words.firstWhere((word) => word.entry.id == 'sleepy-hollow/mist')
+        words
+            .firstWhere((word) => word.entry.id == 'sleepy-hollow/mist')
             .entry
             .translationFr,
         'traduction',
@@ -961,7 +1037,9 @@ void main() {
       final tokenStore = InMemoryTokenStore(_session());
       final container = await containerWith(
         harness,
-        MockClient((request) async => http.Response('{"detail":"expired"}', 401)),
+        MockClient(
+          (request) async => http.Response('{"detail":"expired"}', 401),
+        ),
         tokenStore: tokenStore,
       );
 
@@ -970,7 +1048,10 @@ void main() {
           .syncNow();
 
       expect(succeeded, isFalse);
-      expect(container.read(authControllerProvider).status, AuthStatus.signedOut);
+      expect(
+        container.read(authControllerProvider).status,
+        AuthStatus.signedOut,
+      );
       expect(tokenStore.session, isNull);
       final state = container.read(syncControllerProvider);
       expect(state.status, SyncStatus.failure);
@@ -1086,9 +1167,7 @@ void main() {
       expect(added, isTrue);
       expect(container.read(savedWordsProvider), hasLength(1));
       expect(
-        container
-            .read(savedWordsRepositoryProvider)
-            .loadTombstones(),
+        container.read(savedWordsRepositoryProvider).loadTombstones(),
         isEmpty,
       );
     });

@@ -93,6 +93,11 @@ Les phases sont volontairement petites : chacune est une tranche livrable, testa
 - Audit accessibilité et performance du lecteur
 - TestFlight + Play internal, puis soumission aux stores
 
+## Phase 21 — Comptes natifs email + mot de passe
+- Inscription et connexion dans l'API Storylingo sans Supabase : mot de passe haché (scrypt), jeton JWT de 30 jours
+- L'app utilise ce mode quand Supabase n'est pas configuré ; Supabase reste optionnel
+- Voir `specs/2026-11-30-auth-native/`
+
 ---
 
 ## Hors roadmap — Back-office contenu (phase 14 livrée)

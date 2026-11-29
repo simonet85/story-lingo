@@ -33,7 +33,7 @@ class AuthRepository {
   }) async {
     final session = api.supabaseEnabled
         ? await api.supabaseSignIn(email: email, password: password)
-        : await api.devLogin(email);
+        : await api.nativeSignIn(email: email, password: password);
     await store.write(session);
     return session;
   }
@@ -42,12 +42,9 @@ class AuthRepository {
     required String email,
     required String password,
   }) async {
-    if (!api.supabaseEnabled) {
-      throw const AuthException(
-        'L’inscription nécessite une configuration Supabase.',
-      );
-    }
-    final outcome = await api.supabaseSignUp(email: email, password: password);
+    final outcome = api.supabaseEnabled
+        ? await api.supabaseSignUp(email: email, password: password)
+        : await api.nativeSignUp(email: email, password: password);
     final session = outcome.session;
     if (session != null) {
       await store.write(session);

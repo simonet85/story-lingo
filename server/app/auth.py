@@ -4,18 +4,27 @@ import hashlib
 import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from typing import Annotated, Any
+from typing import Annotated, Any, Iterator
+from uuid import uuid4
 
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, field_validator
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 
 from .config import Settings
+from .models import UserAccount
+from .passwords import DUMMY_HASH, hash_password, verify_password
 
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 DEV_AUDIENCE = "storylingo-dev"
 DEV_ISSUER = "storylingo-dev"
 DEV_TOKEN_TTL_SECONDS = 24 * 60 * 60
+AUTH_AUDIENCE = "storylingo"
+AUTH_ISSUER = "storylingo"
+AUTH_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60
 
 
 @dataclass(frozen=True)
@@ -25,16 +34,39 @@ class AuthContext:
     mode: str
 
 
+def _normalize_email(value: str) -> str:
+    email = value.strip().lower()
+    if not _EMAIL_RE.fullmatch(email) or len(email) > 320:
+        raise ValueError("Adresse email invalide.")
+    return email
+
+
 class DevLoginRequest(BaseModel):
     email: str
 
     @field_validator("email")
     @classmethod
     def _valid_email(cls, value: str) -> str:
-        email = value.strip().lower()
-        if not _EMAIL_RE.fullmatch(email) or len(email) > 320:
-            raise ValueError("Adresse email invalide.")
-        return email
+        return _normalize_email(value)
+
+
+class CredentialsRequest(BaseModel):
+    email: str
+    password: str
+
+    @field_validator("email")
+    @classmethod
+    def _valid_email(cls, value: str) -> str:
+        return _normalize_email(value)
+
+    @field_validator("password")
+    @classmethod
+    def _valid_password(cls, value: str) -> str:
+        if len(value) < 8:
+            raise ValueError("8 caractères minimum.")
+        if len(value) > 128:
+            raise ValueError("128 caractères maximum.")
+        return value
 
 
 def _unauthorized(detail: str) -> HTTPException:
@@ -65,9 +97,12 @@ def _context_from_supabase(claims: dict[str, Any]) -> AuthContext | None:
 class JwtVerifier:
     """Verifies dev or Supabase tokens; Supabase accepts HS256 secret or JWKS."""
 
-    def __init__(self, settings: Settings, dev_secret: str | None) -> None:
+    def __init__(
+        self, settings: Settings, dev_secret: str | None, native_secret: str
+    ) -> None:
         self._settings = settings
         self._dev_secret = dev_secret
+        self._native_secret = native_secret
         self._jwks: jwt.PyJWKClient | None = None
         if settings.supabase_jwks_url:
             self._jwks = jwt.PyJWKClient(settings.supabase_jwks_url, cache_keys=True)
@@ -87,9 +122,23 @@ class JwtVerifier:
         }
         return jwt.encode(claims, self._dev_secret, algorithm="HS256")
 
+    def issue_native_token(self, user_id: str, email: str) -> str:
+        now = datetime.now(timezone.utc)
+        claims = {
+            "sub": user_id,
+            "email": email,
+            "aud": AUTH_AUDIENCE,
+            "iss": AUTH_ISSUER,
+            "iat": int(now.timestamp()),
+            "exp": int((now + timedelta(seconds=AUTH_TOKEN_TTL_SECONDS)).timestamp()),
+            "mode": "native",
+        }
+        return jwt.encode(claims, self._native_secret, algorithm="HS256")
+
     def verify(self, token: str) -> AuthContext:
         for verify in (
             self._verify_dev,
+            self._verify_native,
             self._verify_supabase_hs256,
             self._verify_supabase_jwks,
         ):
@@ -97,6 +146,27 @@ class JwtVerifier:
             if context is not None:
                 return context
         raise _unauthorized("Invalid or expired token.")
+
+    def _verify_native(self, token: str) -> AuthContext | None:
+        try:
+            claims = jwt.decode(
+                token,
+                self._native_secret,
+                algorithms=["HS256"],
+                audience=AUTH_AUDIENCE,
+                issuer=AUTH_ISSUER,
+            )
+        except jwt.InvalidTokenError:
+            return None
+        subject = claims.get("sub")
+        if not isinstance(subject, str) or not subject:
+            return None
+        email = claims.get("email")
+        return AuthContext(
+            user_id=subject,
+            email=email if isinstance(email, str) else None,
+            mode="native",
+        )
 
     def _verify_dev(self, token: str) -> AuthContext | None:
         if not self._settings.dev_auth or not self._dev_secret:
@@ -163,8 +233,17 @@ def get_verifier(request: Request) -> JwtVerifier:
     return request.app.state.auth_verifier
 
 
+def get_db_session(request: Request) -> Iterator[Session]:
+    session = request.app.state.session_factory()
+    try:
+        yield session
+    finally:
+        session.close()
+
+
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 VerifierDep = Annotated[JwtVerifier, Depends(get_verifier)]
+SessionDep = Annotated[Session, Depends(get_db_session)]
 
 
 def require_user(request: Request, verifier: VerifierDep) -> AuthContext:
@@ -196,6 +275,64 @@ def dev_login(payload: DevLoginRequest, request: Request) -> dict[str, Any]:
         "mode": "dev",
         "user": {"id": dev_user_id(payload.email), "email": payload.email},
     }
+
+
+def _native_payload(verifier: JwtVerifier, user: UserAccount) -> dict[str, Any]:
+    return {
+        "accessToken": verifier.issue_native_token(user.id, user.email),
+        "tokenType": "bearer",
+        "expiresIn": AUTH_TOKEN_TTL_SECONDS,
+        "mode": "native",
+        "user": {"id": user.id, "email": user.email},
+    }
+
+
+@router.post("/register", status_code=201)
+def register(
+    payload: CredentialsRequest,
+    verifier: VerifierDep,
+    session: SessionDep,
+) -> dict[str, Any]:
+    existing = session.scalar(
+        select(UserAccount).where(UserAccount.email == payload.email)
+    )
+    if existing is not None:
+        raise HTTPException(
+            status_code=409,
+            detail="Un compte existe déjà avec cet email.",
+        )
+    user = UserAccount(
+        id=f"usr_{uuid4().hex}",
+        email=payload.email,
+        password_hash=hash_password(payload.password),
+        created_at=datetime.now(timezone.utc),
+    )
+    session.add(user)
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="Un compte existe déjà avec cet email.",
+        ) from None
+    return _native_payload(verifier, user)
+
+
+@router.post("/login")
+def login(
+    payload: CredentialsRequest,
+    verifier: VerifierDep,
+    session: SessionDep,
+) -> dict[str, Any]:
+    user = session.scalar(
+        select(UserAccount).where(UserAccount.email == payload.email)
+    )
+    encoded = user.password_hash if user is not None else DUMMY_HASH
+    valid = verify_password(payload.password, encoded)
+    if user is None or not valid:
+        raise _unauthorized("Email ou mot de passe incorrect.")
+    return _native_payload(verifier, user)
 
 
 @router.get("/me")

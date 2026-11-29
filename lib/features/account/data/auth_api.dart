@@ -31,15 +31,18 @@ class AuthApi {
   bool get supabaseEnabled =>
       supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
 
-  bool get devEnabled => apiBaseUrl.isNotEmpty;
+  bool get apiEnabled => apiBaseUrl.isNotEmpty;
 
-  Future<AuthSession> devLogin(String email) async {
-    if (!devEnabled) {
+  Future<AuthSession> nativeSignIn({
+    required String email,
+    required String password,
+  }) async {
+    if (!apiEnabled) {
       throw const AuthException('API non configurée (API_BASE_URL).');
     }
     final response = await _post(
-      '$_apiRoot/v1/auth/dev/login',
-      body: {'email': email.trim()},
+      '$_apiRoot/v1/auth/login',
+      body: {'email': email.trim(), 'password': password},
     );
     final body = _decode(response);
     if (response.statusCode != 200) {
@@ -47,6 +50,30 @@ class AuthApi {
         _errorMessage(body, 'Connexion impossible. Réessayez.'),
       );
     }
+    return _nativeSession(body);
+  }
+
+  Future<SignUpOutcome> nativeSignUp({
+    required String email,
+    required String password,
+  }) async {
+    if (!apiEnabled) {
+      throw const AuthException('API non configurée (API_BASE_URL).');
+    }
+    final response = await _post(
+      '$_apiRoot/v1/auth/register',
+      body: {'email': email.trim(), 'password': password},
+    );
+    final body = _decode(response);
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw AuthException(
+        _errorMessage(body, 'Inscription impossible. Réessayez.'),
+      );
+    }
+    return SignUpOutcome(session: _nativeSession(body));
+  }
+
+  AuthSession _nativeSession(Map<String, dynamic> body) {
     final token = body['accessToken'];
     final user = body['user'];
     if (token is! String || token.isEmpty || user is! Map) {
@@ -59,11 +86,11 @@ class AuthApi {
     }
     final expiresIn = body['expiresIn'] is num
         ? (body['expiresIn'] as num).toInt()
-        : 24 * 60 * 60;
+        : 30 * 24 * 60 * 60;
     return AuthSession(
       userId: userId,
       email: userEmail is String ? userEmail : null,
-      mode: AuthMode.dev,
+      mode: AuthMode.native,
       accessToken: token,
       expiresAt: DateTime.now().add(Duration(seconds: expiresIn)),
     );
@@ -83,9 +110,7 @@ class AuthApi {
     );
     final body = _decode(response);
     if (response.statusCode != 200) {
-      throw AuthException(
-        _errorMessage(body, 'Identifiants incorrects.'),
-      );
+      throw AuthException(_errorMessage(body, 'Identifiants incorrects.'));
     }
     return _supabaseSession(body);
   }
@@ -158,10 +183,9 @@ class AuthApi {
       email: email is String && email.isNotEmpty ? email : null,
       mode: AuthMode.supabase,
       accessToken: token,
-      refreshToken:
-          refreshToken is String && refreshToken.isNotEmpty
-              ? refreshToken
-              : null,
+      refreshToken: refreshToken is String && refreshToken.isNotEmpty
+          ? refreshToken
+          : null,
       expiresAt: DateTime.now().add(Duration(seconds: expiresIn)),
     );
   }
@@ -182,13 +206,9 @@ class AuthApi {
     } on TimeoutException {
       throw const AuthException('Le serveur ne répond pas. Réessayez.');
     } on http.ClientException {
-      throw const AuthException(
-        'Connexion impossible. Vérifiez votre réseau.',
-      );
+      throw const AuthException('Connexion impossible. Vérifiez votre réseau.');
     } on Exception {
-      throw const AuthException(
-        'Connexion impossible. Vérifiez votre réseau.',
-      );
+      throw const AuthException('Connexion impossible. Vérifiez votre réseau.');
     }
   }
 
