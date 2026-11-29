@@ -25,8 +25,8 @@ void main() {
 
   test('manifest describes the complete pilot book', () {
     expect(manifest.schemaVersion, 1);
-    expect(manifest.packVersion, '1.3.0');
-    expect(manifest.id, 'sleepy-hollow');
+    expect(manifest.packVersion, '1.4.0');
+    expect(manifest.id, 'sleepy-hollow-a2');
     expect(manifest.title, 'The Legend of Sleepy Hollow');
     expect(manifest.titleFr, 'La Légende de Sleepy Hollow');
     expect(manifest.author, 'Washington Irving');
@@ -68,11 +68,7 @@ void main() {
         inInclusiveRange(4, 6),
         reason: chapter.id,
       );
-      expect(
-        chapter.wordCount,
-        inInclusiveRange(350, 450),
-        reason: chapter.id,
-      );
+      expect(chapter.wordCount, inInclusiveRange(350, 450), reason: chapter.id);
 
       for (final paragraph in chapter.paragraphs) {
         expect(paragraph.segments, isNotEmpty, reason: chapter.id);

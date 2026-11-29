@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "1.0.0",
+  "id": "speckled-band-b1",
+  "title": "The Speckled Band",
+  "titleFr": "La Bande mouchetée",
+  "author": "Arthur Conan Doyle",
+  "level": "b1",
+  "descriptionFr": "Helen Stoner redoute la nuit : sa sœur jumelle est morte en murmurant « la bande mouchetée ». Sherlock Holmes accepte l’enquête.",
+  "genres": [
+    "mystery",
+    "adventure"
+  ],
+  "isFree": true,
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "number": 1,
+      "title": "A Frightened Visitor",
+      "asset": "assets/content/speckled-band-b1/chapters/chapter-01.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 12
+    },
+    {
+      "id": "chapter-02",
+      "number": 2,
+      "title": "The Room with No Reason",
+      "asset": "assets/content/speckled-band-b1/chapters/chapter-02.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 12
+    },
+    {
+      "id": "chapter-03",
+      "number": 3,
+      "title": "The Speckled Band",
+      "asset": "assets/content/speckled-band-b1/chapters/chapter-03.json",
+      "estimatedMinutes": 6,
+      "newWordCount": 12
+    }
+  ]
+}

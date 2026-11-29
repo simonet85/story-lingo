@@ -56,6 +56,58 @@ void main() {
     expect(chapter.bookId, manifest.id);
   });
 
+  test('loads every bundled pack in catalogue order', () async {
+    final repository = ContentRepository(
+      embeddedPacks: const [
+        'assets/content/sleepy-hollow-a2/manifest.json',
+        'assets/content/other-a2/manifest.json',
+      ],
+      bundle: _FakeBundle({
+        'assets/content/sleepy-hollow-a2/manifest.json': jsonEncode(
+          validManifestJson(),
+        ),
+        'assets/content/other-a2/manifest.json': jsonEncode(
+          validManifestJson()
+            ..['id'] = 'other-book'
+            ..['title'] = 'Other Book',
+        ),
+      }),
+    );
+
+    final manifests = await repository.loadEmbeddedManifests();
+
+    expect(manifests.map((manifest) => manifest.id), [
+      'sleepy-hollow',
+      'other-book',
+    ]);
+  });
+
+  test('skips a corrupt bundled pack and keeps the others', () async {
+    final repository = ContentRepository(
+      embeddedPacks: const [
+        'assets/content/broken/manifest.json',
+        'assets/content/sleepy-hollow-a2/manifest.json',
+      ],
+      bundle: _FakeBundle({
+        'assets/content/broken/manifest.json': '{ not valid json',
+        ContentRepository.pilotManifestAsset: jsonEncode(validManifestJson()),
+      }),
+    );
+
+    final manifests = await repository.loadEmbeddedManifests();
+
+    expect(manifests.single.id, 'sleepy-hollow');
+  });
+
+  test('reports the first failure when no bundled pack loads', () async {
+    final repository = ContentRepository(bundle: _FakeBundle(const {}));
+
+    await expectLater(
+      repository.loadEmbeddedManifests(),
+      throwsContentFormat(),
+    );
+  });
+
   test('wraps a missing asset in a ContentFormatException', () async {
     final repository = ContentRepository(bundle: _FakeBundle(const {}));
 

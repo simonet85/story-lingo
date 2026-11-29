@@ -34,6 +34,10 @@ final pilotBookProvider = FutureProvider<BookManifest>((ref) {
   return ref.watch(contentRepositoryProvider).loadPilotManifest();
 });
 
+final embeddedManifestsProvider = FutureProvider<List<BookManifest>>((ref) {
+  return ref.watch(contentRepositoryProvider).loadEmbeddedManifests();
+});
+
 final catalogueRepositoryProvider = Provider<CatalogueRepository?>((ref) {
   final baseUrl = ref.watch(apiBaseUrlProvider);
   if (baseUrl.isEmpty) return null;
@@ -64,30 +68,37 @@ final installedManifestsProvider = FutureProvider<Map<String, BookManifest>>((
 });
 
 final catalogueProvider = FutureProvider<CatalogueView>((ref) async {
-  final embeddedPilot = await ref.watch(pilotBookProvider.future);
+  final embeddedManifests = await ref.watch(embeddedManifestsProvider.future);
   final installed = await ref.watch(installedManifestsProvider.future);
-  final pilot = installed[embeddedPilot.id] ?? embeddedPilot;
-  final embedded = CatalogueBook.fromManifest(pilot);
+  final pilotBase = embeddedManifests.first;
+  final pilot = installed[pilotBase.id] ?? pilotBase;
+  // A downloaded pack wins over the bundled one, as in bookManifestProvider;
+  // embedded ids stay embedded so the library renders them as bundled cards.
+  final embeddedEntries = <String, CatalogueBook>{
+    for (final manifest in embeddedManifests)
+      manifest.id: CatalogueBook.fromManifest(
+        installed[manifest.id] ?? manifest,
+      ),
+  };
 
   List<CatalogueBook> merge(List<CatalogueBook> networkBooks) {
     final books = <CatalogueBook>[];
     final seen = <String>{};
-    // Content priority lives in bookManifestProvider: a downloaded pack wins
-    // there. The catalogue entry keeps the remote packVersion so the card can
-    // advertise an update (FR-12.15).
     for (final book in networkBooks) {
       if (!seen.add(book.id)) continue;
-      books.add(book.id == pilot.id ? embedded : book);
+      books.add(embeddedEntries[book.id] ?? book);
     }
     for (final entry in installed.entries) {
       if (!seen.add(entry.key)) continue;
       books.add(
-        entry.key == pilot.id
-            ? embedded
-            : CatalogueBook.fromManifest(entry.value, isEmbedded: false),
+        embeddedEntries[entry.key] ??
+            CatalogueBook.fromManifest(entry.value, isEmbedded: false),
       );
     }
-    if (!seen.contains(pilot.id)) books.add(embedded);
+    for (final manifest in embeddedManifests) {
+      if (!seen.add(manifest.id)) continue;
+      books.add(embeddedEntries[manifest.id]!);
+    }
     return books;
   }
 
@@ -95,6 +106,7 @@ final catalogueProvider = FutureProvider<CatalogueView>((ref) async {
   if (repository == null) {
     return CatalogueView(
       pilot: pilot,
+      embedded: embeddedManifests,
       books: merge(const []),
       source: installed.isEmpty
           ? CatalogueSource.embedded
@@ -106,6 +118,7 @@ final catalogueProvider = FutureProvider<CatalogueView>((ref) async {
     final result = await repository.loadCatalogue();
     return CatalogueView(
       pilot: pilot,
+      embedded: embeddedManifests,
       books: merge(result.catalogue.books),
       source: result.fromCache
           ? (result.stale ? CatalogueSource.fallback : CatalogueSource.cache)
@@ -114,6 +127,7 @@ final catalogueProvider = FutureProvider<CatalogueView>((ref) async {
   } catch (_) {
     return CatalogueView(
       pilot: pilot,
+      embedded: embeddedManifests,
       books: merge(const []),
       source: CatalogueSource.fallback,
     );
@@ -140,8 +154,10 @@ final bookManifestProvider = FutureProvider.family<BookManifest, String>((
     );
   }
 
-  final pilot = await ref.watch(pilotBookProvider.future);
-  if (bookId == pilot.id) return pilot;
+  final embedded = await ref.watch(embeddedManifestsProvider.future);
+  for (final manifest in embedded) {
+    if (manifest.id == bookId) return manifest;
+  }
   final repository = ref.watch(catalogueRepositoryProvider);
   if (repository == null) {
     throw ContentFormatException('Unknown book "$bookId".');
@@ -219,15 +235,44 @@ final chapterProvider = FutureProvider.family<Chapter, ChapterRequest>((
 }, retry: _noRetry);
 
 class ContentRepository {
-  ContentRepository({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
+  ContentRepository({AssetBundle? bundle, List<String>? embeddedPacks})
+    : _bundle = bundle ?? rootBundle,
+      _packs = embeddedPacks;
 
   static const String pilotManifestAsset =
       'assets/content/sleepy-hollow-a2/manifest.json';
 
+  /// Books shipped inside the application bundle, in catalogue order. The
+  /// first entry is the default book.
+  static const List<String> embeddedManifestAssets = [
+    pilotManifestAsset,
+    'assets/content/speckled-band-b1/manifest.json',
+    'assets/content/frankenstein-b2/manifest.json',
+  ];
+
   final AssetBundle _bundle;
+  final List<String>? _packs;
 
   Future<BookManifest> loadPilotManifest() {
     return loadManifest(pilotManifestAsset);
+  }
+
+  /// Loads every bundled pack. A corrupt pack is skipped so the other books
+  /// stay readable; when none loads, the first failure is reported.
+  Future<List<BookManifest>> loadEmbeddedManifests() async {
+    final manifests = <BookManifest>[];
+    Object? firstError;
+    for (final asset in _packs ?? embeddedManifestAssets) {
+      try {
+        manifests.add(await loadManifest(asset));
+      } on ContentFormatException catch (error) {
+        firstError ??= error;
+      }
+    }
+    if (manifests.isEmpty) {
+      throw firstError ?? ContentFormatException('Aucun livre n’est embarqué.');
+    }
+    return List.unmodifiable(manifests);
   }
 
   Future<BookManifest> loadManifest(String asset) async {

@@ -24,6 +24,22 @@ void main() {
       expect(manifest.totalNewWords, 1);
     });
 
+    test('reads the optional genres list', () {
+      expect(BookManifest.fromJson(validManifestJson()).genres, isEmpty);
+
+      final json = validManifestJson()..['genres'] = ['mystery', 'adventure'];
+
+      expect(BookManifest.fromJson(json).genres, ['mystery', 'adventure']);
+    });
+
+    test('rejects malformed genres', () {
+      final notAList = validManifestJson()..['genres'] = 'mystery';
+      expect(() => BookManifest.fromJson(notAList), throwsContentFormat());
+
+      final blank = validManifestJson()..['genres'] = ['mystery', ' '];
+      expect(() => BookManifest.fromJson(blank), throwsContentFormat());
+    });
+
     test('rejects an unknown schema version', () {
       final json = validManifestJson()..['schemaVersion'] = 2;
 

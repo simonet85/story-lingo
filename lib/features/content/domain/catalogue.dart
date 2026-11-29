@@ -81,6 +81,7 @@ class CatalogueBook {
       newWordCount: manifest.totalNewWords,
       isFree: manifest.isFree,
       manifestUrl: '/v1/books/${manifest.id}',
+      genres: manifest.genres,
       isEmbedded: isEmbedded,
     );
   }
@@ -152,11 +153,18 @@ class CatalogueView {
     required this.pilot,
     required this.books,
     required this.source,
-  });
+    List<BookManifest>? embedded,
+  }) : _bundled = embedded;
 
+  /// Default book of the embedded catalogue (the first declared pack).
   final BookManifest pilot;
   final List<CatalogueBook> books;
   final CatalogueSource source;
+  final List<BookManifest>? _bundled;
+
+  /// Every book shipped in the bundle. Views that predate multi-book
+  /// catalogues only know the pilot, which stays the single embedded book.
+  List<BookManifest> get embedded => _bundled ?? [pilot];
 
   bool get isOffline =>
       source == CatalogueSource.cache || source == CatalogueSource.fallback;

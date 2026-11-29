@@ -1,0 +1,2025 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-02",
+  "bookId": "speckled-band-b1",
+  "number": 2,
+  "title": "The Room with No Reason",
+  "level": "b1",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "The next day, Holmes and Watson took a train to Stoke Moran. The "
+        },
+        {
+          "text": "manor",
+          "vocabId": "manor"
+        },
+        {
+          "text": " stood alone among old trees, and the wind made the branches move like slow hands. The air smelled of wet grass and old wood. Dr. Roylott met them at the door. He was huge, with a dark face and a "
+        },
+        {
+          "text": "cruel",
+          "vocabId": "cruel"
+        },
+        {
+          "text": " smile. He had heard that Holmes was helping Helen, and he did not like it. ‘Keep out of my business,’ he said, and he left them without another word."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "Helen took them to the "
+        },
+        {
+          "text": "corridor",
+          "vocabId": "corridor"
+        },
+        {
+          "text": " between her room and Julia’s. Holmes noticed many small things. There was a "
+        },
+        {
+          "text": "ventilator",
+          "vocabId": "ventilator"
+        },
+        {
+          "text": " between the two rooms, but it did not lead outside; it opened only into the other room. A "
+        },
+        {
+          "text": "rope",
+          "vocabId": "rope"
+        },
+        {
+          "text": " hung beside the bed, but when Holmes pulled it, no bell rang anywhere in the house. The rope was new, which was strange in such an old building. Holmes measured the opening with a small ruler, and he wrote a number in his notebook."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "The bed itself was "
+        },
+        {
+          "text": "bolted",
+          "vocabId": "bolt"
+        },
+        {
+          "text": " to the floor. It could not be moved, not even by an inch. On a small table stood a "
+        },
+        {
+          "text": "saucer",
+          "vocabId": "saucer"
+        },
+        {
+          "text": " of milk, and next to it, a "
+        },
+        {
+          "text": "safe",
+          "vocabId": "safe"
+        },
+        {
+          "text": " with a "
+        },
+        {
+          "text": "chain",
+          "vocabId": "chain"
+        },
+        {
+          "text": " and a heavy lock. Holmes looked at the "
+        },
+        {
+          "text": "bare",
+          "vocabId": "bare"
+        },
+        {
+          "text": " walls and asked about the whistle. ‘I hear it late at night,’ Helen said, ‘and sometimes I hear a low "
+        },
+        {
+          "text": "hiss",
+          "vocabId": "hiss"
+        },
+        {
+          "text": ", like air escaping from a small hole.’ Holmes said nothing, but his eyes were bright. Everything in the room looked ordinary, and that was the strangest thing of all."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "On the way back to London, Holmes explained his plan. ‘The doctor is clever, and he is dangerous,’ he said. ‘But he has made mistakes, and each mistake is a "
+        },
+        {
+          "text": "clue",
+          "vocabId": "clue"
+        },
+        {
+          "text": ". We will come back tonight and wait in the dark. You must not tell Helen. She must sleep in Julia’s old room, exactly as the doctor has arranged.’ Watson looked at his friend. ‘You expect a crime tonight?’ ‘I expect the truth tonight,’ Holmes answered. They agreed to meet at the station at nine o’clock, when the last light had gone."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "manor",
+      "word": "manor",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈmæn.ər/",
+      "definitionEn": "a large old house in the country",
+      "translationFr": "manoir",
+      "example": "The manor stood alone among old trees.",
+      "cefr": "b1"
+    },
+    {
+      "id": "cruel",
+      "word": "cruel",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈkruː.əl/",
+      "definitionEn": "willing to make people suffer",
+      "translationFr": "cruel",
+      "example": "He was huge, with a dark face and a cruel smile.",
+      "cefr": "b1"
+    },
+    {
+      "id": "corridor",
+      "word": "corridor",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈkɒr.ɪ.dɔːr/",
+      "definitionEn": "a long passage inside a building with doors on each side",
+      "translationFr": "couloir",
+      "example": "Helen took them to the corridor between her room and Julia’s.",
+      "cefr": "b1"
+    },
+    {
+      "id": "ventilator",
+      "word": "ventilator",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈven.tɪ.leɪ.tər/",
+      "definitionEn": "an opening in a wall that lets air in or out",
+      "translationFr": "ventilation",
+      "example": "There was a ventilator between the two rooms.",
+      "cefr": "b1"
+    },
+    {
+      "id": "rope",
+      "word": "rope",
+      "partOfSpeech": "noun",
+      "phonetic": "/rəʊp/",
+      "definitionEn": "very strong, thick string",
+      "translationFr": "corde",
+      "example": "A rope hung beside the bed, but no bell rang.",
+      "cefr": "a2"
+    },
+    {
+      "id": "bolt",
+      "word": "bolt",
+      "partOfSpeech": "verb",
+      "phonetic": "/bəʊlt/",
+      "definitionEn": "to fasten something with a metal bar",
+      "translationFr": "boulonner",
+      "example": "The bed itself was bolted to the floor.",
+      "cefr": "b1"
+    },
+    {
+      "id": "saucer",
+      "word": "saucer",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈsɔː.sər/",
+      "definitionEn": "a small plate with a hole in the middle, used under a cup",
+      "translationFr": "soucoupe",
+      "example": "On a small table stood a saucer of milk.",
+      "cefr": "a2"
+    },
+    {
+      "id": "safe",
+      "word": "safe",
+      "partOfSpeech": "noun",
+      "phonetic": "/seɪf/",
+      "definitionEn": "a strong metal box with a lock, used to keep money or papers",
+      "translationFr": "coffre-fort",
+      "example": "Next to the saucer was a safe with a chain and a heavy lock.",
+      "cefr": "a2"
+    },
+    {
+      "id": "chain",
+      "word": "chain",
+      "partOfSpeech": "noun",
+      "phonetic": "/tʃeɪn/",
+      "definitionEn": "a line of metal rings joined together",
+      "translationFr": "chaîne",
+      "example": "The safe had a chain and a heavy lock.",
+      "cefr": "a2"
+    },
+    {
+      "id": "bare",
+      "word": "bare",
+      "partOfSpeech": "adjective",
+      "phonetic": "/beər/",
+      "definitionEn": "not covered by anything",
+      "translationFr": "nu",
+      "example": "Holmes looked at the bare walls.",
+      "cefr": "b1"
+    },
+    {
+      "id": "hiss",
+      "word": "hiss",
+      "partOfSpeech": "noun",
+      "phonetic": "/hɪs/",
+      "definitionEn": "a long ‘s’ sound, like the sound of escaping air",
+      "translationFr": "sifflement",
+      "example": "Sometimes I hear a low hiss, like air escaping.",
+      "cefr": "b1"
+    },
+    {
+      "id": "clue",
+      "word": "clue",
+      "partOfSpeech": "noun",
+      "phonetic": "/kluː/",
+      "definitionEn": "a fact or object that helps you solve a problem",
+      "translationFr": "indice",
+      "example": "He has made mistakes, and each mistake is a clue.",
+      "cefr": "b1"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/speckled-band-b1/audio/chapter-02.mp3",
+    "durationMs": 124300,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "The",
+        "startMs": 100,
+        "endMs": 250
+      },
+      {
+        "text": "next",
+        "startMs": 262,
+        "endMs": 562
+      },
+      {
+        "text": "day",
+        "startMs": 575,
+        "endMs": 838
+      },
+      {
+        "text": "Holmes",
+        "startMs": 1025,
+        "endMs": 1375
+      },
+      {
+        "text": "and",
+        "startMs": 1462,
+        "endMs": 1538
+      },
+      {
+        "text": "Watson",
+        "startMs": 1550,
+        "endMs": 2038
+      },
+      {
+        "text": "took",
+        "startMs": 2050,
+        "endMs": 2250
+      },
+      {
+        "text": "a",
+        "startMs": 2262,
+        "endMs": 2325
+      },
+      {
+        "text": "train",
+        "startMs": 2338,
+        "endMs": 2675
+      },
+      {
+        "text": "to",
+        "startMs": 2688,
+        "endMs": 2762
+      },
+      {
+        "text": "Stoke",
+        "startMs": 2775,
+        "endMs": 3125
+      },
+      {
+        "text": "Moran",
+        "startMs": 3138,
+        "endMs": 3688
+      },
+      {
+        "text": "The",
+        "startMs": 4550,
+        "endMs": 4712
+      },
+      {
+        "text": "manor",
+        "startMs": 4725,
+        "endMs": 5075
+      },
+      {
+        "text": "stood",
+        "startMs": 5088,
+        "endMs": 5325
+      },
+      {
+        "text": "alone",
+        "startMs": 5338,
+        "endMs": 5675
+      },
+      {
+        "text": "among",
+        "startMs": 5688,
+        "endMs": 5988
+      },
+      {
+        "text": "old",
+        "startMs": 6000,
+        "endMs": 6225
+      },
+      {
+        "text": "trees",
+        "startMs": 6238,
+        "endMs": 6725
+      },
+      {
+        "text": "and",
+        "startMs": 7025,
+        "endMs": 7162
+      },
+      {
+        "text": "the",
+        "startMs": 7175,
+        "endMs": 7275
+      },
+      {
+        "text": "wind",
+        "startMs": 7288,
+        "endMs": 7612
+      },
+      {
+        "text": "made",
+        "startMs": 7625,
+        "endMs": 7812
+      },
+      {
+        "text": "the",
+        "startMs": 7825,
+        "endMs": 7912
+      },
+      {
+        "text": "branches",
+        "startMs": 7925,
+        "endMs": 8375
+      },
+      {
+        "text": "move",
+        "startMs": 8388,
+        "endMs": 8650
+      },
+      {
+        "text": "like",
+        "startMs": 8662,
+        "endMs": 8875
+      },
+      {
+        "text": "slow",
+        "startMs": 8888,
+        "endMs": 9150
+      },
+      {
+        "text": "hands",
+        "startMs": 9162,
+        "endMs": 9750
+      },
+      {
+        "text": "The",
+        "startMs": 10625,
+        "endMs": 10788
+      },
+      {
+        "text": "air",
+        "startMs": 10800,
+        "endMs": 11050
+      },
+      {
+        "text": "smelled",
+        "startMs": 11062,
+        "endMs": 11400
+      },
+      {
+        "text": "of",
+        "startMs": 11412,
+        "endMs": 11488
+      },
+      {
+        "text": "wet",
+        "startMs": 11500,
+        "endMs": 11725
+      },
+      {
+        "text": "grass",
+        "startMs": 11738,
+        "endMs": 12125
+      },
+      {
+        "text": "and",
+        "startMs": 12138,
+        "endMs": 12250
+      },
+      {
+        "text": "old",
+        "startMs": 12262,
+        "endMs": 12475
+      },
+      {
+        "text": "wood",
+        "startMs": 12488,
+        "endMs": 12875
+      },
+      {
+        "text": "Dr",
+        "startMs": 13738,
+        "endMs": 14150
+      },
+      {
+        "text": "Roylott",
+        "startMs": 14162,
+        "endMs": 14612
+      },
+      {
+        "text": "met",
+        "startMs": 14625,
+        "endMs": 14825
+      },
+      {
+        "text": "them",
+        "startMs": 14838,
+        "endMs": 14988
+      },
+      {
+        "text": "at",
+        "startMs": 15000,
+        "endMs": 15088
+      },
+      {
+        "text": "the",
+        "startMs": 15100,
+        "endMs": 15188
+      },
+      {
+        "text": "door",
+        "startMs": 15200,
+        "endMs": 15612
+      },
+      {
+        "text": "He",
+        "startMs": 16488,
+        "endMs": 16650
+      },
+      {
+        "text": "was",
+        "startMs": 16662,
+        "endMs": 16838
+      },
+      {
+        "text": "huge",
+        "startMs": 16850,
+        "endMs": 17362
+      },
+      {
+        "text": "with",
+        "startMs": 17575,
+        "endMs": 17725
+      },
+      {
+        "text": "a",
+        "startMs": 17738,
+        "endMs": 17812
+      },
+      {
+        "text": "dark",
+        "startMs": 17825,
+        "endMs": 18100
+      },
+      {
+        "text": "face",
+        "startMs": 18112,
+        "endMs": 18462
+      },
+      {
+        "text": "and",
+        "startMs": 18475,
+        "endMs": 18688
+      },
+      {
+        "text": "a",
+        "startMs": 18700,
+        "endMs": 18762
+      },
+      {
+        "text": "cruel",
+        "startMs": 18775,
+        "endMs": 19088
+      },
+      {
+        "text": "smile",
+        "startMs": 19100,
+        "endMs": 19625
+      },
+      {
+        "text": "He",
+        "startMs": 20488,
+        "endMs": 20650
+      },
+      {
+        "text": "had",
+        "startMs": 20662,
+        "endMs": 20800
+      },
+      {
+        "text": "heard",
+        "startMs": 20812,
+        "endMs": 21075
+      },
+      {
+        "text": "that",
+        "startMs": 21088,
+        "endMs": 21188
+      },
+      {
+        "text": "Holmes",
+        "startMs": 21200,
+        "endMs": 21562
+      },
+      {
+        "text": "was",
+        "startMs": 21575,
+        "endMs": 21712
+      },
+      {
+        "text": "helping",
+        "startMs": 21725,
+        "endMs": 22062
+      },
+      {
+        "text": "Helen",
+        "startMs": 22075,
+        "endMs": 22450
+      },
+      {
+        "text": "and",
+        "startMs": 22638,
+        "endMs": 22738
+      },
+      {
+        "text": "he",
+        "startMs": 22750,
+        "endMs": 22862
+      },
+      {
+        "text": "did",
+        "startMs": 22875,
+        "endMs": 23012
+      },
+      {
+        "text": "not",
+        "startMs": 23025,
+        "endMs": 23262
+      },
+      {
+        "text": "like",
+        "startMs": 23275,
+        "endMs": 23500
+      },
+      {
+        "text": "it",
+        "startMs": 23512,
+        "endMs": 23825
+      },
+      {
+        "text": "Keep",
+        "startMs": 24700,
+        "endMs": 24962
+      },
+      {
+        "text": "out",
+        "startMs": 24975,
+        "endMs": 25150
+      },
+      {
+        "text": "of",
+        "startMs": 25162,
+        "endMs": 25225
+      },
+      {
+        "text": "my",
+        "startMs": 25238,
+        "endMs": 25388
+      },
+      {
+        "text": "business",
+        "startMs": 25400,
+        "endMs": 25862
+      },
+      {
+        "text": "he",
+        "startMs": 25975,
+        "endMs": 26075
+      },
+      {
+        "text": "said",
+        "startMs": 26088,
+        "endMs": 26412
+      },
+      {
+        "text": "and",
+        "startMs": 26588,
+        "endMs": 26712
+      },
+      {
+        "text": "he",
+        "startMs": 26725,
+        "endMs": 26825
+      },
+      {
+        "text": "left",
+        "startMs": 26838,
+        "endMs": 27138
+      },
+      {
+        "text": "them",
+        "startMs": 27150,
+        "endMs": 27300
+      },
+      {
+        "text": "without",
+        "startMs": 27312,
+        "endMs": 27638
+      },
+      {
+        "text": "another",
+        "startMs": 27650,
+        "endMs": 27988
+      },
+      {
+        "text": "word",
+        "startMs": 28000,
+        "endMs": 28400
+      },
+      {
+        "text": "Helen",
+        "startMs": 29262,
+        "endMs": 29662
+      },
+      {
+        "text": "took",
+        "startMs": 29675,
+        "endMs": 29888
+      },
+      {
+        "text": "them",
+        "startMs": 29900,
+        "endMs": 30062
+      },
+      {
+        "text": "to",
+        "startMs": 30075,
+        "endMs": 30150
+      },
+      {
+        "text": "the",
+        "startMs": 30162,
+        "endMs": 30275
+      },
+      {
+        "text": "corridor",
+        "startMs": 30288,
+        "endMs": 30812
+      },
+      {
+        "text": "between",
+        "startMs": 30825,
+        "endMs": 31162
+      },
+      {
+        "text": "her",
+        "startMs": 31175,
+        "endMs": 31350
+      },
+      {
+        "text": "room",
+        "startMs": 31362,
+        "endMs": 31625
+      },
+      {
+        "text": "and",
+        "startMs": 31638,
+        "endMs": 31762
+      },
+      {
+        "text": "Julia’s",
+        "startMs": 31775,
+        "endMs": 32475
+      },
+      {
+        "text": "Holmes",
+        "startMs": 33338,
+        "endMs": 33712
+      },
+      {
+        "text": "noticed",
+        "startMs": 33725,
+        "endMs": 34125
+      },
+      {
+        "text": "many",
+        "startMs": 34138,
+        "endMs": 34412
+      },
+      {
+        "text": "small",
+        "startMs": 34425,
+        "endMs": 34750
+      },
+      {
+        "text": "things",
+        "startMs": 34762,
+        "endMs": 35312
+      },
+      {
+        "text": "There",
+        "startMs": 36175,
+        "endMs": 36375
+      },
+      {
+        "text": "was",
+        "startMs": 36388,
+        "endMs": 36512
+      },
+      {
+        "text": "a",
+        "startMs": 36525,
+        "endMs": 36588
+      },
+      {
+        "text": "ventilator",
+        "startMs": 36600,
+        "endMs": 37162
+      },
+      {
+        "text": "between",
+        "startMs": 37175,
+        "endMs": 37488
+      },
+      {
+        "text": "the",
+        "startMs": 37500,
+        "endMs": 37588
+      },
+      {
+        "text": "two",
+        "startMs": 37600,
+        "endMs": 37850
+      },
+      {
+        "text": "rooms",
+        "startMs": 37862,
+        "endMs": 38300
+      },
+      {
+        "text": "but",
+        "startMs": 38550,
+        "endMs": 38675
+      },
+      {
+        "text": "it",
+        "startMs": 38688,
+        "endMs": 38775
+      },
+      {
+        "text": "did",
+        "startMs": 38788,
+        "endMs": 38925
+      },
+      {
+        "text": "not",
+        "startMs": 38938,
+        "endMs": 39175
+      },
+      {
+        "text": "lead",
+        "startMs": 39188,
+        "endMs": 39388
+      },
+      {
+        "text": "outside",
+        "startMs": 39400,
+        "endMs": 39975
+      },
+      {
+        "text": "it",
+        "startMs": 40300,
+        "endMs": 40438
+      },
+      {
+        "text": "opened",
+        "startMs": 40450,
+        "endMs": 40850
+      },
+      {
+        "text": "only",
+        "startMs": 40862,
+        "endMs": 41175
+      },
+      {
+        "text": "into",
+        "startMs": 41188,
+        "endMs": 41388
+      },
+      {
+        "text": "the",
+        "startMs": 41400,
+        "endMs": 41512
+      },
+      {
+        "text": "other",
+        "startMs": 41525,
+        "endMs": 41800
+      },
+      {
+        "text": "room",
+        "startMs": 41812,
+        "endMs": 42200
+      },
+      {
+        "text": "A",
+        "startMs": 43062,
+        "endMs": 43212
+      },
+      {
+        "text": "rope",
+        "startMs": 43225,
+        "endMs": 43488
+      },
+      {
+        "text": "hung",
+        "startMs": 43500,
+        "endMs": 43712
+      },
+      {
+        "text": "beside",
+        "startMs": 43725,
+        "endMs": 44100
+      },
+      {
+        "text": "the",
+        "startMs": 44112,
+        "endMs": 44175
+      },
+      {
+        "text": "bed",
+        "startMs": 44188,
+        "endMs": 44488
+      },
+      {
+        "text": "but",
+        "startMs": 44762,
+        "endMs": 44912
+      },
+      {
+        "text": "when",
+        "startMs": 44925,
+        "endMs": 45062
+      },
+      {
+        "text": "Holmes",
+        "startMs": 45075,
+        "endMs": 45400
+      },
+      {
+        "text": "pulled",
+        "startMs": 45412,
+        "endMs": 45700
+      },
+      {
+        "text": "it",
+        "startMs": 45712,
+        "endMs": 45875
+      },
+      {
+        "text": "no",
+        "startMs": 46112,
+        "endMs": 46325
+      },
+      {
+        "text": "bell",
+        "startMs": 46338,
+        "endMs": 46588
+      },
+      {
+        "text": "rang",
+        "startMs": 46600,
+        "endMs": 46862
+      },
+      {
+        "text": "anywhere",
+        "startMs": 46875,
+        "endMs": 47238
+      },
+      {
+        "text": "in",
+        "startMs": 47250,
+        "endMs": 47325
+      },
+      {
+        "text": "the",
+        "startMs": 47338,
+        "endMs": 47400
+      },
+      {
+        "text": "house",
+        "startMs": 47412,
+        "endMs": 47938
+      },
+      {
+        "text": "The",
+        "startMs": 48812,
+        "endMs": 48988
+      },
+      {
+        "text": "rope",
+        "startMs": 49000,
+        "endMs": 49250
+      },
+      {
+        "text": "was",
+        "startMs": 49262,
+        "endMs": 49400
+      },
+      {
+        "text": "new",
+        "startMs": 49412,
+        "endMs": 49712
+      },
+      {
+        "text": "which",
+        "startMs": 49950,
+        "endMs": 50112
+      },
+      {
+        "text": "was",
+        "startMs": 50125,
+        "endMs": 50275
+      },
+      {
+        "text": "strange",
+        "startMs": 50288,
+        "endMs": 50712
+      },
+      {
+        "text": "in",
+        "startMs": 50725,
+        "endMs": 50850
+      },
+      {
+        "text": "such",
+        "startMs": 50862,
+        "endMs": 51075
+      },
+      {
+        "text": "an",
+        "startMs": 51088,
+        "endMs": 51188
+      },
+      {
+        "text": "old",
+        "startMs": 51200,
+        "endMs": 51425
+      },
+      {
+        "text": "building",
+        "startMs": 51438,
+        "endMs": 51912
+      },
+      {
+        "text": "Holmes",
+        "startMs": 52775,
+        "endMs": 53162
+      },
+      {
+        "text": "measured",
+        "startMs": 53175,
+        "endMs": 53550
+      },
+      {
+        "text": "the",
+        "startMs": 53562,
+        "endMs": 53662
+      },
+      {
+        "text": "opening",
+        "startMs": 53675,
+        "endMs": 54088
+      },
+      {
+        "text": "with",
+        "startMs": 54100,
+        "endMs": 54225
+      },
+      {
+        "text": "a",
+        "startMs": 54238,
+        "endMs": 54300
+      },
+      {
+        "text": "small",
+        "startMs": 54312,
+        "endMs": 54675
+      },
+      {
+        "text": "ruler",
+        "startMs": 54688,
+        "endMs": 55050
+      },
+      {
+        "text": "and",
+        "startMs": 55388,
+        "endMs": 55475
+      },
+      {
+        "text": "he",
+        "startMs": 55488,
+        "endMs": 55600
+      },
+      {
+        "text": "wrote",
+        "startMs": 55612,
+        "endMs": 55825
+      },
+      {
+        "text": "a",
+        "startMs": 55838,
+        "endMs": 55862
+      },
+      {
+        "text": "number",
+        "startMs": 55875,
+        "endMs": 56225
+      },
+      {
+        "text": "in",
+        "startMs": 56238,
+        "endMs": 56338
+      },
+      {
+        "text": "his",
+        "startMs": 56350,
+        "endMs": 56488
+      },
+      {
+        "text": "notebook",
+        "startMs": 56500,
+        "endMs": 57112
+      },
+      {
+        "text": "The",
+        "startMs": 57975,
+        "endMs": 58150
+      },
+      {
+        "text": "bed",
+        "startMs": 58162,
+        "endMs": 58350
+      },
+      {
+        "text": "itself",
+        "startMs": 58362,
+        "endMs": 58812
+      },
+      {
+        "text": "was",
+        "startMs": 58825,
+        "endMs": 58975
+      },
+      {
+        "text": "bolted",
+        "startMs": 58988,
+        "endMs": 59350
+      },
+      {
+        "text": "to",
+        "startMs": 59362,
+        "endMs": 59438
+      },
+      {
+        "text": "the",
+        "startMs": 59450,
+        "endMs": 59550
+      },
+      {
+        "text": "floor",
+        "startMs": 59562,
+        "endMs": 60012
+      },
+      {
+        "text": "It",
+        "startMs": 60888,
+        "endMs": 61075
+      },
+      {
+        "text": "could",
+        "startMs": 61088,
+        "endMs": 61250
+      },
+      {
+        "text": "not",
+        "startMs": 61262,
+        "endMs": 61488
+      },
+      {
+        "text": "be",
+        "startMs": 61500,
+        "endMs": 61612
+      },
+      {
+        "text": "moved",
+        "startMs": 61625,
+        "endMs": 62075
+      },
+      {
+        "text": "not",
+        "startMs": 62225,
+        "endMs": 62475
+      },
+      {
+        "text": "even",
+        "startMs": 62488,
+        "endMs": 62738
+      },
+      {
+        "text": "by",
+        "startMs": 62750,
+        "endMs": 62950
+      },
+      {
+        "text": "an",
+        "startMs": 62962,
+        "endMs": 63050
+      },
+      {
+        "text": "inch",
+        "startMs": 63062,
+        "endMs": 63488
+      },
+      {
+        "text": "On",
+        "startMs": 64350,
+        "endMs": 64525
+      },
+      {
+        "text": "a",
+        "startMs": 64538,
+        "endMs": 64588
+      },
+      {
+        "text": "small",
+        "startMs": 64600,
+        "endMs": 64938
+      },
+      {
+        "text": "table",
+        "startMs": 64950,
+        "endMs": 65338
+      },
+      {
+        "text": "stood",
+        "startMs": 65350,
+        "endMs": 65562
+      },
+      {
+        "text": "a",
+        "startMs": 65575,
+        "endMs": 65625
+      },
+      {
+        "text": "saucer",
+        "startMs": 65638,
+        "endMs": 66062
+      },
+      {
+        "text": "of",
+        "startMs": 66075,
+        "endMs": 66150
+      },
+      {
+        "text": "milk",
+        "startMs": 66162,
+        "endMs": 66525
+      },
+      {
+        "text": "and",
+        "startMs": 66750,
+        "endMs": 66862
+      },
+      {
+        "text": "next",
+        "startMs": 66875,
+        "endMs": 67162
+      },
+      {
+        "text": "to",
+        "startMs": 67175,
+        "endMs": 67300
+      },
+      {
+        "text": "it",
+        "startMs": 67312,
+        "endMs": 67512
+      },
+      {
+        "text": "a",
+        "startMs": 67700,
+        "endMs": 67750
+      },
+      {
+        "text": "safe",
+        "startMs": 67762,
+        "endMs": 68100
+      },
+      {
+        "text": "with",
+        "startMs": 68112,
+        "endMs": 68238
+      },
+      {
+        "text": "a",
+        "startMs": 68250,
+        "endMs": 68312
+      },
+      {
+        "text": "chain",
+        "startMs": 68325,
+        "endMs": 68738
+      },
+      {
+        "text": "and",
+        "startMs": 68750,
+        "endMs": 68838
+      },
+      {
+        "text": "a",
+        "startMs": 68850,
+        "endMs": 68875
+      },
+      {
+        "text": "heavy",
+        "startMs": 68888,
+        "endMs": 69162
+      },
+      {
+        "text": "lock",
+        "startMs": 69175,
+        "endMs": 69662
+      },
+      {
+        "text": "Holmes",
+        "startMs": 70525,
+        "endMs": 70938
+      },
+      {
+        "text": "looked",
+        "startMs": 70950,
+        "endMs": 71162
+      },
+      {
+        "text": "at",
+        "startMs": 71175,
+        "endMs": 71225
+      },
+      {
+        "text": "the",
+        "startMs": 71238,
+        "endMs": 71325
+      },
+      {
+        "text": "bare",
+        "startMs": 71338,
+        "endMs": 71575
+      },
+      {
+        "text": "walls",
+        "startMs": 71588,
+        "endMs": 71975
+      },
+      {
+        "text": "and",
+        "startMs": 71988,
+        "endMs": 72175
+      },
+      {
+        "text": "asked",
+        "startMs": 72188,
+        "endMs": 72500
+      },
+      {
+        "text": "about",
+        "startMs": 72512,
+        "endMs": 72750
+      },
+      {
+        "text": "the",
+        "startMs": 72762,
+        "endMs": 72850
+      },
+      {
+        "text": "whistle",
+        "startMs": 72862,
+        "endMs": 73325
+      },
+      {
+        "text": "I",
+        "startMs": 74188,
+        "endMs": 74325
+      },
+      {
+        "text": "hear",
+        "startMs": 74338,
+        "endMs": 74562
+      },
+      {
+        "text": "it",
+        "startMs": 74575,
+        "endMs": 74675
+      },
+      {
+        "text": "late",
+        "startMs": 74688,
+        "endMs": 74888
+      },
+      {
+        "text": "at",
+        "startMs": 74900,
+        "endMs": 74988
+      },
+      {
+        "text": "night",
+        "startMs": 75000,
+        "endMs": 75338
+      },
+      {
+        "text": "Helen",
+        "startMs": 75512,
+        "endMs": 75862
+      },
+      {
+        "text": "said",
+        "startMs": 75875,
+        "endMs": 76212
+      },
+      {
+        "text": "and",
+        "startMs": 76450,
+        "endMs": 76625
+      },
+      {
+        "text": "sometimes",
+        "startMs": 76638,
+        "endMs": 77188
+      },
+      {
+        "text": "I",
+        "startMs": 77200,
+        "endMs": 77312
+      },
+      {
+        "text": "hear",
+        "startMs": 77325,
+        "endMs": 77538
+      },
+      {
+        "text": "a",
+        "startMs": 77550,
+        "endMs": 77612
+      },
+      {
+        "text": "low",
+        "startMs": 77625,
+        "endMs": 77825
+      },
+      {
+        "text": "hiss",
+        "startMs": 77838,
+        "endMs": 78212
+      },
+      {
+        "text": "like",
+        "startMs": 78462,
+        "endMs": 78712
+      },
+      {
+        "text": "air",
+        "startMs": 78725,
+        "endMs": 78912
+      },
+      {
+        "text": "escaping",
+        "startMs": 78925,
+        "endMs": 79450
+      },
+      {
+        "text": "from",
+        "startMs": 79462,
+        "endMs": 79612
+      },
+      {
+        "text": "a",
+        "startMs": 79625,
+        "endMs": 79675
+      },
+      {
+        "text": "small",
+        "startMs": 79688,
+        "endMs": 80038
+      },
+      {
+        "text": "hole",
+        "startMs": 80050,
+        "endMs": 80425
+      },
+      {
+        "text": "Holmes",
+        "startMs": 81288,
+        "endMs": 81650
+      },
+      {
+        "text": "said",
+        "startMs": 81662,
+        "endMs": 81900
+      },
+      {
+        "text": "nothing",
+        "startMs": 81912,
+        "endMs": 82325
+      },
+      {
+        "text": "but",
+        "startMs": 82588,
+        "endMs": 82712
+      },
+      {
+        "text": "his",
+        "startMs": 82725,
+        "endMs": 82912
+      },
+      {
+        "text": "eyes",
+        "startMs": 82925,
+        "endMs": 83225
+      },
+      {
+        "text": "were",
+        "startMs": 83238,
+        "endMs": 83362
+      },
+      {
+        "text": "bright",
+        "startMs": 83375,
+        "endMs": 83850
+      },
+      {
+        "text": "Everything",
+        "startMs": 84712,
+        "endMs": 85212
+      },
+      {
+        "text": "in",
+        "startMs": 85225,
+        "endMs": 85300
+      },
+      {
+        "text": "the",
+        "startMs": 85312,
+        "endMs": 85425
+      },
+      {
+        "text": "room",
+        "startMs": 85438,
+        "endMs": 85725
+      },
+      {
+        "text": "looked",
+        "startMs": 85738,
+        "endMs": 86012
+      },
+      {
+        "text": "ordinary",
+        "startMs": 86025,
+        "endMs": 86662
+      },
+      {
+        "text": "and",
+        "startMs": 86888,
+        "endMs": 87038
+      },
+      {
+        "text": "that",
+        "startMs": 87050,
+        "endMs": 87262
+      },
+      {
+        "text": "was",
+        "startMs": 87275,
+        "endMs": 87412
+      },
+      {
+        "text": "the",
+        "startMs": 87425,
+        "endMs": 87538
+      },
+      {
+        "text": "strangest",
+        "startMs": 87550,
+        "endMs": 88100
+      },
+      {
+        "text": "thing",
+        "startMs": 88112,
+        "endMs": 88338
+      },
+      {
+        "text": "of",
+        "startMs": 88350,
+        "endMs": 88438
+      },
+      {
+        "text": "all",
+        "startMs": 88450,
+        "endMs": 88788
+      },
+      {
+        "text": "On",
+        "startMs": 89650,
+        "endMs": 89838
+      },
+      {
+        "text": "the",
+        "startMs": 89850,
+        "endMs": 89938
+      },
+      {
+        "text": "way",
+        "startMs": 89950,
+        "endMs": 90125
+      },
+      {
+        "text": "back",
+        "startMs": 90138,
+        "endMs": 90388
+      },
+      {
+        "text": "to",
+        "startMs": 90400,
+        "endMs": 90500
+      },
+      {
+        "text": "London",
+        "startMs": 90512,
+        "endMs": 90938
+      },
+      {
+        "text": "Holmes",
+        "startMs": 91150,
+        "endMs": 91450
+      },
+      {
+        "text": "explained",
+        "startMs": 91462,
+        "endMs": 91950
+      },
+      {
+        "text": "his",
+        "startMs": 91962,
+        "endMs": 92100
+      },
+      {
+        "text": "plan",
+        "startMs": 92112,
+        "endMs": 92600
+      },
+      {
+        "text": "The",
+        "startMs": 93462,
+        "endMs": 93638
+      },
+      {
+        "text": "doctor",
+        "startMs": 93650,
+        "endMs": 94038
+      },
+      {
+        "text": "is",
+        "startMs": 94050,
+        "endMs": 94175
+      },
+      {
+        "text": "clever",
+        "startMs": 94188,
+        "endMs": 94612
+      },
+      {
+        "text": "and",
+        "startMs": 94825,
+        "endMs": 94912
+      },
+      {
+        "text": "he",
+        "startMs": 94925,
+        "endMs": 95025
+      },
+      {
+        "text": "is",
+        "startMs": 95038,
+        "endMs": 95175
+      },
+      {
+        "text": "dangerous",
+        "startMs": 95188,
+        "endMs": 95788
+      },
+      {
+        "text": "he",
+        "startMs": 95938,
+        "endMs": 96050
+      },
+      {
+        "text": "said",
+        "startMs": 96062,
+        "endMs": 96475
+      },
+      {
+        "text": "But",
+        "startMs": 97338,
+        "endMs": 97512
+      },
+      {
+        "text": "he",
+        "startMs": 97525,
+        "endMs": 97625
+      },
+      {
+        "text": "has",
+        "startMs": 97638,
+        "endMs": 97838
+      },
+      {
+        "text": "made",
+        "startMs": 97850,
+        "endMs": 98100
+      },
+      {
+        "text": "mistakes",
+        "startMs": 98112,
+        "endMs": 98712
+      },
+      {
+        "text": "and",
+        "startMs": 98888,
+        "endMs": 99075
+      },
+      {
+        "text": "each",
+        "startMs": 99088,
+        "endMs": 99350
+      },
+      {
+        "text": "mistake",
+        "startMs": 99362,
+        "endMs": 99800
+      },
+      {
+        "text": "is",
+        "startMs": 99812,
+        "endMs": 99900
+      },
+      {
+        "text": "a",
+        "startMs": 99912,
+        "endMs": 99975
+      },
+      {
+        "text": "clue",
+        "startMs": 99988,
+        "endMs": 100400
+      },
+      {
+        "text": "We",
+        "startMs": 101275,
+        "endMs": 101438
+      },
+      {
+        "text": "will",
+        "startMs": 101450,
+        "endMs": 101600
+      },
+      {
+        "text": "come",
+        "startMs": 101612,
+        "endMs": 101838
+      },
+      {
+        "text": "back",
+        "startMs": 101850,
+        "endMs": 102088
+      },
+      {
+        "text": "tonight",
+        "startMs": 102100,
+        "endMs": 102538
+      },
+      {
+        "text": "and",
+        "startMs": 102550,
+        "endMs": 102688
+      },
+      {
+        "text": "wait",
+        "startMs": 102700,
+        "endMs": 102925
+      },
+      {
+        "text": "in",
+        "startMs": 102938,
+        "endMs": 103012
+      },
+      {
+        "text": "the",
+        "startMs": 103025,
+        "endMs": 103112
+      },
+      {
+        "text": "dark",
+        "startMs": 103125,
+        "endMs": 103575
+      },
+      {
+        "text": "You",
+        "startMs": 104438,
+        "endMs": 104600
+      },
+      {
+        "text": "must",
+        "startMs": 104612,
+        "endMs": 104875
+      },
+      {
+        "text": "not",
+        "startMs": 104888,
+        "endMs": 105138
+      },
+      {
+        "text": "tell",
+        "startMs": 105150,
+        "endMs": 105375
+      },
+      {
+        "text": "Helen",
+        "startMs": 105388,
+        "endMs": 105825
+      },
+      {
+        "text": "She",
+        "startMs": 106700,
+        "endMs": 106912
+      },
+      {
+        "text": "must",
+        "startMs": 106925,
+        "endMs": 107188
+      },
+      {
+        "text": "sleep",
+        "startMs": 107200,
+        "endMs": 107538
+      },
+      {
+        "text": "in",
+        "startMs": 107550,
+        "endMs": 107675
+      },
+      {
+        "text": "Julia’s",
+        "startMs": 107688,
+        "endMs": 108112
+      },
+      {
+        "text": "old",
+        "startMs": 108125,
+        "endMs": 108312
+      },
+      {
+        "text": "room",
+        "startMs": 108325,
+        "endMs": 108662
+      },
+      {
+        "text": "exactly",
+        "startMs": 108950,
+        "endMs": 109488
+      },
+      {
+        "text": "as",
+        "startMs": 109500,
+        "endMs": 109600
+      },
+      {
+        "text": "the",
+        "startMs": 109612,
+        "endMs": 109712
+      },
+      {
+        "text": "doctor",
+        "startMs": 109725,
+        "endMs": 110100
+      },
+      {
+        "text": "has",
+        "startMs": 110112,
+        "endMs": 110275
+      },
+      {
+        "text": "arranged",
+        "startMs": 110288,
+        "endMs": 110912
+      },
+      {
+        "text": "Watson",
+        "startMs": 111788,
+        "endMs": 112312
+      },
+      {
+        "text": "looked",
+        "startMs": 112325,
+        "endMs": 112550
+      },
+      {
+        "text": "at",
+        "startMs": 112562,
+        "endMs": 112612
+      },
+      {
+        "text": "his",
+        "startMs": 112625,
+        "endMs": 112788
+      },
+      {
+        "text": "friend",
+        "startMs": 112800,
+        "endMs": 113250
+      },
+      {
+        "text": "You",
+        "startMs": 114112,
+        "endMs": 114312
+      },
+      {
+        "text": "expect",
+        "startMs": 114325,
+        "endMs": 114750
+      },
+      {
+        "text": "a",
+        "startMs": 114762,
+        "endMs": 114812
+      },
+      {
+        "text": "crime",
+        "startMs": 114825,
+        "endMs": 115125
+      },
+      {
+        "text": "tonight",
+        "startMs": 115138,
+        "endMs": 115638
+      },
+      {
+        "text": "I",
+        "startMs": 116500,
+        "endMs": 116662
+      },
+      {
+        "text": "expect",
+        "startMs": 116675,
+        "endMs": 117138
+      },
+      {
+        "text": "the",
+        "startMs": 117150,
+        "endMs": 117238
+      },
+      {
+        "text": "truth",
+        "startMs": 117250,
+        "endMs": 117575
+      },
+      {
+        "text": "tonight",
+        "startMs": 117588,
+        "endMs": 117988
+      },
+      {
+        "text": "Holmes",
+        "startMs": 118162,
+        "endMs": 118462
+      },
+      {
+        "text": "answered",
+        "startMs": 118475,
+        "endMs": 119050
+      },
+      {
+        "text": "They",
+        "startMs": 119912,
+        "endMs": 120138
+      },
+      {
+        "text": "agreed",
+        "startMs": 120150,
+        "endMs": 120475
+      },
+      {
+        "text": "to",
+        "startMs": 120488,
+        "endMs": 120588
+      },
+      {
+        "text": "meet",
+        "startMs": 120600,
+        "endMs": 120812
+      },
+      {
+        "text": "at",
+        "startMs": 120825,
+        "endMs": 120888
+      },
+      {
+        "text": "the",
+        "startMs": 120900,
+        "endMs": 120988
+      },
+      {
+        "text": "station",
+        "startMs": 121000,
+        "endMs": 121450
+      },
+      {
+        "text": "at",
+        "startMs": 121462,
+        "endMs": 121550
+      },
+      {
+        "text": "nine",
+        "startMs": 121562,
+        "endMs": 121788
+      },
+      {
+        "text": "o’clock",
+        "startMs": 121800,
+        "endMs": 122238
+      },
+      {
+        "text": "when",
+        "startMs": 122500,
+        "endMs": 122638
+      },
+      {
+        "text": "the",
+        "startMs": 122650,
+        "endMs": 122738
+      },
+      {
+        "text": "last",
+        "startMs": 122750,
+        "endMs": 123112
+      },
+      {
+        "text": "light",
+        "startMs": 123125,
+        "endMs": 123325
+      },
+      {
+        "text": "had",
+        "startMs": 123338,
+        "endMs": 123450
+      },
+      {
+        "text": "gone",
+        "startMs": 123462,
+        "endMs": 123900
+      }
+    ]
+  }
+}

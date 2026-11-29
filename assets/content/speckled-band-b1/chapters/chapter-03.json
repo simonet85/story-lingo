@@ -1,0 +1,2048 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-03",
+  "bookId": "speckled-band-b1",
+  "number": 3,
+  "title": "The Speckled Band",
+  "level": "b1",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "That night, Holmes and Watson waited in the dark room. They did not speak. The house was silent except for the small sounds of an old building. Holmes carried a thin stick, and on the table he placed a box of "
+        },
+        {
+          "text": "matches",
+          "vocabId": "match"
+        },
+        {
+          "text": " and a candle. Outside, the wind moved in the trees. They waited for more than an hour. Watson could hear his own heart, and the minutes passed very slowly."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "At last, a low whistle came from the garden. A few seconds later, a "
+        },
+        {
+          "text": "faint",
+          "vocabId": "faint"
+        },
+        {
+          "text": " light moved near the ventilator. Holmes whispered one word: ‘Look.’ Something small and dark came through the opening. It moved down the rope with slow, careful movements. Its skin caught the light, and Watson saw the pattern: dark spots, like a "
+        },
+        {
+          "text": "band",
+          "vocabId": "band"
+        },
+        {
+          "text": ", on yellow skin. For a second, nobody moved."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "Holmes "
+        },
+        {
+          "text": "struck",
+          "vocabId": "strike"
+        },
+        {
+          "text": " a match. The bright flame jumped up, and for a moment the whole room "
+        },
+        {
+          "text": "glowed",
+          "vocabId": "glow"
+        },
+        {
+          "text": ". The creature turned back, "
+        },
+        {
+          "text": "fierce",
+          "vocabId": "fierce"
+        },
+        {
+          "text": " and fast, and climbed the rope again. Holmes hit it with his stick, driving it toward the ventilator. Then they heard a terrible "
+        },
+        {
+          "text": "cry",
+          "vocabId": "cry"
+        },
+        {
+          "text": " from the next room. It was not the cry of a frightened woman; it was the cry of a man in pain, full of anger and fear. The room was full of a sharp, burning smell."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "They ran into the doctor’s room. Dr. Roylott was on the floor, his face white, his eyes wide. The snake had "
+        },
+        {
+          "text": "escaped",
+          "vocabId": "escape"
+        },
+        {
+          "text": " from its box and "
+        },
+        {
+          "text": "bitten",
+          "vocabId": "bite"
+        },
+        {
+          "text": " him. He was dead within a minute. Holmes put the creature back into the box and shut it. ‘The speckled band,’ he said quietly. ‘A "
+        },
+        {
+          "text": "swamp",
+          "vocabId": "swamp"
+        },
+        {
+          "text": " adder from India, one of the most dangerous snakes in the world.’ On the table lay a long leather whip."
+        }
+      ]
+    },
+    {
+      "id": "p-05",
+      "segments": [
+        {
+          "text": "In the morning, Helen learned the truth. Her stepfather had wanted the family money. The ventilator carried the snake into the girls’ room, and the safe held it during the day. The whistle called it back at night. ‘"
+        },
+        {
+          "text": "Greed",
+          "vocabId": "greed"
+        },
+        {
+          "text": " is a terrible master,’ Holmes said. ‘It "
+        },
+        {
+          "text": "punishes",
+          "vocabId": "punish"
+        },
+        {
+          "text": " the man who serves it.’ The police wrote in their report that the doctor had died in an accident."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "match",
+      "word": "match",
+      "partOfSpeech": "noun",
+      "phonetic": "/mætʃ/",
+      "definitionEn": "a small stick that makes a flame when you rub it",
+      "translationFr": "allumette",
+      "example": "He placed a box of matches and a candle on the table.",
+      "cefr": "a2"
+    },
+    {
+      "id": "faint",
+      "word": "faint",
+      "partOfSpeech": "adjective",
+      "phonetic": "/feɪnt/",
+      "definitionEn": "not strong; difficult to see, hear or smell",
+      "translationFr": "faible",
+      "example": "A few seconds later, a faint light moved near the ventilator.",
+      "cefr": "b1"
+    },
+    {
+      "id": "band",
+      "word": "band",
+      "partOfSpeech": "noun",
+      "phonetic": "/bænd/",
+      "definitionEn": "a long, narrow mark of a different colour",
+      "translationFr": "bande",
+      "example": "Watson saw the pattern: dark spots, like a band, on yellow skin.",
+      "cefr": "b1"
+    },
+    {
+      "id": "strike",
+      "word": "strike",
+      "partOfSpeech": "verb",
+      "phonetic": "/straɪk/",
+      "definitionEn": "to hit something with force",
+      "translationFr": "frapper",
+      "example": "Holmes struck a match.",
+      "cefr": "b1"
+    },
+    {
+      "id": "glow",
+      "word": "glow",
+      "partOfSpeech": "verb",
+      "phonetic": "/ɡləʊ/",
+      "definitionEn": "to produce a soft, steady light",
+      "translationFr": "luire",
+      "example": "For a moment the whole room glowed.",
+      "cefr": "b1"
+    },
+    {
+      "id": "fierce",
+      "word": "fierce",
+      "partOfSpeech": "adjective",
+      "phonetic": "/fɪəs/",
+      "definitionEn": "angry and dangerous",
+      "translationFr": "féroce",
+      "example": "The creature turned back, fierce and fast.",
+      "cefr": "b1"
+    },
+    {
+      "id": "cry",
+      "word": "cry",
+      "partOfSpeech": "noun",
+      "phonetic": "/kraɪ/",
+      "definitionEn": "a loud sound showing fear, pain or strong feeling",
+      "translationFr": "cri",
+      "example": "Then they heard a terrible cry from the next room.",
+      "cefr": "a2"
+    },
+    {
+      "id": "escape",
+      "word": "escape",
+      "partOfSpeech": "verb",
+      "phonetic": "/ɪˈskeɪp/",
+      "definitionEn": "to get away from a place where you are kept",
+      "translationFr": "s’échapper",
+      "example": "The snake had escaped from its box.",
+      "cefr": "b1"
+    },
+    {
+      "id": "bite",
+      "word": "bite",
+      "partOfSpeech": "verb",
+      "phonetic": "/baɪt/",
+      "definitionEn": "to cut something with your teeth or with a sharp mouth",
+      "translationFr": "mordre",
+      "example": "The snake had bitten the doctor.",
+      "cefr": "a2"
+    },
+    {
+      "id": "swamp",
+      "word": "swamp",
+      "partOfSpeech": "noun",
+      "phonetic": "/swɒmp/",
+      "definitionEn": "an area of soft, wet land",
+      "translationFr": "marais",
+      "example": "A swamp adder from India, one of the most dangerous snakes.",
+      "cefr": "b2"
+    },
+    {
+      "id": "greed",
+      "word": "greed",
+      "partOfSpeech": "noun",
+      "phonetic": "/ɡriːd/",
+      "definitionEn": "a strong, selfish wish for money or things",
+      "translationFr": "avidité",
+      "example": "Greed is a terrible master.",
+      "cefr": "b1"
+    },
+    {
+      "id": "punish",
+      "word": "punish",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈpʌn.ɪʃ/",
+      "definitionEn": "to make someone suffer because they did something wrong",
+      "translationFr": "punir",
+      "example": "Greed punishes the man who serves it.",
+      "cefr": "b1"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/speckled-band-b1/audio/chapter-03.mp3",
+    "durationMs": 132775,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "That",
+        "startMs": 100,
+        "endMs": 388
+      },
+      {
+        "text": "night",
+        "startMs": 400,
+        "endMs": 738
+      },
+      {
+        "text": "Holmes",
+        "startMs": 912,
+        "endMs": 1300
+      },
+      {
+        "text": "and",
+        "startMs": 1388,
+        "endMs": 1538
+      },
+      {
+        "text": "Watson",
+        "startMs": 1550,
+        "endMs": 2025
+      },
+      {
+        "text": "waited",
+        "startMs": 2038,
+        "endMs": 2325
+      },
+      {
+        "text": "in",
+        "startMs": 2338,
+        "endMs": 2412
+      },
+      {
+        "text": "the",
+        "startMs": 2425,
+        "endMs": 2512
+      },
+      {
+        "text": "dark",
+        "startMs": 2525,
+        "endMs": 2812
+      },
+      {
+        "text": "room",
+        "startMs": 2825,
+        "endMs": 3188
+      },
+      {
+        "text": "They",
+        "startMs": 4050,
+        "endMs": 4262
+      },
+      {
+        "text": "did",
+        "startMs": 4275,
+        "endMs": 4438
+      },
+      {
+        "text": "not",
+        "startMs": 4450,
+        "endMs": 4712
+      },
+      {
+        "text": "speak",
+        "startMs": 4725,
+        "endMs": 5262
+      },
+      {
+        "text": "The",
+        "startMs": 6125,
+        "endMs": 6288
+      },
+      {
+        "text": "house",
+        "startMs": 6300,
+        "endMs": 6600
+      },
+      {
+        "text": "was",
+        "startMs": 6612,
+        "endMs": 6762
+      },
+      {
+        "text": "silent",
+        "startMs": 6775,
+        "endMs": 7200
+      },
+      {
+        "text": "except",
+        "startMs": 7212,
+        "endMs": 7625
+      },
+      {
+        "text": "for",
+        "startMs": 7638,
+        "endMs": 7738
+      },
+      {
+        "text": "the",
+        "startMs": 7750,
+        "endMs": 7850
+      },
+      {
+        "text": "small",
+        "startMs": 7862,
+        "endMs": 8200
+      },
+      {
+        "text": "sounds",
+        "startMs": 8212,
+        "endMs": 8562
+      },
+      {
+        "text": "of",
+        "startMs": 8575,
+        "endMs": 8625
+      },
+      {
+        "text": "an",
+        "startMs": 8638,
+        "endMs": 8750
+      },
+      {
+        "text": "old",
+        "startMs": 8762,
+        "endMs": 9000
+      },
+      {
+        "text": "building",
+        "startMs": 9012,
+        "endMs": 9488
+      },
+      {
+        "text": "Holmes",
+        "startMs": 10362,
+        "endMs": 10775
+      },
+      {
+        "text": "carried",
+        "startMs": 10788,
+        "endMs": 11112
+      },
+      {
+        "text": "a",
+        "startMs": 11125,
+        "endMs": 11175
+      },
+      {
+        "text": "thin",
+        "startMs": 11188,
+        "endMs": 11475
+      },
+      {
+        "text": "stick",
+        "startMs": 11488,
+        "endMs": 11875
+      },
+      {
+        "text": "and",
+        "startMs": 12125,
+        "endMs": 12238
+      },
+      {
+        "text": "on",
+        "startMs": 12250,
+        "endMs": 12362
+      },
+      {
+        "text": "the",
+        "startMs": 12375,
+        "endMs": 12450
+      },
+      {
+        "text": "table",
+        "startMs": 12462,
+        "endMs": 12862
+      },
+      {
+        "text": "he",
+        "startMs": 12875,
+        "endMs": 13000
+      },
+      {
+        "text": "placed",
+        "startMs": 13012,
+        "endMs": 13350
+      },
+      {
+        "text": "a",
+        "startMs": 13362,
+        "endMs": 13425
+      },
+      {
+        "text": "box",
+        "startMs": 13438,
+        "endMs": 13750
+      },
+      {
+        "text": "of",
+        "startMs": 13762,
+        "endMs": 13838
+      },
+      {
+        "text": "matches",
+        "startMs": 13850,
+        "endMs": 14325
+      },
+      {
+        "text": "and",
+        "startMs": 14338,
+        "endMs": 14500
+      },
+      {
+        "text": "a",
+        "startMs": 14512,
+        "endMs": 14562
+      },
+      {
+        "text": "candle",
+        "startMs": 14575,
+        "endMs": 15100
+      },
+      {
+        "text": "Outside",
+        "startMs": 15962,
+        "endMs": 16600
+      },
+      {
+        "text": "the",
+        "startMs": 16750,
+        "endMs": 16850
+      },
+      {
+        "text": "wind",
+        "startMs": 16862,
+        "endMs": 17175
+      },
+      {
+        "text": "moved",
+        "startMs": 17188,
+        "endMs": 17475
+      },
+      {
+        "text": "in",
+        "startMs": 17488,
+        "endMs": 17538
+      },
+      {
+        "text": "the",
+        "startMs": 17550,
+        "endMs": 17638
+      },
+      {
+        "text": "trees",
+        "startMs": 17650,
+        "endMs": 18225
+      },
+      {
+        "text": "They",
+        "startMs": 19088,
+        "endMs": 19288
+      },
+      {
+        "text": "waited",
+        "startMs": 19300,
+        "endMs": 19688
+      },
+      {
+        "text": "for",
+        "startMs": 19700,
+        "endMs": 19838
+      },
+      {
+        "text": "more",
+        "startMs": 19850,
+        "endMs": 20088
+      },
+      {
+        "text": "than",
+        "startMs": 20100,
+        "endMs": 20225
+      },
+      {
+        "text": "an",
+        "startMs": 20238,
+        "endMs": 20350
+      },
+      {
+        "text": "hour",
+        "startMs": 20362,
+        "endMs": 20775
+      },
+      {
+        "text": "Watson",
+        "startMs": 21650,
+        "endMs": 22175
+      },
+      {
+        "text": "could",
+        "startMs": 22188,
+        "endMs": 22325
+      },
+      {
+        "text": "hear",
+        "startMs": 22338,
+        "endMs": 22575
+      },
+      {
+        "text": "his",
+        "startMs": 22588,
+        "endMs": 22775
+      },
+      {
+        "text": "own",
+        "startMs": 22788,
+        "endMs": 22975
+      },
+      {
+        "text": "heart",
+        "startMs": 22988,
+        "endMs": 23375
+      },
+      {
+        "text": "and",
+        "startMs": 23638,
+        "endMs": 23725
+      },
+      {
+        "text": "the",
+        "startMs": 23738,
+        "endMs": 23825
+      },
+      {
+        "text": "minutes",
+        "startMs": 23838,
+        "endMs": 24200
+      },
+      {
+        "text": "passed",
+        "startMs": 24212,
+        "endMs": 24612
+      },
+      {
+        "text": "very",
+        "startMs": 24625,
+        "endMs": 24888
+      },
+      {
+        "text": "slowly",
+        "startMs": 24900,
+        "endMs": 25462
+      },
+      {
+        "text": "At",
+        "startMs": 26338,
+        "endMs": 26550
+      },
+      {
+        "text": "last",
+        "startMs": 26562,
+        "endMs": 27025
+      },
+      {
+        "text": "a",
+        "startMs": 27212,
+        "endMs": 27238
+      },
+      {
+        "text": "low",
+        "startMs": 27250,
+        "endMs": 27500
+      },
+      {
+        "text": "whistle",
+        "startMs": 27512,
+        "endMs": 27875
+      },
+      {
+        "text": "came",
+        "startMs": 27888,
+        "endMs": 28138
+      },
+      {
+        "text": "from",
+        "startMs": 28150,
+        "endMs": 28300
+      },
+      {
+        "text": "the",
+        "startMs": 28312,
+        "endMs": 28388
+      },
+      {
+        "text": "garden",
+        "startMs": 28400,
+        "endMs": 28875
+      },
+      {
+        "text": "A",
+        "startMs": 29750,
+        "endMs": 29888
+      },
+      {
+        "text": "few",
+        "startMs": 29900,
+        "endMs": 30125
+      },
+      {
+        "text": "seconds",
+        "startMs": 30138,
+        "endMs": 30562
+      },
+      {
+        "text": "later",
+        "startMs": 30575,
+        "endMs": 30912
+      },
+      {
+        "text": "a",
+        "startMs": 31112,
+        "endMs": 31175
+      },
+      {
+        "text": "faint",
+        "startMs": 31188,
+        "endMs": 31475
+      },
+      {
+        "text": "light",
+        "startMs": 31488,
+        "endMs": 31712
+      },
+      {
+        "text": "moved",
+        "startMs": 31725,
+        "endMs": 32075
+      },
+      {
+        "text": "near",
+        "startMs": 32088,
+        "endMs": 32275
+      },
+      {
+        "text": "the",
+        "startMs": 32288,
+        "endMs": 32375
+      },
+      {
+        "text": "ventilator",
+        "startMs": 32388,
+        "endMs": 33050
+      },
+      {
+        "text": "Holmes",
+        "startMs": 33912,
+        "endMs": 34312
+      },
+      {
+        "text": "whispered",
+        "startMs": 34325,
+        "endMs": 34750
+      },
+      {
+        "text": "one",
+        "startMs": 34762,
+        "endMs": 34988
+      },
+      {
+        "text": "word",
+        "startMs": 35000,
+        "endMs": 35300
+      },
+      {
+        "text": "Look",
+        "startMs": 35538,
+        "endMs": 35975
+      },
+      {
+        "text": "Something",
+        "startMs": 36838,
+        "endMs": 37312
+      },
+      {
+        "text": "small",
+        "startMs": 37325,
+        "endMs": 37675
+      },
+      {
+        "text": "and",
+        "startMs": 37688,
+        "endMs": 37788
+      },
+      {
+        "text": "dark",
+        "startMs": 37800,
+        "endMs": 38138
+      },
+      {
+        "text": "came",
+        "startMs": 38150,
+        "endMs": 38412
+      },
+      {
+        "text": "through",
+        "startMs": 38425,
+        "endMs": 38562
+      },
+      {
+        "text": "the",
+        "startMs": 38575,
+        "endMs": 38700
+      },
+      {
+        "text": "opening",
+        "startMs": 38712,
+        "endMs": 39250
+      },
+      {
+        "text": "It",
+        "startMs": 40112,
+        "endMs": 40300
+      },
+      {
+        "text": "moved",
+        "startMs": 40312,
+        "endMs": 40625
+      },
+      {
+        "text": "down",
+        "startMs": 40638,
+        "endMs": 40862
+      },
+      {
+        "text": "the",
+        "startMs": 40875,
+        "endMs": 40962
+      },
+      {
+        "text": "rope",
+        "startMs": 40975,
+        "endMs": 41238
+      },
+      {
+        "text": "with",
+        "startMs": 41250,
+        "endMs": 41375
+      },
+      {
+        "text": "slow",
+        "startMs": 41388,
+        "endMs": 41788
+      },
+      {
+        "text": "careful",
+        "startMs": 41962,
+        "endMs": 42325
+      },
+      {
+        "text": "movements",
+        "startMs": 42338,
+        "endMs": 42988
+      },
+      {
+        "text": "Its",
+        "startMs": 43862,
+        "endMs": 44112
+      },
+      {
+        "text": "skin",
+        "startMs": 44125,
+        "endMs": 44438
+      },
+      {
+        "text": "caught",
+        "startMs": 44450,
+        "endMs": 44675
+      },
+      {
+        "text": "the",
+        "startMs": 44688,
+        "endMs": 44775
+      },
+      {
+        "text": "light",
+        "startMs": 44788,
+        "endMs": 45138
+      },
+      {
+        "text": "and",
+        "startMs": 45300,
+        "endMs": 45425
+      },
+      {
+        "text": "Watson",
+        "startMs": 45438,
+        "endMs": 45888
+      },
+      {
+        "text": "saw",
+        "startMs": 45900,
+        "endMs": 46100
+      },
+      {
+        "text": "the",
+        "startMs": 46112,
+        "endMs": 46225
+      },
+      {
+        "text": "pattern",
+        "startMs": 46238,
+        "endMs": 46638
+      },
+      {
+        "text": "dark",
+        "startMs": 46850,
+        "endMs": 47112
+      },
+      {
+        "text": "spots",
+        "startMs": 47125,
+        "endMs": 47588
+      },
+      {
+        "text": "like",
+        "startMs": 47738,
+        "endMs": 47925
+      },
+      {
+        "text": "a",
+        "startMs": 47938,
+        "endMs": 48000
+      },
+      {
+        "text": "band",
+        "startMs": 48012,
+        "endMs": 48412
+      },
+      {
+        "text": "on",
+        "startMs": 48562,
+        "endMs": 48700
+      },
+      {
+        "text": "yellow",
+        "startMs": 48712,
+        "endMs": 48988
+      },
+      {
+        "text": "skin",
+        "startMs": 49000,
+        "endMs": 49462
+      },
+      {
+        "text": "For",
+        "startMs": 50338,
+        "endMs": 50575
+      },
+      {
+        "text": "a",
+        "startMs": 50588,
+        "endMs": 50650
+      },
+      {
+        "text": "second",
+        "startMs": 50662,
+        "endMs": 51100
+      },
+      {
+        "text": "nobody",
+        "startMs": 51262,
+        "endMs": 51650
+      },
+      {
+        "text": "moved",
+        "startMs": 51662,
+        "endMs": 52175
+      },
+      {
+        "text": "Holmes",
+        "startMs": 53038,
+        "endMs": 53412
+      },
+      {
+        "text": "struck",
+        "startMs": 53425,
+        "endMs": 53712
+      },
+      {
+        "text": "a",
+        "startMs": 53725,
+        "endMs": 53775
+      },
+      {
+        "text": "match",
+        "startMs": 53788,
+        "endMs": 54300
+      },
+      {
+        "text": "The",
+        "startMs": 55162,
+        "endMs": 55338
+      },
+      {
+        "text": "bright",
+        "startMs": 55350,
+        "endMs": 55625
+      },
+      {
+        "text": "flame",
+        "startMs": 55638,
+        "endMs": 55975
+      },
+      {
+        "text": "jumped",
+        "startMs": 55988,
+        "endMs": 56275
+      },
+      {
+        "text": "up",
+        "startMs": 56288,
+        "endMs": 56550
+      },
+      {
+        "text": "and",
+        "startMs": 56762,
+        "endMs": 56875
+      },
+      {
+        "text": "for",
+        "startMs": 56888,
+        "endMs": 57088
+      },
+      {
+        "text": "a",
+        "startMs": 57100,
+        "endMs": 57138
+      },
+      {
+        "text": "moment",
+        "startMs": 57150,
+        "endMs": 57525
+      },
+      {
+        "text": "the",
+        "startMs": 57538,
+        "endMs": 57612
+      },
+      {
+        "text": "whole",
+        "startMs": 57625,
+        "endMs": 57888
+      },
+      {
+        "text": "room",
+        "startMs": 57900,
+        "endMs": 58100
+      },
+      {
+        "text": "glowed",
+        "startMs": 58112,
+        "endMs": 58588
+      },
+      {
+        "text": "The",
+        "startMs": 59450,
+        "endMs": 59612
+      },
+      {
+        "text": "creature",
+        "startMs": 59625,
+        "endMs": 60038
+      },
+      {
+        "text": "turned",
+        "startMs": 60050,
+        "endMs": 60375
+      },
+      {
+        "text": "back",
+        "startMs": 60388,
+        "endMs": 60700
+      },
+      {
+        "text": "fierce",
+        "startMs": 60900,
+        "endMs": 61200
+      },
+      {
+        "text": "and",
+        "startMs": 61212,
+        "endMs": 61312
+      },
+      {
+        "text": "fast",
+        "startMs": 61325,
+        "endMs": 61825
+      },
+      {
+        "text": "and",
+        "startMs": 62000,
+        "endMs": 62125
+      },
+      {
+        "text": "climbed",
+        "startMs": 62138,
+        "endMs": 62512
+      },
+      {
+        "text": "the",
+        "startMs": 62525,
+        "endMs": 62612
+      },
+      {
+        "text": "rope",
+        "startMs": 62625,
+        "endMs": 62850
+      },
+      {
+        "text": "again",
+        "startMs": 62862,
+        "endMs": 63288
+      },
+      {
+        "text": "Holmes",
+        "startMs": 64150,
+        "endMs": 64525
+      },
+      {
+        "text": "hit",
+        "startMs": 64538,
+        "endMs": 64712
+      },
+      {
+        "text": "it",
+        "startMs": 64725,
+        "endMs": 64825
+      },
+      {
+        "text": "with",
+        "startMs": 64838,
+        "endMs": 64962
+      },
+      {
+        "text": "his",
+        "startMs": 64975,
+        "endMs": 65125
+      },
+      {
+        "text": "stick",
+        "startMs": 65138,
+        "endMs": 65500
+      },
+      {
+        "text": "driving",
+        "startMs": 65712,
+        "endMs": 66088
+      },
+      {
+        "text": "it",
+        "startMs": 66100,
+        "endMs": 66225
+      },
+      {
+        "text": "toward",
+        "startMs": 66238,
+        "endMs": 66512
+      },
+      {
+        "text": "the",
+        "startMs": 66525,
+        "endMs": 66600
+      },
+      {
+        "text": "ventilator",
+        "startMs": 66612,
+        "endMs": 67288
+      },
+      {
+        "text": "Then",
+        "startMs": 68150,
+        "endMs": 68412
+      },
+      {
+        "text": "they",
+        "startMs": 68425,
+        "endMs": 68538
+      },
+      {
+        "text": "heard",
+        "startMs": 68550,
+        "endMs": 68762
+      },
+      {
+        "text": "a",
+        "startMs": 68775,
+        "endMs": 68838
+      },
+      {
+        "text": "terrible",
+        "startMs": 68850,
+        "endMs": 69312
+      },
+      {
+        "text": "cry",
+        "startMs": 69325,
+        "endMs": 69638
+      },
+      {
+        "text": "from",
+        "startMs": 69650,
+        "endMs": 69812
+      },
+      {
+        "text": "the",
+        "startMs": 69825,
+        "endMs": 69900
+      },
+      {
+        "text": "next",
+        "startMs": 69912,
+        "endMs": 70238
+      },
+      {
+        "text": "room",
+        "startMs": 70250,
+        "endMs": 70638
+      },
+      {
+        "text": "It",
+        "startMs": 71500,
+        "endMs": 71675
+      },
+      {
+        "text": "was",
+        "startMs": 71688,
+        "endMs": 71825
+      },
+      {
+        "text": "not",
+        "startMs": 71838,
+        "endMs": 72088
+      },
+      {
+        "text": "the",
+        "startMs": 72100,
+        "endMs": 72188
+      },
+      {
+        "text": "cry",
+        "startMs": 72200,
+        "endMs": 72512
+      },
+      {
+        "text": "of",
+        "startMs": 72525,
+        "endMs": 72588
+      },
+      {
+        "text": "a",
+        "startMs": 72600,
+        "endMs": 72675
+      },
+      {
+        "text": "frightened",
+        "startMs": 72688,
+        "endMs": 73088
+      },
+      {
+        "text": "woman",
+        "startMs": 73100,
+        "endMs": 73450
+      },
+      {
+        "text": "it",
+        "startMs": 73775,
+        "endMs": 73850
+      },
+      {
+        "text": "was",
+        "startMs": 73862,
+        "endMs": 74000
+      },
+      {
+        "text": "the",
+        "startMs": 74012,
+        "endMs": 74112
+      },
+      {
+        "text": "cry",
+        "startMs": 74125,
+        "endMs": 74450
+      },
+      {
+        "text": "of",
+        "startMs": 74462,
+        "endMs": 74512
+      },
+      {
+        "text": "a",
+        "startMs": 74525,
+        "endMs": 74600
+      },
+      {
+        "text": "man",
+        "startMs": 74612,
+        "endMs": 74888
+      },
+      {
+        "text": "in",
+        "startMs": 74900,
+        "endMs": 75012
+      },
+      {
+        "text": "pain",
+        "startMs": 75025,
+        "endMs": 75412
+      },
+      {
+        "text": "full",
+        "startMs": 75738,
+        "endMs": 75975
+      },
+      {
+        "text": "of",
+        "startMs": 75988,
+        "endMs": 76088
+      },
+      {
+        "text": "anger",
+        "startMs": 76100,
+        "endMs": 76425
+      },
+      {
+        "text": "and",
+        "startMs": 76438,
+        "endMs": 76550
+      },
+      {
+        "text": "fear",
+        "startMs": 76562,
+        "endMs": 77000
+      },
+      {
+        "text": "The",
+        "startMs": 77875,
+        "endMs": 78062
+      },
+      {
+        "text": "room",
+        "startMs": 78075,
+        "endMs": 78312
+      },
+      {
+        "text": "was",
+        "startMs": 78325,
+        "endMs": 78500
+      },
+      {
+        "text": "full",
+        "startMs": 78512,
+        "endMs": 78725
+      },
+      {
+        "text": "of",
+        "startMs": 78738,
+        "endMs": 78812
+      },
+      {
+        "text": "a",
+        "startMs": 78825,
+        "endMs": 78888
+      },
+      {
+        "text": "sharp",
+        "startMs": 78900,
+        "endMs": 79312
+      },
+      {
+        "text": "burning",
+        "startMs": 79475,
+        "endMs": 79812
+      },
+      {
+        "text": "smell",
+        "startMs": 79825,
+        "endMs": 80250
+      },
+      {
+        "text": "They",
+        "startMs": 81125,
+        "endMs": 81325
+      },
+      {
+        "text": "ran",
+        "startMs": 81338,
+        "endMs": 81625
+      },
+      {
+        "text": "into",
+        "startMs": 81638,
+        "endMs": 81850
+      },
+      {
+        "text": "the",
+        "startMs": 81862,
+        "endMs": 81975
+      },
+      {
+        "text": "doctor’s",
+        "startMs": 81988,
+        "endMs": 82450
+      },
+      {
+        "text": "room",
+        "startMs": 82462,
+        "endMs": 82838
+      },
+      {
+        "text": "Dr",
+        "startMs": 83700,
+        "endMs": 84125
+      },
+      {
+        "text": "Roylott",
+        "startMs": 84138,
+        "endMs": 84575
+      },
+      {
+        "text": "was",
+        "startMs": 84588,
+        "endMs": 84725
+      },
+      {
+        "text": "on",
+        "startMs": 84738,
+        "endMs": 84875
+      },
+      {
+        "text": "the",
+        "startMs": 84888,
+        "endMs": 84962
+      },
+      {
+        "text": "floor",
+        "startMs": 84975,
+        "endMs": 85375
+      },
+      {
+        "text": "his",
+        "startMs": 85612,
+        "endMs": 85788
+      },
+      {
+        "text": "face",
+        "startMs": 85800,
+        "endMs": 86075
+      },
+      {
+        "text": "white",
+        "startMs": 86088,
+        "endMs": 86450
+      },
+      {
+        "text": "his",
+        "startMs": 86612,
+        "endMs": 86788
+      },
+      {
+        "text": "eyes",
+        "startMs": 86800,
+        "endMs": 87075
+      },
+      {
+        "text": "wide",
+        "startMs": 87088,
+        "endMs": 87588
+      },
+      {
+        "text": "The",
+        "startMs": 88450,
+        "endMs": 88625
+      },
+      {
+        "text": "snake",
+        "startMs": 88638,
+        "endMs": 89000
+      },
+      {
+        "text": "had",
+        "startMs": 89012,
+        "endMs": 89125
+      },
+      {
+        "text": "escaped",
+        "startMs": 89138,
+        "endMs": 89588
+      },
+      {
+        "text": "from",
+        "startMs": 89600,
+        "endMs": 89738
+      },
+      {
+        "text": "its",
+        "startMs": 89750,
+        "endMs": 89888
+      },
+      {
+        "text": "box",
+        "startMs": 89900,
+        "endMs": 90288
+      },
+      {
+        "text": "and",
+        "startMs": 90300,
+        "endMs": 90438
+      },
+      {
+        "text": "bitten",
+        "startMs": 90450,
+        "endMs": 90688
+      },
+      {
+        "text": "him",
+        "startMs": 90700,
+        "endMs": 91038
+      },
+      {
+        "text": "He",
+        "startMs": 91912,
+        "endMs": 92075
+      },
+      {
+        "text": "was",
+        "startMs": 92088,
+        "endMs": 92250
+      },
+      {
+        "text": "dead",
+        "startMs": 92262,
+        "endMs": 92525
+      },
+      {
+        "text": "within",
+        "startMs": 92538,
+        "endMs": 92812
+      },
+      {
+        "text": "a",
+        "startMs": 92825,
+        "endMs": 92875
+      },
+      {
+        "text": "minute",
+        "startMs": 92888,
+        "endMs": 93362
+      },
+      {
+        "text": "Holmes",
+        "startMs": 94225,
+        "endMs": 94625
+      },
+      {
+        "text": "put",
+        "startMs": 94638,
+        "endMs": 94812
+      },
+      {
+        "text": "the",
+        "startMs": 94825,
+        "endMs": 94912
+      },
+      {
+        "text": "creature",
+        "startMs": 94925,
+        "endMs": 95350
+      },
+      {
+        "text": "back",
+        "startMs": 95362,
+        "endMs": 95600
+      },
+      {
+        "text": "into",
+        "startMs": 95612,
+        "endMs": 95775
+      },
+      {
+        "text": "the",
+        "startMs": 95788,
+        "endMs": 95888
+      },
+      {
+        "text": "box",
+        "startMs": 95900,
+        "endMs": 96275
+      },
+      {
+        "text": "and",
+        "startMs": 96288,
+        "endMs": 96425
+      },
+      {
+        "text": "shut",
+        "startMs": 96438,
+        "endMs": 96675
+      },
+      {
+        "text": "it",
+        "startMs": 96688,
+        "endMs": 96988
+      },
+      {
+        "text": "The",
+        "startMs": 97850,
+        "endMs": 98038
+      },
+      {
+        "text": "speckled",
+        "startMs": 98050,
+        "endMs": 98512
+      },
+      {
+        "text": "band",
+        "startMs": 98525,
+        "endMs": 98900
+      },
+      {
+        "text": "he",
+        "startMs": 99075,
+        "endMs": 99200
+      },
+      {
+        "text": "said",
+        "startMs": 99212,
+        "endMs": 99438
+      },
+      {
+        "text": "quietly",
+        "startMs": 99450,
+        "endMs": 100025
+      },
+      {
+        "text": "A",
+        "startMs": 100888,
+        "endMs": 101025
+      },
+      {
+        "text": "swamp",
+        "startMs": 101038,
+        "endMs": 101388
+      },
+      {
+        "text": "adder",
+        "startMs": 101400,
+        "endMs": 101688
+      },
+      {
+        "text": "from",
+        "startMs": 101700,
+        "endMs": 101850
+      },
+      {
+        "text": "India",
+        "startMs": 101862,
+        "endMs": 102312
+      },
+      {
+        "text": "one",
+        "startMs": 102612,
+        "endMs": 102775
+      },
+      {
+        "text": "of",
+        "startMs": 102788,
+        "endMs": 102888
+      },
+      {
+        "text": "the",
+        "startMs": 102900,
+        "endMs": 102975
+      },
+      {
+        "text": "most",
+        "startMs": 102988,
+        "endMs": 103262
+      },
+      {
+        "text": "dangerous",
+        "startMs": 103275,
+        "endMs": 103788
+      },
+      {
+        "text": "snakes",
+        "startMs": 103800,
+        "endMs": 104188
+      },
+      {
+        "text": "in",
+        "startMs": 104200,
+        "endMs": 104262
+      },
+      {
+        "text": "the",
+        "startMs": 104275,
+        "endMs": 104362
+      },
+      {
+        "text": "world",
+        "startMs": 104375,
+        "endMs": 104862
+      },
+      {
+        "text": "On",
+        "startMs": 105725,
+        "endMs": 105912
+      },
+      {
+        "text": "the",
+        "startMs": 105925,
+        "endMs": 106000
+      },
+      {
+        "text": "table",
+        "startMs": 106012,
+        "endMs": 106400
+      },
+      {
+        "text": "lay",
+        "startMs": 106412,
+        "endMs": 106588
+      },
+      {
+        "text": "a",
+        "startMs": 106600,
+        "endMs": 106688
+      },
+      {
+        "text": "long",
+        "startMs": 106700,
+        "endMs": 106988
+      },
+      {
+        "text": "leather",
+        "startMs": 107000,
+        "endMs": 107288
+      },
+      {
+        "text": "whip",
+        "startMs": 107300,
+        "endMs": 107688
+      },
+      {
+        "text": "In",
+        "startMs": 108550,
+        "endMs": 108712
+      },
+      {
+        "text": "the",
+        "startMs": 108725,
+        "endMs": 108788
+      },
+      {
+        "text": "morning",
+        "startMs": 108800,
+        "endMs": 109200
+      },
+      {
+        "text": "Helen",
+        "startMs": 109412,
+        "endMs": 109738
+      },
+      {
+        "text": "learned",
+        "startMs": 109750,
+        "endMs": 110038
+      },
+      {
+        "text": "the",
+        "startMs": 110050,
+        "endMs": 110125
+      },
+      {
+        "text": "truth",
+        "startMs": 110138,
+        "endMs": 110638
+      },
+      {
+        "text": "Her",
+        "startMs": 111500,
+        "endMs": 111688
+      },
+      {
+        "text": "stepfather",
+        "startMs": 111700,
+        "endMs": 112388
+      },
+      {
+        "text": "had",
+        "startMs": 112400,
+        "endMs": 112550
+      },
+      {
+        "text": "wanted",
+        "startMs": 112562,
+        "endMs": 112912
+      },
+      {
+        "text": "the",
+        "startMs": 112925,
+        "endMs": 113000
+      },
+      {
+        "text": "family",
+        "startMs": 113012,
+        "endMs": 113388
+      },
+      {
+        "text": "money",
+        "startMs": 113400,
+        "endMs": 113825
+      },
+      {
+        "text": "The",
+        "startMs": 114688,
+        "endMs": 114862
+      },
+      {
+        "text": "ventilator",
+        "startMs": 114875,
+        "endMs": 115475
+      },
+      {
+        "text": "carried",
+        "startMs": 115488,
+        "endMs": 115838
+      },
+      {
+        "text": "the",
+        "startMs": 115850,
+        "endMs": 115938
+      },
+      {
+        "text": "snake",
+        "startMs": 115950,
+        "endMs": 116312
+      },
+      {
+        "text": "into",
+        "startMs": 116325,
+        "endMs": 116488
+      },
+      {
+        "text": "the",
+        "startMs": 116500,
+        "endMs": 116600
+      },
+      {
+        "text": "girls’",
+        "startMs": 116612,
+        "endMs": 116950
+      },
+      {
+        "text": "room",
+        "startMs": 116962,
+        "endMs": 117300
+      },
+      {
+        "text": "and",
+        "startMs": 117600,
+        "endMs": 117688
+      },
+      {
+        "text": "the",
+        "startMs": 117700,
+        "endMs": 117788
+      },
+      {
+        "text": "safe",
+        "startMs": 117800,
+        "endMs": 118112
+      },
+      {
+        "text": "held",
+        "startMs": 118125,
+        "endMs": 118388
+      },
+      {
+        "text": "it",
+        "startMs": 118400,
+        "endMs": 118525
+      },
+      {
+        "text": "during",
+        "startMs": 118538,
+        "endMs": 118800
+      },
+      {
+        "text": "the",
+        "startMs": 118812,
+        "endMs": 118900
+      },
+      {
+        "text": "day",
+        "startMs": 118912,
+        "endMs": 119312
+      },
+      {
+        "text": "The",
+        "startMs": 120188,
+        "endMs": 120362
+      },
+      {
+        "text": "whistle",
+        "startMs": 120375,
+        "endMs": 120725
+      },
+      {
+        "text": "called",
+        "startMs": 120738,
+        "endMs": 120988
+      },
+      {
+        "text": "it",
+        "startMs": 121000,
+        "endMs": 121088
+      },
+      {
+        "text": "back",
+        "startMs": 121100,
+        "endMs": 121338
+      },
+      {
+        "text": "at",
+        "startMs": 121350,
+        "endMs": 121425
+      },
+      {
+        "text": "night",
+        "startMs": 121438,
+        "endMs": 121888
+      },
+      {
+        "text": "Greed",
+        "startMs": 122750,
+        "endMs": 123112
+      },
+      {
+        "text": "is",
+        "startMs": 123125,
+        "endMs": 123225
+      },
+      {
+        "text": "a",
+        "startMs": 123238,
+        "endMs": 123300
+      },
+      {
+        "text": "terrible",
+        "startMs": 123312,
+        "endMs": 123738
+      },
+      {
+        "text": "master",
+        "startMs": 123750,
+        "endMs": 124275
+      },
+      {
+        "text": "Holmes",
+        "startMs": 124475,
+        "endMs": 124762
+      },
+      {
+        "text": "said",
+        "startMs": 124775,
+        "endMs": 125162
+      },
+      {
+        "text": "It",
+        "startMs": 126025,
+        "endMs": 126238
+      },
+      {
+        "text": "punishes",
+        "startMs": 126250,
+        "endMs": 126750
+      },
+      {
+        "text": "the",
+        "startMs": 126762,
+        "endMs": 126850
+      },
+      {
+        "text": "man",
+        "startMs": 126862,
+        "endMs": 127138
+      },
+      {
+        "text": "who",
+        "startMs": 127150,
+        "endMs": 127275
+      },
+      {
+        "text": "serves",
+        "startMs": 127288,
+        "endMs": 127612
+      },
+      {
+        "text": "it",
+        "startMs": 127625,
+        "endMs": 127938
+      },
+      {
+        "text": "The",
+        "startMs": 128812,
+        "endMs": 128988
+      },
+      {
+        "text": "police",
+        "startMs": 129000,
+        "endMs": 129400
+      },
+      {
+        "text": "wrote",
+        "startMs": 129412,
+        "endMs": 129638
+      },
+      {
+        "text": "in",
+        "startMs": 129650,
+        "endMs": 129725
+      },
+      {
+        "text": "their",
+        "startMs": 129738,
+        "endMs": 129888
+      },
+      {
+        "text": "report",
+        "startMs": 129900,
+        "endMs": 130338
+      },
+      {
+        "text": "that",
+        "startMs": 130350,
+        "endMs": 130450
+      },
+      {
+        "text": "the",
+        "startMs": 130462,
+        "endMs": 130550
+      },
+      {
+        "text": "doctor",
+        "startMs": 130562,
+        "endMs": 130950
+      },
+      {
+        "text": "had",
+        "startMs": 130962,
+        "endMs": 131112
+      },
+      {
+        "text": "died",
+        "startMs": 131125,
+        "endMs": 131450
+      },
+      {
+        "text": "in",
+        "startMs": 131462,
+        "endMs": 131562
+      },
+      {
+        "text": "an",
+        "startMs": 131575,
+        "endMs": 131700
+      },
+      {
+        "text": "accident",
+        "startMs": 131712,
+        "endMs": 132375
+      }
+    ]
+  }
+}

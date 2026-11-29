@@ -1,0 +1,2110 @@
+{
+  "schemaVersion": 2,
+  "id": "chapter-01",
+  "bookId": "speckled-band-b1",
+  "number": 1,
+  "title": "A Frightened Visitor",
+  "level": "b1",
+  "paragraphs": [
+    {
+      "id": "p-01",
+      "segments": [
+        {
+          "text": "On a cold morning in April, a young woman came to Baker Street. Her face was "
+        },
+        {
+          "text": "pale",
+          "vocabId": "pale"
+        },
+        {
+          "text": ", and her hands would not stop moving. She was not ill; she was "
+        },
+        {
+          "text": "terrified",
+          "vocabId": "terrified"
+        },
+        {
+          "text": ". ‘You must help me,’ she said. ‘My name is Helen Stoner, and I believe that someone wants to kill me.’ Watson brought her a chair, and Sherlock Holmes listened in silence. The street outside was quiet, and only the fire could be heard."
+        }
+      ]
+    },
+    {
+      "id": "p-02",
+      "segments": [
+        {
+          "text": "Helen told them about her family. She and her "
+        },
+        {
+          "text": "twin",
+          "vocabId": "twin"
+        },
+        {
+          "text": " sister Julia had lived at Stoke Moran, an old house in the country. It had been in the family for many years. Their "
+        },
+        {
+          "text": "stepfather",
+          "vocabId": "stepfather"
+        },
+        {
+          "text": ", Dr. Roylott, had married their mother when the girls were small. The doctor was a tall, violent man with a terrible temper. He had lived for years in India and brought strange habits home with him. Their mother had died in an accident years before. She left money for her daughters, but each girl would "
+        },
+        {
+          "text": "inherit",
+          "vocabId": "inherit"
+        },
+        {
+          "text": " her share only when she married."
+        }
+      ]
+    },
+    {
+      "id": "p-03",
+      "segments": [
+        {
+          "text": "Two years ago, Julia was "
+        },
+        {
+          "text": "engaged",
+          "vocabId": "engaged"
+        },
+        {
+          "text": ". Her wedding was only a few weeks away. One night, Helen heard her sister "
+        },
+        {
+          "text": "scream",
+          "vocabId": "scream"
+        },
+        {
+          "text": ". She ran into the corridor, and Julia was standing in the doorway, white with fear. ‘It was the band!’ Julia said in a "
+        },
+        {
+          "text": "whisper",
+          "vocabId": "whisper"
+        },
+        {
+          "text": ". ‘The speckled band!’ Then she fell to the floor. She was dead before the doctor arrived. No one saw a wound, and no one could explain what had happened. She had been strong and healthy, and the doctor could find no reason for her death. The police did not find any "
+        },
+        {
+          "text": "poison",
+          "vocabId": "poison"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "p-04",
+      "segments": [
+        {
+          "text": "Helen stopped and looked at Holmes. ‘Now the same thing is happening to me,’ she said. ‘Three weeks ago, I heard a low "
+        },
+        {
+          "text": "whistle",
+          "vocabId": "whistle"
+        },
+        {
+          "text": " in the night. It woke me from sleep. I could not sleep again. The next day, I found that I had been moved to the room next to Julia’s. The doctor said some repairs were needed in my old room. I do not believe him. I have a strong "
+        },
+        {
+          "text": "suspicion",
+          "vocabId": "suspicion"
+        },
+        {
+          "text": " that he is waiting for my wedding, just as he waited for Julia’s.’ Holmes asked one question: ‘When will you be married?’ ‘Soon,’ she answered, and she began to "
+        },
+        {
+          "text": "shiver",
+          "vocabId": "shiver"
+        },
+        {
+          "text": "."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "pale",
+      "word": "pale",
+      "partOfSpeech": "adjective",
+      "phonetic": "/peɪl/",
+      "definitionEn": "white in the face, usually because of fear or illness",
+      "translationFr": "pâle",
+      "example": "Her face was pale, and her hands would not stop moving.",
+      "cefr": "a2"
+    },
+    {
+      "id": "terrified",
+      "word": "terrified",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ˈter.ɪ.faɪd/",
+      "definitionEn": "extremely afraid",
+      "translationFr": "terrifié",
+      "example": "She was not ill; she was terrified.",
+      "cefr": "b1"
+    },
+    {
+      "id": "twin",
+      "word": "twin",
+      "partOfSpeech": "noun",
+      "phonetic": "/twɪn/",
+      "definitionEn": "one of two children born at the same time to the same mother",
+      "translationFr": "jumeau",
+      "example": "She and her twin sister Julia had lived at Stoke Moran.",
+      "cefr": "a2"
+    },
+    {
+      "id": "stepfather",
+      "word": "stepfather",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈstepˌfɑː.ðər/",
+      "definitionEn": "the man who is married to your mother but is not your father",
+      "translationFr": "beau-père",
+      "example": "Their stepfather, Dr. Roylott, had married their mother.",
+      "cefr": "b1"
+    },
+    {
+      "id": "inherit",
+      "word": "inherit",
+      "partOfSpeech": "verb",
+      "phonetic": "/ɪnˈher.ɪt/",
+      "definitionEn": "to receive money or property from someone who has died",
+      "translationFr": "hériter",
+      "example": "Each girl would inherit her share only when she married.",
+      "cefr": "b1"
+    },
+    {
+      "id": "engaged",
+      "word": "engaged",
+      "partOfSpeech": "adjective",
+      "phonetic": "/ɪnˈɡeɪdʒd/",
+      "definitionEn": "having promised to marry someone",
+      "translationFr": "fiancé",
+      "example": "Two years ago, Julia was engaged.",
+      "cefr": "b1"
+    },
+    {
+      "id": "scream",
+      "word": "scream",
+      "partOfSpeech": "verb",
+      "phonetic": "/skriːm/",
+      "definitionEn": "to cry out loudly because of fear or pain",
+      "translationFr": "hurler",
+      "example": "One night, Helen heard her sister scream.",
+      "cefr": "a2"
+    },
+    {
+      "id": "whisper",
+      "word": "whisper",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈwɪs.pər/",
+      "definitionEn": "to speak very quietly, using your breath",
+      "translationFr": "chuchoter",
+      "example": "‘It was the band!’ Julia said in a whisper.",
+      "cefr": "b1"
+    },
+    {
+      "id": "poison",
+      "word": "poison",
+      "partOfSpeech": "noun",
+      "phonetic": "/ˈpɔɪ.zən/",
+      "definitionEn": "a substance that can kill or harm you",
+      "translationFr": "poison",
+      "example": "The police did not find any poison.",
+      "cefr": "b1"
+    },
+    {
+      "id": "whistle",
+      "word": "whistle",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈwɪs.əl/",
+      "definitionEn": "to make a high sound with your lips or with air",
+      "translationFr": "siffler",
+      "example": "Three weeks ago, I heard a low whistle in the night.",
+      "cefr": "a2"
+    },
+    {
+      "id": "suspicion",
+      "word": "suspicion",
+      "partOfSpeech": "noun",
+      "phonetic": "/səˈspɪʃ.ən/",
+      "definitionEn": "a feeling that something is wrong or that someone has done something bad",
+      "translationFr": "soupçon",
+      "example": "I have a strong suspicion that he is waiting for my wedding.",
+      "cefr": "b1"
+    },
+    {
+      "id": "shiver",
+      "word": "shiver",
+      "partOfSpeech": "verb",
+      "phonetic": "/ˈʃɪv.ər/",
+      "definitionEn": "to shake because you are cold or afraid",
+      "translationFr": "frissonner",
+      "example": "‘Soon,’ she answered, and she began to shiver.",
+      "cefr": "b1"
+    }
+  ],
+  "audio": {
+    "asset": "assets/content/speckled-band-b1/audio/chapter-01.mp3",
+    "durationMs": 139212,
+    "voice": "en-US-AriaNeural",
+    "words": [
+      {
+        "text": "On",
+        "startMs": 100,
+        "endMs": 288
+      },
+      {
+        "text": "a",
+        "startMs": 300,
+        "endMs": 362
+      },
+      {
+        "text": "cold",
+        "startMs": 375,
+        "endMs": 650
+      },
+      {
+        "text": "morning",
+        "startMs": 662,
+        "endMs": 1000
+      },
+      {
+        "text": "in",
+        "startMs": 1012,
+        "endMs": 1125
+      },
+      {
+        "text": "April",
+        "startMs": 1138,
+        "endMs": 1562
+      },
+      {
+        "text": "a",
+        "startMs": 1775,
+        "endMs": 1800
+      },
+      {
+        "text": "young",
+        "startMs": 1812,
+        "endMs": 2138
+      },
+      {
+        "text": "woman",
+        "startMs": 2150,
+        "endMs": 2475
+      },
+      {
+        "text": "came",
+        "startMs": 2488,
+        "endMs": 2725
+      },
+      {
+        "text": "to",
+        "startMs": 2738,
+        "endMs": 2838
+      },
+      {
+        "text": "Baker",
+        "startMs": 2850,
+        "endMs": 3219
+      },
+      {
+        "text": "Street",
+        "startMs": 3219,
+        "endMs": 3662
+      },
+      {
+        "text": "Her",
+        "startMs": 4525,
+        "endMs": 4712
+      },
+      {
+        "text": "face",
+        "startMs": 4725,
+        "endMs": 5050
+      },
+      {
+        "text": "was",
+        "startMs": 5062,
+        "endMs": 5225
+      },
+      {
+        "text": "pale",
+        "startMs": 5238,
+        "endMs": 5688
+      },
+      {
+        "text": "and",
+        "startMs": 5862,
+        "endMs": 5925
+      },
+      {
+        "text": "her",
+        "startMs": 5938,
+        "endMs": 6075
+      },
+      {
+        "text": "hands",
+        "startMs": 6088,
+        "endMs": 6462
+      },
+      {
+        "text": "would",
+        "startMs": 6475,
+        "endMs": 6625
+      },
+      {
+        "text": "not",
+        "startMs": 6638,
+        "endMs": 6862
+      },
+      {
+        "text": "stop",
+        "startMs": 6875,
+        "endMs": 7175
+      },
+      {
+        "text": "moving",
+        "startMs": 7188,
+        "endMs": 7675
+      },
+      {
+        "text": "She",
+        "startMs": 8550,
+        "endMs": 8788
+      },
+      {
+        "text": "was",
+        "startMs": 8800,
+        "endMs": 8950
+      },
+      {
+        "text": "not",
+        "startMs": 8962,
+        "endMs": 9238
+      },
+      {
+        "text": "ill",
+        "startMs": 9250,
+        "endMs": 9550
+      },
+      {
+        "text": "she",
+        "startMs": 9738,
+        "endMs": 9888
+      },
+      {
+        "text": "was",
+        "startMs": 9900,
+        "endMs": 10038
+      },
+      {
+        "text": "terrified",
+        "startMs": 10050,
+        "endMs": 10812
+      },
+      {
+        "text": "You",
+        "startMs": 11688,
+        "endMs": 11850
+      },
+      {
+        "text": "must",
+        "startMs": 11862,
+        "endMs": 12150
+      },
+      {
+        "text": "help",
+        "startMs": 12162,
+        "endMs": 12362
+      },
+      {
+        "text": "me",
+        "startMs": 12375,
+        "endMs": 12612
+      },
+      {
+        "text": "she",
+        "startMs": 12762,
+        "endMs": 12912
+      },
+      {
+        "text": "said",
+        "startMs": 12925,
+        "endMs": 13338
+      },
+      {
+        "text": "My",
+        "startMs": 14212,
+        "endMs": 14425
+      },
+      {
+        "text": "name",
+        "startMs": 14438,
+        "endMs": 14725
+      },
+      {
+        "text": "is",
+        "startMs": 14738,
+        "endMs": 14850
+      },
+      {
+        "text": "Helen",
+        "startMs": 14862,
+        "endMs": 15200
+      },
+      {
+        "text": "Stoner",
+        "startMs": 15212,
+        "endMs": 15688
+      },
+      {
+        "text": "and",
+        "startMs": 15938,
+        "endMs": 16038
+      },
+      {
+        "text": "I",
+        "startMs": 16050,
+        "endMs": 16125
+      },
+      {
+        "text": "believe",
+        "startMs": 16138,
+        "endMs": 16538
+      },
+      {
+        "text": "that",
+        "startMs": 16550,
+        "endMs": 16688
+      },
+      {
+        "text": "someone",
+        "startMs": 16700,
+        "endMs": 17038
+      },
+      {
+        "text": "wants",
+        "startMs": 17050,
+        "endMs": 17312
+      },
+      {
+        "text": "to",
+        "startMs": 17325,
+        "endMs": 17425
+      },
+      {
+        "text": "kill",
+        "startMs": 17438,
+        "endMs": 17688
+      },
+      {
+        "text": "me",
+        "startMs": 17700,
+        "endMs": 17975
+      },
+      {
+        "text": "Watson",
+        "startMs": 18838,
+        "endMs": 19375
+      },
+      {
+        "text": "brought",
+        "startMs": 19388,
+        "endMs": 19612
+      },
+      {
+        "text": "her",
+        "startMs": 19625,
+        "endMs": 19775
+      },
+      {
+        "text": "a",
+        "startMs": 19788,
+        "endMs": 19838
+      },
+      {
+        "text": "chair",
+        "startMs": 19850,
+        "endMs": 20250
+      },
+      {
+        "text": "and",
+        "startMs": 20475,
+        "endMs": 20575
+      },
+      {
+        "text": "Sherlock",
+        "startMs": 20588,
+        "endMs": 21062
+      },
+      {
+        "text": "Holmes",
+        "startMs": 21075,
+        "endMs": 21425
+      },
+      {
+        "text": "listened",
+        "startMs": 21438,
+        "endMs": 21800
+      },
+      {
+        "text": "in",
+        "startMs": 21812,
+        "endMs": 21938
+      },
+      {
+        "text": "silence",
+        "startMs": 21950,
+        "endMs": 22625
+      },
+      {
+        "text": "The",
+        "startMs": 23488,
+        "endMs": 23646
+      },
+      {
+        "text": "street",
+        "startMs": 23646,
+        "endMs": 23962
+      },
+      {
+        "text": "outside",
+        "startMs": 23975,
+        "endMs": 24462
+      },
+      {
+        "text": "was",
+        "startMs": 24475,
+        "endMs": 24625
+      },
+      {
+        "text": "quiet",
+        "startMs": 24638,
+        "endMs": 25125
+      },
+      {
+        "text": "and",
+        "startMs": 25325,
+        "endMs": 25488
+      },
+      {
+        "text": "only",
+        "startMs": 25500,
+        "endMs": 25775
+      },
+      {
+        "text": "the",
+        "startMs": 25788,
+        "endMs": 25900
+      },
+      {
+        "text": "fire",
+        "startMs": 25912,
+        "endMs": 26300
+      },
+      {
+        "text": "could",
+        "startMs": 26312,
+        "endMs": 26450
+      },
+      {
+        "text": "be",
+        "startMs": 26462,
+        "endMs": 26575
+      },
+      {
+        "text": "heard",
+        "startMs": 26588,
+        "endMs": 27000
+      },
+      {
+        "text": "Helen",
+        "startMs": 27862,
+        "endMs": 28250
+      },
+      {
+        "text": "told",
+        "startMs": 28262,
+        "endMs": 28512
+      },
+      {
+        "text": "them",
+        "startMs": 28525,
+        "endMs": 28662
+      },
+      {
+        "text": "about",
+        "startMs": 28675,
+        "endMs": 28938
+      },
+      {
+        "text": "her",
+        "startMs": 28950,
+        "endMs": 29088
+      },
+      {
+        "text": "family",
+        "startMs": 29100,
+        "endMs": 29675
+      },
+      {
+        "text": "She",
+        "startMs": 30538,
+        "endMs": 30862
+      },
+      {
+        "text": "and",
+        "startMs": 30875,
+        "endMs": 30950
+      },
+      {
+        "text": "her",
+        "startMs": 30962,
+        "endMs": 31088
+      },
+      {
+        "text": "twin",
+        "startMs": 31100,
+        "endMs": 31438
+      },
+      {
+        "text": "sister",
+        "startMs": 31450,
+        "endMs": 31788
+      },
+      {
+        "text": "Julia",
+        "startMs": 31800,
+        "endMs": 32188
+      },
+      {
+        "text": "had",
+        "startMs": 32200,
+        "endMs": 32400
+      },
+      {
+        "text": "lived",
+        "startMs": 32412,
+        "endMs": 32662
+      },
+      {
+        "text": "at",
+        "startMs": 32675,
+        "endMs": 32762
+      },
+      {
+        "text": "Stoke",
+        "startMs": 32775,
+        "endMs": 33112
+      },
+      {
+        "text": "Moran",
+        "startMs": 33125,
+        "endMs": 33575
+      },
+      {
+        "text": "an",
+        "startMs": 33925,
+        "endMs": 34050
+      },
+      {
+        "text": "old",
+        "startMs": 34062,
+        "endMs": 34262
+      },
+      {
+        "text": "house",
+        "startMs": 34275,
+        "endMs": 34575
+      },
+      {
+        "text": "in",
+        "startMs": 34588,
+        "endMs": 34650
+      },
+      {
+        "text": "the",
+        "startMs": 34662,
+        "endMs": 34738
+      },
+      {
+        "text": "country",
+        "startMs": 34750,
+        "endMs": 35288
+      },
+      {
+        "text": "It",
+        "startMs": 36150,
+        "endMs": 36288
+      },
+      {
+        "text": "had",
+        "startMs": 36300,
+        "endMs": 36488
+      },
+      {
+        "text": "been",
+        "startMs": 36500,
+        "endMs": 36650
+      },
+      {
+        "text": "in",
+        "startMs": 36662,
+        "endMs": 36738
+      },
+      {
+        "text": "the",
+        "startMs": 36750,
+        "endMs": 36825
+      },
+      {
+        "text": "family",
+        "startMs": 36838,
+        "endMs": 37275
+      },
+      {
+        "text": "for",
+        "startMs": 37288,
+        "endMs": 37450
+      },
+      {
+        "text": "many",
+        "startMs": 37462,
+        "endMs": 37725
+      },
+      {
+        "text": "years",
+        "startMs": 37738,
+        "endMs": 38275
+      },
+      {
+        "text": "Their",
+        "startMs": 39138,
+        "endMs": 39388
+      },
+      {
+        "text": "stepfather",
+        "startMs": 39400,
+        "endMs": 40125
+      },
+      {
+        "text": "Dr",
+        "startMs": 40250,
+        "endMs": 40625
+      },
+      {
+        "text": "Roylott",
+        "startMs": 40638,
+        "endMs": 41125
+      },
+      {
+        "text": "had",
+        "startMs": 41375,
+        "endMs": 41538
+      },
+      {
+        "text": "married",
+        "startMs": 41550,
+        "endMs": 41900
+      },
+      {
+        "text": "their",
+        "startMs": 41912,
+        "endMs": 42050
+      },
+      {
+        "text": "mother",
+        "startMs": 42062,
+        "endMs": 42388
+      },
+      {
+        "text": "when",
+        "startMs": 42400,
+        "endMs": 42525
+      },
+      {
+        "text": "the",
+        "startMs": 42538,
+        "endMs": 42612
+      },
+      {
+        "text": "girls",
+        "startMs": 42625,
+        "endMs": 42962
+      },
+      {
+        "text": "were",
+        "startMs": 42975,
+        "endMs": 43100
+      },
+      {
+        "text": "small",
+        "startMs": 43112,
+        "endMs": 43588
+      },
+      {
+        "text": "The",
+        "startMs": 44450,
+        "endMs": 44625
+      },
+      {
+        "text": "doctor",
+        "startMs": 44638,
+        "endMs": 45038
+      },
+      {
+        "text": "was",
+        "startMs": 45050,
+        "endMs": 45175
+      },
+      {
+        "text": "a",
+        "startMs": 45188,
+        "endMs": 45250
+      },
+      {
+        "text": "tall",
+        "startMs": 45262,
+        "endMs": 45650
+      },
+      {
+        "text": "violent",
+        "startMs": 45862,
+        "endMs": 46288
+      },
+      {
+        "text": "man",
+        "startMs": 46300,
+        "endMs": 46600
+      },
+      {
+        "text": "with",
+        "startMs": 46612,
+        "endMs": 46738
+      },
+      {
+        "text": "a",
+        "startMs": 46750,
+        "endMs": 46812
+      },
+      {
+        "text": "terrible",
+        "startMs": 46825,
+        "endMs": 47275
+      },
+      {
+        "text": "temper",
+        "startMs": 47288,
+        "endMs": 47762
+      },
+      {
+        "text": "He",
+        "startMs": 48625,
+        "endMs": 48788
+      },
+      {
+        "text": "had",
+        "startMs": 48800,
+        "endMs": 48962
+      },
+      {
+        "text": "lived",
+        "startMs": 48975,
+        "endMs": 49238
+      },
+      {
+        "text": "for",
+        "startMs": 49250,
+        "endMs": 49400
+      },
+      {
+        "text": "years",
+        "startMs": 49412,
+        "endMs": 49738
+      },
+      {
+        "text": "in",
+        "startMs": 49750,
+        "endMs": 49838
+      },
+      {
+        "text": "India",
+        "startMs": 49850,
+        "endMs": 50362
+      },
+      {
+        "text": "and",
+        "startMs": 50375,
+        "endMs": 50550
+      },
+      {
+        "text": "brought",
+        "startMs": 50562,
+        "endMs": 50850
+      },
+      {
+        "text": "strange",
+        "startMs": 50862,
+        "endMs": 51275
+      },
+      {
+        "text": "habits",
+        "startMs": 51288,
+        "endMs": 51638
+      },
+      {
+        "text": "home",
+        "startMs": 51650,
+        "endMs": 51862
+      },
+      {
+        "text": "with",
+        "startMs": 51875,
+        "endMs": 52000
+      },
+      {
+        "text": "him",
+        "startMs": 52012,
+        "endMs": 52312
+      },
+      {
+        "text": "Their",
+        "startMs": 53175,
+        "endMs": 53388
+      },
+      {
+        "text": "mother",
+        "startMs": 53400,
+        "endMs": 53725
+      },
+      {
+        "text": "had",
+        "startMs": 53738,
+        "endMs": 53900
+      },
+      {
+        "text": "died",
+        "startMs": 53912,
+        "endMs": 54250
+      },
+      {
+        "text": "in",
+        "startMs": 54262,
+        "endMs": 54375
+      },
+      {
+        "text": "an",
+        "startMs": 54388,
+        "endMs": 54550
+      },
+      {
+        "text": "accident",
+        "startMs": 54562,
+        "endMs": 55025
+      },
+      {
+        "text": "years",
+        "startMs": 55038,
+        "endMs": 55325
+      },
+      {
+        "text": "before",
+        "startMs": 55338,
+        "endMs": 55862
+      },
+      {
+        "text": "She",
+        "startMs": 56738,
+        "endMs": 56975
+      },
+      {
+        "text": "left",
+        "startMs": 56988,
+        "endMs": 57312
+      },
+      {
+        "text": "money",
+        "startMs": 57325,
+        "endMs": 57625
+      },
+      {
+        "text": "for",
+        "startMs": 57638,
+        "endMs": 57788
+      },
+      {
+        "text": "her",
+        "startMs": 57800,
+        "endMs": 57912
+      },
+      {
+        "text": "daughters",
+        "startMs": 57925,
+        "endMs": 58450
+      },
+      {
+        "text": "but",
+        "startMs": 58775,
+        "endMs": 58962
+      },
+      {
+        "text": "each",
+        "startMs": 58975,
+        "endMs": 59250
+      },
+      {
+        "text": "girl",
+        "startMs": 59262,
+        "endMs": 59588
+      },
+      {
+        "text": "would",
+        "startMs": 59600,
+        "endMs": 59712
+      },
+      {
+        "text": "inherit",
+        "startMs": 59725,
+        "endMs": 60150
+      },
+      {
+        "text": "her",
+        "startMs": 60162,
+        "endMs": 60312
+      },
+      {
+        "text": "share",
+        "startMs": 60325,
+        "endMs": 60688
+      },
+      {
+        "text": "only",
+        "startMs": 60700,
+        "endMs": 60962
+      },
+      {
+        "text": "when",
+        "startMs": 60975,
+        "endMs": 61112
+      },
+      {
+        "text": "she",
+        "startMs": 61125,
+        "endMs": 61262
+      },
+      {
+        "text": "married",
+        "startMs": 61275,
+        "endMs": 61825
+      },
+      {
+        "text": "Two",
+        "startMs": 62688,
+        "endMs": 62925
+      },
+      {
+        "text": "years",
+        "startMs": 62938,
+        "endMs": 63225
+      },
+      {
+        "text": "ago",
+        "startMs": 63238,
+        "endMs": 63600
+      },
+      {
+        "text": "Julia",
+        "startMs": 63775,
+        "endMs": 64200
+      },
+      {
+        "text": "was",
+        "startMs": 64212,
+        "endMs": 64362
+      },
+      {
+        "text": "engaged",
+        "startMs": 64375,
+        "endMs": 65075
+      },
+      {
+        "text": "Her",
+        "startMs": 65938,
+        "endMs": 66138
+      },
+      {
+        "text": "wedding",
+        "startMs": 66150,
+        "endMs": 66462
+      },
+      {
+        "text": "was",
+        "startMs": 66475,
+        "endMs": 66662
+      },
+      {
+        "text": "only",
+        "startMs": 66675,
+        "endMs": 66925
+      },
+      {
+        "text": "a",
+        "startMs": 66938,
+        "endMs": 67000
+      },
+      {
+        "text": "few",
+        "startMs": 67012,
+        "endMs": 67250
+      },
+      {
+        "text": "weeks",
+        "startMs": 67262,
+        "endMs": 67525
+      },
+      {
+        "text": "away",
+        "startMs": 67538,
+        "endMs": 68000
+      },
+      {
+        "text": "One",
+        "startMs": 68875,
+        "endMs": 69175
+      },
+      {
+        "text": "night",
+        "startMs": 69188,
+        "endMs": 69525
+      },
+      {
+        "text": "Helen",
+        "startMs": 69800,
+        "endMs": 70125
+      },
+      {
+        "text": "heard",
+        "startMs": 70138,
+        "endMs": 70350
+      },
+      {
+        "text": "her",
+        "startMs": 70362,
+        "endMs": 70500
+      },
+      {
+        "text": "sister",
+        "startMs": 70512,
+        "endMs": 70850
+      },
+      {
+        "text": "scream",
+        "startMs": 70862,
+        "endMs": 71388
+      },
+      {
+        "text": "She",
+        "startMs": 72250,
+        "endMs": 72500
+      },
+      {
+        "text": "ran",
+        "startMs": 72512,
+        "endMs": 72775
+      },
+      {
+        "text": "into",
+        "startMs": 72788,
+        "endMs": 72950
+      },
+      {
+        "text": "the",
+        "startMs": 72962,
+        "endMs": 73062
+      },
+      {
+        "text": "corridor",
+        "startMs": 73075,
+        "endMs": 73638
+      },
+      {
+        "text": "and",
+        "startMs": 73900,
+        "endMs": 74025
+      },
+      {
+        "text": "Julia",
+        "startMs": 74038,
+        "endMs": 74450
+      },
+      {
+        "text": "was",
+        "startMs": 74462,
+        "endMs": 74600
+      },
+      {
+        "text": "standing",
+        "startMs": 74612,
+        "endMs": 75025
+      },
+      {
+        "text": "in",
+        "startMs": 75038,
+        "endMs": 75112
+      },
+      {
+        "text": "the",
+        "startMs": 75125,
+        "endMs": 75212
+      },
+      {
+        "text": "doorway",
+        "startMs": 75225,
+        "endMs": 75675
+      },
+      {
+        "text": "white",
+        "startMs": 75962,
+        "endMs": 76238
+      },
+      {
+        "text": "with",
+        "startMs": 76250,
+        "endMs": 76412
+      },
+      {
+        "text": "fear",
+        "startMs": 76425,
+        "endMs": 76862
+      },
+      {
+        "text": "It",
+        "startMs": 77738,
+        "endMs": 77938
+      },
+      {
+        "text": "was",
+        "startMs": 77950,
+        "endMs": 78112
+      },
+      {
+        "text": "the",
+        "startMs": 78125,
+        "endMs": 78238
+      },
+      {
+        "text": "band",
+        "startMs": 78250,
+        "endMs": 78775
+      },
+      {
+        "text": "Julia",
+        "startMs": 79638,
+        "endMs": 80150
+      },
+      {
+        "text": "said",
+        "startMs": 80162,
+        "endMs": 80412
+      },
+      {
+        "text": "in",
+        "startMs": 80425,
+        "endMs": 80500
+      },
+      {
+        "text": "a",
+        "startMs": 80512,
+        "endMs": 80575
+      },
+      {
+        "text": "whisper",
+        "startMs": 80588,
+        "endMs": 81112
+      },
+      {
+        "text": "The",
+        "startMs": 81975,
+        "endMs": 82162
+      },
+      {
+        "text": "speckled",
+        "startMs": 82175,
+        "endMs": 82662
+      },
+      {
+        "text": "band",
+        "startMs": 82675,
+        "endMs": 83188
+      },
+      {
+        "text": "Then",
+        "startMs": 84050,
+        "endMs": 84350
+      },
+      {
+        "text": "she",
+        "startMs": 84362,
+        "endMs": 84525
+      },
+      {
+        "text": "fell",
+        "startMs": 84538,
+        "endMs": 84788
+      },
+      {
+        "text": "to",
+        "startMs": 84800,
+        "endMs": 84875
+      },
+      {
+        "text": "the",
+        "startMs": 84888,
+        "endMs": 84988
+      },
+      {
+        "text": "floor",
+        "startMs": 85000,
+        "endMs": 85450
+      },
+      {
+        "text": "She",
+        "startMs": 86325,
+        "endMs": 86538
+      },
+      {
+        "text": "was",
+        "startMs": 86550,
+        "endMs": 86712
+      },
+      {
+        "text": "dead",
+        "startMs": 86725,
+        "endMs": 87000
+      },
+      {
+        "text": "before",
+        "startMs": 87012,
+        "endMs": 87312
+      },
+      {
+        "text": "the",
+        "startMs": 87325,
+        "endMs": 87412
+      },
+      {
+        "text": "doctor",
+        "startMs": 87425,
+        "endMs": 87800
+      },
+      {
+        "text": "arrived",
+        "startMs": 87812,
+        "endMs": 88412
+      },
+      {
+        "text": "No",
+        "startMs": 89275,
+        "endMs": 89525
+      },
+      {
+        "text": "one",
+        "startMs": 89538,
+        "endMs": 89738
+      },
+      {
+        "text": "saw",
+        "startMs": 89750,
+        "endMs": 89975
+      },
+      {
+        "text": "a",
+        "startMs": 89988,
+        "endMs": 90050
+      },
+      {
+        "text": "wound",
+        "startMs": 90062,
+        "endMs": 90475
+      },
+      {
+        "text": "and",
+        "startMs": 90662,
+        "endMs": 90825
+      },
+      {
+        "text": "no",
+        "startMs": 90838,
+        "endMs": 91000
+      },
+      {
+        "text": "one",
+        "startMs": 91012,
+        "endMs": 91188
+      },
+      {
+        "text": "could",
+        "startMs": 91200,
+        "endMs": 91325
+      },
+      {
+        "text": "explain",
+        "startMs": 91338,
+        "endMs": 91850
+      },
+      {
+        "text": "what",
+        "startMs": 91862,
+        "endMs": 91988
+      },
+      {
+        "text": "had",
+        "startMs": 92000,
+        "endMs": 92112
+      },
+      {
+        "text": "happened",
+        "startMs": 92125,
+        "endMs": 92712
+      },
+      {
+        "text": "She",
+        "startMs": 93588,
+        "endMs": 93838
+      },
+      {
+        "text": "had",
+        "startMs": 93850,
+        "endMs": 93988
+      },
+      {
+        "text": "been",
+        "startMs": 94000,
+        "endMs": 94175
+      },
+      {
+        "text": "strong",
+        "startMs": 94188,
+        "endMs": 94550
+      },
+      {
+        "text": "and",
+        "startMs": 94562,
+        "endMs": 94650
+      },
+      {
+        "text": "healthy",
+        "startMs": 94662,
+        "endMs": 95138
+      },
+      {
+        "text": "and",
+        "startMs": 95438,
+        "endMs": 95562
+      },
+      {
+        "text": "the",
+        "startMs": 95575,
+        "endMs": 95662
+      },
+      {
+        "text": "doctor",
+        "startMs": 95675,
+        "endMs": 96075
+      },
+      {
+        "text": "could",
+        "startMs": 96088,
+        "endMs": 96238
+      },
+      {
+        "text": "find",
+        "startMs": 96250,
+        "endMs": 96575
+      },
+      {
+        "text": "no",
+        "startMs": 96588,
+        "endMs": 96812
+      },
+      {
+        "text": "reason",
+        "startMs": 96825,
+        "endMs": 97162
+      },
+      {
+        "text": "for",
+        "startMs": 97175,
+        "endMs": 97338
+      },
+      {
+        "text": "her",
+        "startMs": 97350,
+        "endMs": 97462
+      },
+      {
+        "text": "death",
+        "startMs": 97475,
+        "endMs": 97900
+      },
+      {
+        "text": "The",
+        "startMs": 98775,
+        "endMs": 98938
+      },
+      {
+        "text": "police",
+        "startMs": 98950,
+        "endMs": 99338
+      },
+      {
+        "text": "did",
+        "startMs": 99350,
+        "endMs": 99488
+      },
+      {
+        "text": "not",
+        "startMs": 99500,
+        "endMs": 99725
+      },
+      {
+        "text": "find",
+        "startMs": 99738,
+        "endMs": 100038
+      },
+      {
+        "text": "any",
+        "startMs": 100050,
+        "endMs": 100238
+      },
+      {
+        "text": "poison",
+        "startMs": 100250,
+        "endMs": 100825
+      },
+      {
+        "text": "Helen",
+        "startMs": 101700,
+        "endMs": 102100
+      },
+      {
+        "text": "stopped",
+        "startMs": 102112,
+        "endMs": 102562
+      },
+      {
+        "text": "and",
+        "startMs": 102575,
+        "endMs": 102700
+      },
+      {
+        "text": "looked",
+        "startMs": 102712,
+        "endMs": 102938
+      },
+      {
+        "text": "at",
+        "startMs": 102950,
+        "endMs": 103000
+      },
+      {
+        "text": "Holmes",
+        "startMs": 103012,
+        "endMs": 103562
+      },
+      {
+        "text": "Now",
+        "startMs": 104425,
+        "endMs": 104700
+      },
+      {
+        "text": "the",
+        "startMs": 104712,
+        "endMs": 104838
+      },
+      {
+        "text": "same",
+        "startMs": 104850,
+        "endMs": 105150
+      },
+      {
+        "text": "thing",
+        "startMs": 105162,
+        "endMs": 105400
+      },
+      {
+        "text": "is",
+        "startMs": 105412,
+        "endMs": 105512
+      },
+      {
+        "text": "happening",
+        "startMs": 105525,
+        "endMs": 105938
+      },
+      {
+        "text": "to",
+        "startMs": 105950,
+        "endMs": 106050
+      },
+      {
+        "text": "me",
+        "startMs": 106062,
+        "endMs": 106312
+      },
+      {
+        "text": "she",
+        "startMs": 106500,
+        "endMs": 106650
+      },
+      {
+        "text": "said",
+        "startMs": 106662,
+        "endMs": 107062
+      },
+      {
+        "text": "Three",
+        "startMs": 107925,
+        "endMs": 108200
+      },
+      {
+        "text": "weeks",
+        "startMs": 108212,
+        "endMs": 108488
+      },
+      {
+        "text": "ago",
+        "startMs": 108500,
+        "endMs": 108838
+      },
+      {
+        "text": "I",
+        "startMs": 109025,
+        "endMs": 109150
+      },
+      {
+        "text": "heard",
+        "startMs": 109162,
+        "endMs": 109362
+      },
+      {
+        "text": "a",
+        "startMs": 109375,
+        "endMs": 109425
+      },
+      {
+        "text": "low",
+        "startMs": 109438,
+        "endMs": 109662
+      },
+      {
+        "text": "whistle",
+        "startMs": 109675,
+        "endMs": 110000
+      },
+      {
+        "text": "in",
+        "startMs": 110012,
+        "endMs": 110088
+      },
+      {
+        "text": "the",
+        "startMs": 110100,
+        "endMs": 110162
+      },
+      {
+        "text": "night",
+        "startMs": 110175,
+        "endMs": 110625
+      },
+      {
+        "text": "It",
+        "startMs": 111488,
+        "endMs": 111688
+      },
+      {
+        "text": "woke",
+        "startMs": 111700,
+        "endMs": 111962
+      },
+      {
+        "text": "me",
+        "startMs": 111975,
+        "endMs": 112138
+      },
+      {
+        "text": "from",
+        "startMs": 112150,
+        "endMs": 112325
+      },
+      {
+        "text": "sleep",
+        "startMs": 112338,
+        "endMs": 112875
+      },
+      {
+        "text": "I",
+        "startMs": 113738,
+        "endMs": 113900
+      },
+      {
+        "text": "could",
+        "startMs": 113912,
+        "endMs": 114088
+      },
+      {
+        "text": "not",
+        "startMs": 114100,
+        "endMs": 114350
+      },
+      {
+        "text": "sleep",
+        "startMs": 114362,
+        "endMs": 114650
+      },
+      {
+        "text": "again",
+        "startMs": 114662,
+        "endMs": 115100
+      },
+      {
+        "text": "The",
+        "startMs": 115975,
+        "endMs": 116138
+      },
+      {
+        "text": "next",
+        "startMs": 116150,
+        "endMs": 116475
+      },
+      {
+        "text": "day",
+        "startMs": 116488,
+        "endMs": 116788
+      },
+      {
+        "text": "I",
+        "startMs": 117125,
+        "endMs": 117250
+      },
+      {
+        "text": "found",
+        "startMs": 117262,
+        "endMs": 117562
+      },
+      {
+        "text": "that",
+        "startMs": 117575,
+        "endMs": 117675
+      },
+      {
+        "text": "I",
+        "startMs": 117688,
+        "endMs": 117788
+      },
+      {
+        "text": "had",
+        "startMs": 117800,
+        "endMs": 117950
+      },
+      {
+        "text": "been",
+        "startMs": 117962,
+        "endMs": 118112
+      },
+      {
+        "text": "moved",
+        "startMs": 118125,
+        "endMs": 118400
+      },
+      {
+        "text": "to",
+        "startMs": 118412,
+        "endMs": 118488
+      },
+      {
+        "text": "the",
+        "startMs": 118500,
+        "endMs": 118612
+      },
+      {
+        "text": "room",
+        "startMs": 118625,
+        "endMs": 118875
+      },
+      {
+        "text": "next",
+        "startMs": 118888,
+        "endMs": 119162
+      },
+      {
+        "text": "to",
+        "startMs": 119175,
+        "endMs": 119250
+      },
+      {
+        "text": "Julia’s",
+        "startMs": 119262,
+        "endMs": 119975
+      },
+      {
+        "text": "The",
+        "startMs": 120838,
+        "endMs": 121000
+      },
+      {
+        "text": "doctor",
+        "startMs": 121012,
+        "endMs": 121412
+      },
+      {
+        "text": "said",
+        "startMs": 121425,
+        "endMs": 121688
+      },
+      {
+        "text": "some",
+        "startMs": 121700,
+        "endMs": 121912
+      },
+      {
+        "text": "repairs",
+        "startMs": 121925,
+        "endMs": 122388
+      },
+      {
+        "text": "were",
+        "startMs": 122400,
+        "endMs": 122512
+      },
+      {
+        "text": "needed",
+        "startMs": 122525,
+        "endMs": 122850
+      },
+      {
+        "text": "in",
+        "startMs": 122862,
+        "endMs": 122950
+      },
+      {
+        "text": "my",
+        "startMs": 122962,
+        "endMs": 123138
+      },
+      {
+        "text": "old",
+        "startMs": 123150,
+        "endMs": 123375
+      },
+      {
+        "text": "room",
+        "startMs": 123388,
+        "endMs": 123800
+      },
+      {
+        "text": "I",
+        "startMs": 124662,
+        "endMs": 124788
+      },
+      {
+        "text": "do",
+        "startMs": 124800,
+        "endMs": 124950
+      },
+      {
+        "text": "not",
+        "startMs": 124962,
+        "endMs": 125200
+      },
+      {
+        "text": "believe",
+        "startMs": 125212,
+        "endMs": 125525
+      },
+      {
+        "text": "him",
+        "startMs": 125538,
+        "endMs": 125850
+      },
+      {
+        "text": "I",
+        "startMs": 126725,
+        "endMs": 126862
+      },
+      {
+        "text": "have",
+        "startMs": 126875,
+        "endMs": 127038
+      },
+      {
+        "text": "a",
+        "startMs": 127050,
+        "endMs": 127125
+      },
+      {
+        "text": "strong",
+        "startMs": 127138,
+        "endMs": 127538
+      },
+      {
+        "text": "suspicion",
+        "startMs": 127550,
+        "endMs": 128100
+      },
+      {
+        "text": "that",
+        "startMs": 128112,
+        "endMs": 128225
+      },
+      {
+        "text": "he",
+        "startMs": 128238,
+        "endMs": 128338
+      },
+      {
+        "text": "is",
+        "startMs": 128350,
+        "endMs": 128475
+      },
+      {
+        "text": "waiting",
+        "startMs": 128488,
+        "endMs": 128825
+      },
+      {
+        "text": "for",
+        "startMs": 128838,
+        "endMs": 128962
+      },
+      {
+        "text": "my",
+        "startMs": 128975,
+        "endMs": 129112
+      },
+      {
+        "text": "wedding",
+        "startMs": 129125,
+        "endMs": 129525
+      },
+      {
+        "text": "just",
+        "startMs": 129850,
+        "endMs": 130112
+      },
+      {
+        "text": "as",
+        "startMs": 130125,
+        "endMs": 130212
+      },
+      {
+        "text": "he",
+        "startMs": 130225,
+        "endMs": 130325
+      },
+      {
+        "text": "waited",
+        "startMs": 130338,
+        "endMs": 130662
+      },
+      {
+        "text": "for",
+        "startMs": 130675,
+        "endMs": 130825
+      },
+      {
+        "text": "Julia’s",
+        "startMs": 130838,
+        "endMs": 131562
+      },
+      {
+        "text": "Holmes",
+        "startMs": 132425,
+        "endMs": 132812
+      },
+      {
+        "text": "asked",
+        "startMs": 132825,
+        "endMs": 133138
+      },
+      {
+        "text": "one",
+        "startMs": 133150,
+        "endMs": 133362
+      },
+      {
+        "text": "question",
+        "startMs": 133375,
+        "endMs": 133862
+      },
+      {
+        "text": "When",
+        "startMs": 134188,
+        "endMs": 134375
+      },
+      {
+        "text": "will",
+        "startMs": 134388,
+        "endMs": 134488
+      },
+      {
+        "text": "you",
+        "startMs": 134500,
+        "endMs": 134625
+      },
+      {
+        "text": "be",
+        "startMs": 134638,
+        "endMs": 134762
+      },
+      {
+        "text": "married",
+        "startMs": 134775,
+        "endMs": 135300
+      },
+      {
+        "text": "Soon",
+        "startMs": 136162,
+        "endMs": 136662
+      },
+      {
+        "text": "she",
+        "startMs": 136788,
+        "endMs": 136962
+      },
+      {
+        "text": "answered",
+        "startMs": 136975,
+        "endMs": 137450
+      },
+      {
+        "text": "and",
+        "startMs": 137600,
+        "endMs": 137762
+      },
+      {
+        "text": "she",
+        "startMs": 137775,
+        "endMs": 137912
+      },
+      {
+        "text": "began",
+        "startMs": 137925,
+        "endMs": 138250
+      },
+      {
+        "text": "to",
+        "startMs": 138262,
+        "endMs": 138338
+      },
+      {
+        "text": "shiver",
+        "startMs": 138350,
+        "endMs": 138812
+      }
+    ]
+  }
+}

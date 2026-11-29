@@ -15,6 +15,7 @@ class BookManifest {
     required this.descriptionFr,
     required this.chapters,
     this.isFree = true,
+    this.genres = const [],
   });
 
   factory BookManifest.fromJson(Object? source) {
@@ -36,6 +37,8 @@ class BookManifest {
     if (rawIsFree != null && rawIsFree is! bool) {
       throw ContentFormatException('manifest.isFree: expected a boolean.');
     }
+
+    final genres = _readGenres(json);
 
     final chapters = <BookChapterSummary>[];
     final rawChapters = requireJsonList(json['chapters'], 'manifest.chapters');
@@ -61,9 +64,28 @@ class BookManifest {
       descriptionFr: requireString(json, 'descriptionFr', 'manifest'),
       chapters: List.unmodifiable(chapters),
       isFree: rawIsFree is bool ? rawIsFree : true,
+      genres: genres,
     );
     manifest._validateChapters();
     return manifest;
+  }
+
+  static List<String> _readGenres(Map<String, Object?> json) {
+    final rawGenres = json['genres'];
+    if (rawGenres == null) return const [];
+    if (rawGenres is! List<dynamic>) {
+      throw ContentFormatException('manifest.genres: expected a JSON array.');
+    }
+    final genres = <String>[];
+    for (final (index, raw) in rawGenres.indexed) {
+      if (raw is! String || raw.trim().isEmpty) {
+        throw ContentFormatException(
+          'manifest.genres[$index]: expected a non-empty string.',
+        );
+      }
+      genres.add(raw);
+    }
+    return List.unmodifiable(genres);
   }
 
   final int schemaVersion;
@@ -76,6 +98,10 @@ class BookManifest {
   final String descriptionFr;
   final List<BookChapterSummary> chapters;
   final bool isFree;
+
+  /// Genre ids matching the onboarding interest ids; empty when the manifest
+  /// does not advertise any.
+  final List<String> genres;
 
   int get totalEstimatedMinutes =>
       chapters.fold(0, (sum, chapter) => sum + chapter.estimatedMinutes);

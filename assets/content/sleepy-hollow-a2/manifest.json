@@ -1,12 +1,17 @@
 {
   "schemaVersion": 1,
-  "packVersion": "1.3.0",
-  "id": "sleepy-hollow",
+  "packVersion": "1.4.0",
+  "id": "sleepy-hollow-a2",
   "title": "The Legend of Sleepy Hollow",
   "titleFr": "La Légende de Sleepy Hollow",
   "author": "Washington Irving",
   "level": "a2",
   "descriptionFr": "Ichabod Crane, un maître d’école curieux, arrive dans une vallée paisible que l’on dit hantée par un cavalier sans tête.",
+  "genres": [
+    "mystery",
+    "gothic"
+  ],
+  "isFree": true,
   "chapters": [
     {
       "id": "chapter-01",

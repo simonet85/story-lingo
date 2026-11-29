@@ -14,6 +14,8 @@ Usage:
     python tools/content/generate_chapter_audio.py --chapter chapter-03 \\
         --pack-version 1.3.0
     python tools/content/generate_chapter_audio.py --rate +5%
+    python tools/content/generate_chapter_audio.py --pack speckled-band-b1 \\
+        --chapter chapter-01 --pack-version 1.0.0
 """
 
 from __future__ import annotations
@@ -47,8 +49,7 @@ except ImportError:  # Running the script directly from tools/content.
     )
 
 ROOT = Path(__file__).resolve().parents[2]
-PACK_DIR = ROOT / "assets" / "content" / "sleepy-hollow-a2"
-MANIFEST = PACK_DIR / "manifest.json"
+DEFAULT_PACK = "sleepy-hollow-a2"
 
 
 def bump_pack_version(manifest: dict) -> str:
@@ -79,6 +80,11 @@ def write_json(path: Path, payload: dict) -> None:
 async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--pack",
+        default=DEFAULT_PACK,
+        help=f"Pack directory under assets/content (default: {DEFAULT_PACK})",
+    )
+    parser.add_argument(
         "--chapter",
         default="chapter-01",
         help="Chapter id to synthesize (default: chapter-01)",
@@ -96,17 +102,21 @@ async def main() -> None:
     )
     args = parser.parse_args()
 
-    chapter_path = PACK_DIR / "chapters" / f"{args.chapter}.json"
+    pack_dir = ROOT / "assets" / "content" / args.pack
+    manifest_path = pack_dir / "manifest.json"
+    chapter_path = pack_dir / "chapters" / f"{args.chapter}.json"
     if not chapter_path.exists():
         raise SystemExit(f"Unknown chapter: {chapter_path}")
-    audio_relative = (
-        f"assets/content/sleepy-hollow-a2/audio/{args.chapter}.mp3"
-    )
+    if not manifest_path.exists():
+        raise SystemExit(f"Unknown pack: {manifest_path}")
+    audio_relative = f"assets/content/{args.pack}/audio/{args.chapter}.mp3"
     audio_path = ROOT / audio_relative
-    boundaries_cache = ROOT / ".tmp" / f"audio-boundaries-{args.chapter}.json"
+    boundaries_cache = (
+        ROOT / ".tmp" / f"audio-boundaries-{args.pack}-{args.chapter}.json"
+    )
 
     chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     tokens = chapter_tokens(chapter)
     text = "\n\n".join(paragraph_texts(chapter))
     print(f"Chapter tokens: {len(tokens)} | characters: {len(text)}")
@@ -148,7 +158,7 @@ async def main() -> None:
     }
     version = resolve_pack_version(manifest, args.pack_version)
     write_json(chapter_path, chapter)
-    write_json(MANIFEST, manifest)
+    write_json(manifest_path, manifest)
 
     print(
         f"Audio: {audio_relative} | duration: {duration_ms} ms | "
