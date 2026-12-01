@@ -2,6 +2,9 @@
 
 > Chaque point est vérifiable en production ou sur staging. Les commandes supposent
 > `API=https://api.storylingo.example` et `ADMIN=https://admin.storylingo.example`.
+>
+> Ce document liste les vérifications unitaires ; `tests.md` les organise en campagnes et en
+> cas de test identifiés (`TC-xx-yy`), avec jeu de données, preuves et journal d'exécution.
 
 ## 1. Parité du contrat API
 
