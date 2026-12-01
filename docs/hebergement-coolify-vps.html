@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Héberger Storylingo sur Hetzner + Coolify — guide de production</title>
+<style>
+  :root {
+    --paper:#f7f1e6; --card:#fffcf5; --ink:#1b1f1d; --ink-muted:#4e5249;
+    --ink-soft:#6b6f66; --line:#d9cfbc; --line-strong:#c8bca4;
+    --forest:#2f5d50; --forest-deep:#234a3f; --sage:#d7e6dd; --sage-line:#b9d2c4;
+    --amber:#e4a23c; --amber-deep:#8a5a16; --amber-soft:#f6e3c2; --error:#b3261e;
+    --sans:Roboto,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;
+    --radius:20px; --radius-sm:14px; --reading:74ch;
+    --focus:0 0 0 2px var(--paper),0 0 0 4px var(--forest);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a { color:var(--forest-deep); text-decoration-thickness:1px; text-underline-offset:3px; }
+  a:hover { color:var(--forest); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--forest); outline-offset:3px; border-radius:4px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header.hero {
+    background:linear-gradient(160deg,var(--forest-deep),var(--forest) 60%,#376b5c);
+    color:var(--paper); padding:64px 0 56px;
+  }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.02em; }
+  .brand-mark {
+    display:grid; place-items:center; width:38px; height:38px; border-radius:12px;
+    background:var(--amber); color:var(--forest-deep); font-size:20px;
+  }
+  .brand small { display:block; font-weight:500; opacity:.72; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+  .hero h1 { margin:32px 0 12px; font-size:clamp(2.1rem,4.4vw,3.2rem); line-height:1.12; letter-spacing:-.02em; max-width:24ch; }
+  .hero p.lead { margin:0; max-width:60ch; font-size:1.1rem; color:#e8efe9; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+  .chip {
+    display:inline-flex; align-items:center; gap:8px; padding:7px 14px;
+    border:1px solid rgba(247,241,230,.4); border-radius:999px;
+    font-size:13px; letter-spacing:.02em; color:#f1e9da;
+  }
+  .chip strong { color:#fff; font-weight:600; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px; padding:56px 0 96px; }
+  nav.toc { position:sticky; top:28px; align-self:start; font-size:14px; }
+  nav.toc p { margin:0 0 12px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); }
+  nav.toc ol { margin:0; padding:0 0 0 20px; display:grid; gap:9px; color:var(--ink-muted); }
+  nav.toc a { color:var(--ink-muted); text-decoration:none; }
+  nav.toc a:hover { color:var(--forest); text-decoration:underline; }
+  main { min-width:0; max-width:var(--reading); }
+  main > section { margin-bottom:56px; scroll-margin-top:24px; }
+  h2 {
+    margin:0 0 18px; font-size:1.6rem; letter-spacing:-.015em; line-height:1.25;
+    padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  h2 .num { color:var(--amber-deep); font-weight:600; margin-right:10px; }
+  h3 { margin:30px 0 10px; font-size:1.12rem; letter-spacing:-.01em; }
+  p { margin:0 0 16px; }
+  ul, ol { margin:0 0 18px; padding-left:24px; display:grid; gap:7px; }
+  li::marker { color:var(--forest); }
+  code {
+    font-family:var(--mono); font-size:.88em; background:var(--sage);
+    padding:2px 6px; border-radius:6px; color:var(--forest-deep);
+  }
+  pre {
+    margin:0 0 20px; padding:20px 22px; overflow-x:auto; background:#1f2b27;
+    color:#e9efe6; border-radius:var(--radius-sm); font-size:13.5px; line-height:1.6;
+    border:1px solid #16201c;
+  }
+  pre code { background:none; color:inherit; padding:0; font-size:inherit; }
+  table { width:100%; border-collapse:collapse; margin:0 0 20px; font-size:14.5px; display:block; overflow-x:auto; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); border-bottom:1px solid var(--line-strong); }
+  tbody tr:nth-child(even) { background:rgba(255,252,245,.6); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; }
+  .callout { display:grid; grid-template-columns:auto 1fr; gap:14px; padding:16px 20px; border-radius:var(--radius-sm); margin:0 0 20px; border:1px solid; }
+  .callout .tag { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; padding-top:2px; }
+  .callout p { margin:0; font-size:15px; }
+  .callout.info { background:#eef4ef; border-color:var(--sage-line); } .callout.info .tag { color:var(--forest); }
+  .callout.warn { background:var(--amber-soft); border-color:#e5c48a; } .callout.warn .tag { color:var(--amber-deep); }
+  .callout.danger { background:#fbeaea; border-color:#e6b8b4; } .callout.danger .tag { color:var(--error); }
+  .checklist { list-style:none; padding:0; display:grid; gap:10px; }
+  .checklist li { display:grid; grid-template-columns:22px 1fr; gap:12px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-sm); }
+  .checklist li::before { content:"☐"; color:var(--forest); font-size:16px; line-height:1.5; }
+  .flow { display:grid; gap:12px; counter-reset:step; }
+  .flow > div { position:relative; padding:14px 18px 14px 52px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-sm); font-size:15px; }
+  .flow > div::before {
+    counter-increment:step; content:counter(step);
+    position:absolute; left:16px; top:14px; width:24px; height:24px; border-radius:50%;
+    display:grid; place-items:center; background:var(--forest); color:var(--paper); font-size:12px; font-weight:700;
+  }
+  footer { border-top:1px solid var(--line); padding:28px 0 48px; color:var(--ink-soft); font-size:13.5px; }
+  footer p { margin:0 0 6px; }
+  @media (max-width:900px) {
+    .layout { grid-template-columns:1fr; gap:28px; padding-top:36px; }
+    nav.toc { position:static; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
+    nav.toc ol { grid-template-columns:1fr 1fr; column-gap:24px; }
+  }
+  @media (max-width:560px) {
+    body { font-size:16px; }
+    .wrap { padding:0 16px; }
+    header.hero { padding:44px 0 40px; }
+    nav.toc ol { grid-template-columns:1fr; }
+    pre { font-size:12.5px; padding:16px; }
+  }
+  @media print {
+    header.hero { background:none; color:var(--ink); padding:0 0 24px; border-bottom:2px solid var(--forest); }
+    .hero p.lead, .chip { color:var(--ink-muted); }
+    nav.toc { display:none; }
+    .layout { display:block; padding:24px 0; }
+    main { max-width:none; }
+    pre { background:#f2f2f2; color:#111; border:1px solid #ccc; white-space:pre-wrap; }
+    pre code { color:#111; }
+    a { color:var(--ink); }
+    .callout, .card, .checklist li { break-inside:avoid; }
+    main > section { break-inside:auto; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark">S</span><span>Storylingo<small>Guides de production</small></span></div>
+    <h1>Héberger Storylingo sur Hetzner + Coolify</h1>
+    <p class="lead">Un VPS Hetzner piloté par Coolify, une base Supabase, Cloudflare en amont et la vitrine Astro sur un hébergeur statique. L'API FastAPI, le contrat <code>/v1</code> et l'application Flutter ne changent pas.</p>
+    <div class="chips">
+      <span class="chip"><strong>VPS</strong> Hetzner CX32</span>
+      <span class="chip"><strong>PaaS</strong> Coolify</span>
+      <span class="chip"><strong>Base</strong> Supabase PostgreSQL (UE)</span>
+      <span class="chip"><strong>Vitrine</strong> Vercel ou Cloudflare Pages</span>
+      <span class="chip"><strong>Coût</strong> ~11–56 €/mois</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <ol>
+      <li><a href="#vue">Vue d'ensemble</a></li>
+      <li><a href="#preparation">Préparer Hetzner et le DNS</a></li>
+      <li><a href="#coolify">Installer Coolify</a></li>
+      <li><a href="#api">Dockeriser l'API</a></li>
+      <li><a href="#base">Base de données Supabase</a></li>
+      <li><a href="#cloudflare">Cloudflare, TLS et cache</a></li>
+      <li><a href="#vitrine">Vitrine statique et docs</a></li>
+      <li><a href="#observabilite">Observabilité</a></li>
+      <li><a href="#analytics">Analytics et e-mails</a></li>
+      <li><a href="#sauvegardes">Sauvegardes</a></li>
+      <li><a href="#couts">Coûts et quotas</a></li>
+      <li><a href="#checklist">Checklist de mise en service</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="vue">
+      <h2><span class="num">01</span>Vue d'ensemble</h2>
+      <p>Le déploiement systemd/Nginx des guides précédents est remplacé par un PaaS : Coolify installe Traefik, gère les certificats et redéploie l'API depuis Git. La base quitte le disque du VPS pour Supabase, et la vitrine quitte le serveur pour un hébergeur statique.</p>
+      <div class="flow">
+        <div><strong>Cloudflare</strong> porte le DNS, la protection DDoS et met en cache les médias. <code>api.</code> est proxifié ; <code>admin.</code> reste en DNS-only.</div>
+        <div><strong>Coolify</strong> fait tourner un conteneur <code>api</code> non-root, derrière Traefik, avec healthcheck et redémarrage automatique.</div>
+        <div><strong>Supabase PostgreSQL</strong> (région UE) stocke livres, comptes, synchronisation et abonnements.</div>
+        <div><strong>Le volume <code>/data</code></strong> conserve packs, médias, docs éditées et statut de reconstruction, sauvegardé vers Cloudflare R2.</div>
+        <div><strong>La vitrine Astro</strong> est construite et servie par Vercel ou Cloudflare Pages ; le back-office déclenche le déploiement par un hook HTTP.</div>
+      </div>
+      <table>
+        <thead><tr><th>Élément</th><th>Avant</th><th>Après</th></tr></thead>
+        <tbody>
+          <tr><td>API</td><td>uvicorn + systemd</td><td>Conteneur Docker, Coolify</td></tr>
+          <tr><td>TLS / proxy</td><td>Nginx + certbot</td><td>Traefik Coolify + Cloudflare</td></tr>
+          <tr><td>Base</td><td>PostgreSQL local</td><td>Supabase PostgreSQL</td></tr>
+          <tr><td>Vitrine</td><td>Nginx + build sur le VPS</td><td>Vercel / Cloudflare Pages</td></tr>
+          <tr><td>Déclencheur</td><td>Fichier + systemd</td><td>Deploy hook HTTP</td></tr>
+          <tr><td>Erreurs</td><td>journaux</td><td>Sentry + sonde</td></tr>
+        </tbody>
+      </table>
+      <div class="callout info"><span class="tag">Principe</span><p>Le contrat <code>/v1</code> est gelé : JSON, ETag/304, Range/206, CORS et messages d'erreur français ne changent pas. Une application mobile déjà publiée doit fonctionner sans mise à jour, seul <code>API_BASE_URL</code> change au build.</p></div>
+    </section>
+
+    <section id="preparation">
+      <h2><span class="num">02</span>Préparer Hetzner et le DNS</h2>
+      <p>Partez d'un VPS <strong>CX32</strong> (4 vCPU, 8 Go, 80 Go) sous Ubuntu 24.04. Le CX22 à 5 € reste possible pour un test, mais devient juste dès que Coolify, un build et Postgres cohabitent.</p>
+      <pre><code># Mises à jour et outils
+sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y curl ca-certificates ufw fail2ban rsync
+
+# Futur serveur : SSH par clé uniquement, root désactivé, puis
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable</code></pre>
+      <p>Chez Cloudflare, préparez trois noms :</p>
+      <table>
+        <thead><tr><th>Nom</th><th>Mode</th><th>Destination</th></tr></thead>
+        <tbody>
+          <tr><td><code>api.&lt;domaine&gt;</code></td><td>Proxy (orange)</td><td>IP du VPS, port 443 via Traefik</td></tr>
+          <tr><td><code>admin.&lt;domaine&gt;</code></td><td>DNS-only (gris)</td><td>Même IP, pour l'import de packs jusqu'à 200 Mo</td></tr>
+          <tr><td><code>&lt;domaine&gt;</code> / <code>www</code></td><td>Proxy</td><td>Hébergeur statique (Vercel ou Pages)</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><span class="tag">Pourquoi DNS-only</span><p>Cloudflare limite le corps des requêtes à 100 Mo sur les plans gratuits et Pro. L'import de packs accepte 200 Mo : <code>admin.</code> doit contourner le proxy, ou l'import doit passer par un stockage objet avec envoi direct.</p></div>
+      <p>Générez les secrets une fois et rangez-les dans le gestionnaire de secrets de Coolify : <code>openssl rand -hex 32</code> pour <code>STORYLINGO_AUTH_SECRET</code> et <code>STORYLINGO_ADMIN_SESSION_SECRET</code>.</p>
+    </section>
+
+    <section id="coolify">
+      <h2><span class="num">03</span>Installer Coolify</h2>
+      <p>Coolify s'installe sur un serveur vierge et prend le contrôle de Docker et de Traefik.</p>
+      <pre><code>curl -fsSL https://cdn.coollabs.io/coolify/install.sh | sudo bash
+# Interface : http://&lt;IP-du-VPS&gt;:8000
+# Créez le premier compte, puis fermez l'inscription.</code></pre>
+      <ul>
+        <li>Protégez l'interface : <code>sudo ufw allow from &lt;votre-IP&gt; to any port 8000</code>, ou Cloudflare Access.</li>
+        <li>Activez les notifications (e-mail ou webhook) sur échec de déploiement.</li>
+        <li>Planifiez les mises à jour de Coolify et de l'hôte ; gardez des snapshots Hetzner.</li>
+        <li>Ne publiez pas les ports 8000 (interface) et 6001 (terminal) sur Internet.</li>
+      </ul>
+      <div class="callout danger"><span class="tag">Surface critique</span><p>Coolify donne un accès root à Docker. Une compromission de l'interface compromet le VPS et les secrets. Access ou liste d'IP obligatoire, mises à jour suivies.</p></div>
+    </section>
+
+    <section id="api">
+      <h2><span class="num">04</span>Dockeriser l'API</h2>
+      <p>L'image vit dans <code>server/Dockerfile</code> et le modèle de déploiement dans <code>deploy/docker-compose.coolify.yml</code>. L'image est non-root, possède un healthcheck et ne publie aucun port.</p>
+      <pre><code>FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+COPY server/requirements.txt server/requirements.txt
+RUN pip install --no-cache-dir -r server/requirements.txt
+COPY server/ server/
+RUN useradd --uid 10001 --create-home --shell /usr/sbin/nologin app \
+    &amp;&amp; mkdir -p /data/{packs,media,docs,state} \
+    &amp;&amp; chown -R app:app /app /data
+USER app
+EXPOSE 8000
+CMD ["uvicorn", "server.app.main:create_app", "--factory", \
+     "--host", "0.0.0.0", "--port", "8000", \
+     "--proxy-headers", "--forwarded-allow-ips", "*"]</code></pre>
+      <p>Le compose monte un volume unique et force les chemins de données :</p>
+      <pre><code>services:
+  api:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    environment:
+      STORYLINGO_CONTENT_DIR: /data/packs
+      STORYLINGO_MEDIA_DIR: /data/media
+      STORYLINGO_DOCS_DIR: /data/docs
+      STORYLINGO_SITE_REBUILD_STATUS: /data/state/site-rebuild-status.json
+    volumes:
+      - storylingo_data:/data
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - coolify</code></pre>
+      <h3>Dans Coolify</h3>
+      <ol>
+        <li>Projet <em>storylingo</em>, ressource « Docker Compose », répertoire de base <code>/</code>, fichier <code>deploy/docker-compose.coolify.yml</code>.</li>
+        <li>Domaine <code>https://api.&lt;domaine&gt;</code>, port <code>8000</code>, HTTPS activé.</li>
+        <li>Variables d'environnement renseignées dans l'interface, jamais dans Git.</li>
+        <li>Volume persistant <code>storylingo_data</code> monté sur <code>/data</code>.</li>
+      </ol>
+      <h3>Semer les données</h3>
+      <pre><code># Depuis l'ancien serveur, copier packs, médias et docs dans le volume
+docker run --rm \
+  -v storylingo_storylingo_data:/data \
+  -v /var/lib/storylingo:/src:ro \
+  alpine sh -c "cp -a /src/packs /src/media /src/docs /data/ \
+    &amp;&amp; chown -R 10001:10001 /data"</code></pre>
+      <div class="callout warn"><span class="tag">Permissions</span><p>Volume nommé : Docker initialise les droits depuis l'image, rien à faire. Bind mount : l'utilisateur du conteneur est l'UID <code>10001</code> ; un dossier root provoque des 500 à l'écriture des médias et des docs.</p></div>
+    </section>
+
+    <section id="base">
+      <h2><span class="num">05</span>Base de données Supabase</h2>
+      <p>Créez le projet Supabase en région UE (Francfort) et utilisez <strong>deux</strong> chaînes de connexion : le pooler en runtime, la connexion directe pour le schéma et les dumps.</p>
+      <pre><code># Runtime (pooler, mode transaction)
+STORYLINGO_DATABASE_URL=postgresql+psycopg://postgres.&lt;ref&gt;:&lt;mdp&gt;@aws-0-eu-central-1.pooler.supabase.com:6543/postgres?sslmode=require
+
+# DDL et sauvegardes (direct)
+postgresql+psycopg://postgres:&lt;mdp&gt;@db.&lt;ref&gt;.supabase.co:5432/postgres?sslmode=require</code></pre>
+      <p>Le schéma est appliqué explicitement avant le redéploiement, via la connexion directe :</p>
+      <pre><code>docker compose -f deploy/docker-compose.coolify.yml run --rm api \
+  python -c "from server.app.main import create_app; create_app(); print('schema ok')"</code></pre>
+      <ul>
+        <li>Le pooler en mode transaction ne doit pas recevoir de DDL ; gardez-le pour les requêtes applicatives.</li>
+        <li>Aucun outil de migration versionnée n'existe : sauvegardez avant toute version qui ajoute des tables.</li>
+        <li>Importez les données existantes (livres, comptes, synchronisation, abonnements, pages, médias) par un script ponctuel.</li>
+      </ul>
+      <div class="callout danger"><span class="tag">Production</span><p>L'offre gratuite Supabase met le projet en pause après environ 7 jours sans activité et n'inclut pas de sauvegarde exploitable. En production, prenez l'offre Pro. SQLite ne doit jamais servir en production.</p></div>
+      <p>Alternative de secours : le service <code>postgres</code> du compose, activé par <code>--profile self-hosted-db</code>. Vous portez alors les sauvegardes vous-même.</p>
+    </section>
+
+    <section id="cloudflare">
+      <h2><span class="num">06</span>Cloudflare, TLS et cache</h2>
+      <p>Le TLS est terminé par Cloudflare en <strong>Full (strict)</strong>. Derrière le proxy, l'ACME HTTP-01 de Traefik ne peut pas aboutir : installez un certificat d'origine Cloudflare (15 ans) dans Coolify, ou passez Traefik en DNS-01.</p>
+      <pre><code># Cloudflare → SSL/TLS → Origin Server → Créer un certificat
+# Installer le certificat et la clé dans Coolify (Traefik), puis :
+# SSL/TLS → Overview → Full (strict)
+# Rules → Always Use HTTPS</code></pre>
+      <h3>Règles de cache</h3>
+      <table>
+        <thead><tr><th>Chemin</th><th>Règle</th><th>Raison</th></tr></thead>
+        <tbody>
+          <tr><td><code>/v1/*</code></td><td>Bypass</td><td>ETag et <code>Cache-Control</code> sont gérés par l'API</td></tr>
+          <tr><td><code>/admin/*</code></td><td>Bypass + Access</td><td>Sessions, CSRF, jamais en cache</td></tr>
+          <tr><td><code>/media/*</code></td><td>Cache éligible</td><td>Images immuables, <code>max-age=86400</code></td></tr>
+          <tr><td><code>/v1/books/*/audio/*</code></td><td>Cache éligible</td><td>Range/206, contenu stable</td></tr>
+          <tr><td>Vitrine</td><td>Assets hachés immuables</td><td>HTML court pour voir les reconstructions</td></tr>
+        </tbody>
+      </table>
+      <h3>Accès et limitation</h3>
+      <ul>
+        <li>Cloudflare Access sur <code>admin.&lt;domaine&gt;/admin*</code> (OTP e-mail ou SSO, gratuit jusqu'à 50 utilisateurs).</li>
+        <li>Le plan gratuit n'a pas de règle de rate limiting personnalisée : reproduisez-la dans Traefik.</li>
+        <li>En-têtes : <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, HSTS.</li>
+      </ul>
+      <pre><code># Exemple de middleware Traefik (labels ou configuration dynamique)
+traefik.http.middlewares.storylingo-admin.ratelimit.average=10
+traefik.http.middlewares.storylingo-admin.ratelimit.burst=20
+traefik.http.middlewares.storylingo-api.ratelimit.average=30
+traefik.http.middlewares.storylingo-api.ratelimit.burst=60</code></pre>
+    </section>
+
+    <section id="vitrine">
+      <h2><span class="num">07</span>Vitrine statique et docs</h2>
+      <p>Le dossier <code>site/</code> est un site Astro statique. Il peut être servi par <strong>Vercel Pro</strong> (l'offre Hobby est réservée aux projets non commerciaux) ou par <strong>Cloudflare Pages</strong>, gratuit et autorisé pour un usage commercial.</p>
+      <p>Le build ne doit plus dépendre des fichiers du VPS. Les docs éditées par le back-office sont exposées par l'API, puis préchargées :</p>
+      <pre><code># Variables de build
+SITE_URL=https://&lt;domaine&gt;
+SITE_API_URL=https://api.&lt;domaine&gt;
+SITE_DOCS_SOURCE=api
+SITE_DOCS_DIR=.docs-cache</code></pre>
+      <ul>
+        <li><code>GET /v1/docs</code> renvoie les Markdown des sections <code>guide</code> et <code>tech</code>, avec ETag et cache 60 s.</li>
+        <li><code>site/scripts/fetch-docs.mjs</code> écrit <code>.docs-cache/&lt;section&gt;/&lt;slug&gt;.md</code> avant le build.</li>
+        <li><code>site/src/content.config.ts</code> lit <code>SITE_DOCS_DIR</code> (défaut <code>../docs</code> pour la CI).</li>
+        <li><code>check:api</code> reste dans la CI ; le build de production enchaîne <code>fetch-docs</code>, <code>astro build</code>, <code>check:site</code>.</li>
+      </ul>
+      <h3>Déclenchement</h3>
+      <p>Le bouton « Reconstruire la vitrine » appelle <code>STORYLINGO_SITE_DEPLOY_HOOK_URL</code> en POST. Le statut <code>requested</code> est écrit dans <code>/data/state/site-rebuild-status.json</code> et affiché dans Site → Réglages. Sans hook, l'API retombe sur l'ancien fichier de déclenchement.</p>
+      <div class="callout warn"><span class="tag">Docs périmées</span><p>Ne construisez jamais la vitrine depuis les docs du checkout : en production, elles sont éditées dans le back-office et vivent hors du dépôt. L'API <code>/v1/docs</code> est la seule source.</p></div>
+    </section>
+
+    <section id="observabilite">
+      <h2><span class="num">08</span>Observabilité</h2>
+      <p>Sentry couvre les erreurs de l'API et de l'application ; une sonde couvre l'indisponibilité, que Sentry ne voit pas.</p>
+      <ul>
+        <li><strong>API</strong> : <code>sentry-sdk[fastapi]</code>, DSN dans Coolify, <code>traces_sample_rate=0.1</code>, <code>send_default_pii=false</code>, suppression des en-têtes <code>authorization</code>, <code>cookie</code>, <code>x-forwarded-for</code>.</li>
+        <li><strong>App</strong> : <code>sentry_flutter</code>, DSN fourni par <code>--dart-define</code>, release = version + commit.</li>
+        <li><strong>Sonde</strong> : <code>GET /v1/health</code> toutes les minutes (UptimeRobot, BetterStack), alerte e-mail et webhook.</li>
+        <li><strong>Hôte</strong> : alerte disque à 80 %, notifications Coolify sur échec de déploiement.</li>
+      </ul>
+      <pre><code># Test manuel
+curl -s https://api.&lt;domaine&gt;/v1/health
+# Sentry : forcer une exception sur staging et vérifier l'événement</code></pre>
+    </section>
+
+    <section id="analytics">
+      <h2><span class="num">09</span>Analytics et e-mails</h2>
+      <h3>PostHog</h3>
+      <p>Le client possède déjà un sink d'analytics : PostHog remplace Mixpanel sans toucher aux écrans.</p>
+      <ul>
+        <li>Hôte UE <code>https://eu.i.posthog.com</code>, journalisation désactivée tant que le consentement est refusé.</li>
+        <li>Session replay et géolocalisation par IP désactivés ; propriétés primitives uniquement.</li>
+        <li>Les treize événements documentés (<code>app_opened</code>, <code>chapter_started</code>, <code>purchase_completed</code>, etc.) gardent leur nom.</li>
+        <li>Mettre à jour la carte de consentement, les textes de confidentialité et les tests.</li>
+      </ul>
+      <h3>Resend</h3>
+      <p>Aucun flux e-mail n'existe aujourd'hui (pas de réinitialisation de mot de passe ni de vérification). Resend n'a donc d'intérêt qu'avec un flux à créer, ou comme SMTP de Supabase Auth si l'authentification migre.</p>
+      <div class="callout info"><span class="tag">Décision</span><p>Garder l'authentification native (JWT HS256) dans cette tranche : les mots de passe sont hachés en scrypt, que Supabase Auth ne peut pas importer sans réinitialisation. Resend et Supabase Auth sont différés ensemble.</p></div>
+      <p>PostHog, Sentry et Resend deviennent des sous-traitants : ajoutez-les à la politique de confidentialité et aux registres RGPD.</p>
+    </section>
+
+    <section id="sauvegardes">
+      <h2><span class="num">10</span>Sauvegardes</h2>
+      <p>Deux ensembles : la base (Supabase, sauvegarde quotidienne en Pro) et le volume (packs, médias, docs). Le volume part chez Cloudflare R2 avec restic.</p>
+      <pre><code>export RESTIC_REPOSITORY=s3:https://&lt;account&gt;.r2.cloudflarestorage.com/storylingo-backups
+export RESTIC_PASSWORD=&lt;mot-de-passe-restic&gt;
+export AWS_ACCESS_KEY_ID=&lt;cle-r2&gt;
+export AWS_SECRET_ACCESS_KEY=&lt;secret-r2&gt;
+
+# Nocturne
+restic backup /var/lib/docker/volumes/storylingo_storylingo_data/_data --tag volume
+restic forget --keep-daily 14 --keep-weekly 8 --prune</code></pre>
+      <ul>
+        <li>Restauration trimestrielle testée sur un environnement de test, jamais directement en production.</li>
+        <li>Un dump de base et une archive de volume forment une paire : ne restaurez pas l'un sans l'autre.</li>
+        <li>Une sauvegarde qui reste sur le VPS ne protège pas d'une perte du VPS.</li>
+      </ul>
+    </section>
+
+    <section id="couts">
+      <h2><span class="num">11</span>Coûts et quotas</h2>
+      <table>
+        <thead><tr><th>Poste</th><th>Mini</th><th>Cible</th></tr></thead>
+        <tbody>
+          <tr><td>Hetzner CX22 + IPv4 + sauvegardes</td><td>~6 €</td><td>—</td></tr>
+          <tr><td>Hetzner CX32 + IPv4 + sauvegardes</td><td>—</td><td>~11 €</td></tr>
+          <tr><td>Supabase</td><td>0 € (pause 7 j)</td><td>25 $ (Pro)</td></tr>
+          <tr><td>Vercel</td><td>0 € (Hobby interdit au commercial)</td><td>20 $ (Pro)</td></tr>
+          <tr><td>Cloudflare Pages</td><td>0 €</td><td>0 €</td></tr>
+          <tr><td>Cloudflare, Sentry, PostHog, Resend</td><td>0 € (quotas gratuits)</td><td>0–20 €</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>~6–11 €</strong></td><td><strong>~11–56 €</strong></td></tr>
+        </tbody>
+      </table>
+      <p>Quotas à surveiller : Supabase 500 Mo (gratuit), Resend 100 e-mails/jour, Sentry 5 000 erreurs/mois, PostHog 1 M événements/mois, R2 facturé au stockage au-delà du gratuit.</p>
+    </section>
+
+    <section id="checklist">
+      <h2><span class="num">12</span>Checklist de mise en service</h2>
+      <ul class="checklist">
+        <li>VPS CX32 provisionné, SSH par clé, UFW 22/80/443, Coolify protégé par Access ou liste d'IP.</li>
+        <li>Conteneur <code>api</code> sain, healthcheck vert, volume <code>/data</code> monté et peuplé.</li>
+        <li>Supabase Pro en région UE ; DDL exécuté via la connexion directe ; pooler en runtime.</li>
+        <li><code>/v1/health</code>, <code>/v1/catalogue</code> (ETag/304) et l'audio (206) vérifiés derrière Cloudflare.</li>
+        <li><code>admin.</code> en DNS-only, Access actif, rate limit Traefik effectif (429 au-delà de 10 req/min).</li>
+        <li>Vitrine construite avec <code>SITE_DOCS_SOURCE=api</code> ; une doc éditée apparaît après reconstruction.</li>
+        <li>Deploy hook configuré ; le bouton de reconstruction écrit un statut et redéploie sans SSH.</li>
+        <li>Sauvegarde Supabase et restic R2 exécutées ; restauration testée et datée.</li>
+        <li>Sentry reçoit une erreur de test sans PII ; sonde <code>/v1/health</code> active.</li>
+        <li><code>STORYLINGO_DEV_AUTH</code> absent, aucun secret versionné, ancien stack conservé pour le retour arrière.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Storylingo — guide d'hébergement Hetzner + Coolify. À jour pour la phase 25 (décembre 2026).</p>
+    <p>Modèles cités : <code>server/Dockerfile</code>, <code>deploy/docker-compose.coolify.yml</code>, dossier <code>specs/2026-12-01-hebergement-coolify/</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

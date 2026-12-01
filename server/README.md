@@ -36,9 +36,13 @@ python -m venv .venv-server
 | `STORYLINGO_MONEYFUSION_STATUS_BASE_URL` | `https://pay.moneyfusion.net` | Base URL for `paiementNotif/{token}` status checks. Use the host without `www`. |
 | `STORYLINGO_MONEYFUSION_PRICE_MONTHLY_XOF` | `3500` | Monthly product price in XOF (FCFA). Development default, confirm before production. |
 | `STORYLINGO_MONEYFUSION_PRICE_YEARLY_XOF` | `30000` | Yearly product price in XOF (FCFA). Development default, confirm before production. |
-| `STORYLINGO_ADMIN_TOKEN` | empty | Enables the `/admin` back-office; empty means every admin route returns 404. |
-| `STORYLINGO_ADMIN_SESSION_SECRET` | random per process | HS256 key for admin session cookies (32+ bytes recommended). |
+| `STORYLINGO_ADMIN_SETUP_TOKEN` | empty | One-time token required to register the **first** admin account; registration then closes. |
+| `STORYLINGO_ADMIN_SESSION_SECRET` | empty | Enables the `/admin` back-office and signs session cookies (32+ bytes recommended). |
 | `STORYLINGO_ADMIN_MAX_UPLOAD_MB` | `200` | Maximum size of a pack ZIP uploaded from the back-office. |
+| `STORYLINGO_ADMIN_MAX_MEDIA_MB` | `8` | Maximum size of an image uploaded to the back-office media library. |
+| `STORYLINGO_DOCS_DIR` | `docs` | Markdown documentation edited from `/admin/docs` (`guide/` and `tech/`). |
+| `STORYLINGO_SITE_REBUILD_TRIGGER` | empty | File written atomically after each site change; a systemd `.path` unit watches it. |
+| `STORYLINGO_SITE_REBUILD_STATUS` | empty | JSON status file written by `deploy/rebuild-site.sh` and shown in the settings page. |
 
 Never enable `STORYLINGO_DEV_AUTH` in production. Without
 `STORYLINGO_DEV_AUTH_SECRET` a random secret is generated at startup, so dev
@@ -70,6 +74,18 @@ Use `https://pay.moneyfusion.net` for the status base, without the `www`
 prefix. `www.pay.moneyfusion.net` fails the TLS handshake from some hosts,
 while the non-`www` host works. Apply the same rule to the host embedded in
 `STORYLINGO_MONEYFUSION_API_URL`.
+
+`server/scripts/check_moneyfusion.py` verifies the live path against a running
+API (products, creation, remote status, webhook replay):
+
+```bash
+.venv-server/Scripts/python.exe server/scripts/check_moneyfusion.py \
+  --phone 0767647896 --name "Test Storylingo"
+```
+
+It prints the checkout URL and keeps the token; rerun it with `--token` after
+paying to confirm the grant. The webhook URL handed to MoneyFusion comes from
+`STORYLINGO_PUBLIC_BASE_URL`, so it must be publicly reachable in production.
 
 `GET /v1/payments/moneyfusion/return` is the minimal return page used as
 `return_url`; it never mutates payment state.
@@ -126,13 +142,22 @@ Endpoints:
 - `POST /v1/webhooks/revenuecat` — signed RevenueCat events (503 when unconfigured).
 - `GET /admin/books` — back-office book list (session required).
 - `GET /admin/books/{id}` — metadata and chapter list of a book.
-- `GET /admin/books/{id}/edit` — prefilled metadata form.
+- `GET /admin/books/{id}/edit` — prefilled metadata form (admin only).
 - `POST /admin/books/{id}/edit` — update metadata and free/paid access
-  (session + CSRF required).
+  (admin, session + CSRF required).
 - `POST /admin/books/{id}/delete` — archive the pack and remove the book
-  (session + CSRF, exact id confirmation required).
-- `POST /admin/import` — upload a pack ZIP (session + CSRF required).
-- `POST /admin/books/{id}/access` — switch a book between free and paid.
+  (admin, session + CSRF, exact id confirmation required).
+- `POST /admin/import` — upload a pack ZIP (admin, session + CSRF required).
+- `POST /admin/books/{id}/access` — switch a book between free and paid (admin).
+- `GET/POST /admin/site`, `/admin/site/{slug}`, `/admin/media` — vitrine pages
+  and media library (admin + editor).
+- `GET/POST /admin/docs`, `/admin/docs/{section}/{slug}` — Markdown docs
+  (admin + editor).
+- `GET/POST /admin/site/reglages`, `POST /admin/site/rebuild` — site settings
+  and manual rebuild (admin only).
+- `GET/POST /admin/users`, `/admin/users/{id}/role|active|password` — account
+  management (admin only).
+- `GET/POST /admin/account` — own password change (any signed-in user).
 
 ## Accounts and sync
 
@@ -221,18 +246,34 @@ introduced.
 
 ## Back-office
 
-The admin UI is disabled unless `STORYLINGO_ADMIN_TOKEN` is set:
+The admin UI is disabled unless `STORYLINGO_ADMIN_SESSION_SECRET` is set:
 
 ```bash
-export STORYLINGO_ADMIN_TOKEN=choose-a-long-password
+export STORYLINGO_ADMIN_SETUP_TOKEN=choose-a-long-install-token
 export STORYLINGO_ADMIN_SESSION_SECRET=another-secret-at-least-32-bytes
 python -m uvicorn server.app.main:create_app --factory --port 8000
 ```
 
-Open `http://localhost:8000/admin` and sign in with the token. The session is a
-JWT in an `HttpOnly`/`SameSite=Lax` cookie (12 h); mutations require a
-per-session CSRF token. Without `STORYLINGO_ADMIN_SESSION_SECRET`, sessions end
-when the API restarts.
+Open `http://localhost:8000/admin/register`, enter the setup token, an e-mail
+and a password (12 characters minimum). This creates the first account with the
+`admin` role and immediately closes registration (`/admin/register` then
+answers 404). Later accounts are created from `/admin/users` by an admin.
+
+Sign in at `/admin/login` (e-mail + password, generic error). The session is a
+JWT in an `HttpOnly`/`SameSite=Lax` cookie (12 h, `Secure` behind HTTPS);
+mutations require a per-session CSRF token. Changing a password, resetting one,
+or deactivating an account bumps its `session_version`, which closes every
+existing session for that account.
+
+Roles:
+
+- **admin** — everything: catalogue import/edit/delete/access, site pages,
+  media, docs, settings and user management.
+- **editor** — site pages, media library and Markdown docs (create, edit,
+  publish); the catalogue stays read-only and settings/users answer 403.
+
+The last active admin cannot be demoted or deactivated (409). `/admin/account`
+lets any signed-in user change their own password.
 
 The UI lists published books, imports a pack ZIP (`manifest.json` at the root or
 inside a single folder) through the same validation and atomic swap as
@@ -251,9 +292,18 @@ and then removes the `books` row (the folder is restored if the database write
 fails). Nothing under `.deleted/` is purged automatically; restore a pack by
 moving its archive back and publishing it again.
 
-The token and session secret must stay out of the repository and logs. The
-back-office is meant for a trusted local or VPN network: put it behind HTTPS, a
-reverse proxy and network restrictions before exposing it publicly. Uploads are
+`/admin/site` edits the vitrine pages; publishing them exports them on
+`/v1/site`. `/admin/media` stores site images under `/media/` (archiving an
+image still used by a published page returns 409). `/admin/docs` edits the
+Markdown files under `STORYLINGO_DOCS_DIR` (`guide/` and `tech/`), rewriting a
+deterministic front matter and refusing H1 headings in the body. Every one of
+these mutations writes the rebuild trigger file when
+`STORYLINGO_SITE_REBUILD_TRIGGER` is set, and the settings page shows the last
+build status read from `STORYLINGO_SITE_REBUILD_STATUS`.
+
+Secrets must stay out of the repository and logs. The back-office is meant for
+a trusted local or VPN network: put it behind HTTPS, a reverse proxy, rate
+limiting and network restrictions before exposing it publicly. Uploads are
 extracted in a temporary folder with zip-slip and size checks.
 
 ### Visual CRUD scenario
@@ -269,7 +319,8 @@ debuggable Chrome first:
 python -m uvicorn server.app.main:create_app --factory --port 8765   # with admin env vars
 chrome.exe --remote-debugging-port=9223 --user-data-dir=.tmp/chrome-crud http://127.0.0.1:8765/admin/login
 BASE_URL=http://127.0.0.1:8765 CDP_URL=http://127.0.0.1:9223 \
-  ADMIN_TOKEN=<admin-token> node tools/visual/admin_crud.mjs
+  ADMIN_EMAIL=admin@example.test ADMIN_PASSWORD=<admin-password> \
+  node tools/visual/admin_crud.mjs
 ```
 
 Screenshots land in `.tmp/visual/` (`01-login.png` … `06-list-after-delete.png`).
@@ -285,7 +336,8 @@ built with `API_BASE_URL=http://10.0.2.2:8000` can use a scratch API on 8766
 through a local `8000 → 8766` relay, or be rebuilt against 8766.
 
 ```bash
-ADB="$ANDROID_HOME/platform-tools/adb" ADMIN_TOKEN=<admin-token> \
+ADB="$ANDROID_HOME/platform-tools/adb" \
+  ADMIN_EMAIL=admin@example.test ADMIN_PASSWORD=<admin-password> \
   node tools/visual/android_visibility.mjs
 ```
 
