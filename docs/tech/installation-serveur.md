@@ -86,7 +86,8 @@ Sans abonnement actif, la réponse est `403`. Après un octroi `dev-grant`
 - Désactiver `STORYLINGO_DEV_AUTH` : les routes `dev-*` doivent répondre
   `404`.
 - Servir l'API en **HTTPS** : une build release Android refuse le cleartext.
-- Fournir `STORYLINGO_ADMIN_TOKEN` et `STORYLINGO_ADMIN_SESSION_SECRET` pour
-  le back-office interne, et ne jamais exposer `/admin` publiquement.
+- Fournir `STORYLINGO_ADMIN_SETUP_TOKEN` (inscription du premier compte) et
+  `STORYLINGO_ADMIN_SESSION_SECRET` pour le back-office interne, puis créer
+  les comptes depuis `/admin/users`. Ne jamais exposer `/admin` publiquement.
 - Les secrets (clé de paiement, jetons) restent dans l'environnement du
   serveur : aucun n'est livré avec l'application.

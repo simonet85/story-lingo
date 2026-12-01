@@ -1,5 +1,6 @@
 import siteJson from '../../content/site.json';
 import { fetchSiteExport, mergeSiteContent } from './site-api';
+import type { ExportPage } from './site-api';
 
 export type BookLevel = 'a2' | 'b1' | 'b2';
 export type StoreStatus = 'soon' | 'live';
@@ -77,6 +78,7 @@ export interface SiteContent {
   methodDetails: { title: string; body: string }[];
   books: Book[];
   featuredBookId: string;
+  publishedPages: ExportPage[];
   pricing: {
     free: {
       label: string;
@@ -148,7 +150,10 @@ export interface SiteContent {
   };
 }
 
-const baseContent = siteJson as SiteContent;
+const baseContent: SiteContent = {
+  ...(siteJson as SiteContent),
+  publishedPages: [],
+};
 const apiUrl = (
   (
     globalThis as {
@@ -158,7 +163,7 @@ const apiUrl = (
 ).trim();
 
 const content = apiUrl
-  ? mergeSiteContent(baseContent, await fetchSiteExport(apiUrl))
+  ? mergeSiteContent(baseContent, await fetchSiteExport(apiUrl), apiUrl)
   : baseContent;
 
 export function loadSiteContent(): SiteContent {

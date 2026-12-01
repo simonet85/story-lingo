@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publier l'application Storylingo — guide de production</title>
+<style>
+  :root {
+    --paper:#f7f1e6; --card:#fffcf5; --ink:#1b1f1d; --ink-muted:#4e5249;
+    --ink-soft:#6b6f66; --line:#d9cfbc; --line-strong:#c8bca4;
+    --forest:#2f5d50; --forest-deep:#234a3f; --sage:#d7e6dd; --sage-line:#b9d2c4;
+    --amber:#e4a23c; --amber-deep:#8a5a16; --amber-soft:#f6e3c2; --error:#b3261e;
+    --sans:Roboto,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;
+    --radius:20px; --radius-sm:14px; --reading:74ch;
+    --focus:0 0 0 2px var(--paper),0 0 0 4px var(--forest);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a { color:var(--forest-deep); text-decoration-thickness:1px; text-underline-offset:3px; }
+  a:hover { color:var(--forest); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--forest); outline-offset:3px; border-radius:4px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header.hero {
+    background:linear-gradient(160deg,var(--forest-deep),var(--forest) 60%,#376b5c);
+    color:var(--paper); padding:64px 0 56px;
+  }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.02em; }
+  .brand-mark {
+    display:grid; place-items:center; width:38px; height:38px; border-radius:12px;
+    background:var(--amber); color:var(--forest-deep); font-size:20px;
+  }
+  .brand small { display:block; font-weight:500; opacity:.72; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+  .hero h1 { margin:32px 0 12px; font-size:clamp(2.1rem,4.4vw,3.2rem); line-height:1.12; letter-spacing:-.02em; max-width:24ch; }
+  .hero p.lead { margin:0; max-width:60ch; font-size:1.1rem; color:#e8efe9; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+  .chip {
+    display:inline-flex; align-items:center; gap:8px; padding:7px 14px;
+    border:1px solid rgba(247,241,230,.4); border-radius:999px;
+    font-size:13px; letter-spacing:.02em; color:#f1e9da;
+  }
+  .chip strong { color:#fff; font-weight:600; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px; padding:56px 0 96px; }
+  nav.toc { position:sticky; top:28px; align-self:start; font-size:14px; }
+  nav.toc p { margin:0 0 12px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); }
+  nav.toc ol { margin:0; padding:0 0 0 20px; display:grid; gap:9px; color:var(--ink-muted); }
+  nav.toc a { color:var(--ink-muted); text-decoration:none; }
+  nav.toc a:hover { color:var(--forest); text-decoration:underline; }
+  main { min-width:0; max-width:var(--reading); }
+  main > section { margin-bottom:56px; scroll-margin-top:24px; }
+  h2 {
+    margin:0 0 18px; font-size:1.6rem; letter-spacing:-.015em; line-height:1.25;
+    padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  h2 .num { color:var(--amber-deep); font-weight:600; margin-right:10px; }
+  h3 { margin:30px 0 10px; font-size:1.12rem; letter-spacing:-.01em; }
+  p { margin:0 0 16px; }
+  ul, ol { margin:0 0 18px; padding-left:24px; display:grid; gap:7px; }
+  li::marker { color:var(--forest); }
+  code {
+    font-family:var(--mono); font-size:.88em; background:var(--sage);
+    padding:2px 6px; border-radius:6px; color:var(--forest-deep);
+  }
+  pre {
+    margin:0 0 20px; padding:20px 22px; overflow-x:auto; background:#1f2b27;
+    color:#e9efe6; border-radius:var(--radius-sm); font-size:13.5px; line-height:1.6;
+    border:1px solid #16201c;
+  }
+  pre code { background:none; color:inherit; padding:0; font-size:inherit; }
+  table { width:100%; border-collapse:collapse; margin:0 0 20px; font-size:14.5px; display:block; overflow-x:auto; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); border-bottom:1px solid var(--line-strong); }
+  tbody tr:nth-child(even) { background:rgba(255,252,245,.6); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; }
+  .callout { display:grid; grid-template-columns:auto 1fr; gap:14px; padding:16px 20px; border-radius:var(--radius-sm); margin:0 0 20px; border:1px solid; }
+  .callout .tag { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; padding-top:2px; }
+  .callout p { margin:0; font-size:15px; }
+  .callout.info { background:#eef4ef; border-color:var(--sage-line); } .callout.info .tag { color:var(--forest); }
+  .callout.warn { background:var(--amber-soft); border-color:#e5c48a; } .callout.warn .tag { color:var(--amber-deep); }
+  .callout.danger { background:#fbeaea; border-color:#e6b8b4; } .callout.danger .tag { color:var(--error); }
+  .checklist { list-style:none; padding:0; display:grid; gap:10px; }
+  .checklist li { display:grid; grid-template-columns:22px 1fr; gap:12px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-sm); }
+  .checklist li::before { content:"☐"; color:var(--forest); font-size:16px; line-height:1.5; }
+  .flow { display:grid; gap:12px; counter-reset:step; }
+  .flow > div { position:relative; padding:14px 18px 14px 52px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-sm); font-size:15px; }
+  .flow > div::before {
+    counter-increment:step; content:counter(step);
+    position:absolute; left:16px; top:14px; width:24px; height:24px; border-radius:50%;
+    display:grid; place-items:center; background:var(--forest); color:var(--paper); font-size:12px; font-weight:700;
+  }
+  footer { border-top:1px solid var(--line); padding:28px 0 48px; color:var(--ink-soft); font-size:13.5px; }
+  footer p { margin:0 0 6px; }
+  @media (max-width:900px) {
+    .layout { grid-template-columns:1fr; gap:28px; padding-top:36px; }
+    nav.toc { position:static; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
+    nav.toc ol { grid-template-columns:1fr 1fr; column-gap:24px; }
+  }
+  @media (max-width:560px) {
+    body { font-size:16px; }
+    .wrap { padding:0 16px; }
+    header.hero { padding:44px 0 40px; }
+    nav.toc ol { grid-template-columns:1fr; }
+    pre { font-size:12.5px; padding:16px; }
+  }
+  @media print {
+    header.hero { background:none; color:var(--ink); padding:0 0 24px; border-bottom:2px solid var(--forest); }
+    .hero p.lead, .chip { color:var(--ink-muted); }
+    nav.toc { display:none; }
+    .layout { display:block; padding:24px 0; }
+    main { max-width:none; }
+    pre { background:#f2f2f2; color:#111; border:1px solid #ccc; white-space:pre-wrap; }
+    pre code { color:#111; }
+    a { color:var(--ink); }
+    .callout, .card, .checklist li { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark">S</span><span>Storylingo<small>Guides de production</small></span></div>
+    <h1>Publier l'application Android sur Play</h1>
+    <p class="lead">De la build signée à la piste interne puis à la production : version, keystore hors dépôt, fiche Play, classification et sécurité des données. La publication iOS reste bloquée sans Mac et est traitée séparément.</p>
+    <div class="chips">
+      <span class="chip"><strong>Version</strong> 1.0.0+1</span>
+      <span class="chip"><strong>Package</strong> com.storylingo.storylingo</span>
+      <span class="chip"><strong>Canal</strong> interne → production</span>
+      <span class="chip"><strong>iOS</strong> préparé, non signé</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <ol>
+      <li><a href="#vue">Vue d'ensemble</a></li>
+      <li><a href="#avant">Avant de compiler</a></li>
+      <li><a href="#signature">Signature hors dépôt</a></li>
+      <li><a href="#aab">Construire l'AAB</a></li>
+      <li><a href="#fiche">Fiche et classification</a></li>
+      <li><a href="#interne">Piste interne</a></li>
+      <li><a href="#production">Vers la production</a></li>
+      <li><a href="#paiement">Paiement mobile money</a></li>
+      <li><a href="#ios">iOS et TestFlight</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="vue">
+      <h2><span class="num">01</span>Vue d'ensemble</h2>
+      <div class="flow">
+        <div>Vérifier la version dans <code>pubspec.yaml</code> et lancer <code>flutter analyze</code> + <code>flutter test</code>.</div>
+        <div>Construire un AAB release signé avec le keystore d'upload (hors dépôt).</div>
+        <div>Créer ou mettre à jour la fiche Play : politique de confidentialité, sécurité des données, captures, classification.</div>
+        <div>Envoyer l'AAB sur la piste <em>Test interne</em>, installer via le lien d'opt-in, corriger.</div>
+        <div>Promouvoir en production par déploiement progressif, en surveillant les rapports de plantage.</div>
+      </div>
+      <div class="callout info"><span class="tag">Portée</span><p>Ce guide décrit les étapes effectuées depuis un poste Windows. Il ne crée aucun compte développeur ni ne publie à votre place : chaque envoi reste une action manuelle et réversible tant que la production n'est pas déployée.</p></div>
+    </section>
+
+    <section id="avant">
+      <h2><span class="num">02</span>Avant de compiler</h2>
+      <table>
+        <thead><tr><th>Élément</th><th>Valeur attendue</th></tr></thead>
+        <tbody>
+          <tr><td>Flutter</td><td>3.50.1 stable (même version que la CI)</td></tr>
+          <tr><td>Version</td><td><code>1.0.0+1</code> ; incrémenter <code>+N</code> à chaque envoi, même pour un correctif</td></tr>
+          <tr><td>Application ID</td><td><code>com.storylingo.storylingo</code> (définitif une fois publié)</td></tr>
+          <tr><td>API</td><td>HTTPS en release ; sans <code>API_BASE_URL</code>, l'app reste hors-ligne avec le pack embarqué</td></tr>
+          <tr><td>Drapeaux</td><td><code>MOBILE_MONEY_ENABLED</code> absent de la release (voir section 08)</td></tr>
+        </tbody>
+      </table>
+      <pre><code>flutter pub get
+flutter analyze
+flutter test
+flutter build appbundle --release \
+  --dart-define=API_BASE_URL=https://api.example.com</code></pre>
+      <div class="callout warn"><span class="tag">Tests</span><p>Une build sans <code>flutter analyze</code> et <code>flutter test</code> verts ne doit pas être envoyée. La CI exécute ces deux commandes sur chaque push ; vérifiez qu'elle est verte sur le commit envoyé.</p></div>
+    </section>
+
+    <section id="signature">
+      <h2><span class="num">03</span>Signature hors dépôt</h2>
+      <p>Créez le keystore une seule fois, en dehors du dépôt, et sauvegardez-le : sans lui, l'application publiée ne peut plus recevoir de mise à jour signée par Google Play.</p>
+      <pre><code>keytool -genkeypair -v \
+  -keystore "$HOME/.storylingo-signing/upload-keystore.jks" \
+  -storetype PKCS12 -alias upload -keyalg RSA -keysize 2048 -validity 10000</code></pre>
+      <p>Puis <code>android/key.properties</code>, ignoré par Git, avec un chemin absolu :</p>
+      <pre><code>storePassword=&lt;mot de passe du keystore&gt;
+keyPassword=&lt;mot de passe du keystore&gt;   # PKCS12 : identique au storePassword
+keyAlias=upload
+storeFile=C:/Users/&lt;vous&gt;/.storylingo-signing/upload-keystore.jks</code></pre>
+      <p>Le fichier <code>build.gradle.kts</code> échoue explicitement sur une tâche Release si <code>key.properties</code> manque. Pour une démonstration locale non publiable uniquement, ajoutez <code>-Pstorylingo.demoSigning</code> : la build repasse en signature debug et ne peut pas être envoyée sur Play.</p>
+      <pre><code># Contrôle : aucun de ces fichiers ne doit apparaître dans git status
+git check-ignore -v android/key.properties
+apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk</code></pre>
+      <div class="callout danger"><span class="tag">Secrets</span><p>Ni le keystore, ni <code>key.properties</code>, ni les mots de passe ne vont dans le dépôt, un ticket ou un message. Conservez une copie chiffrée hors ligne et un accès au compte Play Console pour au moins deux personnes.</p></div>
+    </section>
+
+    <section id="aab">
+      <h2><span class="num">04</span>Construire l'AAB</h2>
+      <pre><code>flutter build appbundle --release \
+  --dart-define=API_BASE_URL=https://api.example.com
+# sortie : build/app/outputs/bundle/release/app-release.aab
+
+flutter build apk --release \
+  --dart-define=API_BASE_URL=https://api.example.com
+# sortie : build/app/outputs/flutter-apk/app-release.apk (test adb)</code></pre>
+      <p>Une build release signée avec la clé d'upload ne remplace pas une build debug sur un appareil (signatures différentes) : désinstallez l'ancienne version avant <code>adb install -r</code>. Le <code>versionCode</code> suit <code>pubspec.yaml</code> ; Play refuse un code déjà utilisé.</p>
+    </section>
+
+    <section id="fiche">
+      <h2><span class="num">05</span>Fiche et classification</h2>
+      <table>
+        <thead><tr><th>Élément Play</th><th>Contenu Storylingo</th></tr></thead>
+        <tbody>
+          <tr><td>Nom</td><td>Storylingo — apprendre l'anglais en lisant</td></tr>
+          <tr><td>Catégorie</td><td>Éducation ; public adulte et jeune adulte</td></tr>
+          <tr><td>Langue</td><td>Français (interface), contenu anglais</td></tr>
+          <tr><td>Tarif</td><td>Gratuit avec contenu premium (à déclarer si activé)</td></tr>
+          <tr><td>Politique de confidentialité</td><td><code>https://storylingo.example/legal/confidentialite</code></td></tr>
+          <tr><td>Classification</td><td>Questionnaire Play ; pas de contenu sensible, pas de publicité tierce</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Sécurité des données</h3>
+      <p>Déclarez uniquement ce que l'app envoie réellement, au moment de la soumission :</p>
+      <ul>
+        <li>si l'analytique est refusée ou non configurée (<code>MIXPANEL_TOKEN</code> absent), l'app ne collecte ni ne transmet rien ;</li>
+        <li>si elle est acceptée, les événements partent vers Mixpanel EU avec un identifiant pseudonyme (UUID local), sans email, téléphone, nom ni texte lu ;</li>
+        <li>un compte email natif peut exister pour la synchronisation : l'email sert à l'authentification, jamais à l'analytique ;</li>
+        <li>aucune revente, aucun courtier de données, aucune publicité tierce.</li>
+      </ul>
+      <div class="callout info"><span class="tag">Vérifiable</span><p>Avant de remplir le formulaire, lancez l'app sans consentement et vérifiez qu'aucune requête d'analytique ne part (proxy ou journal réseau). Le formulaire Play doit refléter ce comportement, pas l'intention.</p></div>
+
+      <h3>Éléments graphiques</h3>
+      <ul>
+        <li>au moins deux captures téléphone (lecture, révision ou tableau de bord), sans données personnelles réelles ;</li>
+        <li>icône 512 × 512 (base : <code>web/icons/Icon-512.png</code>) et bannière 1024 × 500 ;</li>
+        <li>description courte et longue en français, sans promesse de résultat chiffré non tenue.</li>
+      </ul>
+    </section>
+
+    <section id="interne">
+      <h2><span class="num">06</span>Piste interne</h2>
+      <ol>
+        <li>Créer l'application dans Play Console (nom, langue française, gratuite, application mobile).</li>
+        <li>Remplir <em>Contenu de l'application</em> : classification, sécurité des données, politique de confidentialité.</li>
+        <li>Production &gt; Tests &gt; <strong>Test interne</strong> : créer la piste, envoyer l'AAB.</li>
+        <li>Ajouter la liste de testeurs (adresses e-mail) et partager le lien d'opt-in.</li>
+        <li>Installer depuis le lien, vérifier lecture hors-ligne, catalogue, compte et achats éventuels.</li>
+      </ol>
+      <pre><code># Nouvelle itération : version +2, puis
+flutter build appbundle --release --dart-define=API_BASE_URL=https://api.example.com
+# Envoyer le nouvel AAB sur la même piste interne</code></pre>
+      <p>La piste interne n'exige pas de revue lourde : c'est le bon endroit pour roder la fiche, les captures et le parcours de première ouverture avant d'élargir.</p>
+    </section>
+
+    <section id="production">
+      <h2><span class="num">07</span>Vers la production</h2>
+      <div class="flow">
+        <div>Optionnel mais recommandé : une piste fermée (testeurs externes) sur quelques jours, avec les mêmes bilans de plantage.</div>
+        <div>Demander la production, joindre les captures et confirmer la classification. La revue peut demander des précisions sur l'analytique et le paiement.</div>
+        <div>Choisir un déploiement progressif (par exemple 10 %, puis 50 %, puis 100 %) et surveiller plantages, ANR et avis.</div>
+        <div>En cas de régression, arrêter le déploiement ; corriger avec un nouveau <code>versionCode</code> plutôt que de retenter le même AAB.</div>
+      </div>
+    </section>
+
+    <section id="paiement">
+      <h2><span class="num">08</span>Paiement mobile money</h2>
+      <p>La politique de Play encadre le paiement de contenus numériques. Tant que <code>MOBILE_MONEY_ENABLED</code> n'est pas défini, l'app ne propose aucun achat : c'est l'état recommandé pour la première soumission.</p>
+      <p>Si vous activez un jour un accès premium, tranchez la conformité <em>avant</em> de publier :</p>
+      <ul>
+        <li>les abonnements de contenu numérique passent normalement par Google Play Billing (RevenueCat) ;</li>
+        <li>MoneyFusion reste côté serveur : l'app ne contient ni lien d'API MoneyFusion, ni clé PAYOUT, ni secret ;</li>
+        <li>le webhook serveur est la seule source de vérité de l'entitlement ;</li>
+        <li>aucun numéro de téléphone, nom ou jeton d'achat dans les logs ou l'analytique.</li>
+      </ul>
+      <div class="callout warn"><span class="tag">Décision produit</span><p>Un paiement mobile money hors Play Billing sur du contenu numérique expose l'application à un refus. Ne l'activez en release qu'après une décision explicite de conformité, documentée dans la spec de la phase concernée.</p></div>
+    </section>
+
+    <section id="ios">
+      <h2><span class="num">09</span>iOS et TestFlight</h2>
+      <p>Le bundle id <code>com.storylingo.storylingo</code> et les icônes <code>AppIcon</code> sont prêts, mais la chaîne Apple n'a pas été exécutée : elle exige un Mac (Xcode) ou un service de build macOS.</p>
+      <ul>
+        <li><strong>Compte Apple Developer</strong> (99 $/an) et accès App Store Connect ;</li>
+        <li><strong>Certificats et profils</strong> créés depuis Xcode ou via <code>fastlane match</code>, stockés hors dépôt ;</li>
+        <li><strong>Build et envoi</strong> : <code>flutter build ipa</code> puis <code>xcrun altool</code> ou Transporter, ou une CI macOS ;</li>
+        <li><strong>TestFlight</strong> pour roder la version avant soumission ;</li>
+        <li>mêmes exigences de confidentialité et de classification que Play, avec une politique de confidentialité accessible.</li>
+      </ul>
+      <div class="callout info"><span class="tag">Sans Mac</span><p>Louer un Mac à l'heure ou utiliser un service de build macOS est une option valable, mais elle implique de confier les certificats à un tiers : vérifiez le chiffrement et la politique de rétention avant de signer.</p></div>
+    </section>
+
+    <section id="checklist">
+      <h2><span class="num">10</span>Checklist</h2>
+      <ul class="checklist">
+        <li><code>flutter analyze</code> et <code>flutter test</code> verts sur le commit envoyé ; CI verte.</li>
+        <li><code>versionCode</code> incrémenté dans <code>pubspec.yaml</code>.</li>
+        <li>Keystore et <code>key.properties</code> hors dépôt, sauvegardés ; <code>git status</code> ne les montre pas.</li>
+        <li>AAB signé avec le keystore d'upload, <code>API_BASE_URL</code> en HTTPS.</li>
+        <li><code>MOBILE_MONEY_ENABLED</code> absent de la release.</li>
+        <li>Politique de confidentialité accessible et cohérente avec le formulaire Sécurité des données.</li>
+        <li>Au moins deux captures, icône 512 × 512 et bannière 1024 × 500 prêtes.</li>
+        <li>AAB installé et testé via la piste interne avant tout déploiement progressif.</li>
+        <li>Déploiement production arrêté au premier signe de régression, correctif avec nouveau <code>versionCode</code>.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Storylingo — guide de publication de l'application. À jour pour la phase 24 (novembre 2026).</p>
+    <p>Voir aussi : <code>docs/production/heberger-api.html</code>, <code>docs/production/deployer-vitrine.html</code> et <code>docs/tech/build-app.md</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

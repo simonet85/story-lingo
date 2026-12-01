@@ -21,6 +21,11 @@ def _env_int(name: str, default: int) -> int:
         return default
 
 
+def _env_path(name: str) -> Path | None:
+    raw = os.getenv(name, "").strip()
+    return Path(raw) if raw else None
+
+
 @dataclass(frozen=True)
 class Settings:
     database_url: str
@@ -38,11 +43,14 @@ class Settings:
     moneyfusion_status_base_url: str = "https://pay.moneyfusion.net"
     moneyfusion_price_monthly_xof: int = 3500
     moneyfusion_price_yearly_xof: int = 30000
-    admin_token: str | None = None
+    admin_setup_token: str | None = None
     admin_session_secret: str | None = None
     admin_max_upload_bytes: int = 200 * 1024 * 1024
     admin_max_media_bytes: int = 8 * 1024 * 1024
     media_dir: Path = DEFAULT_ROOT / "server" / "media"
+    docs_dir: Path = DEFAULT_ROOT / "docs"
+    site_rebuild_trigger: Path | None = None
+    site_rebuild_status: Path | None = None
 
     @classmethod
     def from_env(cls, root: Path | None = None) -> Settings:
@@ -86,7 +94,9 @@ class Settings:
             moneyfusion_price_yearly_xof=_env_int(
                 "STORYLINGO_MONEYFUSION_PRICE_YEARLY_XOF", 30000
             ),
-            admin_token=os.getenv("STORYLINGO_ADMIN_TOKEN") or None,
+            admin_setup_token=(
+                os.getenv("STORYLINGO_ADMIN_SETUP_TOKEN") or None
+            ),
             admin_session_secret=(
                 os.getenv("STORYLINGO_ADMIN_SESSION_SECRET") or None
             ),
@@ -99,4 +109,7 @@ class Settings:
             media_dir=Path(
                 os.getenv("STORYLINGO_MEDIA_DIR", root / "server" / "media")
             ),
+            docs_dir=Path(os.getenv("STORYLINGO_DOCS_DIR", root / "docs")),
+            site_rebuild_trigger=_env_path("STORYLINGO_SITE_REBUILD_TRIGGER"),
+            site_rebuild_status=_env_path("STORYLINGO_SITE_REBUILD_STATUS"),
         )

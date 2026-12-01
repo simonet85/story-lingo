@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Documentation{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <h1>Documentation</h1>
+      <p class="page-sub">
+        Les guides publiés sur <code>/docs</code>. Chaque enregistrement
+        reconstruit la vitrine ; les documents en brouillon restent hors du
+        site public.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href="/docs" target="_blank" rel="noreferrer">
+        {{ icon('file', 17) }} Voir la documentation
+      </a>
+    </div>
+  </header>
+
+  {% if notice %}
+  <p class="notice" role="status">{{ icon('check', 18) }}<span>{{ notice }}</span></p>
+  {% endif %}
+
+  {% for group in sections %}
+  <section class="panel" aria-labelledby="docs-{{ group.id }}-title">
+    <header class="panel-head">
+      <div>
+        <h2 id="docs-{{ group.id }}-title">{{ group.label }}</h2>
+        <p class="panel-sub">
+          {{ group.entries|length }} document{{ 's' if group.entries|length != 1 }}
+          · section <code>{{ group.id }}</code>
+        </p>
+      </div>
+      <form class="filter-bar" data-new-doc data-section-value="{{ group.id }}">
+        <label class="search">
+          {{ icon('plus', 16) }}
+          <span class="sr-only">Identifiant du nouveau document</span>
+          <input type="text" data-new-slug autocomplete="off" required
+                 placeholder="nouveau-document"
+                 pattern="[a-z0-9][a-z0-9-]*">
+        </label>
+        <button class="btn btn-secondary btn-small" type="submit">Créer</button>
+      </form>
+    </header>
+
+    {% if group.entries %}
+    <div class="table-wrap">
+      <table class="books">
+        <thead>
+          <tr>
+            <th scope="col">Document</th>
+            <th scope="col" class="num">Ordre</th>
+            <th scope="col">Statut</th>
+            <th scope="col" class="num">Taille</th>
+            <th scope="col">Mise à jour</th>
+            <th scope="col" class="right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entry in group.entries %}
+          <tr>
+            <td class="cell-book">
+              <a class="book-title"
+                 href="/admin/docs/{{ entry.section }}/{{ entry.slug }}">{{ entry.title }}</a>
+              <span class="book-fr">{{ entry.description or 'Sans description' }}</span>
+              <span class="book-meta-line"><code class="book-id">{{ entry.slug }}</code></span>
+            </td>
+            <td class="num" data-label="Ordre">{{ entry.order }}</td>
+            <td data-label="Statut">
+              {% if entry.draft %}
+              <span class="badge badge-draft">Brouillon</span>
+              {% else %}
+              <span class="badge badge-published">Publié</span>
+              {% endif %}
+            </td>
+            <td class="num" data-label="Taille">{{ entry.bytes }} o</td>
+            <td class="cell-date" data-label="Mise à jour">{{ entry.updated_at }}</td>
+            <td class="cell-actions" data-label="Actions">
+              <a class="btn btn-secondary btn-small"
+                 href="/admin/docs/{{ entry.section }}/{{ entry.slug }}">Modifier</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="filter-empty">Aucun document dans cette section.</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+{% endblock %}
+{% block scripts %}
+  <script>
+    (() => {
+      for (const form of document.querySelectorAll('[data-new-doc]')) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const section = form.getAttribute('data-section-value');
+          const slug = form.querySelector('[data-new-slug]').value.trim();
+          if (!section || !slug) return;
+          window.location.href =
+            `/admin/docs/${encodeURIComponent(section)}/${encodeURIComponent(slug)}`;
+        });
+      }
+    })();
+  </script>
+{% endblock %}

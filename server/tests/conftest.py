@@ -16,12 +16,33 @@ from server.app.config import Settings  # noqa: E402
 from server.app.main import create_app  # noqa: E402
 from server.app.packs import publish_pack  # noqa: E402
 from server.tests.support import (  # noqa: E402
+    ADMIN_EMAIL,
+    ADMIN_PASSWORD,
     ADMIN_SESSION_SECRET,
-    ADMIN_TOKEN,
+    ADMIN_SETUP_TOKEN,
     DEV_SECRET,
     NATIVE_SECRET,
     build_pack,
 )
+
+
+def register_admin(
+    client: TestClient,
+    *,
+    token: str = ADMIN_SETUP_TOKEN,
+    email: str = ADMIN_EMAIL,
+    password: str = ADMIN_PASSWORD,
+):
+    return client.post(
+        "/admin/register",
+        data={
+            "setup_token": token,
+            "email": email,
+            "password": password,
+            "confirm": password,
+        },
+        follow_redirects=False,
+    )
 
 
 @pytest.fixture
@@ -101,7 +122,7 @@ def auth_headers(dev_login):
 def admin_settings(settings: Settings) -> Settings:
     return replace(
         settings,
-        admin_token=ADMIN_TOKEN,
+        admin_setup_token=ADMIN_SETUP_TOKEN,
         admin_session_secret=ADMIN_SESSION_SECRET,
     )
 
@@ -118,15 +139,18 @@ def admin_app(admin_settings: Settings):
 @pytest.fixture
 def admin_client(admin_app):
     with TestClient(admin_app) as test_client:
+        response = register_admin(test_client)
+        assert response.status_code == 303, response.text
+        test_client.cookies.clear()
         yield test_client
 
 
 @pytest.fixture
 def admin_login(admin_client):
-    def login(password: str = ADMIN_TOKEN):
+    def login(email: str = ADMIN_EMAIL, password: str = ADMIN_PASSWORD):
         return admin_client.post(
             "/admin/login",
-            data={"password": password},
+            data={"email": email, "password": password},
             follow_redirects=False,
         )
 

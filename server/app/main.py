@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import auth, billing, payments
 from .admin.auth import AdminAuth
+from .admin.docs_routes import router as admin_docs_router
 from .admin.routes import router as admin_router
 from .admin.site_routes import router as admin_site_router
 from .config import Settings
@@ -47,18 +48,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         name="admin-static",
     )
     app.state.admin_auth = None
-    if settings.admin_token:
-        if not settings.admin_session_secret:
-            logger.warning(
-                "STORYLINGO_ADMIN_SESSION_SECRET is unset; admin sessions "
-                "will end when the API restarts."
-            )
-        app.state.admin_auth = AdminAuth(
-            settings.admin_token,
-            settings.admin_session_secret or secrets.token_urlsafe(32),
-        )
+    if settings.admin_session_secret:
+        app.state.admin_auth = AdminAuth(settings.admin_session_secret)
         app.include_router(admin_router)
         app.include_router(admin_site_router)
+        app.include_router(admin_docs_router)
+        if not settings.admin_setup_token:
+            logger.warning(
+                "STORYLINGO_ADMIN_SETUP_TOKEN is unset; first-time admin "
+                "registration is disabled."
+            )
+    else:
+        logger.warning(
+            "STORYLINGO_ADMIN_SESSION_SECRET is unset; the admin back-office "
+            "is disabled."
+        )
 
     app.add_middleware(
         CORSMiddleware,

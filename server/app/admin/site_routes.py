@@ -11,7 +11,7 @@ from urllib.parse import quote
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from PIL import Image, UnidentifiedImageError
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..models import Book, MediaAsset, SitePage
@@ -31,6 +31,7 @@ from ..site_content import (
 )
 from .routes import (
     AdminDep,
+    OwnerDep,
     SessionDep,
     SettingsDep,
     _check_csrf,
@@ -38,6 +39,7 @@ from .routes import (
     _redirect,
     _render,
 )
+from .rebuild import read_rebuild_status, trigger_rebuild
 
 logger = logging.getLogger("storylingo.admin.site")
 
@@ -61,6 +63,8 @@ _NOTICES = {
     "archived": "Page « {slug} » archivée.",
     "restored": "Page « {slug} » restaurée.",
     "settings": "Réglages du site enregistrés.",
+    "rebuild": "Reconstruction de la vitrine demandée.",
+    "rebuild-off": "Reconstruction non configurée sur ce serveur.",
     "media": "Média ajouté à la médiathèque.",
     "media-archived": "Média archivé ; son URL publique ne répond plus.",
     "media-restored": "Média restauré.",
@@ -81,6 +85,33 @@ def _page_or_404(session_db: Session, slug: str) -> SitePage:
     if page is None:
         raise HTTPException(status_code=404, detail="Page inconnue.")
     return page
+
+
+def _title_taken(
+    session_db: Session, title: str, *, exclude_slug: str | None = None
+) -> str | None:
+    query = select(SitePage.slug).where(
+        SitePage.status == "published",
+        SitePage.archived_at.is_(None),
+        func.lower(SitePage.title) == title.lower(),
+    )
+    if exclude_slug is not None:
+        query = query.where(SitePage.slug != exclude_slug)
+    return session_db.scalars(query).first()
+
+
+def _published_media_users(session_db: Session, filename: str) -> list[str]:
+    src = f"/media/{filename}"
+    pages = session_db.scalars(
+        select(SitePage).where(
+            SitePage.status == "published", SitePage.archived_at.is_(None)
+        )
+    ).all()
+    return sorted(
+        page.slug
+        for page in pages
+        if any(block.get("src") == src for block in parse_blocks(page.blocks))
+    )
 
 
 def _page_view(page: SitePage) -> dict[str, Any]:
@@ -332,7 +363,10 @@ def new_site_page(request: Request, session: AdminDep, session_db: SessionDep):
 
 @router.post("/site/new")
 async def create_site_page(
-    request: Request, session: AdminDep, session_db: SessionDep
+    request: Request,
+    session: AdminDep,
+    settings: SettingsDep,
+    session_db: SessionDep,
 ):
     form = await request.form()
     _check_csrf(session, _form_text(form, "csrf"))
@@ -386,10 +420,11 @@ async def create_site_page(
         status="draft",
         version=1,
         updated_at=datetime.now(timezone.utc),
-        updated_by="Session admin",
+        updated_by=session.email,
     )
     session_db.add(page)
     session_db.commit()
+    trigger_rebuild(settings, reason="page-created")
     logger.info("Admin site page created slug=%s", page.slug)
     return _redirect(f"/admin/site/{quote(page.slug)}?notice=created")
 
@@ -404,7 +439,7 @@ def _blocks_from_form_safe(form: Any) -> list[dict[str, Any]]:
 @router.get("/site/reglages")
 def site_settings_page(
     request: Request,
-    session: AdminDep,
+    session: OwnerDep,
     session_db: SessionDep,
     notice: str | None = None,
     error: str | None = None,
@@ -438,6 +473,7 @@ def _render_settings(
     notice: str | None = None,
 ):
     books = session_db.scalars(select(Book).order_by(Book.id)).all()
+    rebuild_settings = request.app.state.settings
     return _render(
         request,
         "site_settings.html",
@@ -449,6 +485,10 @@ def _render_settings(
                 for book in books
             ],
             "media": _media_options(session_db),
+            "rebuild": {
+                "enabled": rebuild_settings.site_rebuild_trigger is not None,
+                "status": read_rebuild_status(rebuild_settings),
+            },
             "notice": notice,
             "error": error,
         },
@@ -460,6 +500,7 @@ def _render_settings(
 def save_site_settings(
     request: Request,
     session: AdminDep,
+    settings: SettingsDep,
     session_db: SessionDep,
     csrf: str = Form(""),
     site_name: str = Form(""),
@@ -518,8 +559,21 @@ def save_site_settings(
 
     save_settings(session_db, values)
     session_db.commit()
+    trigger_rebuild(settings, reason="settings")
     logger.info("Admin site settings updated")
     return _redirect("/admin/site/reglages?notice=settings")
+
+
+@router.post("/site/rebuild")
+def rebuild_site(
+    session: OwnerDep,
+    settings: SettingsDep,
+    csrf: str = Form(""),
+):
+    _check_csrf(session, csrf)
+    if not trigger_rebuild(settings, reason="manual"):
+        return _redirect("/admin/site/reglages?notice=rebuild-off")
+    return _redirect("/admin/site/reglages?notice=rebuild")
 
 
 @router.get("/site/{slug}")
@@ -552,6 +606,7 @@ def edit_site_page(
 async def update_site_page(
     request: Request,
     session: AdminDep,
+    settings: SettingsDep,
     session_db: SessionDep,
     slug: str,
 ):
@@ -582,13 +637,33 @@ async def update_site_page(
             status_code=400,
         )
 
+    if page.status == "published":
+        conflict = _title_taken(
+            session_db, content["title"], exclude_slug=page.slug
+        )
+        if conflict is not None:
+            return _render_page_form(
+                request,
+                session,
+                session_db,
+                page=page,
+                form=raw_form,
+                blocks=_blocks_from_form_safe(form),
+                error=(
+                    "Une autre page publiée porte déjà ce titre : "
+                    f"« {conflict} ». Choisissez un titre distinct."
+                ),
+                status_code=400,
+            )
+
     page.title = content["title"]
     page.meta_description = content["metaDescription"]
     page.blocks = blocks_json(content["blocks"])
     page.version += 1
     page.updated_at = datetime.now(timezone.utc)
-    page.updated_by = "Session admin"
+    page.updated_by = session.email
     session_db.commit()
+    trigger_rebuild(settings, reason="page-updated")
     logger.info("Admin site page updated slug=%s", page.slug)
     return _redirect(f"/admin/site/{quote(page.slug)}?notice=updated")
 
@@ -596,6 +671,7 @@ async def update_site_page(
 @router.post("/site/{slug}/publish")
 def publish_site_page(
     session: AdminDep,
+    settings: SettingsDep,
     session_db: SessionDep,
     slug: str,
     csrf: str = Form(""),
@@ -606,10 +682,20 @@ def publish_site_page(
         raise HTTPException(
             status_code=409, detail="Restaurez la page avant de la publier."
         )
+    conflict = _title_taken(session_db, page.title, exclude_slug=page.slug)
+    if conflict is not None:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Une autre page publiée porte déjà ce titre : "
+                f"« {conflict} »."
+            ),
+        )
     page.status = "published"
     page.version += 1
     page.updated_at = datetime.now(timezone.utc)
     session_db.commit()
+    trigger_rebuild(settings, reason="page-published")
     logger.info("Admin site page published slug=%s", page.slug)
     return _redirect(f"/admin/site?notice=published&page={quote(page.slug)}")
 
@@ -617,6 +703,7 @@ def publish_site_page(
 @router.post("/site/{slug}/unpublish")
 def unpublish_site_page(
     session: AdminDep,
+    settings: SettingsDep,
     session_db: SessionDep,
     slug: str,
     csrf: str = Form(""),
@@ -627,6 +714,7 @@ def unpublish_site_page(
     page.version += 1
     page.updated_at = datetime.now(timezone.utc)
     session_db.commit()
+    trigger_rebuild(settings, reason="page-unpublished")
     logger.info("Admin site page unpublished slug=%s", page.slug)
     return _redirect(f"/admin/site?notice=unpublished&page={quote(page.slug)}")
 
@@ -634,6 +722,7 @@ def unpublish_site_page(
 @router.post("/site/{slug}/duplicate")
 def duplicate_site_page(
     session: AdminDep,
+    settings: SettingsDep,
     session_db: SessionDep,
     slug: str,
     csrf: str = Form(""),
@@ -656,10 +745,11 @@ def duplicate_site_page(
         status="draft",
         version=1,
         updated_at=datetime.now(timezone.utc),
-        updated_by="Session admin",
+        updated_by=session.email,
     )
     session_db.add(copy)
     session_db.commit()
+    trigger_rebuild(settings, reason="page-duplicated")
     logger.info("Admin site page duplicated from=%s to=%s", page.slug, copy.slug)
     return _redirect(f"/admin/site?notice=duplicated&page={quote(copy.slug)}")
 
@@ -667,6 +757,7 @@ def duplicate_site_page(
 @router.post("/site/{slug}/archive")
 def archive_site_page(
     session: AdminDep,
+    settings: SettingsDep,
     session_db: SessionDep,
     slug: str,
     csrf: str = Form(""),
@@ -678,6 +769,7 @@ def archive_site_page(
     page.version += 1
     page.updated_at = page.archived_at
     session_db.commit()
+    trigger_rebuild(settings, reason="page-archived")
     logger.info("Admin site page archived slug=%s", page.slug)
     return _redirect(f"/admin/site?notice=archived&page={quote(page.slug)}")
 
@@ -685,6 +777,7 @@ def archive_site_page(
 @router.post("/site/{slug}/restore")
 def restore_site_page(
     session: AdminDep,
+    settings: SettingsDep,
     session_db: SessionDep,
     slug: str,
     csrf: str = Form(""),
@@ -695,6 +788,7 @@ def restore_site_page(
     page.version += 1
     page.updated_at = datetime.now(timezone.utc)
     session_db.commit()
+    trigger_rebuild(settings, reason="page-restored")
     logger.info("Admin site page restored slug=%s", page.slug)
     return _redirect(f"/admin/site?notice=restored&page={quote(page.slug)}")
 
@@ -842,6 +936,7 @@ def upload_media(
     )
     session_db.add(asset)
     session_db.commit()
+    trigger_rebuild(settings, reason="media-uploaded")
     logger.info(
         "Admin media uploaded kind=%s filename=%s bytes=%s",
         asset.kind,
@@ -882,6 +977,7 @@ def _render_media_error(
 @router.post("/media/{asset_id}/archive")
 def archive_media(
     session: AdminDep,
+    settings: SettingsDep,
     session_db: SessionDep,
     asset_id: int,
     csrf: str = Form(""),
@@ -890,8 +986,19 @@ def archive_media(
     asset = session_db.get(MediaAsset, asset_id)
     if asset is None:
         raise HTTPException(status_code=404, detail="Média inconnu.")
+    users = _published_media_users(session_db, asset.filename)
+    if users:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Ce média est utilisé par la page publiée "
+                f"« {users[0]} ». Retirez l'image ou dépubliez la page "
+                "avant de l'archiver."
+            ),
+        )
     asset.archived_at = datetime.now(timezone.utc)
     session_db.commit()
+    trigger_rebuild(settings, reason="media-archived")
     logger.info("Admin media archived id=%s", asset.id)
     return _redirect("/admin/media?notice=media-archived")
 
@@ -899,6 +1006,7 @@ def archive_media(
 @router.post("/media/{asset_id}/restore")
 def restore_media(
     session: AdminDep,
+    settings: SettingsDep,
     session_db: SessionDep,
     asset_id: int,
     csrf: str = Form(""),
@@ -909,5 +1017,6 @@ def restore_media(
         raise HTTPException(status_code=404, detail="Média inconnu.")
     asset.archived_at = None
     session_db.commit()
+    trigger_rebuild(settings, reason="media-restored")
     logger.info("Admin media restored id=%s", asset.id)
     return _redirect("/admin/media?notice=media-restored")

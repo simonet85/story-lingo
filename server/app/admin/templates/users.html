@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Utilisateurs{% endblock %}
+{% block content %}
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <a href="/admin/books">Livres</a>
+    <span aria-hidden="true">/</span>
+    <span>Utilisateurs</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>Utilisateurs</h1>
+      <p class="page-sub">
+        Comptes du back-office. Les administrateurs gèrent tout ; les éditeurs
+        publient pages, médias et documentation.
+      </p>
+    </div>
+  </header>
+
+  {% if notice %}
+  <p class="notice" role="status">{{ icon('check', 18) }}<span>{{ notice }}</span></p>
+  {% endif %}
+  {% if error %}
+  <p class="error" role="alert">{{ icon('alert', 18) }}<span>{{ error }}</span></p>
+  {% endif %}
+
+  <section class="panel" aria-labelledby="users-title">
+    <header class="panel-head">
+      <div>
+        <h2 id="users-title">Comptes</h2>
+        <p class="panel-sub">
+          {{ users|length }} compte{{ 's' if users|length != 1 }}
+        </p>
+      </div>
+    </header>
+    <div class="table-wrap">
+      <table class="books">
+        <thead>
+          <tr>
+            <th scope="col">Compte</th>
+            <th scope="col">Rôle</th>
+            <th scope="col">État</th>
+            <th scope="col">Dernière connexion</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+          <tr>
+            <td data-label="Compte">
+              <strong>{{ user.email }}</strong>
+              {% if user.id == request.state.admin_session.user_id %}
+              <span class="pill">Vous</span>
+              {% endif %}
+              <span class="book-meta-line">Créé le {{ user.created }}</span>
+            </td>
+            <td data-label="Rôle">
+              <form method="post" action="/admin/users/{{ user.id }}/role"
+                    class="inline-form">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <select name="role" aria-label="Rôle de {{ user.email }}">
+                  <option value="editor"{% if user.role == 'editor' %} selected{% endif %}>Éditeur</option>
+                  <option value="admin"{% if user.role == 'admin' %} selected{% endif %}>Administrateur</option>
+                </select>
+                <button type="submit" class="btn btn-secondary btn-small">Appliquer</button>
+              </form>
+            </td>
+            <td data-label="État">
+              {% if user.active %}
+              <span class="badge badge-published">Actif</span>
+              {% else %}
+              <span class="badge badge-archived">Désactivé</span>
+              {% endif %}
+            </td>
+            <td class="cell-date" data-label="Dernière connexion">{{ user.last_login }}</td>
+            <td data-label="Actions">
+              <div class="stack">
+                <form method="post" action="/admin/users/{{ user.id }}/active"
+                      class="inline-form">
+                  <input type="hidden" name="csrf" value="{{ csrf }}">
+                  <input type="hidden" name="active" value="{{ '0' if user.active else '1' }}">
+                  <button type="submit"
+                          class="btn btn-small {{ 'btn-danger' if user.active else 'btn-secondary' }}">
+                    {{ 'Désactiver' if user.active else 'Activer' }}
+                  </button>
+                </form>
+                <form method="post" action="/admin/users/{{ user.id }}/password"
+                      class="inline-form reset-form">
+                  <input type="hidden" name="csrf" value="{{ csrf }}">
+                  <span class="field-inline">
+                    <label class="sr-only" for="password-{{ user.id }}">Nouveau mot de passe</label>
+                    <input id="password-{{ user.id }}" name="new_password"
+                           type="password" minlength="12" maxlength="200"
+                           autocomplete="new-password" placeholder="Nouveau mot de passe" required>
+                  </span>
+                  <span class="field-inline">
+                    <label class="sr-only" for="confirm-{{ user.id }}">Confirmation</label>
+                    <input id="confirm-{{ user.id }}" name="confirm"
+                           type="password" minlength="12" maxlength="200"
+                           autocomplete="new-password" placeholder="Confirmer" required>
+                  </span>
+                  <button type="submit" class="btn btn-secondary btn-small">
+                    Réinitialiser
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel form stack" aria-labelledby="create-user-title">
+    <h2 id="create-user-title">Créer un compte</h2>
+    <form method="post" action="/admin/users" class="stack">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <div class="field-row">
+        <div class="field">
+          <label for="new-email">E-mail</label>
+          <input id="new-email" name="email" type="email" required
+                 maxlength="320" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="new-role">Rôle</label>
+          <select id="new-role" name="role">
+            <option value="editor">Éditeur</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="new-password">Mot de passe</label>
+          <input id="new-password" name="password" type="password" required
+                 minlength="12" maxlength="200" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="new-confirm">Confirmation</label>
+          <input id="new-confirm" name="confirm" type="password" required
+                 minlength="12" maxlength="200" autocomplete="new-password">
+        </div>
+      </div>
+      <p class="hint">12 caractères minimum. Communiquez-le par un canal sûr.</p>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          {{ icon('plus', 17) }} Créer le compte
+        </button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

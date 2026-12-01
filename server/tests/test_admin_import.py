@@ -9,7 +9,8 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from server.app.main import create_app
-from server.tests.support import ADMIN_TOKEN
+from server.tests.conftest import register_admin
+from server.tests.support import ADMIN_EMAIL, ADMIN_PASSWORD
 
 
 def zip_bytes(source: Path, prefix: str = "") -> bytes:
@@ -168,9 +169,10 @@ def test_import_rejects_an_oversized_archive(
     payload = zip_bytes(source)
     assert len(payload) > tiny.admin_max_upload_bytes
     with TestClient(app) as client:
+        assert register_admin(client).status_code == 303
         login = client.post(
             "/admin/login",
-            data={"password": ADMIN_TOKEN},
+            data={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD},
             follow_redirects=False,
         )
         assert login.status_code == 303

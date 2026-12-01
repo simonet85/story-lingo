@@ -149,4 +149,43 @@
       <a class="btn btn-ghost" href="/admin/site">Retour aux pages</a>
     </div>
   </form>
+
+  <section class="panel" aria-labelledby="rebuild-title">
+    <header class="panel-head">
+      <div>
+        <h2 id="rebuild-title">Vitrine</h2>
+        <p class="panel-sub">
+          La vitrine statique est reconstruite sur le VPS après chaque
+          modification de contenu.
+        </p>
+      </div>
+      {% if rebuild.enabled %}
+      <form method="post" action="/admin/site/rebuild" class="inline-form">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit" class="btn btn-secondary">
+          {{ icon('send', 17) }} Reconstruire la vitrine
+        </button>
+      </form>
+      {% endif %}
+    </header>
+    <div class="panel-body">
+      {% if not rebuild.enabled %}
+      <p class="hint">
+        Reconstruction automatique non configurée sur ce serveur
+        (<code>STORYLINGO_SITE_REBUILD_TRIGGER</code>).
+      </p>
+      {% elif rebuild.status %}
+      <p>
+        Dernier build :
+        <strong>{{ rebuild.status.status or 'inconnu' }}</strong>
+        {% if rebuild.status.finishedAt %}· {{ rebuild.status.finishedAt }}{% endif %}
+      </p>
+      {% if rebuild.status.message %}
+      <p class="hint">{{ rebuild.status.message }}</p>
+      {% endif %}
+      {% else %}
+      <p class="hint">Aucun build enregistré pour le moment.</p>
+      {% endif %}
+    </div>
+  </section>
 {% endblock %}

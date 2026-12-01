@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteBlocks from '../../components/SiteBlocks.astro';
+import { isDynamicSitePage } from '../../lib/site-api';
+import { loadSiteContent } from '../../lib/site-content';
+import type { ExportPage } from '../../lib/site-api';
+
+export function getStaticPaths() {
+  return loadSiteContent()
+    .publishedPages.filter((page) => isDynamicSitePage(page.slug))
+    .map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+interface Props {
+  page: ExportPage;
+}
+
+const { page } = Astro.props;
+const description = page.metaDescription?.trim() || page.title;
+---
+
+<BaseLayout title={page.title} description={description} titleSuffix={false}>
+  <article class="container site-page">
+    <header class="site-page-head">
+      <p class="eyebrow">Storylingo</p>
+      <h1>{page.title}</h1>
+      {page.metaDescription && <p class="lede">{page.metaDescription}</p>}
+    </header>
+    <div class="prose">
+      <SiteBlocks blocks={page.blocks} />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .site-page {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .site-page-head {
+    max-width: var(--reading);
+    margin-bottom: var(--space-6);
+  }
+
+  .site-page-head h1 {
+    margin: var(--space-2) 0 var(--space-3);
+    font-size: var(--step-4);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .site-page .prose {
+    max-width: var(--reading);
+  }
+</style>

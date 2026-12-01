@@ -1,4 +1,4 @@
-import type { SiteContent, StoreStatus } from './site-content';
+import type { Book, BookLevel, SiteContent, StoreStatus } from './site-content';
 
 export interface ExportBlock {
   type: string;
@@ -30,9 +30,22 @@ export interface ExportSettings {
   priceNote: string;
 }
 
+export interface ExportFeaturedBook {
+  id: string;
+  title: string;
+  titleFr: string;
+  author: string;
+  level: string;
+  descriptionFr: string;
+  totalMinutes: number;
+  isFree: boolean;
+  genres: string[];
+}
+
 export interface SiteExport {
   version: number;
   pages: ExportPage[];
+  featuredBook?: ExportFeaturedBook | null;
   settings: ExportSettings;
 }
 
@@ -44,6 +57,83 @@ const amount = (value: unknown, fallback: number): number =>
 
 const storeStatus = (value: unknown, fallback: StoreStatus): StoreStatus =>
   value === 'soon' || value === 'live' ? value : fallback;
+
+const bookLevel = (value: unknown): BookLevel | null =>
+  value === 'a2' || value === 'b1' || value === 'b2' ? value : null;
+
+function featuredBookFromExport(value: unknown): Book | null {
+  if (!value || typeof value !== 'object') return null;
+  const raw = value as Record<string, unknown>;
+  const id = text(raw.id);
+  const title = text(raw.title);
+  const level = bookLevel(raw.level);
+  if (!id || !title || !level) return null;
+  return {
+    id,
+    title,
+    titleFr: text(raw.titleFr) || title,
+    author: text(raw.author),
+    level,
+    genres: Array.isArray(raw.genres)
+      ? raw.genres.filter((genre): genre is string => typeof genre === 'string')
+      : [],
+    minutes: amount(raw.totalMinutes, 0),
+    isFree: raw.isFree === true,
+    description: text(raw.descriptionFr),
+  };
+}
+
+function upsertBook(books: Book[], featured: Book | null): Book[] {
+  if (!featured) return books;
+  const index = books.findIndex((book) => book.id === featured.id);
+  if (index === -1) return [...books, featured];
+  return books.map((book, position) => (position === index ? featured : book));
+}
+
+const NON_DYNAMIC_SLUGS = new Set([
+  'home',
+  'accueil',
+  'methode',
+  'livres',
+  'tarifs',
+  'docs',
+  'legal',
+  'admin',
+  'api',
+  'assets',
+  'cgu',
+  'confidentialite',
+  'health',
+  'media',
+  'robots',
+  'sitemap',
+  'static',
+  'v1',
+  'site',
+  '404',
+  'og',
+]);
+
+export function isDynamicSitePage(slug: string): boolean {
+  return /^[a-z0-9][a-z0-9-]*$/.test(slug) && !NON_DYNAMIC_SLUGS.has(slug);
+}
+
+function absolutizeMedia(
+  pages: ExportPage[],
+  mediaBaseUrl: string,
+): ExportPage[] {
+  const base = mediaBaseUrl.trim().replace(/\/+$/, '');
+  if (!base) return pages;
+  return pages.map((page) => ({
+    ...page,
+    blocks: page.blocks.map((block) => {
+      const src = text(block.src);
+      return block.type === 'image' && src.startsWith('/media/')
+        ? { ...block, src: `${base}${src}` }
+        : block;
+    }),
+  }));
+}
 
 function readCta(
   label: unknown,
@@ -101,15 +191,21 @@ function exportFaq(pages: ExportPage[]): { question: string; answer: string }[] 
 export function mergeSiteContent(
   base: SiteContent,
   exported: SiteExport,
+  mediaBaseUrl = '',
 ): SiteContent {
   const pages = new Map(exported.pages.map((page) => [page.slug, page]));
+  const publishedPages = absolutizeMedia(exported.pages, mediaBaseUrl);
   const settings = exported.settings;
   const hero = heroBlock(pages.get('home') ?? pages.get('accueil'));
   const homePage = pages.get('home') ?? pages.get('accueil');
   const tarifsHero = heroBlock(pages.get('tarifs'));
   const faq = exportFaq(exported.pages);
   const featuredId = text(settings.featuredBookId);
-  const featuredBookId = base.books.some((book) => book.id === featuredId)
+  const books = upsertBook(
+    base.books,
+    featuredBookFromExport(exported.featuredBook),
+  );
+  const featuredBookId = books.some((book) => book.id === featuredId)
     ? featuredId
     : base.featuredBookId;
 
@@ -167,7 +263,9 @@ export function mergeSiteContent(
         cta: tarifsHero?.cta ?? base.pricing.premium.cta,
       },
     },
+    books,
     featuredBookId,
+    publishedPages,
     faq: faq.length > 0 ? faq : base.faq,
     pages: {
       ...base.pages,
@@ -204,9 +302,17 @@ export async function fetchSiteExport(
   baseUrl: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<SiteExport> {
-  const url = `${baseUrl.replace(/\/+$/, '')}/v1/site`;
+  const env = (
+    globalThis as { process?: { env?: Record<string, string | undefined> } }
+  ).process?.env;
+  const cacheBust = Boolean(env?.SITE_API_CACHE_BUST?.trim());
+  const base = baseUrl.replace(/\/+$/, '');
+  const url = cacheBust ? `${base}/v1/site?t=${Date.now()}` : `${base}/v1/site`;
   const response = await fetchImpl(url, {
-    headers: { accept: 'application/json' },
+    headers: {
+      accept: 'application/json',
+      ...(cacheBust ? { 'cache-control': 'no-cache' } : {}),
+    },
   });
   if (!response.ok) {
     throw new Error(`GET ${url} a échoué (${response.status}).`);

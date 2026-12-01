@@ -300,9 +300,9 @@ def normalize_page(
 ) -> dict[str, Any]:
     return {
         "slug": validate_slug(slug),
-        "title": _text(title, "Le titre de la page", 200, required=True),
+        "title": _text(title, "Le titre de la page", 60, required=True),
         "metaDescription": _text(
-            meta_description, "La méta-description", 320
+            meta_description, "La méta-description", 155
         ),
         "blocks": normalize_blocks(blocks),
     }
@@ -477,12 +477,15 @@ def page_export(page: SitePage) -> dict[str, Any]:
 
 
 def build_export(
-    pages: Iterable[dict[str, Any]], settings: dict[str, Any]
+    pages: Iterable[dict[str, Any]],
+    settings: dict[str, Any],
+    featured_book: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     ordered = sorted(pages, key=lambda item: str(item.get("slug", "")))
     return {
         "version": 1,
         "pages": ordered,
+        "featuredBook": featured_book,
         "settings": {
             key: settings.get(key, DEFAULT_SETTINGS[key])
             for key in DEFAULT_SETTINGS

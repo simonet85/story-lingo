@@ -31,3 +31,21 @@ jobs:
             server/requirements-dev.txt
       - run: pip install -r server/requirements-dev.txt
       - run: python -m pytest server/tests tools/content/tests
+
+  site-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm run check:api
+      - run: npm run build
+      - run: npm run check:site

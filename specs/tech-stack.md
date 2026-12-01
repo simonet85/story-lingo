@@ -56,11 +56,27 @@ diagnostics et aux vérifications curl ; l'app ne l'utilise pas.
 L'API publique `/v1` est le contrat unique de l'app mobile et de la build web
 de consultation : mêmes routes catalogue, auth, sync et entitlements. L'admin
 est isolé sous `/admin`, hors `/v1`, monté uniquement quand
-`STORYLINGO_ADMIN_TOKEN` est défini et protégé par sa propre session. Le
-client mobile utilise un jeton Bearer ; le déploiement web devra autoriser
-explicitement son origine (la configuration CORS de développement ne couvre
-que `localhost` et `127.0.0.1`). Aucun endpoint propre à un client n'est
-ajouté à `/v1` sans nécessité produit.
+`STORYLINGO_ADMIN_SESSION_SECRET` est défini. Il repose sur des comptes
+(`admin_users`) : inscription unique du premier admin protégée par
+`STORYLINGO_ADMIN_SETUP_TOKEN`, puis rôles **admin** (tout) et **éditeur**
+(pages vitrine, médias et docs en écriture ; catalogue en lecture seule),
+sessions JWT signées en cookie `HttpOnly`, CSRF par session et invalidation des
+sessions par `session_version`. Le client mobile utilise un jeton Bearer ; le
+déploiement web devra autoriser explicitement son origine (la configuration
+CORS de développement ne couvre que `localhost` et `127.0.0.1`). Aucun endpoint
+propre à un client n'est ajouté à `/v1` sans nécessité produit.
+
+### Déploiement
+
+L'API, PostgreSQL (conteneur) et le build Astro tiennent sur un seul **VPS**
+(Ubuntu), derrière Nginx qui sert la vitrine statique et relaie `/v1`, `/media`
+et `/admin`. Les changements de contenu écrivent un fichier de déclenchement
+surveillé par une unité systemd `.path`, qui exécute `deploy/rebuild-site.sh`
+(vérifications Astro puis `rsync` vers `/var/www`). Les docs éditées vivent
+hors du checkout (`/var/lib/storylingo/docs`), liées dans `/opt/storylingo`.
+Les secrets restent en variables d'environnement sur le VPS, jamais dans le
+dépôt. La CI (`.github/workflows/ci.yml`) vérifie Flutter, l'API et la vitrine ;
+elle ne déploie rien.
 
 ## Format de contenu
 

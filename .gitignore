@@ -32,6 +32,7 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+/dist/
 
 # Symbolication related
 app.*.symbols
@@ -49,6 +50,11 @@ app.*.map.json
 
 # Local preview artifacts (screenshots, seed pages)
 .tmp/
+
+# Local secrets
+.env
+.env.*
+!.env.example
 
 # Python caches
 .pytest_cache/

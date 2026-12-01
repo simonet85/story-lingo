@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Héberger l'API Storylingo — guide de production</title>
+<style>
+  :root {
+    --paper:#f7f1e6; --card:#fffcf5; --ink:#1b1f1d; --ink-muted:#4e5249;
+    --ink-soft:#6b6f66; --line:#d9cfbc; --line-strong:#c8bca4;
+    --forest:#2f5d50; --forest-deep:#234a3f; --sage:#d7e6dd; --sage-line:#b9d2c4;
+    --amber:#e4a23c; --amber-deep:#8a5a16; --amber-soft:#f6e3c2; --error:#b3261e;
+    --sans:Roboto,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;
+    --radius:20px; --radius-sm:14px; --reading:74ch;
+    --focus:0 0 0 2px var(--paper),0 0 0 4px var(--forest);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a { color:var(--forest-deep); text-decoration-thickness:1px; text-underline-offset:3px; }
+  a:hover { color:var(--forest); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--forest); outline-offset:3px; border-radius:4px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header.hero {
+    background:linear-gradient(160deg,var(--forest-deep),var(--forest) 60%,#376b5c);
+    color:var(--paper); padding:64px 0 56px;
+  }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.02em; }
+  .brand-mark {
+    display:grid; place-items:center; width:38px; height:38px; border-radius:12px;
+    background:var(--amber); color:var(--forest-deep); font-size:20px;
+  }
+  .brand small { display:block; font-weight:500; opacity:.72; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+  .hero h1 { margin:32px 0 12px; font-size:clamp(2.1rem,4.4vw,3.2rem); line-height:1.12; letter-spacing:-.02em; max-width:22ch; }
+  .hero p.lead { margin:0; max-width:60ch; font-size:1.1rem; color:#e8efe9; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+  .chip {
+    display:inline-flex; align-items:center; gap:8px; padding:7px 14px;
+    border:1px solid rgba(247,241,230,.4); border-radius:999px;
+    font-size:13px; letter-spacing:.02em; color:#f1e9da;
+  }
+  .chip strong { color:#fff; font-weight:600; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px; padding:56px 0 96px; }
+  nav.toc { position:sticky; top:28px; align-self:start; font-size:14px; }
+  nav.toc p { margin:0 0 12px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); }
+  nav.toc ol { margin:0; padding:0 0 0 20px; display:grid; gap:9px; color:var(--ink-muted); }
+  nav.toc a { color:var(--ink-muted); text-decoration:none; }
+  nav.toc a:hover { color:var(--forest); text-decoration:underline; }
+  main { min-width:0; max-width:var(--reading); }
+  main > section { margin-bottom:56px; scroll-margin-top:24px; }
+  h2 {
+    margin:0 0 18px; font-size:1.6rem; letter-spacing:-.015em; line-height:1.25;
+    padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  h2 .num { color:var(--amber-deep); font-weight:600; margin-right:10px; }
+  h3 { margin:30px 0 10px; font-size:1.12rem; letter-spacing:-.01em; }
+  p { margin:0 0 16px; }
+  ul, ol { margin:0 0 18px; padding-left:24px; display:grid; gap:7px; }
+  li::marker { color:var(--forest); }
+  code {
+    font-family:var(--mono); font-size:.88em; background:var(--sage);
+    padding:2px 6px; border-radius:6px; color:var(--forest-deep);
+  }
+  pre {
+    margin:0 0 20px; padding:20px 22px; overflow-x:auto; background:#1f2b27;
+    color:#e9efe6; border-radius:var(--radius-sm); font-size:13.5px; line-height:1.6;
+    border:1px solid #16201c;
+  }
+  pre code { background:none; color:inherit; padding:0; font-size:inherit; }
+  table { width:100%; border-collapse:collapse; margin:0 0 20px; font-size:14.5px; display:block; overflow-x:auto; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); border-bottom:1px solid var(--line-strong); }
+  tbody tr:nth-child(even) { background:rgba(255,252,245,.6); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; }
+  .callout { display:grid; grid-template-columns:auto 1fr; gap:14px; padding:16px 20px; border-radius:var(--radius-sm); margin:0 0 20px; border:1px solid; }
+  .callout .tag { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; padding-top:2px; }
+  .callout p { margin:0; font-size:15px; }
+  .callout.info { background:#eef4ef; border-color:var(--sage-line); } .callout.info .tag { color:var(--forest); }
+  .callout.warn { background:var(--amber-soft); border-color:#e5c48a; } .callout.warn .tag { color:var(--amber-deep); }
+  .callout.danger { background:#fbeaea; border-color:#e6b8b4; } .callout.danger .tag { color:var(--error); }
+  .checklist { list-style:none; padding:0; display:grid; gap:10px; }
+  .checklist li { display:grid; grid-template-columns:22px 1fr; gap:12px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-sm); }
+  .checklist li::before { content:"☐"; color:var(--forest); font-size:16px; line-height:1.5; }
+  .flow { display:grid; gap:12px; counter-reset:step; }
+  .flow > div { position:relative; padding:14px 18px 14px 52px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-sm); font-size:15px; }
+  .flow > div::before {
+    counter-increment:step; content:counter(step);
+    position:absolute; left:16px; top:14px; width:24px; height:24px; border-radius:50%;
+    display:grid; place-items:center; background:var(--forest); color:var(--paper); font-size:12px; font-weight:700;
+  }
+  footer { border-top:1px solid var(--line); padding:28px 0 48px; color:var(--ink-soft); font-size:13.5px; }
+  footer p { margin:0 0 6px; }
+  @media (max-width:900px) {
+    .layout { grid-template-columns:1fr; gap:28px; padding-top:36px; }
+    nav.toc { position:static; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
+    nav.toc ol { grid-template-columns:1fr 1fr; column-gap:24px; }
+  }
+  @media (max-width:560px) {
+    body { font-size:16px; }
+    .wrap { padding:0 16px; }
+    header.hero { padding:44px 0 40px; }
+    nav.toc ol { grid-template-columns:1fr; }
+    pre { font-size:12.5px; padding:16px; }
+  }
+  @media print {
+    header.hero { background:none; color:var(--ink); padding:0 0 24px; border-bottom:2px solid var(--forest); }
+    .hero p.lead, .chip { color:var(--ink-muted); }
+    nav.toc { display:none; }
+    .layout { display:block; padding:24px 0; }
+    main { max-width:none; }
+    pre { background:#f2f2f2; color:#111; border:1px solid #ccc; white-space:pre-wrap; }
+    pre code { color:#111; }
+    a { color:var(--ink); }
+    .callout, .card, .checklist li { break-inside:avoid; }
+    main > section { break-inside:auto; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark">S</span><span>Storylingo<small>Guides de production</small></span></div>
+    <h1>Héberger l'API sur un VPS Hostinger</h1>
+    <p class="lead">Une seule machine fait tourner l'API FastAPI, PostgreSQL en conteneur et les médias, derrière Nginx et TLS. Ce guide part d'un VPS Ubuntu vierge et va jusqu'aux sauvegardes et au retour arrière.</p>
+    <div class="chips">
+      <span class="chip"><strong>Cible</strong> VPS Hostinger (KVM)</span>
+      <span class="chip"><strong>OS</strong> Ubuntu 24.04 LTS</span>
+      <span class="chip"><strong>Base</strong> PostgreSQL 16 (Docker)</span>
+      <span class="chip"><strong>Exposition</strong> 443 uniquement</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <ol>
+      <li><a href="#vue">Vue d'ensemble</a></li>
+      <li><a href="#preparation">Préparer le serveur</a></li>
+      <li><a href="#postgres">PostgreSQL en Docker</a></li>
+      <li><a href="#code">Code et secrets</a></li>
+      <li><a href="#service">Service systemd de l'API</a></li>
+      <li><a href="#nginx">Nginx, domaine et TLS</a></li>
+      <li><a href="#medias">Médias, audio et CDN</a></li>
+      <li><a href="#sauvegardes">Sauvegardes et restauration</a></li>
+      <li><a href="#exploitation">Déploiement et retour arrière</a></li>
+      <li><a href="#securite">Sécurité</a></li>
+      <li><a href="#checklist">Checklist de mise en service</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="vue">
+      <h2><span class="num">01</span>Vue d'ensemble</h2>
+      <p>Hostinger ne propose pas de PostgreSQL managé sur ses offres mutualisées, et un mutualisé n'exécute pas de service Python persistant. L'hébergement retenu est donc un <strong>VPS KVM</strong> sur lequel tout tient :</p>
+      <div class="flow">
+        <div><strong>Nginx</strong> termine le TLS, sert plus tard la vitrine statique et relaie <code>/v1</code>, <code>/media</code> et <code>/admin</code> vers l'API locale.</div>
+        <div><strong>uvicorn</strong> sert FastAPI sur <code>127.0.0.1:8000</code>, supervisé par systemd. Aucun port applicatif n'est ouvert publiquement.</div>
+        <div><strong>PostgreSQL 16</strong> tourne dans un conteneur Docker, exposé uniquement sur <code>127.0.0.1:5432</code>.</div>
+        <div><strong>Les packs et médias</strong> restent sur disque (<code>/var/lib/storylingo</code>), sauvegardés avec la base.</div>
+        <div><strong>La vitrine</strong> est construite sur le même serveur (voir le guide « Déployer la vitrine »).</div>
+      </div>
+      <div class="callout info"><span class="tag">Principe</span><p>Aucun secret dans le dépôt Git. Tout ce qui est sensible vit dans <code>/etc/storylingo/api.env</code>, lisible par le seul compte de service.</p></div>
+    </section>
+
+    <section id="preparation">
+      <h2><span class="num">02</span>Préparer le serveur</h2>
+      <p>Partez d'une image Ubuntu 24.04 LTS. Les commandes d'administration s'exécutent avec <code>sudo</code>; le service tourne sous un compte dédié <code>storylingo</code>.</p>
+      <pre><code># Mises à jour et outils
+sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y python3.12 python3.12-venv python3-pip git nginx \
+  rsync curl ca-certificates ufw fail2ban certbot python3-certbot-nginx
+
+# Compte de service sans shell de connexion
+sudo adduser --system --group --home /opt/storylingo --shell /usr/sbin/nologin storylingo
+
+# Pare-feu : SSH, HTTP, HTTPS uniquement
+sudo ufw allow OpenSSH
+sudo ufw allow 'Nginx Full'
+sudo ufw enable
+sudo ufw status
+
+# Horloge
+sudo timedatectl set-timezone Africa/Dakar</code></pre>
+      <p>Durcissez SSH (clés uniquement, root désactivé) dans <code>/etc/ssh/sshd_config</code>, puis <code>sudo systemctl reload ssh</code>. Vérifiez que la connexion par clé fonctionne <em>avant</em> de fermer la session en cours.</p>
+    </section>
+
+    <section id="postgres">
+      <h2><span class="num">03</span>PostgreSQL en Docker</h2>
+      <p>Installez Docker depuis le dépôt officiel, puis créez un volume dédié. Le mot de passe est généré une fois et stocké dans un fichier lisible par le conteneur uniquement.</p>
+      <pre><code># Docker Engine + plugin compose
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker storylingo
+
+# Données et secret
+sudo install -d -o storylingo -g storylingo /var/lib/storylingo/pgdata
+sudo install -d -o storylingo -g storylingo -m 700 /etc/storylingo
+openssl rand -hex 24 | sudo tee /etc/storylingo/pg_password &gt;/dev/null
+sudo chmod 600 /etc/storylingo/pg_password</code></pre>
+      <p><code>/opt/storylingo/deploy/docker-compose.yml</code> (hors dépôt si vous préférez, sinon modèle versionné sans secret) :</p>
+      <pre><code>services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: storylingo
+      POSTGRES_DB: storylingo
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    secrets:
+      - pg_password
+    volumes:
+      - /var/lib/storylingo/pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U storylingo -d storylingo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+secrets:
+  pg_password:
+    file: /etc/storylingo/pg_password</code></pre>
+      <pre><code>cd /opt/storylingo/deploy
+sudo -u storylingo docker compose up -d
+sudo -u storylingo docker compose ps</code></pre>
+      <div class="callout warn"><span class="tag">Attention</span><p>Le port <code>127.0.0.1:5432</code> ne doit jamais être remplacé par <code>0.0.0.0</code>. Postgres n'a pas besoin d'être joignable depuis Internet.</p></div>
+      <p>Si vous préférez un PostgreSQL managé externe (Neon, Supabase, RDS), gardez le reste du guide : seule <code>STORYLINGO_DATABASE_URL</code> change et le conteneur disparaît.</p>
+    </section>
+
+    <section id="code">
+      <h2><span class="num">04</span>Code et secrets</h2>
+      <p>Le dépôt est cloné dans <code>/opt/storylingo</code>, sans aucun fichier d'environnement suivi par Git. Les packs publiés vivent hors du checkout.</p>
+      <pre><code>sudo -u storylingo git clone https://github.com/&lt;votre-compte&gt;/storylingo.git /opt/storylingo
+cd /opt/storylingo
+
+sudo -u storylingo python3.12 -m venv .venv
+sudo -u storylingo .venv/bin/pip install -r server/requirements.txt
+
+# Données persistantes
+sudo install -d -o storylingo -g storylingo /var/lib/storylingo/packs
+sudo install -d -o storylingo -g storylingo /var/lib/storylingo/media
+sudo install -d -o storylingo -g storylingo /var/lib/storylingo/docs</code></pre>
+      <p><code>/etc/storylingo/api.env</code> (mode <code>600</code>, propriétaire <code>root</code>, lisible par systemd seulement) :</p>
+      <pre><code>STORYLINGO_DATABASE_URL=postgresql+psycopg://storylingo:&lt;mot-de-passe&gt;@127.0.0.1:5432/storylingo
+STORYLINGO_CONTENT_DIR=/var/lib/storylingo/packs
+STORYLINGO_MEDIA_DIR=/var/lib/storylingo/media
+STORYLINGO_DOCS_DIR=/var/lib/storylingo/docs
+STORYLINGO_PUBLIC_BASE_URL=https://api.storylingo.example
+STORYLINGO_AUTH_SECRET=&lt;secret-aleatoire-32-octets-minimum&gt;
+STORYLINGO_ADMIN_SETUP_TOKEN=&lt;jeton-d-installation-a-usage-unique&gt;
+STORYLINGO_ADMIN_SESSION_SECRET=&lt;secret-aleatoire-32-octets-minimum&gt;
+STORYLINGO_SITE_REBUILD_TRIGGER=/var/lib/storylingo/site-rebuild.trigger
+STORYLINGO_SITE_REBUILD_STATUS=/var/lib/storylingo/site-rebuild-status.json
+# Paiement : secrets serveur uniquement, jamais dans l'app
+STORYLINGO_MONEYFUSION_API_URL=&lt;lien-API-MoneyFusion&gt;
+STORYLINGO_MONEYFUSION_STATUS_BASE_URL=https://pay.moneyfusion.net
+STORYLINGO_MONEYFUSION_PRICE_MONTHLY_XOF=3500
+STORYLINGO_MONEYFUSION_PRICE_YEARLY_XOF=30000</code></pre>
+      <div class="callout danger"><span class="tag">Interdit</span><p>Ne versionnez jamais <code>api.env</code>, le keystore Android, <code>key.properties</code> ou le lien MoneyFusion dans le dépôt. Ne laissez pas non plus <code>STORYLINGO_DEV_AUTH</code> activé en production : les routes <code>dev-*</code> doivent répondre <code>404</code>.</p></div>
+      <p>Générez les secrets avec <code>openssl rand -hex 32</code>. Notez que <code>STORYLINGO_ADMIN_SETUP_TOKEN</code> ne sert qu'une fois : il autorise l'inscription du premier compte admin, puis l'inscription se ferme définitivement.</p>
+    </section>
+
+    <section id="service">
+      <h2><span class="num">05</span>Service systemd de l'API</h2>
+      <p>Le modèle <code>deploy/storylingo-api.service</code> du dépôt lance uvicorn en mode fabrique, sans privilèges, avec un système de fichiers en lecture seule sauf les données.</p>
+      <pre><code>sudo cp /opt/storylingo/deploy/storylingo-api.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now storylingo-api.service
+sudo systemctl status storylingo-api.service
+curl -s http://127.0.0.1:8000/v1/health</code></pre>
+      <p>Le service charge <code>/etc/storylingo/api.env</code> et écrit uniquement dans <code>/var/lib/storylingo</code>. Le premier démarrage crée les tables manquantes (pas de migration Alembic : sauvegardez la base avant chaque mise à jour).</p>
+      <pre><code># Logs et diagnostic
+journalctl -u storylingo-api.service -n 100 --no-pager
+sudo -u storylingo /opt/storylingo/.venv/bin/python -c \
+  "import server.app.models"  # exécuté depuis /opt/storylingo</code></pre>
+      <p>Premier administrateur : ouvrez <code>https://api.storylingo.example/admin/register</code> (une fois Nginx en place), saisissez le jeton d'installation, un e-mail et un mot de passe de 12 caractères minimum. Créez ensuite les comptes éditeurs depuis <code>/admin/users</code>, puis retirez le jeton d'installation de l'environnement.</p>
+    </section>
+
+    <section id="nginx">
+      <h2><span class="num">06</span>Nginx, domaine et TLS</h2>
+      <p>Chez Hostinger (ou votre registrar), créez un enregistrement DNS <code>A</code> pour <code>api.storylingo.example</code> vers l'IP du VPS, et éventuellement <code>storylingo.example</code> pour la vitrine sur la même machine.</p>
+      <pre><code>sudo cp /opt/storylingo/deploy/nginx-storylingo.conf /etc/nginx/sites-available/storylingo
+sudo sed -i 's/storylingo\.example/api.storylingo.example/g' \
+  /etc/nginx/sites-available/storylingo
+sudo ln -s /etc/nginx/sites-available/storylingo /etc/nginx/sites-enabled/
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+
+# Certificat Let's Encrypt (renouvellement automatique)
+sudo certbot --nginx -d api.storylingo.example --redirect</code></pre>
+      <p>La configuration du dépôt : redirection HTTP → HTTPS, HSTS implicite par certbot, <code>limit_req</code> sur <code>/admin/</code> (10 requêtes/minute) et <code>/v1/</code>, corps limité à 200 Mo pour l'import de packs, et en-têtes <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>.</p>
+      <div class="callout warn"><span class="tag">Sécurité</span><p>Le back-office reste <code>noindex</code> et rate-limité, mais l'idéal est de restreindre <code>/admin/</code> à une IP fixe ou à un VPN (<code>allow</code>/<code>deny</code>). Sinon, comptez sur les comptes, les mots de passe forts et la limitation Nginx.</p></div>
+      <pre><code>curl -sI https://api.storylingo.example/v1/health
+curl -s https://api.storylingo.example/v1/catalogue | head -c 200</code></pre>
+    </section>
+
+    <section id="medias">
+      <h2><span class="num">07</span>Médias, audio et CDN</h2>
+      <p>Les packs (chapitres JSON + audio) vivent dans <code>/var/lib/storylingo/packs</code>. L'API sert l'audio par plages d'octets, ce qui suffit pour le streaming du lecteur. Les images de la vitrine vivent dans <code>/var/lib/storylingo/media</code>.</p>
+      <p>Pour alléger le VPS et rapprocher l'audio des lecteurs, placez un CDN devant le domaine : créez par exemple une distribution Cloudflare en proxy sur <code>api.storylingo.example</code> et laissez <code>/v1</code>, <code>/media</code> et l'audio en cache contrôlé. Renseignez ensuite <code>STORYLINGO_PUBLIC_BASE_URL</code> avec l'URL publique si elle diffère de celle de l'API.</p>
+      <ul>
+        <li>Le CDN ne doit jamais mettre en cache <code>/admin</code> ni les réponses authentifiées.</li>
+        <li>Les journaux d'accès ne contiennent pas de donnée personnelle : l'API n'expose ni e-mail, ni téléphone, ni texte de lecture dans ses logs.</li>
+        <li>Les URL d'audio restent publiques pour l'instant : la limitation anti-piratage documentée est côté client.</li>
+      </ul>
+    </section>
+
+    <section id="sauvegardes">
+      <h2><span class="num">08</span>Sauvegardes et restauration</h2>
+      <p>Trois ensembles doivent être sauvegardés ensemble : la base, les packs, les médias et les docs éditées. Sans les trois, une restauration est incomplète.</p>
+      <pre><code>sudo install -d -o storylingo -g storylingo /var/backups/storylingo
+sudo install -d -o root -g root /etc/storylingo
+
+cat &lt;&lt;'EOF' | sudo tee /usr/local/bin/storylingo-backup
+#!/usr/bin/env bash
+set -euo pipefail
+STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+OUT="/var/backups/storylingo/$STAMP"
+mkdir -p "$OUT"
+docker compose -f /opt/storylingo/deploy/docker-compose.yml exec -T postgres \
+  pg_dump -U storylingo -Fc storylingo &gt; "$OUT/storylingo.dump"
+tar -C /var/lib/storylingo -czf "$OUT/data.tgz" packs media docs
+find /var/backups/storylingo -mindepth 1 -maxdepth 1 -type d -mtime +14 -exec rm -rf {} +
+EOF
+sudo chmod 750 /usr/local/bin/storylingo-backup
+
+# Tous les jours à 02:30
+echo '30 2 * * * root /usr/local/bin/storylingo-backup' \
+  | sudo tee /etc/cron.d/storylingo-backup</code></pre>
+      <p>Copiez <code>/var/backups/storylingo</code> hors du VPS (stockage objet chiffré ou autre machine). Une sauvegarde qui ne quitte pas la machine ne protège pas d'une perte du VPS.</p>
+      <h3>Restauration testée</h3>
+      <pre><code># Sur un serveur de test, jamais sur la production en premier
+sudo systemctl stop storylingo-api.service
+docker compose -f /opt/storylingo/deploy/docker-compose.yml exec -T postgres \
+  pg_restore -U storylingo -d storylingo --clean --if-exists &lt; storylingo.dump
+sudo tar -C /var/lib/storylingo -xzf data.tgz
+sudo systemctl start storylingo-api.service
+curl -s http://127.0.0.1:8000/v1/catalogue | head -c 120</code></pre>
+      <div class="callout info"><span class="tag">Rythme</span><p>Sauvegarde quotidienne, rétention 14 jours, copie hors site. Testez une restauration complète au moins une fois par trimestre et notez la durée réelle.</p></div>
+    </section>
+
+    <section id="exploitation">
+      <h2><span class="num">09</span>Déploiement et retour arrière</h2>
+      <p>La base est mise à jour par <code>create_all</code>, pas par des migrations versionnées : sauvegardez avant de tirer une version qui ajoute des tables.</p>
+      <pre><code>sudo /usr/local/bin/storylingo-backup
+
+cd /opt/storylingo
+sudo -u storylingo git fetch --all
+sudo -u storylingo git checkout main
+sudo -u storylingo git pull --ff-only
+sudo -u storylingo .venv/bin/pip install -r server/requirements.txt
+sudo systemctl restart storylingo-api.service
+
+sudo systemctl is-active storylingo-api.service
+curl -sf https://api.storylingo.example/v1/health</code></pre>
+      <p>Retour arrière : notez le commit précédent, puis <code>git checkout &lt;commit&gt;</code>, réinstallez les dépendances et redémarrez. Si la version avait modifié la base, restaurez le dump correspondant.</p>
+      <pre><code>cd /opt/storylingo
+sudo -u storylingo git checkout &lt;commit-precedent&gt;
+sudo -u storylingo .venv/bin/pip install -r server/requirements.txt
+sudo systemctl restart storylingo-api.service</code></pre>
+      <h3>Supervision minimale</h3>
+      <ul>
+        <li>Une sonde externe sur <code>GET /v1/health</code> (UptimeRobot, BetterStack).</li>
+        <li><code>journalctl -u storylingo-api.service -p warning</code> relu après chaque déploiement.</li>
+        <li>Alerte espace disque à 80 % : les packs et sauvegardes grossissent.</li>
+      </ul>
+    </section>
+
+    <section id="securite">
+      <h2><span class="num">10</span>Sécurité</h2>
+      <table>
+        <thead><tr><th>Surface</th><th>Mesure</th></tr></thead>
+        <tbody>
+          <tr><td>SSH</td><td>Clés seulement, root désactivé, fail2ban, port modifié si nécessaire.</td></tr>
+          <tr><td>Pare-feu</td><td>UFW : 22, 80, 443. PostgreSQL et uvicorn restent sur <code>127.0.0.1</code>.</td></tr>
+          <tr><td>Secrets</td><td><code>api.env</code> en 600 root, secrets générés localement, rotation au départ d'un opérateur.</td></tr>
+          <tr><td>Back-office</td><td>Comptes + rôles, HTTPS, rate limit Nginx, accès restreint par VPN/IP.</td></tr>
+          <tr><td>Paiement</td><td>Lien API et clés MoneyFusion côté serveur uniquement ; le webhook et la revérification de statut sont la source de vérité.</td></tr>
+          <tr><td>Données</td><td>Journaux sans e-mail, téléphone ni texte de lecture ; identifiant analytique pseudonyme.</td></tr>
+          <tr><td>Serveur</td><td><code>unattended-upgrades</code>, redémarrages planifiés, versions Docker épinglées.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="checklist">
+      <h2><span class="num">11</span>Checklist de mise en service</h2>
+      <ul class="checklist">
+        <li>DNS <code>A</code> résolu vers le VPS et certificat Let's Encrypt actif avec renouvellement.</li>
+        <li><code>GET /v1/health</code> accessible en HTTPS, <code>/admin</code> enregistré et fermé aux inscriptions.</li>
+        <li>Premier compte admin créé, jeton d'installation retiré de l'environnement.</li>
+        <li>Catégorie et audio servis (plage HTTP 206), média public accessible.</li>
+        <li>PostgreSQL accessible uniquement en local et redémarrage automatique vérifié.</li>
+        <li>Sauvegarde quotidienne exécutée, copie hors site présente, restauration testée.</li>
+        <li><code>STORYLINGO_DEV_AUTH</code> absent, journaux sans donnée personnelle.</li>
+        <li>Sonde de disponibilité et alerte disque en place.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Storylingo — guide d'hébergement de l'API. À jour pour la phase 24 (novembre 2026).</p>
+    <p>Les fichiers modèles cités vivent dans <code>deploy/</code> du dépôt, sans secret.</p>
+  </div>
+</footer>
+</body>
+</html>

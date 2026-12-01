@@ -1,0 +1,22 @@
+[Unit]
+Description=API Storylingo (FastAPI)
+After=network.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=storylingo
+Group=storylingo
+WorkingDirectory=/opt/storylingo
+EnvironmentFile=/etc/storylingo/api.env
+ExecStart=/opt/storylingo/.venv/bin/uvicorn --factory server.app.main:create_app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/storylingo
+
+[Install]
+WantedBy=multi-user.target

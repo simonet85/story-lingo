@@ -7,8 +7,10 @@ from typing import Any
 AUDIO_BYTES = b"ID3" + bytes(range(256)) * 8
 DEV_SECRET = "storylingo-test-dev-secret-0123456789"
 NATIVE_SECRET = "storylingo-test-native-secret-0123456789"
-ADMIN_TOKEN = "storylingo-test-admin-token-0123456789"
+ADMIN_SETUP_TOKEN = "storylingo-test-admin-setup-token-0123456789"
 ADMIN_SESSION_SECRET = "storylingo-test-admin-session-secret-0123456789"
+ADMIN_EMAIL = "admin@example.test"
+ADMIN_PASSWORD = "storylingo-test-admin-password-0123456789"
 
 
 def build_pack(

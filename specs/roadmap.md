@@ -100,13 +100,30 @@ Les phases sont volontairement petites : chacune est une tranche livrable, testa
 - L'app utilise ce mode quand Supabase n'est pas configuré ; Supabase reste optionnel
 - Voir `specs/2026-11-30-auth-native/`
 
+## Phase 22 — Site vitrine, SEO et `/docs` (livrée)
+- Vitrine Astro statique dans `site/` : promesse, méthode, catalogue, tarifs, documentation et pages légales
+- `/docs/*` alimenté par le Markdown de `docs/` ; sitemap, OG, données structurées
+- Voir `specs/2026-11-29-site-vitrine-seo/`
+
+## Phase 23 — Dashboard de contenu (livrée)
+- Édition des pages vitrine par blocs typés, médiathèque et export public `GET /v1/site`
+- Réglages du site (identité, tarifs, live vedette) consommés au build
+- Voir `specs/2026-11-29-dashboard-contenu/`
+
+## Phase 24 — Production et finitions (livrée)
+- Guides HTML autonomes de mise en production : API sur VPS Hostinger (PostgreSQL Docker, Nginx, secrets, sauvegardes), déploiement de la vitrine, publication de l'app
+- Back-office multi-utilisateurs : inscription du premier admin, rôles admin/éditeur, changement et réinitialisation de mot de passe
+- Édition des docs Markdown depuis `/admin/docs`, livre vedette exporté par l'API et pages arbitraires de la vitrine
+- Reconstruction automatique de la vitrine (déclencheur + systemd) et CI vitrine
+- Voir `specs/2026-11-30-production-finitions/`
+
 ---
 
 ## Hors roadmap — Back-office contenu (phase 14 livrée)
 - Interface `/admin` servie par l'API : liste, détail, import ZIP, bascule gratuit/payant, édition des métadonnées et suppression réversible (archivage dans `.deleted/`)
-- Authentification par token unique, session signée et CSRF ; scénario visuel Chrome/CDP rejouant tout le CRUD
+- Authentification par token unique à l'origine, remplacée par les comptes et rôles de la phase 24 ; session signée et CSRF, scénario visuel Chrome/CDP rejouant tout le CRUD
 - Voir `specs/2026-11-23-backoffice-contenu/` et `specs/2026-11-23-backoffice-crud/`
 
 ---
 
-Non planifié pour l'instant : partage social des progrès, statistiques avancées, autres niveaux et langues sources, mode traduction de phrase entière, site vitrine et SEO.
+Non planifié pour l'instant : partage social des progrès, statistiques avancées, autres niveaux et langues sources, mode traduction de phrase entière.

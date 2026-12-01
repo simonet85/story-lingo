@@ -3,6 +3,7 @@
 {% set kind_labels = {'cover': 'Couverture', 'og': 'Image OG', 'screenshot': 'Capture'} %}
 {% block title %}Médiathèque{% endblock %}
 {% block content %}
+  {% set admin = request.state.admin_session %}
   <header class="page-head">
     <div>
       <h1>Médiathèque</h1>
@@ -12,11 +13,13 @@
         publiquement que tant qu'ils ne sont pas archivés.
       </p>
     </div>
+    {% if admin.role == 'admin' %}
     <div class="page-actions">
       <a class="btn btn-secondary" href="/admin/site/reglages">
         {{ icon('settings', 17) }} Réglages du site
       </a>
     </div>
+    {% endif %}
   </header>
 
   {% if notice %}

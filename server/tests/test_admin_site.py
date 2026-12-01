@@ -490,3 +490,121 @@ def test_settings_accept_an_uploaded_og_image(admin_client, admin_csrf, admin_ap
     )
     assert response.status_code == 303
     assert admin_client.get("/v1/site").json()["settings"]["ogMedia"] == filename
+
+
+# ---------- Published constraints ----------
+
+
+def test_publish_rejects_a_duplicate_title_case_insensitive(
+    admin_client, admin_csrf
+):
+    assert create_page(admin_client, admin_csrf).status_code == 303
+    assert (
+        admin_client.post(
+            "/admin/site/methode/publish",
+            data={"csrf": admin_csrf},
+            follow_redirects=False,
+        ).status_code
+        == 303
+    )
+    assert (
+        create_page(
+            admin_client,
+            admin_csrf,
+            slug="autre",
+            title="la méthode",
+        ).status_code
+        == 303
+    )
+    conflict = admin_client.post(
+        "/admin/site/autre/publish",
+        data={"csrf": admin_csrf},
+        follow_redirects=False,
+    )
+    assert conflict.status_code == 409
+    assert "titre" in conflict.text.lower()
+    assert [
+        page["slug"] for page in admin_client.get("/v1/site").json()["pages"]
+    ] == ["methode"]
+
+
+def test_update_published_page_rejects_a_duplicate_title(
+    admin_client, admin_csrf, admin_app
+):
+    assert create_page(admin_client, admin_csrf).status_code == 303
+    assert (
+        create_page(
+            admin_client, admin_csrf, slug="autre", title="Autre page"
+        ).status_code
+        == 303
+    )
+    for slug in ("methode", "autre"):
+        assert (
+            admin_client.post(
+                f"/admin/site/{slug}/publish",
+                data={"csrf": admin_csrf},
+                follow_redirects=False,
+            ).status_code
+            == 303
+        )
+
+    rejected = admin_client.post(
+        "/admin/site/autre",
+        data=page_payload(admin_csrf, title="La méthode"),
+        follow_redirects=False,
+    )
+    assert rejected.status_code == 400
+    assert "titre" in rejected.text.lower()
+    with admin_app.state.session_factory() as session:
+        autre = session.scalars(
+            select(SitePage).where(SitePage.slug == "autre")
+        ).one()
+        assert autre.title == "Autre page"
+
+
+def test_archive_media_referenced_by_a_published_page_is_blocked(
+    admin_client, admin_csrf, admin_app
+):
+    assert upload(admin_client, admin_csrf).status_code == 303
+    with admin_app.state.session_factory() as session:
+        asset = session.query(MediaAsset).one()
+        asset_id, filename = asset.id, asset.filename
+
+    created = create_page(
+        admin_client,
+        admin_csrf,
+        slug="galerie",
+        title="Galerie",
+        block_0_kind="image",
+        block_0_src=f"/media/{filename}",
+        block_0_alt="Couverture",
+    )
+    assert created.status_code == 303
+    assert (
+        admin_client.post(
+            "/admin/site/galerie/publish",
+            data={"csrf": admin_csrf},
+            follow_redirects=False,
+        ).status_code
+        == 303
+    )
+
+    blocked = admin_client.post(
+        f"/admin/media/{asset_id}/archive",
+        data={"csrf": admin_csrf},
+        follow_redirects=False,
+    )
+    assert blocked.status_code == 409
+    assert "galerie" in blocked.text
+
+    admin_client.post(
+        "/admin/site/galerie/unpublish",
+        data={"csrf": admin_csrf},
+        follow_redirects=False,
+    )
+    archived = admin_client.post(
+        f"/admin/media/{asset_id}/archive",
+        data={"csrf": admin_csrf},
+        follow_redirects=False,
+    )
+    assert archived.status_code == 303

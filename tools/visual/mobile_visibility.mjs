@@ -5,15 +5,16 @@ import { fileURLToPath } from 'node:url';
 const BASE_URL = (process.env.BASE_URL || 'http://127.0.0.1:8766').replace(/\/$/, '');
 const APP_URL = (process.env.APP_URL || 'http://127.0.0.1:8081').replace(/\/$/, '');
 const CDP_URL = (process.env.CDP_URL || 'http://127.0.0.1:9223').replace(/\/$/, '');
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const BOOK_ID = 'visual-crud';
 const OUT_DIR = process.env.VISUAL_OUT || '.tmp/visual';
 const FIXTURE =
   process.env.VISUAL_FIXTURE ||
   path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'visual-crud.zip');
 
-if (!ADMIN_TOKEN) {
-  console.error('ADMIN_TOKEN est requis (mot de passe du back-office).');
+if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+  console.error('ADMIN_EMAIL et ADMIN_PASSWORD sont requis (compte du back-office).');
   process.exit(2);
 }
 if (!fs.existsSync(FIXTURE)) {
@@ -32,7 +33,7 @@ async function loginHttp() {
     method: 'POST',
     redirect: 'manual',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ password: ADMIN_TOKEN }),
+    body: new URLSearchParams({ email: ADMIN_EMAIL, password: ADMIN_PASSWORD }),
   });
   assert(response.status === 303, `connexion HTTP : ${response.status}`);
   const raw =

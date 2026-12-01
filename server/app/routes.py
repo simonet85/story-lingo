@@ -42,6 +42,16 @@ def _book_or_404(session: Session, book_id: str) -> Book:
     return book
 
 
+def _featured_book_export(
+    session: Session, settings: dict
+) -> dict | None:
+    book_id = settings.get("featuredBookId")
+    if not isinstance(book_id, str) or not book_id:
+        return None
+    book = session.get(Book, book_id)
+    return packs.catalogue_entry(book) if book is not None else None
+
+
 def _require_download_access(
     request: Request, session: Session, book: Book
 ) -> None:
@@ -105,9 +115,11 @@ def site_content_export(
         )
         .order_by(SitePage.slug)
     ).all()
+    settings_values = site_content.load_settings(session)
     payload = site_content.build_export(
         [site_content.page_export(page) for page in records],
-        site_content.load_settings(session),
+        settings_values,
+        _featured_book_export(session, settings_values),
     )
     body = site_content.canonical_bytes(payload)
     etag = site_content.etag_for(payload)

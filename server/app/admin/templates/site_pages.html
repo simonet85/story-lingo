@@ -2,6 +2,7 @@
 {% from "_icons.html" import icon %}
 {% block title %}Pages du site{% endblock %}
 {% block content %}
+  {% set admin = request.state.admin_session %}
   <header class="page-head">
     <div>
       <h1>Pages du site</h1>
@@ -11,9 +12,11 @@
       </p>
     </div>
     <div class="page-actions">
+      {% if admin.role == 'admin' %}
       <a class="btn btn-secondary" href="/admin/site/reglages">
         {{ icon('settings', 17) }} Réglages
       </a>
+      {% endif %}
       <a class="btn btn-primary" href="/admin/site/new">
         {{ icon('plus', 17) }} Nouvelle page
       </a>

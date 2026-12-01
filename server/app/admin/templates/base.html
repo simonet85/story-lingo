@@ -13,6 +13,7 @@
 <body class="{{ 'is-auth' if not csrf else '' }}">
   {% if csrf %}
   {% set path = request.url.path if request else '' %}
+  {% set admin = request.state.admin_session %}
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <div class="shell">
     <aside class="sidebar" aria-label="Navigation du back-office">
@@ -27,10 +28,12 @@
              href="/admin/books"{% if path.startswith('/admin/books') or path == '/admin' %} aria-current="page"{% endif %}>
             {{ icon('book', 18) }}<span>Livres</span>
           </a>
+          {% if admin.role == 'admin' %}
           <a class="nav-item{% if path.startswith('/admin/import') %} is-active{% endif %}"
              href="/admin/import"{% if path.startswith('/admin/import') %} aria-current="page"{% endif %}>
             {{ icon('upload', 18) }}<span>Importer</span>
           </a>
+          {% endif %}
         </div>
         <div class="nav-group">
           <p class="nav-label">Site</p>
@@ -38,10 +41,12 @@
              href="/admin/site"{% if path == '/admin/site' or (path.startswith('/admin/site/') and not path.startswith('/admin/site/reglages')) %} aria-current="page"{% endif %}>
             {{ icon('pages', 18) }}<span>Pages</span>
           </a>
+          {% if admin.role == 'admin' %}
           <a class="nav-item{% if path.startswith('/admin/site/reglages') %} is-active{% endif %}"
              href="/admin/site/reglages"{% if path.startswith('/admin/site/reglages') %} aria-current="page"{% endif %}>
             {{ icon('settings', 18) }}<span>Réglages</span>
           </a>
+          {% endif %}
         </div>
         <div class="nav-group">
           <p class="nav-label">Médias</p>
@@ -50,15 +55,35 @@
             {{ icon('image', 18) }}<span>Médiathèque</span>
           </a>
         </div>
+        <div class="nav-group">
+          <p class="nav-label">Documentation</p>
+          <a class="nav-item{% if path.startswith('/admin/docs') %} is-active{% endif %}"
+             href="/admin/docs"{% if path.startswith('/admin/docs') %} aria-current="page"{% endif %}>
+            {{ icon('file', 18) }}<span>Guides</span>
+          </a>
+        </div>
+        {% if admin.role == 'admin' %}
+        <div class="nav-group">
+          <p class="nav-label">Équipe</p>
+          <a class="nav-item{% if path.startswith('/admin/users') %} is-active{% endif %}"
+             href="/admin/users"{% if path.startswith('/admin/users') %} aria-current="page"{% endif %}>
+            {{ icon('lock', 18) }}<span>Utilisateurs</span>
+          </a>
+        </div>
+        {% endif %}
       </nav>
       <div class="sidebar-foot">
         <div class="session-card">
           <span class="session-dot" aria-hidden="true"></span>
           <div>
-            <strong>Session active</strong>
-            <span>Jeton local · 12 h</span>
+            <strong>{{ admin.email }}</strong>
+            <span>{{ 'Administrateur' if admin.role == 'admin' else 'Éditeur' }} · 12 h</span>
           </div>
         </div>
+        <a class="nav-item{% if path == '/admin/account' %} is-active{% endif %}"
+           href="/admin/account"{% if path == '/admin/account' %} aria-current="page"{% endif %}>
+          {{ icon('key', 18) }}<span>Mon compte</span>
+        </a>
         <form method="post" action="/admin/logout" class="inline-form">
           <input type="hidden" name="csrf" value="{{ csrf }}">
           <button type="submit" class="nav-item" aria-label="Déconnexion">

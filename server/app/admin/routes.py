@@ -3,6 +3,7 @@ from __future__ import annotations
 import hmac
 import json
 import logging
+import secrets
 import shutil
 import stat
 import tempfile
@@ -23,11 +24,12 @@ from fastapi import (
 )
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..config import Settings
-from ..models import Book
+from ..models import AdminUser, Book
+from ..passwords import DUMMY_HASH, hash_password, verify_password
 from ..packs import (
     INTEREST_IDS,
     LEVELS,
@@ -45,6 +47,8 @@ from .auth import (
     SESSION_TTL_SECONDS,
     AdminAuth,
     AdminSession,
+    normalize_email,
+    validate_password,
 )
 
 logger = logging.getLogger("storylingo.admin")
@@ -90,17 +94,46 @@ def get_admin_auth(request: Request) -> AdminAuth:
 
 def require_admin(request: Request) -> AdminSession:
     auth: AdminAuth = request.app.state.admin_auth
-    session = auth.read(request.cookies.get(SESSION_COOKIE))
-    if session is None:
+    claims = auth.read(request.cookies.get(SESSION_COOKIE))
+    if claims is None:
         raise HTTPException(
             status_code=303, headers={"Location": "/admin/login"}
         )
-    return session
+    with request.app.state.session_factory() as session:
+        user = session.get(AdminUser, claims.user_id)
+        if (
+            user is None
+            or not user.is_active
+            or user.session_version != claims.session_version
+        ):
+            raise HTTPException(
+                status_code=303, headers={"Location": "/admin/login"}
+            )
+        admin_session = AdminSession(
+            user_id=user.id,
+            email=user.email,
+            role=user.role,
+            csrf=claims.csrf,
+        )
+    request.state.admin_session = admin_session
+    return admin_session
 
 
 AdminDep = Annotated[AdminSession, Depends(require_admin)]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 SessionDep = Annotated[Session, Depends(get_session)]
+
+
+def require_owner(session: AdminDep) -> AdminSession:
+    if session.role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Action réservée aux administrateurs.",
+        )
+    return session
+
+
+OwnerDep = Annotated[AdminSession, Depends(require_owner)]
 
 
 def _redirect(url: str) -> RedirectResponse:
@@ -187,28 +220,20 @@ def admin_root(_session: AdminDep) -> RedirectResponse:
     return _redirect("/admin/books")
 
 
-@router.get("/login")
-def login_page(request: Request):
-    auth = get_admin_auth(request)
-    if auth.read(request.cookies.get(SESSION_COOKIE)) is not None:
-        return _redirect("/admin/books")
-    return _render(request, "login.html", {"error": None, "csrf": None})
-
-
-@router.post("/login")
-def login(request: Request, password: str = Form("")):
-    auth = get_admin_auth(request)
-    if not auth.check_password(password):
-        client = request.client.host if request.client else "unknown"
-        logger.warning("Admin login rejected from %s", client)
-        return _render(
-            request,
-            "login.html",
-            {"error": "Mot de passe invalide.", "csrf": None},
-            status_code=401,
+def _admin_count(request: Request) -> int:
+    with request.app.state.session_factory() as session:
+        return int(
+            session.scalar(select(func.count()).select_from(AdminUser)) or 0
         )
-    cookie, _ = auth.issue()
-    response = _redirect("/admin/books")
+
+
+def _registration_open(request: Request) -> bool:
+    settings: Settings = request.app.state.settings
+    return bool(settings.admin_setup_token) and _admin_count(request) == 0
+
+
+def _set_session_cookie(request: Request, response, user: AdminUser) -> None:
+    cookie, _ = request.app.state.admin_auth.issue(user)
     response.set_cookie(
         SESSION_COOKIE,
         cookie,
@@ -218,7 +243,228 @@ def login(request: Request, password: str = Form("")):
         secure=request.url.scheme == "https",
         path="/admin",
     )
-    logger.info("Admin login succeeded")
+
+
+@router.get("/login")
+def login_page(request: Request):
+    auth = get_admin_auth(request)
+    if auth.read(request.cookies.get(SESSION_COOKIE)) is not None:
+        return _redirect("/admin/books")
+    return _render(
+        request,
+        "login.html",
+        {
+            "error": None,
+            "csrf": None,
+            "email": "",
+            "registration_open": _registration_open(request),
+        },
+    )
+
+
+@router.post("/login")
+def login(
+    request: Request,
+    email: str = Form(""),
+    password: str = Form(""),
+):
+    normalized = email.strip().lower()
+    with request.app.state.session_factory() as session:
+        user = session.scalars(
+            select(AdminUser).where(func.lower(AdminUser.email) == normalized)
+        ).first()
+        encoded = user.password_hash if user is not None else DUMMY_HASH
+        valid = verify_password(password, encoded)
+        if user is None or not user.is_active or not valid:
+            client = request.client.host if request.client else "unknown"
+            logger.warning("Admin login rejected from %s", client)
+            return _render(
+                request,
+                "login.html",
+                {
+                    "error": "E-mail ou mot de passe invalide.",
+                    "csrf": None,
+                    "email": email.strip()[:320],
+                    "registration_open": _registration_open(request),
+                },
+                status_code=401,
+            )
+        now = datetime.now(timezone.utc)
+        user.last_login_at = now
+        user.updated_at = now
+        session.commit()
+        session.expunge(user)
+
+    response = _redirect("/admin/books")
+    _set_session_cookie(request, response, user)
+    logger.info("Admin login succeeded user=%s", user.id)
+    return response
+
+
+@router.get("/register")
+def register_page(request: Request):
+    if not _registration_open(request):
+        raise HTTPException(status_code=404, detail="Inscription fermée.")
+    return _render(
+        request,
+        "register.html",
+        {"error": None, "csrf": None, "email": ""},
+    )
+
+
+@router.post("/register")
+def register(
+    request: Request,
+    setup_token: str = Form(""),
+    email: str = Form(""),
+    password: str = Form(""),
+    confirm: str = Form(""),
+):
+    if not _registration_open(request):
+        raise HTTPException(status_code=404, detail="Inscription fermée.")
+    settings: Settings = request.app.state.settings
+    expected = settings.admin_setup_token or ""
+    if not hmac.compare_digest(
+        setup_token.encode("utf-8"), expected.encode("utf-8")
+    ):
+        return _render(
+            request,
+            "register.html",
+            {
+                "error": "Jeton d'installation invalide.",
+                "csrf": None,
+                "email": email.strip()[:320],
+            },
+            status_code=403,
+        )
+
+    try:
+        clean_email = normalize_email(email)
+        clean_password = validate_password(password)
+    except ValueError as error:
+        return _render(
+            request,
+            "register.html",
+            {
+                "error": str(error),
+                "csrf": None,
+                "email": email.strip()[:320],
+            },
+            status_code=400,
+        )
+    if clean_password != confirm:
+        return _render(
+            request,
+            "register.html",
+            {
+                "error": "Les deux mots de passe ne correspondent pas.",
+                "csrf": None,
+                "email": clean_email,
+            },
+            status_code=400,
+        )
+
+    now = datetime.now(timezone.utc)
+    with request.app.state.session_factory() as session:
+        if int(
+            session.scalar(select(func.count()).select_from(AdminUser)) or 0
+        ):
+            raise HTTPException(status_code=404, detail="Inscription fermée.")
+        user = AdminUser(
+            id=secrets.token_hex(16),
+            email=clean_email,
+            password_hash=hash_password(clean_password),
+            role="admin",
+            is_active=True,
+            session_version=0,
+            created_at=now,
+            updated_at=now,
+        )
+        session.add(user)
+        session.commit()
+        session.expunge(user)
+
+    response = _redirect("/admin/books")
+    _set_session_cookie(request, response, user)
+    logger.info("Admin first account created user=%s", user.id)
+    return response
+
+
+@router.get("/account")
+def account_page(
+    request: Request, session: AdminDep, notice: str | None = None
+):
+    return _render(
+        request,
+        "account.html",
+        {
+            "csrf": session.csrf,
+            "error": None,
+            "notice": (
+                "Mot de passe mis à jour ; les autres sessions sont fermées."
+                if notice == "password"
+                else None
+            ),
+        },
+    )
+
+
+@router.post("/account")
+def change_password(
+    request: Request,
+    session: AdminDep,
+    session_db: SessionDep,
+    csrf: str = Form(""),
+    current_password: str = Form(""),
+    new_password: str = Form(""),
+    confirm: str = Form(""),
+):
+    _check_csrf(session, csrf)
+    user = session_db.get(AdminUser, session.user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail="Compte inconnu.")
+    if not verify_password(current_password, user.password_hash):
+        return _render(
+            request,
+            "account.html",
+            {
+                "csrf": session.csrf,
+                "error": "Le mot de passe actuel est incorrect.",
+                "notice": None,
+            },
+            status_code=400,
+        )
+    try:
+        clean_password = validate_password(new_password)
+    except ValueError as error:
+        return _render(
+            request,
+            "account.html",
+            {"csrf": session.csrf, "error": str(error), "notice": None},
+            status_code=400,
+        )
+    if clean_password != confirm:
+        return _render(
+            request,
+            "account.html",
+            {
+                "csrf": session.csrf,
+                "error": "Les deux mots de passe ne correspondent pas.",
+                "notice": None,
+            },
+            status_code=400,
+        )
+
+    now = datetime.now(timezone.utc)
+    user.password_hash = hash_password(clean_password)
+    user.session_version += 1
+    user.updated_at = now
+    session_db.commit()
+    session_db.refresh(user)
+
+    response = _redirect("/admin/account?notice=password")
+    _set_session_cookie(request, response, user)
+    logger.info("Admin password changed user=%s", user.id)
     return response
 
 
@@ -230,6 +476,282 @@ def logout(session: AdminDep, csrf: str = Form("")):
         SESSION_COOKIE, path="/admin", httponly=True, samesite="lax"
     )
     return response
+
+
+def _active_admin_count(session_db: Session) -> int:
+    return int(
+        session_db.scalar(
+            select(func.count())
+            .select_from(AdminUser)
+            .where(AdminUser.role == "admin", AdminUser.is_active.is_(True))
+        )
+        or 0
+    )
+
+
+def _user_view(user: AdminUser) -> dict:
+    return {
+        "id": user.id,
+        "email": user.email,
+        "role": user.role,
+        "active": user.is_active,
+        "last_login": _format_updated(user.last_login_at),
+        "created": _format_updated(user.created_at),
+    }
+
+
+def _users_notice(notice: str | None) -> str | None:
+    return {
+        "created": "Compte créé.",
+        "role": "Rôle mis à jour.",
+        "active": "Compte activé.",
+        "inactive": "Compte désactivé ; ses sessions sont fermées.",
+        "password": (
+            "Mot de passe réinitialisé ; les sessions du compte sont fermées."
+        ),
+    }.get(notice or "")
+
+
+def _render_users(
+    request: Request,
+    session: AdminSession,
+    session_db: Session,
+    *,
+    error: str | None = None,
+    notice: str | None = None,
+    status_code: int = 200,
+):
+    users = session_db.scalars(
+        select(AdminUser).order_by(AdminUser.created_at)
+    ).all()
+    return _render(
+        request,
+        "users.html",
+        {
+            "csrf": session.csrf,
+            "users": [_user_view(user) for user in users],
+            "error": error,
+            "notice": notice,
+        },
+        status_code=status_code,
+    )
+
+
+@router.get("/users")
+def users_page(
+    request: Request,
+    session: OwnerDep,
+    session_db: SessionDep,
+    notice: str | None = None,
+):
+    return _render_users(
+        request,
+        session,
+        session_db,
+        notice=_users_notice(notice),
+    )
+
+
+@router.post("/users")
+def create_user(
+    request: Request,
+    session: OwnerDep,
+    session_db: SessionDep,
+    csrf: str = Form(""),
+    email: str = Form(""),
+    password: str = Form(""),
+    confirm: str = Form(""),
+    role: str = Form("editor"),
+):
+    _check_csrf(session, csrf)
+    if role not in {"admin", "editor"}:
+        return _render_users(
+            request,
+            session,
+            session_db,
+            error="Rôle invalide.",
+            status_code=400,
+        )
+    try:
+        clean_email = normalize_email(email)
+        clean_password = validate_password(password)
+    except ValueError as error:
+        return _render_users(
+            request,
+            session,
+            session_db,
+            error=str(error),
+            status_code=400,
+        )
+    if clean_password != confirm:
+        return _render_users(
+            request,
+            session,
+            session_db,
+            error="Les deux mots de passe ne correspondent pas.",
+            status_code=400,
+        )
+    if session_db.scalars(
+        select(AdminUser).where(AdminUser.email == clean_email)
+    ).first():
+        return _render_users(
+            request,
+            session,
+            session_db,
+            error="Un compte utilise déjà cet e-mail.",
+            status_code=400,
+        )
+
+    now = datetime.now(timezone.utc)
+    session_db.add(
+        AdminUser(
+            id=secrets.token_hex(16),
+            email=clean_email,
+            password_hash=hash_password(clean_password),
+            role=role,
+            is_active=True,
+            session_version=0,
+            created_at=now,
+            updated_at=now,
+        )
+    )
+    session_db.commit()
+    logger.info("Admin account created role=%s by=%s", role, session.user_id)
+    return _redirect("/admin/users?notice=created")
+
+
+def _user_or_404(session_db: Session, user_id: str) -> AdminUser:
+    user = session_db.get(AdminUser, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail="Compte inconnu.")
+    return user
+
+
+@router.post("/users/{user_id}/role")
+def change_user_role(
+    request: Request,
+    session: OwnerDep,
+    session_db: SessionDep,
+    user_id: str,
+    csrf: str = Form(""),
+    role: str = Form(""),
+):
+    _check_csrf(session, csrf)
+    if role not in {"admin", "editor"}:
+        return _render_users(
+            request,
+            session,
+            session_db,
+            error="Rôle invalide.",
+            status_code=400,
+        )
+    user = _user_or_404(session_db, user_id)
+    if (
+        user.role == "admin"
+        and user.is_active
+        and role != "admin"
+        and _active_admin_count(session_db) <= 1
+    ):
+        return _render_users(
+            request,
+            session,
+            session_db,
+            error=(
+                "Impossible de rétrograder le dernier administrateur actif."
+            ),
+            status_code=409,
+        )
+    user.role = role
+    user.updated_at = datetime.now(timezone.utc)
+    session_db.commit()
+    logger.info(
+        "Admin role changed user=%s role=%s by=%s",
+        user.id,
+        role,
+        session.user_id,
+    )
+    return _redirect("/admin/users?notice=role")
+
+
+@router.post("/users/{user_id}/active")
+def change_user_active(
+    request: Request,
+    session: OwnerDep,
+    session_db: SessionDep,
+    user_id: str,
+    csrf: str = Form(""),
+    active: str = Form("1"),
+):
+    _check_csrf(session, csrf)
+    want_active = active == "1"
+    user = _user_or_404(session_db, user_id)
+    if (
+        not want_active
+        and user.role == "admin"
+        and user.is_active
+        and _active_admin_count(session_db) <= 1
+    ):
+        return _render_users(
+            request,
+            session,
+            session_db,
+            error="Impossible de désactiver le dernier administrateur actif.",
+            status_code=409,
+        )
+    user.is_active = want_active
+    if not want_active:
+        user.session_version += 1
+    user.updated_at = datetime.now(timezone.utc)
+    session_db.commit()
+    logger.info(
+        "Admin account active=%s user=%s by=%s",
+        want_active,
+        user.id,
+        session.user_id,
+    )
+    return _redirect(
+        f"/admin/users?notice={'active' if want_active else 'inactive'}"
+    )
+
+
+@router.post("/users/{user_id}/password")
+def reset_user_password(
+    request: Request,
+    session: OwnerDep,
+    session_db: SessionDep,
+    user_id: str,
+    csrf: str = Form(""),
+    new_password: str = Form(""),
+    confirm: str = Form(""),
+):
+    _check_csrf(session, csrf)
+    user = _user_or_404(session_db, user_id)
+    try:
+        clean_password = validate_password(new_password)
+    except ValueError as error:
+        return _render_users(
+            request,
+            session,
+            session_db,
+            error=str(error),
+            status_code=400,
+        )
+    if clean_password != confirm:
+        return _render_users(
+            request,
+            session,
+            session_db,
+            error="Les deux mots de passe ne correspondent pas.",
+            status_code=400,
+        )
+    user.password_hash = hash_password(clean_password)
+    user.session_version += 1
+    user.updated_at = datetime.now(timezone.utc)
+    session_db.commit()
+    logger.info(
+        "Admin password reset user=%s by=%s", user.id, session.user_id
+    )
+    return _redirect("/admin/users?notice=password")
 
 
 @router.get("/books")
@@ -398,7 +920,7 @@ def book_detail(
 @router.get("/books/{book_id}/edit")
 def edit_book_page(
     request: Request,
-    session: AdminDep,
+    session: OwnerDep,
     session_db: SessionDep,
     book_id: str,
 ):
@@ -420,7 +942,7 @@ def edit_book_page(
 @router.post("/books/{book_id}/edit")
 def edit_book(
     request: Request,
-    session: AdminDep,
+    session: OwnerDep,
     settings: SettingsDep,
     session_db: SessionDep,
     book_id: str,
@@ -508,7 +1030,7 @@ def edit_book(
 @router.post("/books/{book_id}/delete")
 def delete_book(
     request: Request,
-    session: AdminDep,
+    session: OwnerDep,
     settings: SettingsDep,
     session_db: SessionDep,
     book_id: str,
@@ -558,7 +1080,7 @@ def delete_book(
 
 
 @router.get("/import")
-def import_page(request: Request, session: AdminDep):
+def import_page(request: Request, session: OwnerDep):
     return _render(
         request,
         "import.html",
@@ -659,7 +1181,7 @@ def _import_response(
 @router.post("/import")
 def import_submit(
     request: Request,
-    session: AdminDep,
+    session: OwnerDep,
     settings: SettingsDep,
     csrf: str = Form(""),
     access: str = Form("keep"),
@@ -721,7 +1243,7 @@ def import_submit(
 @router.post("/books/{book_id}/access")
 def set_book_access(
     book_id: str,
-    session: AdminDep,
+    session: OwnerDep,
     session_db: SessionDep,
     csrf: str = Form(""),
     access: str = Form(""),

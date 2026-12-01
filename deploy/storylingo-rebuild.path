@@ -1,0 +1,10 @@
+[Unit]
+Description=Surveille les demandes de reconstruction de la vitrine Storylingo
+After=storylingo-api.service
+
+[Path]
+PathModified=/var/lib/storylingo/site-rebuild.trigger
+Unit=storylingo-rebuild.service
+
+[Install]
+WantedBy=multi-user.target

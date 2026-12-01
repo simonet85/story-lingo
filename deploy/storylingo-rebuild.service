@@ -1,0 +1,16 @@
+[Unit]
+Description=Reconstruit la vitrine Storylingo
+After=network-online.target storylingo-api.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=storylingo
+Group=storylingo
+Environment=STORYLINGO_APP_DIR=/opt/storylingo
+Environment=STORYLINGO_WEB_ROOT=/var/www/storylingo
+Environment=STORYLINGO_SITE_REBUILD_STATUS=/var/lib/storylingo/site-rebuild-status.json
+Environment=SITE_URL=https://storylingo.example
+Environment=SITE_API_URL=http://127.0.0.1:8000
+ExecStart=/opt/storylingo/deploy/rebuild-site.sh
+TimeoutStartSec=900

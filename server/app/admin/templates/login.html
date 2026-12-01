@@ -31,33 +31,43 @@
       <section class="auth-card" aria-labelledby="login-title">
         <h1 id="login-title">Connexion administrateur</h1>
         <p class="lead">
-          Entrez le jeton défini par <code>STORYLINGO_ADMIN_TOKEN</code> pour
-          ouvrir la session.
+          Connectez-vous avec votre compte d'équipe pour gérer le catalogue,
+          les pages et les médias.
         </p>
         {% if error %}
         <p class="error" role="alert">{{ icon('alert', 18) }}<span>{{ error }}</span></p>
         {% endif %}
         <form method="post" action="/admin/login" class="stack">
           <div class="field">
-            <label for="password">Jeton d'accès</label>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required autofocus
+                   autocomplete="username" maxlength="320" value="{{ email }}">
+          </div>
+          <div class="field">
+            <label for="password">Mot de passe</label>
             <div class="input-affix">
               <input id="password" name="password" type="password" required
-                     autofocus autocomplete="current-password"
-                     aria-describedby="token-hint">
+                     autocomplete="current-password" aria-describedby="password-hint">
               <button class="affix-btn" type="button" data-toggle-password
-                      aria-label="Afficher le jeton" aria-pressed="false">
+                      aria-label="Afficher le mot de passe" aria-pressed="false">
                 <span data-eye>{{ icon('eye', 18) }}</span>
                 <span data-eye-off hidden>{{ icon('eye-off', 18) }}</span>
               </button>
             </div>
-            <p class="hint" id="token-hint">
-              Le jeton reste en variable d'environnement, jamais dans le dépôt.
+            <p class="hint" id="password-hint">
+              Aucun mot de passe n'est stocké en clair, ni dans le dépôt.
             </p>
           </div>
           <button class="btn btn-primary btn-block" type="submit">
             {{ icon('key', 17) }} Ouvrir la session
           </button>
         </form>
+        {% if registration_open %}
+        <p class="auth-switch">
+          Première installation ?
+          <a href="/admin/register">Créer le compte administrateur</a>
+        </p>
+        {% endif %}
         <p class="auth-footnote">
           Session de 12 h · Cookie HttpOnly · CSRF sur les modifications
         </p>
@@ -81,7 +91,7 @@
         toggle.setAttribute('aria-pressed', String(reveal));
         toggle.setAttribute(
           'aria-label',
-          reveal ? 'Masquer le jeton' : 'Afficher le jeton'
+          reveal ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
         );
         input.focus();
       });

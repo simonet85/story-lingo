@@ -37,6 +37,7 @@ def test_site_export_is_public_and_empty_by_default(client):
     page = response.json()
     assert page["version"] == 1
     assert page["pages"] == []
+    assert page["featuredBook"] is None
     assert page["settings"]["siteName"] == "Storylingo"
     assert response.headers["cache-control"] == "public, max-age=60"
     assert response.headers["etag"].startswith('"')
@@ -85,6 +86,29 @@ def test_site_export_includes_stored_settings(client, app):
     assert settings["featuredBookId"] == "demo-book"
     assert settings["priceMonthly"] == 4200
     assert settings["storeAndroid"] == "soon"
+
+
+def test_site_export_includes_featured_book(client, app):
+    with app.state.session_factory() as session:
+        save_settings(session, {"featuredBookId": "demo-book"})
+        session.commit()
+
+    featured = client.get("/v1/site").json()["featuredBook"]
+    assert featured["id"] == "demo-book"
+    assert featured["title"] == "Demo Book"
+    assert featured["titleFr"] == "Livre de démonstration"
+    assert featured["level"] == "a2"
+    assert featured["totalMinutes"] > 0
+    assert featured["isFree"] is True
+    assert isinstance(featured["genres"], list)
+
+
+def test_site_export_featured_book_is_null_when_unknown(client, app):
+    with app.state.session_factory() as session:
+        save_settings(session, {"featuredBookId": "inconnu"})
+        session.commit()
+
+    assert client.get("/v1/site").json()["featuredBook"] is None
 
 
 def test_site_export_has_no_internal_fields(client, app):

@@ -228,15 +228,15 @@
         </div>
         <div class="field">
           <label for="page-title">Titre</label>
-          <input id="page-title" name="title" type="text" maxlength="200"
+          <input id="page-title" name="title" type="text" maxlength="60"
                  value="{{ form.title }}" required>
         </div>
       </div>
       <div class="field">
         <label for="page-meta-description">Méta-description</label>
         <textarea id="page-meta-description" name="meta_description" rows="3"
-                  maxlength="320" aria-describedby="meta-hint">{{ form.meta_description }}</textarea>
-        <p class="hint" id="meta-hint">Facultative, 320 caractères maximum. Reprise par la vitrine pour le référencement.</p>
+                  maxlength="155" aria-describedby="meta-hint">{{ form.meta_description }}</textarea>
+        <p class="hint" id="meta-hint">Facultative, 155 caractères maximum. Reprise par la vitrine pour le référencement.</p>
       </div>
     </section>
 

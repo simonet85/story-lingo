@@ -10,6 +10,7 @@ interface Props {
   ogImage?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  titleSuffix?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -19,15 +20,17 @@ const {
   ogImage = '/og/storylingo.png',
   ogType = 'website',
   noindex = false,
+  titleSuffix = true,
   jsonLd = [],
 } = Astro.props;
 
 const content = loadSiteContent();
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
-const fullTitle = title.includes(content.site.name)
-  ? title
-  : `${title} — ${content.site.name}`;
+const fullTitle =
+  !titleSuffix || title.includes(content.site.name)
+    ? title
+    : `${title} — ${content.site.name}`;
 const structuredData = jsonLd.map((item) => ({
   '@context': 'https://schema.org',
   ...item,

@@ -450,6 +450,15 @@
     .cell-actions > * { vertical-align: middle; }
     .cell-actions > * + * { margin-left: 2px; }
     .cell-actions .inline-form { display: inline-block; }
+    .reset-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .reset-form .field-inline { display: inline-flex; }
+    .reset-form input { width: 158px; }
     .row-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -495,7 +504,7 @@
     }
     .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     input[type="text"], input[type="search"], input[type="password"],
-    input[type="email"], textarea, select {
+    input[type="email"], input[type="number"], textarea, select {
       width: 100%;
       min-height: 46px;
       padding: 11px 13px;
@@ -511,12 +520,42 @@
     input::placeholder, textarea::placeholder { color: var(--ink-muted); }
     input[type="text"]:focus, input[type="search"]:focus,
     input[type="password"]:focus, input[type="email"]:focus,
-    textarea:focus, select:focus {
+    input[type="number"]:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--focus);
     }
     .hint { margin: 0; font-size: 12.5px; color: var(--ink-soft); }
+    .code-area {
+      min-height: 420px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+      tab-size: 2;
+    }
+    .checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+      background: var(--input);
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .checkbox:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .checkbox input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      accent-color: var(--primary);
+      flex: none;
+    }
     fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
     legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
     .form-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -734,6 +773,13 @@
       font-size: 12px;
       text-align: center;
     }
+    .auth-switch {
+      margin: 18px 0 0;
+      color: var(--ink-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    .auth-switch a { color: var(--forest); font-weight: 600; }
     .auth-card .error { margin-bottom: 18px; }
     .input-affix { position: relative; }
     .input-affix input { padding-right: 50px; }

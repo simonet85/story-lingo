@@ -2,6 +2,7 @@
 {% from "_icons.html" import icon %}
 {% block title %}{{ book.title }}{% endblock %}
 {% block content %}
+  {% set admin = request.state.admin_session %}
   <nav class="crumbs" aria-label="Fil d'Ariane">
     <a href="/admin/books">Bibliothèque</a>
     <span aria-hidden="true">/</span>
@@ -21,11 +22,13 @@
         {% endif %}
       </div>
     </div>
+    {% if admin.role == 'admin' %}
     <div class="page-actions">
       <a class="btn btn-primary" href="/admin/books/{{ book.id }}/edit">
         {{ icon('file', 17) }} Modifier
       </a>
     </div>
+    {% endif %}
   </header>
 
   {% if error %}
@@ -112,6 +115,7 @@
     {% endif %}
   </section>
 
+  {% if admin.role == 'admin' %}
   <section class="panel danger-zone" aria-labelledby="danger-title">
     <header class="panel-head">
       <h2 id="danger-title">Supprimer le livre</h2>
@@ -135,4 +139,5 @@
       </form>
     </div>
   </section>
+  {% endif %}
 {% endblock %}

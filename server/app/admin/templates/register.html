@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Première installation{% endblock %}
+{% block auth_content %}
+  <section class="auth-brand" aria-label="Storylingo back-office">
+    <div class="auth-lockup">
+      <span class="brand-mark">{{ icon('book', 21) }}</span>
+      <span class="name">Storylingo<span>Back-office</span></span>
+    </div>
+    <div>
+      <p class="auth-headline">Un compte, une équipe.</p>
+      <p class="auth-lede">
+        Le premier compte devient administrateur. Il pourra ensuite créer des
+        comptes éditeurs depuis le back-office.
+      </p>
+    </div>
+    <ul class="auth-points">
+      <li>{{ icon('lock', 18) }}<span><strong>Mot de passe de 12 caractères</strong> minimum, haché avec scrypt.</span></li>
+      <li>{{ icon('key', 18) }}<span><strong>Jeton d'installation</strong> fourni par le serveur, à usage unique.</span></li>
+      <li>{{ icon('pages', 18) }}<span><strong>Rôles séparés</strong> entre administration et édition.</span></li>
+    </ul>
+    <p class="auth-foot">Inscription fermée après le premier compte.</p>
+  </section>
+
+  <div class="auth-panel">
+    <div class="auth-panel-inner">
+      <div class="auth-mobile-brand">
+        <span class="brand-mark">{{ icon('book', 21) }}</span>
+        <span class="brand-name">Storylingo<span>Back-office</span></span>
+      </div>
+      <section class="auth-card" aria-labelledby="register-title">
+        <h1 id="register-title">Première installation</h1>
+        <p class="lead">
+          Saisissez le jeton défini par
+          <code>STORYLINGO_ADMIN_SETUP_TOKEN</code> pour créer le compte
+          administrateur.
+        </p>
+        {% if error %}
+        <p class="error" role="alert">{{ icon('alert', 18) }}<span>{{ error }}</span></p>
+        {% endif %}
+        <form method="post" action="/admin/register" class="stack">
+          <div class="field">
+            <label for="setup-token">Jeton d'installation</label>
+            <input id="setup-token" name="setup_token" type="password"
+                   required autofocus autocomplete="off" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required
+                   autocomplete="username" maxlength="320" value="{{ email }}">
+          </div>
+          <div class="field">
+            <label for="password">Mot de passe</label>
+            <input id="password" name="password" type="password" required
+                   autocomplete="new-password" minlength="12" maxlength="200"
+                   aria-describedby="password-hint">
+            <p class="hint" id="password-hint">
+              12 caractères minimum. Utilisez un gestionnaire de mots de passe.
+            </p>
+          </div>
+          <div class="field">
+            <label for="confirm">Confirmation</label>
+            <input id="confirm" name="confirm" type="password" required
+                   autocomplete="new-password" minlength="12" maxlength="200">
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">
+            {{ icon('check', 17) }} Créer le compte administrateur
+          </button>
+        </form>
+        <p class="auth-switch">
+          Déjà un compte ? <a href="/admin/login">Se connecter</a>
+        </p>
+        <p class="auth-footnote">
+          Session de 12 h · Cookie HttpOnly · CSRF sur les modifications
+        </p>
+      </section>
+    </div>
+  </div>
+{% endblock %}

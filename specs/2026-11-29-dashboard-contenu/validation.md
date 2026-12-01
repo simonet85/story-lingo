@@ -108,8 +108,9 @@ fuite de champs internes dans l'export.
 6. **CGU/confidentialité** restent définies dans `site/content/site.json`,
    hors administration.
 7. **Formulaire borné** à 40 blocs par page (`MAX_FORM_BLOCKS`).
-8. **Pas de CI** (différée) ; les vérifications de cette phase sont
-   manuelles.
+8. **Pas de CI à la livraison** de cette phase ; les vérifications étaient
+   manuelles. La phase 24 ajoute les jobs Flutter, API et vitrine dans
+   `.github/workflows/ci.yml` (le déploiement reste manuel).
 9. **Captures non versionnées** : elles servent de preuve locale et ne
    doivent pas être committées.
 

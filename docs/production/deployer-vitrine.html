@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Déployer la vitrine Storylingo — guide de production</title>
+<style>
+  :root {
+    --paper:#f7f1e6; --card:#fffcf5; --ink:#1b1f1d; --ink-muted:#4e5249;
+    --ink-soft:#6b6f66; --line:#d9cfbc; --line-strong:#c8bca4;
+    --forest:#2f5d50; --forest-deep:#234a3f; --sage:#d7e6dd; --sage-line:#b9d2c4;
+    --amber:#e4a23c; --amber-deep:#8a5a16; --amber-soft:#f6e3c2; --error:#b3261e;
+    --sans:Roboto,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;
+    --radius:20px; --radius-sm:14px; --reading:74ch;
+    --focus:0 0 0 2px var(--paper),0 0 0 4px var(--forest);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a { color:var(--forest-deep); text-decoration-thickness:1px; text-underline-offset:3px; }
+  a:hover { color:var(--forest); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--forest); outline-offset:3px; border-radius:4px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header.hero {
+    background:linear-gradient(160deg,var(--forest-deep),var(--forest) 60%,#376b5c);
+    color:var(--paper); padding:64px 0 56px;
+  }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.02em; }
+  .brand-mark {
+    display:grid; place-items:center; width:38px; height:38px; border-radius:12px;
+    background:var(--amber); color:var(--forest-deep); font-size:20px;
+  }
+  .brand small { display:block; font-weight:500; opacity:.72; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+  .hero h1 { margin:32px 0 12px; font-size:clamp(2.1rem,4.4vw,3.2rem); line-height:1.12; letter-spacing:-.02em; max-width:22ch; }
+  .hero p.lead { margin:0; max-width:60ch; font-size:1.1rem; color:#e8efe9; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+  .chip {
+    display:inline-flex; align-items:center; gap:8px; padding:7px 14px;
+    border:1px solid rgba(247,241,230,.4); border-radius:999px;
+    font-size:13px; letter-spacing:.02em; color:#f1e9da;
+  }
+  .chip strong { color:#fff; font-weight:600; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px; padding:56px 0 96px; }
+  nav.toc { position:sticky; top:28px; align-self:start; font-size:14px; }
+  nav.toc p { margin:0 0 12px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); }
+  nav.toc ol { margin:0; padding:0 0 0 20px; display:grid; gap:9px; color:var(--ink-muted); }
+  nav.toc a { color:var(--ink-muted); text-decoration:none; }
+  nav.toc a:hover { color:var(--forest); text-decoration:underline; }
+  main { min-width:0; max-width:var(--reading); }
+  main > section { margin-bottom:56px; scroll-margin-top:24px; }
+  h2 {
+    margin:0 0 18px; font-size:1.6rem; letter-spacing:-.015em; line-height:1.25;
+    padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  h2 .num { color:var(--amber-deep); font-weight:600; margin-right:10px; }
+  h3 { margin:30px 0 10px; font-size:1.12rem; letter-spacing:-.01em; }
+  p { margin:0 0 16px; }
+  ul, ol { margin:0 0 18px; padding-left:24px; display:grid; gap:7px; }
+  li::marker { color:var(--forest); }
+  code {
+    font-family:var(--mono); font-size:.88em; background:var(--sage);
+    padding:2px 6px; border-radius:6px; color:var(--forest-deep);
+  }
+  pre {
+    margin:0 0 20px; padding:20px 22px; overflow-x:auto; background:#1f2b27;
+    color:#e9efe6; border-radius:var(--radius-sm); font-size:13.5px; line-height:1.6;
+    border:1px solid #16201c;
+  }
+  pre code { background:none; color:inherit; padding:0; font-size:inherit; }
+  table { width:100%; border-collapse:collapse; margin:0 0 20px; font-size:14.5px; display:block; overflow-x:auto; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); border-bottom:1px solid var(--line-strong); }
+  tbody tr:nth-child(even) { background:rgba(255,252,245,.6); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; }
+  .callout { display:grid; grid-template-columns:auto 1fr; gap:14px; padding:16px 20px; border-radius:var(--radius-sm); margin:0 0 20px; border:1px solid; }
+  .callout .tag { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; padding-top:2px; }
+  .callout p { margin:0; font-size:15px; }
+  .callout.info { background:#eef4ef; border-color:var(--sage-line); } .callout.info .tag { color:var(--forest); }
+  .callout.warn { background:var(--amber-soft); border-color:#e5c48a; } .callout.warn .tag { color:var(--amber-deep); }
+  .callout.danger { background:#fbeaea; border-color:#e6b8b4; } .callout.danger .tag { color:var(--error); }
+  .checklist { list-style:none; padding:0; display:grid; gap:10px; }
+  .checklist li { display:grid; grid-template-columns:22px 1fr; gap:12px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-sm); }
+  .checklist li::before { content:"☐"; color:var(--forest); font-size:16px; line-height:1.5; }
+  .flow { display:grid; gap:12px; counter-reset:step; }
+  .flow > div { position:relative; padding:14px 18px 14px 52px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-sm); font-size:15px; }
+  .flow > div::before {
+    counter-increment:step; content:counter(step);
+    position:absolute; left:16px; top:14px; width:24px; height:24px; border-radius:50%;
+    display:grid; place-items:center; background:var(--forest); color:var(--paper); font-size:12px; font-weight:700;
+  }
+  footer { border-top:1px solid var(--line); padding:28px 0 48px; color:var(--ink-soft); font-size:13.5px; }
+  footer p { margin:0 0 6px; }
+  @media (max-width:900px) {
+    .layout { grid-template-columns:1fr; gap:28px; padding-top:36px; }
+    nav.toc { position:static; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
+    nav.toc ol { grid-template-columns:1fr 1fr; column-gap:24px; }
+  }
+  @media (max-width:560px) {
+    body { font-size:16px; }
+    .wrap { padding:0 16px; }
+    header.hero { padding:44px 0 40px; }
+    nav.toc ol { grid-template-columns:1fr; }
+    pre { font-size:12.5px; padding:16px; }
+  }
+  @media print {
+    header.hero { background:none; color:var(--ink); padding:0 0 24px; border-bottom:2px solid var(--forest); }
+    .hero p.lead, .chip { color:var(--ink-muted); }
+    nav.toc { display:none; }
+    .layout { display:block; padding:24px 0; }
+    main { max-width:none; }
+    pre { background:#f2f2f2; color:#111; border:1px solid #ccc; white-space:pre-wrap; }
+    pre code { color:#111; }
+    a { color:var(--ink); }
+    .callout, .card, .checklist li { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark">S</span><span>Storylingo<small>Guides de production</small></span></div>
+    <h1>Déployer et reconstruire la vitrine sur le VPS</h1>
+    <p class="lead">La vitrine Astro est un site statique servi par le même Nginx que l'API. Le back-office déclenche sa reconstruction ; systemd exécute les vérifications et publie atomiquement. Aucune plateforme externe n'est nécessaire.</p>
+    <div class="chips">
+      <span class="chip"><strong>Cible</strong> /var/www/storylingo</span>
+      <span class="chip"><strong>Build</strong> Node 22 + Astro 5</span>
+      <span class="chip"><strong>Déclencheur</strong> systemd .path</span>
+      <span class="chip"><strong>Docs</strong> hors checkout</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <ol>
+      <li><a href="#vue">Vue d'ensemble</a></li>
+      <li><a href="#prerequis">Prérequis et build local</a></li>
+      <li><a href="#docs">Docs hors du checkout</a></li>
+      <li><a href="#env">Variables de build</a></li>
+      <li><a href="#systemd">Unités systemd</a></li>
+      <li><a href="#script">Le script de reconstruction</a></li>
+      <li><a href="#nginx">Nginx statique</a></li>
+      <li><a href="#premier">Premier déploiement</a></li>
+      <li><a href="#reconstruction">Reconstruction et statut</a></li>
+      <li><a href="#rollback">Retour arrière</a></li>
+      <li><a href="#ci">CI</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="vue">
+      <h2><span class="num">01</span>Vue d'ensemble</h2>
+      <div class="flow">
+        <div>Le back-office enregistre une page, un réglage, un document ou un média : l'API écrit <code>/var/lib/storylingo/site-rebuild.trigger</code>.</div>
+        <div>L'unité <code>storylingo-rebuild.path</code> détecte la modification et démarre <code>storylingo-rebuild.service</code>.</div>
+        <div>Le service exécute <code>deploy/rebuild-site.sh</code> : <code>npm ci</code>, vérifications Astro, build, puis <code>rsync</code> vers <code>/var/www/storylingo</code>.</div>
+        <div>En cas de succès, un JSON de statut est écrit et s'affiche dans <em>Site → Réglages</em>. En cas d'échec, rien n'est publié : l'ancienne version reste en ligne.</div>
+      </div>
+      <div class="callout info"><span class="tag">Séparation</span><p>Nginx sert la vitrine statique directement. Les routes <code>/v1</code>, <code>/media</code> et <code>/admin</code> sont relayées vers l'API locale (guide « Héberger l'API »).</p></div>
+    </section>
+
+    <section id="prerequis">
+      <h2><span class="num">02</span>Prérequis et build local</h2>
+      <pre><code># Node 22 LTS (dépôt NodeSource)
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs rsync
+
+cd /opt/storylingo/site
+sudo -u storylingo npm ci
+sudo -u storylingo npm run check
+sudo -u storylingo npm run check:api
+sudo -u storylingo npm run build
+sudo -u storylingo npm run check:site</code></pre>
+      <p>Ces cinq commandes sont exactement celles du script de production. Si elles passent ici, le serveur peut reconstruire. <code>npm ci</code> exige un <code>package-lock.json</code> à jour et un accès en écriture à <code>site/node_modules</code> pour le compte <code>storylingo</code>.</p>
+    </section>
+
+    <section id="docs">
+      <h2><span class="num">03</span>Docs éditées hors du checkout</h2>
+      <p>Le back-office écrit les Markdown dans <code>STORYLINGO_DOCS_DIR</code>. En production, ce dossier vit dans <code>/var/lib/storylingo/docs</code> pour survivre à un <code>git pull</code> et rester sauvegardé avec la base.</p>
+      <pre><code>sudo install -d -o storylingo -g storylingo /var/lib/storylingo/docs/guide
+sudo install -d -o storylingo -g storylingo /var/lib/storylingo/docs/tech
+
+# Remplace les dossiers du checkout par des liens vers les données persistantes
+sudo -u storylingo rmdir /opt/storylingo/docs/guide /opt/storylingo/docs/tech 2&gt;/dev/null || true
+sudo -u storylingo ln -sfn /var/lib/storylingo/docs/guide /opt/storylingo/docs/guide
+sudo -u storylingo ln -sfn /var/lib/storylingo/docs/tech  /opt/storylingo/docs/tech
+
+# Reprendre le contenu initial du dépôt (première installation)
+sudo -u storylingo cp -n /opt/storylingo/docs/guide/*.md /var/lib/storylingo/docs/guide/ 2&gt;/dev/null || true</code></pre>
+      <div class="callout warn"><span class="tag">Ordre</span><p>Créez les liens <em>avant</em> de démarrer l'API : <code>STORYLINGO_DOCS_DIR</code> pointe sur <code>/var/lib/storylingo/docs</code>, et le build Astro lit les fichiers via <code>docs/guide</code> et <code>docs/tech</code>. Les guides HTML de <code>docs/production/</code> restent versionnés dans le checkout.</p></div>
+    </section>
+
+    <section id="env">
+      <h2><span class="num">04</span>Variables de build</h2>
+      <p>Le script accepte ces variables (valeurs par défaut entre parenthèses) :</p>
+      <table>
+        <thead><tr><th>Variable</th><th>Rôle</th></tr></thead>
+        <tbody>
+          <tr><td><code>SITE_URL</code></td><td>URL publique canonique du site (<code>https://storylingo.example</code>).</td></tr>
+          <tr><td><code>SITE_API_URL</code></td><td>Base de l'API vue par le build (<code>http://127.0.0.1:8000</code>). Les images de pages deviennent absolues sur cette base.</td></tr>
+          <tr><td><code>SITE_API_CACHE_BUST</code></td><td>Posé à <code>1</code> uniquement pour le build : contourne le cache 60 s de <code>/v1/site</code>.</td></tr>
+          <tr><td><code>STORYLINGO_APP_DIR</code></td><td>Checkout (<code>/opt/storylingo</code>).</td></tr>
+          <tr><td><code>STORYLINGO_WEB_ROOT</code></td><td>Racine statique Nginx (<code>/var/www/storylingo</code>).</td></tr>
+          <tr><td><code>STORYLINGO_SITE_REBUILD_STATUS</code></td><td>JSON de statut lu par les réglages (<code>/var/lib/storylingo/site-rebuild-status.json</code>).</td></tr>
+          <tr><td><code>STORYLINGO_SITE_BUILD_LOG</code></td><td>Journal du build (<code>/opt/storylingo/site-build.log</code>).</td></tr>
+        </tbody>
+      </table>
+      <p>Côté API, <code>/etc/storylingo/api.env</code> doit contenir les mêmes chemins pour le déclencheur et le statut :</p>
+      <pre><code>STORYLINGO_SITE_REBUILD_TRIGGER=/var/lib/storylingo/site-rebuild.trigger
+STORYLINGO_SITE_REBUILD_STATUS=/var/lib/storylingo/site-rebuild-status.json</code></pre>
+    </section>
+
+    <section id="systemd">
+      <h2><span class="num">05</span>Unités systemd</h2>
+      <p>Deux unités : <code>.path</code> surveille le fichier, <code>.service</code> exécute le script. Elles vivent dans le dépôt sous <code>deploy/</code>.</p>
+      <pre><code>sudo install -d -o storylingo -g storylingo /var/www/storylingo
+sudo chmod 755 /opt/storylingo/deploy/rebuild-site.sh
+
+sudo cp /opt/storylingo/deploy/storylingo-rebuild.path    /etc/systemd/system/
+sudo cp /opt/storylingo/deploy/storylingo-rebuild.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now storylingo-rebuild.path
+
+systemctl status storylingo-rebuild.path
+journalctl -u storylingo-rebuild.service -n 80 --no-pager</code></pre>
+      <p>La racine web et le dossier de statut doivent appartenir au compte <code>storylingo</code> : <code>chown -R storylingo:storylingo /var/www/storylingo /var/lib/storylingo</code>. Si un service échoue, <code>systemctl status</code> affiche le code de sortie et le journal indique l'étape fautive.</p>
+      <div class="callout warn"><span class="tag">Chemins</span><p>Si vous déplacez le déclencheur, modifiez <code>PathModified=</code> dans l'unité <code>.path</code> et la variable <code>STORYLINGO_SITE_REBUILD_TRIGGER</code>. Les deux doivent désigner le même fichier.</p></div>
+    </section>
+
+    <section id="script">
+      <h2><span class="num">06</span>Le script de reconstruction</h2>
+      <p><code>deploy/rebuild-site.sh</code> applique une règle simple : <strong>on ne publie que ce qui a passé toutes les vérifications</strong>.</p>
+      <ol>
+        <li>Vérifie la présence de <code>npm</code> et <code>rsync</code>, crée le dossier du statut.</li>
+        <li>Exécute <code>npm ci</code>, <code>npm run check</code>, <code>check:api</code>, <code>build</code>, <code>check:site</code> ; le premier échec écrit un statut <code>failed</code> et arrête tout.</li>
+        <li>Copie l'ancienne racine dans <code>/var/www/storylingo.previous</code>.</li>
+        <li>Publie avec <code>rsync -a --delete site/dist/ /var/www/storylingo/</code>.</li>
+        <li>Écrit un statut <code>ok</code> avec le commit courant.</li>
+      </ol>
+      <pre><code># Lancer un build à la main, sans passer par le déclencheur
+sudo systemctl start storylingo-rebuild.service
+tail -n 40 /opt/storylingo/site-build.log
+cat /var/lib/storylingo/site-rebuild-status.json</code></pre>
+      <div class="callout info"><span class="tag">Sans réseau</span><p>Le build lit <code>/v1/site</code> en local et n'appelle aucun service externe. Les emails, chemins et secrets ne quittent pas le VPS.</p></div>
+    </section>
+
+    <section id="nginx">
+      <h2><span class="num">07</span>Nginx statique</h2>
+      <p>Le modèle <code>deploy/nginx-storylingo.conf</code> définit <code>root /var/www/storylingo</code> et <code>try_files $uri $uri/ =404</code>. Les pages Astro sont générées en dossiers avec <code>index.html</code>, donc les URL sans slash fonctionnent.</p>
+      <pre><code># Domaine vitrine : même bloc serveur, server_name vitrine
+sudo cp /opt/storylingo/deploy/nginx-storylingo.conf \
+  /etc/nginx/sites-available/storylingo
+# Adaptez server_name et la racine si besoin
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+
+curl -sI https://storylingo.example/
+curl -sI https://storylingo.example/docs/guide/prise-en-main</code></pre>
+      <p>Après un déploiement, les fichiers de <code>/_astro/</code> sont hachés : Nginx peut les cacheter longtemps. Les pages HTML doivent rester en <code>Cache-Control</code> court, sans quoi une reconstruction ne se verrait pas.</p>
+    </section>
+
+    <section id="premier">
+      <h2><span class="num">08</span>Premier déploiement</h2>
+      <pre><code>sudo -u storylingo mkdir -p /opt/storylingo/site/node_modules
+sudo systemctl start storylingo-rebuild.service
+systemctl is-active storylingo-rebuild.service
+curl -s https://storylingo.example/ | grep -o '&lt;title&gt;[^&lt;]*' | head -1</code></pre>
+      <p>Vérifiez ensuite :</p>
+      <ul>
+        <li>le catalogue affiche les livres publiés par l'API ;</li>
+        <li>les pages arbitraires répondent sous <code>/site/&lt;slug&gt;</code> ;</li>
+        <li>les images de ces pages pointent vers l'URL de l'API ;</li>
+        <li><code>/sitemap-index.xml</code> contient les pages de documentation ;</li>
+        <li>aucune page brouillon n'est accessible.</li>
+      </ul>
+    </section>
+
+    <section id="reconstruction">
+      <h2><span class="num">09</span>Reconstruction et statut</h2>
+      <p>Chaque mutation de contenu (page publiée, réglages, docs, média) écrit le déclencheur. Le bouton <strong>Reconstruire la vitrine</strong> de <em>Site → Réglages</em> fait la même chose manuellement. La page affiche l'heure, le statut et le message du dernier build.</p>
+      <pre><code># Le déclencheur contient un JSON lisible
+cat /var/lib/storylingo/site-rebuild.trigger
+
+# Suivre le build en direct
+journalctl -u storylingo-rebuild.service -f</code></pre>
+      <div class="callout warn"><span class="tag">Cache</span><p>Si une page nouvellement publiée n'apparaît pas, vérifiez que <code>SITE_API_CACHE_BUST=1</code> est bien transmis (le script le force) et que le build a lu la bonne URL d'API.</p></div>
+    </section>
+
+    <section id="rollback">
+      <h2><span class="num">10</span>Retour arrière</h2>
+      <p>Le script conserve la version précédente complète :</p>
+      <pre><code>sudo rsync -a --delete /var/www/storylingo.previous/ /var/www/storylingo/
+sudo systemctl restart storylingo-api.service  # si du contenu a aussi changé</code></pre>
+      <p>Pour revenir au code précédent, utilisez <code>git checkout &lt;commit&gt;</code> dans <code>/opt/storylingo</code> puis relancez le service de reconstruction. Si la base a changé entre-temps, les pages repartiront du contenu actuel : le contenu est la source de vérité, pas le build.</p>
+    </section>
+
+    <section id="ci">
+      <h2><span class="num">11</span>CI</h2>
+      <p>Le job <code>site-checks</code> de <code>.github/workflows/ci.yml</code> exécute <code>npm ci</code>, <code>check</code>, <code>check:api</code>, <code>build</code> et <code>check:site</code> sans <code>SITE_API_URL</code>, donc sur <code>site/content/site.json</code>. Il attrape les régressions de types, de liens et de SEO avant le VPS.</p>
+      <p>Il n'y a pas de job de déploiement : la mise en ligne reste une action sur le VPS (déclencheur ou build manuel), sous votre contrôle.</p>
+    </section>
+
+    <section id="checklist">
+      <h2><span class="num">12</span>Checklist</h2>
+      <ul class="checklist">
+        <li>Node 22, <code>npm ci</code> et les quatre vérifications passent sur le VPS.</li>
+        <li><code>docs/guide</code> et <code>docs/tech</code> sont des liens vers <code>/var/lib/storylingo/docs</code>.</li>
+        <li><code>api.env</code> contient le déclencheur et le statut, et l'unité <code>.path</code> surveille le même fichier.</li>
+        <li><code>storylingo-rebuild.path</code> est actif au démarrage ; une publication déclenche bien un build.</li>
+        <li>Un échec de <code>check:site</code> n'écrase pas la version en ligne et apparaît dans les réglages.</li>
+        <li><code>/var/www/storylingo.previous</code> est présent après le premier build réussi.</li>
+        <li>Le sitemap inclut les pages <code>/site/&lt;slug&gt;</code> publiées et exclut les brouillons.</li>
+        <li>Le job <code>site-checks</code> de la CI est vert sur la branche principale.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Storylingo — guide de déploiement de la vitrine. À jour pour la phase 24 (novembre 2026).</p>
+    <p>Modèles : <code>deploy/rebuild-site.sh</code>, <code>deploy/storylingo-rebuild.*</code>, <code>deploy/nginx-storylingo.conf</code>.</p>
+  </div>
+</footer>
+</body>
+</html>
